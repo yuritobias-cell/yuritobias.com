@@ -28,5 +28,32 @@
     "descricao": "Trigonometria, funções trigonométricas e sistemas lineares.",
     "descricaoMeta": "Materiais didáticos de matemática para o 2º ano do Ensino Médio.",
     "pastaPdf": "2em"
+  },
+  {
+    "slug": "7ano",
+    "titulo": "7º ano",
+    "tituloLongo": "7º ano",
+    "ano": 2027,
+    "arquivada": false,
+    "descricao": "Números inteiros e racionais, equações, proporcionalidade e geometria.",
+    "descricaoMeta": "Materiais didáticos de matemática para o 7º ano do Ensino Fundamental."
+  },
+  {
+    "slug": "2em-integrado",
+    "titulo": "2º Integrado",
+    "tituloLongo": "2º ano — Ensino Médio Integrado",
+    "ano": 2027,
+    "arquivada": false,
+    "descricao": "Trigonometria, funções trigonométricas e sistemas lineares.",
+    "descricaoMeta": "Materiais didáticos de matemática para o 2º ano do Ensino Médio Integrado."
+  },
+  {
+    "slug": "3em",
+    "titulo": "3º EM",
+    "tituloLongo": "3º ano — Ensino Médio",
+    "ano": 2027,
+    "arquivada": false,
+    "descricao": "Geometria espacial e analítica, estatística e revisão para o ENEM.",
+    "descricaoMeta": "Materiais didáticos de matemática para o 3º ano do Ensino Médio."
   }
 ]

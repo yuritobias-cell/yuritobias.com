@@ -5,7 +5,7 @@
    Nada nesta página é catalogado à mão: tudo sai dos mesmos manifestos que
    dirigem /materiais, /ferramentas e /analises. */
 import Layout from '../layouts/Layout.astro';
-import { materiaisRecentes, urlSerie, series, ultimoAnoLetivo, proximoAnoLetivo } from '../utils/materiais';
+import { materiaisRecentes, urlSerie, series, seriesAtivas, ultimoAnoLetivo, proximoAnoLetivo, ultimoAnoArquivado } from '../utils/materiais';
 import { mapaDeListas, listaDe, urlLista } from '../utils/listas';
 import { destaques, ferramentas } from '../utils/ferramentas';
 import { analisesPublicadas, dataPorExtenso } from '../utils/analises';
@@ -13,7 +13,7 @@ import { analisesPublicadas, dataPorExtenso } from '../utils/analises';
 const nomeCompleto = 'Yuri Tobias Aquiel Correa Ramos';
 const site = Astro.site?.toString();
 const descricao =
-  'Materiais didáticos de matemática para o 9º ano e o Ensino Médio, ferramentas '
+  'Materiais didáticos de matemática para os anos finais do Ensino Fundamental e o Ensino Médio, ferramentas '
   + 'interativas para sala de aula e análises de dados educacionais. '
   + 'Yuri Tobias — professor e analista de dados em Poços de Caldas (MG).';
 
@@ -97,7 +97,7 @@ const website = {
         Analista de Dados Educacionais
       </p>
       <p class="linha">
-        Materiais didáticos para o 9º ano e o Ensino Médio, ferramentas para usar
+        Materiais didáticos para os anos finais do Ensino Fundamental e o Ensino Médio, ferramentas para usar
         em sala e análises de dados educacionais — tudo aberto, sem cadastro e
         livre para adaptar na sua escola.
       </p>
@@ -112,11 +112,12 @@ const website = {
         <h2>Publicados recentemente</h2>
         {totalMateriais > 0
           ? <a href="/materiais" class="mais">Todos os {totalMateriais} materiais →</a>
-          : <a href="/materiais#arquivo" class="mais">Arquivo de {ultimoAnoLetivo} →</a>}
+          : <a href="/materiais#arquivo" class="mais">Arquivo de {ultimoAnoArquivado} →</a>}
       </div>
       {recentes.length === 0 && (
-        <p class="em-breve">Em breve, os materiais das turmas de {proximoAnoLetivo}. Os de
-          {' '}{ultimoAnoLetivo} continuam no <a href="/materiais#arquivo">arquivo</a>.</p>
+        <p class="em-breve">Em breve, os materiais das turmas de
+          {' '}{seriesAtivas.length > 0 ? ultimoAnoLetivo : proximoAnoLetivo}. Os de
+          {' '}{ultimoAnoArquivado} continuam no <a href="/materiais#arquivo">arquivo</a>.</p>
       )}
       <ul class="recentes">
         {recentes.map((r) => (

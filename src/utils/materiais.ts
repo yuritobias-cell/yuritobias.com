@@ -135,6 +135,9 @@ export const seriesArquivadas = series.filter((s) => s.arquivada);
    série ativa: as páginas mostram "Em breve" no lugar dos cartões. */
 export const ultimoAnoLetivo = Math.max(...series.map((s) => s.ano));
 export const proximoAnoLetivo = ultimoAnoLetivo + 1;
+/* O ano que está no arquivo — com as turmas novas já cadastradas (mas ainda sem
+   material), é ele, e não o último ano letivo, que o "Arquivo de …" cita. */
+export const ultimoAnoArquivado = Math.max(...seriesArquivadas.map((s) => s.ano));
 
 /** Um material com a série de onde veio — o que "Publicados recentemente" mostra. */
 export interface Recente {
