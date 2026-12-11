@@ -24,6 +24,22 @@ function caminho(qr) {
 }
 
 /* --------------------------------------------------------------------------
+   Um QR solto, em SVG, para quem monta a própria folha (etiquetas do visto).
+   Texto que cabe no modo alfanumérico (maiúsculas, dígitos e $%*+-./: e
+   espaço) é codificado nele: o QR sai menor, com módulos maiores no papel.
+   Lança erro se o texto não couber num QR.
+   -------------------------------------------------------------------------- */
+export function svgDoQr(texto, nivel = 'M', margem = 2) {
+  const qr = qrcode(0, nivel);
+  qr.addData(texto, /^[0-9A-Z $%*+\-./:]+$/.test(texto) ? 'Alphanumeric' : 'Byte');
+  qr.make();
+  const lado = qr.getModuleCount() + 2 * margem;
+  return `<svg viewBox="0 0 ${lado} ${lado}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">`
+    + `<rect width="${lado}" height="${lado}" fill="#fff"/>`
+    + `<path transform="translate(${margem} ${margem})" fill="#000" d="${caminho(qr)}"/></svg>`;
+}
+
+/* --------------------------------------------------------------------------
    O bloco que vai no canto do cabeçalho: o QR e a legenda que diz o que ele é
    (sem a legenda, um quadrado preto no alto da prova só gera dúvida).
    Devolve '' se o texto não couber num QR — a folha sai sem ele, sem quebrar.

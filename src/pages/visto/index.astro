@@ -1,0 +1,874 @@
+---
+/* Visto por QR. Página oculta (fora do menu, do sitemap, da busca e dos
+   buscadores): só se chega a ela pelo endereço direto ou pelo QR de uma
+   atividade. Os dados — turmas, nomes e vistos — ficam só no navegador de
+   quem usa (localStorage); o site não recebe nada. Formatos dos códigos em
+   src/utils/visto.js; as etiquetas saem de /visto/etiquetas/. */
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Visto" description="Registro de vistos por QR code." noindex>
+  <div class="vst-root" role="main">
+
+    <header class="masthead">
+      <p class="eyebrow">Sala de aula · <a href="/visto/etiquetas">Etiquetas e QR das atividades</a></p>
+      <h1>Visto por <em>QR</em></h1>
+      <p class="lede">Leia o QR da <em>atividade</em> e depois o adesivo do <em>caderno</em> de cada
+      aluno: quem passa pela câmera ganha ✓. Toque no número para trocar por ½, ✗ ou falta.
+      Tudo fica guardado <em>só neste aparelho</em>.</p>
+    </header>
+
+    <!-- ================= SESSÃO ================= -->
+    <section class="card sessao">
+      <div class="campo">
+        <label class="card-label" for="ativ">Atividade</label>
+        <input id="ativ" type="text" list="ativ-lista" autocomplete="off" autocapitalize="characters"
+          spellcheck="false" maxlength="24" placeholder="L07-PC" />
+        <datalist id="ativ-lista"></datalist>
+      </div>
+      <div class="campo">
+        <label class="card-label" for="turma">Turma</label>
+        <select id="turma"></select>
+      </div>
+    </section>
+
+    <!-- ================= CÂMERA ================= -->
+    <section class="camera" id="camera">
+      <div class="visor" id="visor">
+        <video id="video" playsinline muted></video>
+        <div class="mira" aria-hidden="true"></div>
+        <button class="primary ligar" id="btn-camera" type="button">Ligar câmera</button>
+      </div>
+      <div class="cam-barra">
+        <button class="ghost" id="btn-desligar" type="button" hidden>Desligar câmera</button>
+        <label class="chk"><input type="checkbox" id="som" checked /> Som</label>
+      </div>
+    </section>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+    <!-- Último aluno lido: dá para corrigir sem procurar na grade. -->
+    <section class="ultimo" id="ultimo" hidden>
+      <div class="ult-quem">
+        <span class="ult-num" id="ult-num"></span>
+        <span class="ult-nome" id="ult-nome"></span>
+      </div>
+      <div class="ult-botoes" id="ult-botoes">
+        <button type="button" data-sit="c">✓ Feito</button>
+        <button type="button" data-sit="p">½ Parcial</button>
+        <button type="button" data-sit="n">✗ Não fez</button>
+        <button type="button" data-sit="a">F Faltou</button>
+        <button type="button" data-sit="" class="desfazer">Desfazer</button>
+      </div>
+    </section>
+
+    <!-- ================= GRADE DA TURMA ================= -->
+    <section class="card" id="grade-card">
+      <div class="grade-topo">
+        <h2 id="grade-titulo">Turma</h2>
+        <p class="contagem" id="contagem"></p>
+      </div>
+      <p class="vazio" id="grade-vazia">Escolha a atividade e a turma — ou leia um adesivo — para ver a grade.</p>
+      <div class="grade" id="grade"></div>
+      <p class="legenda">Toque no número para trocar: vazio → ✓ → ½ → ✗ → F → vazio.</p>
+      <div class="acoes">
+        <button class="ghost" id="btn-restantes" type="button">Marcar quem ficou sem registro como ✗</button>
+      </div>
+    </section>
+
+    <!-- ================= REGISTROS ================= -->
+    <details class="card dobra" id="dobra-hist">
+      <summary>Atividades registradas</summary>
+      <div id="historico"></div>
+    </details>
+
+    <details class="card dobra">
+      <summary>Exportar e cópia de segurança</summary>
+      <p class="nota">Os dados ficam só neste navegador. Exporte toda semana — e, no iPhone, use
+      sempre o mesmo caminho (Safari <em>ou</em> o ícone na tela de início): cada um guarda os seus
+      dados separados.</p>
+      <div class="acoes">
+        <button class="primary" id="btn-copiar" type="button">Copiar tabela da turma</button>
+        <button class="ghost" id="btn-csv-turma" type="button">Tabela da turma (CSV)</button>
+        <button class="ghost" id="btn-csv" type="button">Todos os registros (CSV)</button>
+      </div>
+      <p class="nota">"Copiar tabela" põe alunos × atividades na área de transferência — é só colar
+      no Google Planilhas ou no Excel.</p>
+      <div class="acoes">
+        <button class="ghost" id="btn-backup" type="button">Baixar cópia de segurança</button>
+        <label class="ghost arquivo">Restaurar cópia…<input type="file" id="restaurar" accept="application/json,.json" /></label>
+      </div>
+    </details>
+
+    <details class="card dobra" id="dobra-turmas">
+      <summary>Turmas e nomes</summary>
+      <p class="nota">Turma lida num adesivo é criada sozinha. Aqui você ajusta o número de alunos e,
+      se quiser, cola os nomes na ordem da chamada — eles não saem deste aparelho.</p>
+      <div class="linha">
+        <div class="campo">
+          <label class="card-label" for="t-cod">Código</label>
+          <input id="t-cod" type="text" maxlength="8" autocapitalize="characters" placeholder="2A" />
+        </div>
+        <div class="campo">
+          <label class="card-label" for="t-n">Nº de alunos</label>
+          <input id="t-n" type="number" min="1" max="99" placeholder="35" />
+        </div>
+      </div>
+      <div class="campo">
+        <label class="card-label" for="t-nomes">Nomes, um por linha, na ordem da chamada (opcional)</label>
+        <textarea id="t-nomes" rows="6" spellcheck="false" placeholder="Ana Lima&#10;Bruno Souza&#10;..."></textarea>
+      </div>
+      <div class="acoes">
+        <button class="primary" id="btn-salvar-turma" type="button">Salvar turma</button>
+      </div>
+      <ul class="turmas" id="lista-turmas"></ul>
+    </details>
+
+  </div>
+</Layout>
+
+<style is:global>
+  /* ============================================================
+     Visto por QR — CSS escopado sob .vst-root (is:global porque a
+     grade e o histórico são montados por JavaScript).
+     ============================================================ */
+  .vst-root {
+    --paper: #FFFFFF;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --c-feito: #3C5A3C;
+    --c-parcial: #936614;
+    --c-nao: #A8442B;
+    --c-falta: #78716C;
+
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.75rem 1rem 4rem;
+  }
+  .vst-root, .vst-root * { box-sizing: border-box; }
+
+  .vst-root .masthead { border-bottom: 1px solid var(--rule); padding-bottom: 1.1rem; margin-bottom: 1.25rem; }
+  .vst-root .eyebrow {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 0.4rem;
+  }
+  .vst-root .eyebrow a { color: inherit; }
+  .vst-root .masthead h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.08; margin: 0 0 0.5rem;
+  }
+  .vst-root .masthead h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .vst-root .lede { color: var(--muted); font-size: 0.92rem; margin: 0; max-width: 60ch; }
+  .vst-root .lede em { font-style: normal; color: var(--ink); }
+
+  .vst-root .card {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 1rem;
+  }
+  .vst-root .card-label {
+    display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .vst-root .campo { margin-bottom: 10px; flex: 1; min-width: 0; }
+  .vst-root .sessao { display: flex; gap: 12px; }
+  .vst-root .sessao .campo { margin-bottom: 0; }
+  .vst-root .linha { display: flex; gap: 12px; }
+
+  .vst-root input[type="text"], .vst-root input[type="number"], .vst-root select, .vst-root textarea {
+    width: 100%; font-family: var(--font-body); font-size: 16px; /* 16px: o iPhone não dá zoom no foco */
+    color: var(--ink); background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 10px; padding: 9px 11px;
+  }
+  .vst-root #ativ, .vst-root #t-cod { font-family: var(--font-mono); text-transform: uppercase; }
+  .vst-root textarea { resize: vertical; line-height: 1.6; }
+
+  .vst-root .primary, .vst-root .ghost {
+    appearance: none; font-family: var(--font-body); font-size: 14px; font-weight: 500;
+    border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: 0.16s;
+  }
+  .vst-root .primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+  .vst-root .primary:hover { filter: brightness(1.12); }
+  .vst-root .ghost { background: transparent; color: var(--muted); border: 1px solid var(--rule); }
+  .vst-root .ghost:hover { color: var(--ink); border-color: var(--muted); }
+  .vst-root .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .vst-root .arquivo { display: inline-flex; align-items: center; }
+  .vst-root .arquivo input { display: none; }
+  .vst-root .nota { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .vst-root .nota em { font-style: normal; color: var(--ink); }
+
+  /* ---------- câmera ---------- */
+  .vst-root .visor {
+    position: relative; background: #111; border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4 / 3; max-height: 52vh; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid transparent; transition: border-color 0.15s;
+  }
+  .vst-root .visor.lido { border-color: #5BA65B; }
+  .vst-root .visor.erro { border-color: var(--c-nao); }
+  .vst-root video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vst-root .mira {
+    position: absolute; width: 56%; aspect-ratio: 1; border-radius: 12px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.75), 0 0 0 999px rgba(0,0,0,0.25);
+    pointer-events: none; display: none;
+  }
+  .vst-root .visor.on .mira { display: block; }
+  .vst-root .visor.on .ligar { display: none; }
+  .vst-root .ligar { position: relative; z-index: 1; font-size: 16px; padding: 14px 26px; }
+  .vst-root .cam-barra { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px 0; min-height: 40px; }
+  .vst-root .chk { font-size: 14px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; margin-left: auto; }
+
+  /* ---------- aviso ---------- */
+  .vst-root .aviso {
+    min-height: 1.6em; margin: 6px 2px 10px; font-size: 14px; color: var(--muted);
+  }
+  .vst-root .aviso.erro { color: var(--c-nao); font-weight: 500; }
+  .vst-root .aviso.ok { color: var(--c-feito); font-weight: 500; }
+
+  /* ---------- último lido ---------- */
+  .vst-root .ultimo {
+    background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 1rem;
+  }
+  .vst-root .ult-quem { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .vst-root .ult-num { font-family: var(--font-mono); font-weight: 600; font-size: 1.25rem; }
+  .vst-root .ult-nome { color: var(--muted); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vst-root .ult-botoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .vst-root .ult-botoes button {
+    appearance: none; font: 500 13px var(--font-body); padding: 10px 4px; border-radius: 10px;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  .vst-root .ult-botoes button.atual { color: #fff; border-color: transparent; }
+  .vst-root .ult-botoes button.atual[data-sit="c"] { background: var(--c-feito); }
+  .vst-root .ult-botoes button.atual[data-sit="p"] { background: var(--c-parcial); }
+  .vst-root .ult-botoes button.atual[data-sit="n"] { background: var(--c-nao); }
+  .vst-root .ult-botoes button.atual[data-sit="a"] { background: var(--c-falta); }
+  .vst-root .ult-botoes .desfazer { color: var(--muted); }
+
+  /* ---------- grade ---------- */
+  .vst-root .grade-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .vst-root .grade-topo h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; }
+  .vst-root .contagem { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 0; }
+  .vst-root .vazio { font-size: 14px; color: var(--muted); margin: 8px 0; }
+  .vst-root .grade {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin-top: 10px;
+  }
+  .vst-root .cel {
+    appearance: none; border: 1px solid var(--rule); background: var(--bg); color: var(--ink);
+    border-radius: 10px; padding: 6px 2px 5px; cursor: pointer; min-height: 56px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font-family: var(--font-body); -webkit-tap-highlight-color: transparent;
+  }
+  .vst-root .cel .num { font-family: var(--font-mono); font-weight: 600; font-size: 15px; line-height: 1.1; }
+  .vst-root .cel .sim { font-size: 13px; line-height: 1; min-height: 13px; }
+  .vst-root .cel .nm { font-size: 10px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; }
+  .vst-root .cel[data-sit="c"] { background: var(--c-feito); border-color: var(--c-feito); color: #fff; }
+  .vst-root .cel[data-sit="p"] { background: var(--c-parcial); border-color: var(--c-parcial); color: #fff; }
+  .vst-root .cel[data-sit="n"] { background: var(--c-nao); border-color: var(--c-nao); color: #fff; }
+  .vst-root .cel[data-sit="a"] { background: #D6D3D1; border-color: #D6D3D1; color: var(--ink); }
+  .vst-root .cel[data-sit] .nm { color: inherit; opacity: 0.85; }
+  .vst-root .cel.pulso { animation: vst-pulso 0.5s ease; }
+  @keyframes vst-pulso { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .vst-root .legenda { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+
+  /* ---------- dobras ---------- */
+  .vst-root .dobra summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; list-style-position: inside;
+  }
+  .vst-root .dobra[open] summary { margin-bottom: 6px; }
+  .vst-root .hist { list-style: none; margin: 8px 0 0; padding: 0; }
+  .vst-root .hist li { border-top: 1px solid var(--rule); padding: 9px 0; }
+  .vst-root .hist .h-ativ { font-family: var(--font-mono); font-weight: 600; }
+  .vst-root .hist .h-data { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .vst-root .hist .h-turmas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .vst-root .hist .h-turmas button {
+    appearance: none; font: 12.5px var(--font-mono); padding: 5px 9px; border-radius: 8px;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  .vst-root .hist .h-excluir { appearance: none; border: 0; background: none; color: var(--c-nao); font-size: 12.5px; cursor: pointer; float: right; }
+  .vst-root .turmas { list-style: none; margin: 12px 0 0; padding: 0; }
+  .vst-root .turmas li { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--rule); padding: 8px 0; font-size: 14px; }
+  .vst-root .turmas .t-cod { font-family: var(--font-mono); font-weight: 600; min-width: 3.5rem; }
+  .vst-root .turmas .t-info { color: var(--muted); flex: 1; }
+  .vst-root .turmas button { appearance: none; border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 13px; }
+  .vst-root .turmas button.excluir { color: var(--c-nao); }
+
+  @media (prefers-reduced-motion: reduce) { .vst-root .cel.pulso { animation: none; } }
+  @media (max-width: 420px) {
+    .vst-root .ult-botoes { grid-template-columns: repeat(4, 1fr); }
+    .vst-root .ult-botoes .desfazer { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  // @ts-nocheck — JS vanilla da página; sem tipagem TS
+  import { lerCodigo, normaliza, ATIV_RE, TURMA_RE, MAX_ALUNOS } from '../../utils/visto.js';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  /* ------------------------------------------------------------------
+     Estado — um objeto só no localStorage:
+     { v, turmas: { 2A: { n, nomes[] } },
+       atividades: { L07-PC: { criada, regs: { 2A: { 17: [sit, quando] } } } },
+       atual: { a, t }, som }
+     sit: c = feito, p = parcial, n = não fez, a = faltou.
+     ------------------------------------------------------------------ */
+  const CHAVE = 'visto:v1';
+  const SIT = {
+    c: { simb: '✓', nome: 'Feito', valor: 1 },
+    p: { simb: '½', nome: 'Parcial', valor: 0.5 },
+    n: { simb: '✗', nome: 'Não fez', valor: 0 },
+    a: { simb: 'F', nome: 'Faltou', valor: null },
+  };
+  const CICLO = ['', 'c', 'p', 'n', 'a'];
+
+  const novo = () => ({ v: 1, turmas: {}, atividades: {}, atual: { a: '', t: '' }, som: true });
+  function carregar() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CHAVE));
+      if (d && d.v === 1) return { ...novo(), ...d };
+    } catch { /* corrompido: começa do zero, sem apagar a chave */ }
+    return novo();
+  }
+  let db = carregar();
+  let ultimo = null; // { t, n } do último aluno lido ou tocado
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(db)); }
+    catch (e) { aviso('Não foi possível salvar neste aparelho — exporte os dados.', 'erro'); }
+  }
+
+  // Pede ao navegador para não apagar os dados por falta de espaço ou de uso.
+  let pediuPersistencia = false;
+  function pedirPersistencia() {
+    if (pediuPersistencia) return;
+    pediuPersistencia = true;
+    navigator.storage?.persist?.().catch(() => {});
+  }
+
+  const nomeDe = (t, n) => db.turmas[t]?.nomes?.[n - 1] || '';
+  const regsDe = (a, t) => db.atividades[a]?.regs?.[t] || {};
+  const ordenarTurmas = () => Object.keys(db.turmas).sort((x, y) => x.localeCompare(y, 'pt-BR', { numeric: true }));
+
+  function garantirTurma(t, n = 0) {
+    if (!db.turmas[t]) {
+      db.turmas[t] = { n: Math.max(n, 1), nomes: [] };
+      aviso(`Turma ${t} criada — confira o número de alunos em "Turmas e nomes".`, 'ok');
+    } else if (n > db.turmas[t].n) {
+      db.turmas[t].n = n;
+    }
+  }
+
+  function registrar(a, t, n, sit) {
+    garantirTurma(t, n);
+    const ativ = (db.atividades[a] ??= { criada: Date.now(), regs: {} });
+    const regs = (ativ.regs[t] ??= {});
+    if (sit) regs[n] = [sit, Date.now()];
+    else delete regs[n];
+    salvar();
+    pedirPersistencia();
+  }
+
+  /* ------------------------------------------------------------------
+     Aviso, som e vibração
+     ------------------------------------------------------------------ */
+  let tAviso;
+  function aviso(msg, tipo = '') {
+    const el = $('aviso');
+    el.textContent = msg;
+    el.className = 'aviso ' + tipo;
+    clearTimeout(tAviso);
+    tAviso = setTimeout(() => { el.textContent = ''; el.className = 'aviso'; }, 4500);
+  }
+
+  let audio = null;
+  function bip(freq = 1046, dur = 0.07) {
+    if (!db.som || !audio) return;
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.18, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + dur);
+    o.connect(g).connect(audio.destination);
+    o.start();
+    o.stop(audio.currentTime + dur);
+  }
+  function piscar(classe) {
+    const v = $('visor');
+    v.classList.remove('lido', 'erro');
+    void v.offsetWidth;
+    v.classList.add(classe);
+    setTimeout(() => v.classList.remove(classe), 350);
+  }
+  const vibrar = (p) => navigator.vibrate?.(p);
+
+  /* ------------------------------------------------------------------
+     Sessão: atividade e turma
+     ------------------------------------------------------------------ */
+  function definirAtividade(bruto) {
+    const a = normaliza(bruto);
+    if (!a) { db.atual.a = ''; salvar(); render(); return true; }
+    if (!ATIV_RE.test(a)) {
+      aviso('Código de atividade inválido: use letras, números e hífen (até 24).', 'erro');
+      return false;
+    }
+    db.atual.a = a;
+    salvar();
+    render();
+    return true;
+  }
+  function definirTurma(t) {
+    db.atual.t = t;
+    salvar();
+    render();
+  }
+
+  $('ativ').addEventListener('change', (e) => {
+    if (!definirAtividade(e.target.value)) e.target.value = db.atual.a;
+  });
+  $('turma').addEventListener('change', (e) => definirTurma(e.target.value));
+
+  // ?a=L07-PC — o QR da atividade lido pela câmera comum do celular abre aqui.
+  {
+    const params = new URLSearchParams(location.search);
+    const a = params.get('a');
+    if (a) {
+      definirAtividade(a);
+      history.replaceState(null, '', location.pathname);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Leitura de um QR
+     ------------------------------------------------------------------ */
+  const vistos = new Map(); // texto → quando foi lido pela última vez
+  function recente(texto, ms) {
+    const agora = Date.now();
+    const antes = vistos.get(texto) || 0;
+    vistos.set(texto, agora);
+    return agora - antes < ms;
+  }
+
+  function aoLer(texto) {
+    // O mesmo QR continua na frente da câmera por vários quadros: só a primeira leitura conta.
+    if (recente(texto, 2500)) return;
+    const c = lerCodigo(texto);
+    if (!c) {
+      aviso('Este QR não é do visto.', '');
+      return;
+    }
+    if (c.tipo === 'atividade') {
+      if (c.a !== db.atual.a) {
+        definirAtividade(c.a);
+        aviso(`Atividade ${c.a}`, 'ok');
+      }
+      bip(784); vibrar(40); piscar('lido');
+      return;
+    }
+    if (!db.atual.a) {
+      aviso('Leia primeiro o QR da atividade (ou digite o código).', 'erro');
+      bip(220, 0.18); vibrar([60, 60, 60]); piscar('erro');
+      return;
+    }
+    if (c.turma !== db.atual.t) {
+      garantirTurma(c.turma, c.n);
+      db.atual.t = c.turma;
+    }
+    const ja = regsDe(db.atual.a, c.turma)[c.n];
+    // Reler não desfaz o que já foi marcado (um ½ continua ½).
+    if (!ja) registrar(db.atual.a, c.turma, c.n, 'c');
+    else garantirTurma(c.turma, c.n);
+    ultimo = { t: c.turma, n: c.n };
+    salvar();
+    render(c.n);
+    bip(ja ? 660 : 1046); vibrar(50); piscar('lido');
+    if (ja) aviso(`${c.turma} · ${c.n} já estava registrado (${SIT[ja[0]].nome}).`);
+  }
+
+  /* ------------------------------------------------------------------
+     Câmera: detector nativo quando existe (Chrome no Android), jsQR no
+     resto (Safari no iPhone). O jsQR só é baixado se for preciso.
+     ------------------------------------------------------------------ */
+  let stream = null, detector = null, jsQR = null, rodando = false, trava = null;
+  const quadro = document.createElement('canvas');
+  const ctx = quadro.getContext('2d', { willReadFrequently: true });
+
+  async function ligarCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      aviso('Este navegador não dá acesso à câmera nesta página.', 'erro');
+      return;
+    }
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume?.();
+    } catch { /* sem som */ }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false,
+      });
+    } catch (e) {
+      const msg = e?.name === 'NotAllowedError'
+        ? 'A câmera foi bloqueada. Libere o acesso nas configurações do navegador para este site.'
+        : 'Não foi possível abrir a câmera.';
+      aviso(msg, 'erro');
+      return;
+    }
+    const video = $('video');
+    video.srcObject = stream;
+    await video.play().catch(() => {});
+
+    if (!detector && 'BarcodeDetector' in window) {
+      try {
+        const formatos = await window.BarcodeDetector.getSupportedFormats();
+        if (formatos.includes('qr_code')) detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      } catch { /* segue com o jsQR */ }
+    }
+    if (!detector && !jsQR) {
+      try { jsQR = (await import('jsqr')).default; }
+      catch { aviso('Não foi possível carregar o leitor de QR.', 'erro'); desligarCamera(); return; }
+    }
+
+    try { trava = await navigator.wakeLock?.request('screen'); } catch { /* tela pode apagar */ }
+    rodando = true;
+    $('visor').classList.add('on');
+    $('btn-desligar').hidden = false;
+    lacoLeitura();
+  }
+
+  function desligarCamera() {
+    rodando = false;
+    stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
+    $('video').srcObject = null;
+    trava?.release?.().catch(() => {});
+    trava = null;
+    $('visor').classList.remove('on');
+    $('btn-desligar').hidden = true;
+  }
+
+  async function lacoLeitura() {
+    if (!rodando) return;
+    const video = $('video');
+    if (video.readyState >= 2 && video.videoWidth) {
+      try {
+        if (detector) {
+          for (const r of await detector.detect(video)) aoLer(r.rawValue);
+        } else {
+          // Reduz o quadro: o jsQR é JavaScript puro, e 720 px no lado maior
+          // ainda lê um adesivo de 4 cm a um palmo de distância.
+          const k = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+          const w = Math.round(video.videoWidth * k), h = Math.round(video.videoHeight * k);
+          if (quadro.width !== w) { quadro.width = w; quadro.height = h; }
+          ctx.drawImage(video, 0, 0, w, h);
+          const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+          if (r?.data) aoLer(r.data);
+        }
+      } catch { /* quadro ruim: tenta o próximo */ }
+    }
+    setTimeout(() => requestAnimationFrame(lacoLeitura), 110);
+  }
+
+  $('btn-camera').addEventListener('click', ligarCamera);
+  $('btn-desligar').addEventListener('click', desligarCamera);
+  // O iPhone corta a câmera quando a página sai da tela; desligar evita o vídeo congelado na volta.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && rodando) desligarCamera(); });
+
+  $('som').checked = db.som !== false;
+  $('som').addEventListener('change', (e) => { db.som = e.target.checked; salvar(); });
+
+  /* ------------------------------------------------------------------
+     Último lido
+     ------------------------------------------------------------------ */
+  $('ult-botoes').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !ultimo || !db.atual.a) return;
+    registrar(db.atual.a, ultimo.t, ultimo.n, b.dataset.sit);
+    if (!b.dataset.sit) ultimo = null;
+    render();
+  });
+
+  /* ------------------------------------------------------------------
+     Grade
+     ------------------------------------------------------------------ */
+  $('grade').addEventListener('click', (e) => {
+    const cel = e.target.closest('.cel');
+    if (!cel) return;
+    const a = db.atual.a, t = db.atual.t;
+    if (!a) { aviso('Escolha a atividade primeiro.', 'erro'); $('ativ').focus(); return; }
+    const n = Number(cel.dataset.n);
+    const atual = regsDe(a, t)[n]?.[0] || '';
+    const prox = CICLO[(CICLO.indexOf(atual) + 1) % CICLO.length];
+    registrar(a, t, n, prox);
+    ultimo = { t, n };
+    render(n);
+  });
+
+  $('btn-restantes').addEventListener('click', () => {
+    const a = db.atual.a, t = db.atual.t;
+    if (!a || !t) return;
+    const regs = regsDe(a, t);
+    const faltam = [];
+    for (let n = 1; n <= db.turmas[t].n; n++) if (!regs[n]) faltam.push(n);
+    if (!faltam.length) { aviso('Todos já têm registro.'); return; }
+    if (!confirm(`Marcar ${faltam.length} aluno(s) sem registro como ✗ em ${a}, turma ${t}?`)) return;
+    faltam.forEach((n) => registrar(a, t, n, 'n'));
+    render();
+  });
+
+  function contar(a, t) {
+    const regs = regsDe(a, t);
+    const total = db.turmas[t]?.n || 0;
+    const k = { c: 0, p: 0, n: 0, a: 0 };
+    for (let n = 1; n <= total; n++) if (regs[n]) k[regs[n][0]]++;
+    return { ...k, sem: total - k.c - k.p - k.n - k.a, total };
+  }
+
+  /* ------------------------------------------------------------------
+     Desenho
+     ------------------------------------------------------------------ */
+  function render(pulsar) {
+    const { a, t } = db.atual;
+
+    // sessão
+    if (document.activeElement !== $('ativ')) $('ativ').value = a;
+    $('ativ-lista').innerHTML = Object.keys(db.atividades).map((x) => `<option value="${esc(x)}">`).join('');
+    const turmas = ordenarTurmas();
+    $('turma').innerHTML = (t ? '' : '<option value="">—</option>')
+      + turmas.map((x) => `<option value="${esc(x)}"${x === t ? ' selected' : ''}>${esc(x)}</option>`).join('');
+
+    // último lido
+    const ult = $('ultimo');
+    if (ultimo && a && ultimo.t === t) {
+      const sit = regsDe(a, t)[ultimo.n]?.[0] || '';
+      ult.hidden = false;
+      $('ult-num').textContent = `${ultimo.t} · ${ultimo.n}`;
+      $('ult-nome').textContent = nomeDe(ultimo.t, ultimo.n);
+      for (const b of $('ult-botoes').children) b.classList.toggle('atual', b.dataset.sit !== '' && b.dataset.sit === sit);
+    } else {
+      ult.hidden = true;
+    }
+
+    // grade
+    const turma = db.turmas[t];
+    $('grade-vazia').hidden = Boolean(turma);
+    $('grade').hidden = !turma;
+    $('btn-restantes').hidden = !(turma && a);
+    $('grade-titulo').textContent = turma ? `${a || 'Sem atividade'} · ${t}` : 'Turma';
+    if (turma) {
+      const regs = a ? regsDe(a, t) : {};
+      let html = '';
+      for (let n = 1; n <= turma.n; n++) {
+        const sit = regs[n]?.[0] || '';
+        const nome = nomeDe(t, n).split(/\s+/)[0] || '';
+        const rot = `${n}${nome ? ' ' + nomeDe(t, n) : ''}: ${sit ? SIT[sit].nome : 'sem registro'}`;
+        html += `<button type="button" class="cel${n === pulsar ? ' pulso' : ''}" data-n="${n}"${sit ? ` data-sit="${sit}"` : ''} aria-label="${esc(rot)}">`
+          + `<span class="num">${n}</span><span class="sim">${sit ? SIT[sit].simb : ''}</span>`
+          + (nome ? `<span class="nm">${esc(nome)}</span>` : '')
+          + '</button>';
+      }
+      $('grade').innerHTML = html;
+      if (a) {
+        const k = contar(a, t);
+        $('contagem').textContent = `✓ ${k.c} · ½ ${k.p} · ✗ ${k.n} · F ${k.a} · sem registro ${k.sem}`;
+      } else {
+        $('contagem').textContent = `${turma.n} alunos`;
+      }
+    } else {
+      $('contagem').textContent = '';
+    }
+
+    renderHistorico();
+    renderTurmas();
+  }
+
+  function dataCurta(ms) {
+    return new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  }
+
+  function renderHistorico() {
+    const ativs = Object.entries(db.atividades).sort((x, y) => y[1].criada - x[1].criada);
+    if (!ativs.length) {
+      $('historico').innerHTML = '<p class="nota">Nenhum visto registrado ainda.</p>';
+      return;
+    }
+    $('historico').innerHTML = '<ul class="hist">' + ativs.map(([a, info]) => {
+      const turmas = Object.keys(info.regs).sort((x, y) => x.localeCompare(y, 'pt-BR', { numeric: true }));
+      const botoes = turmas.map((t) => {
+        const k = contar(a, t);
+        return `<button type="button" data-a="${esc(a)}" data-t="${esc(t)}">${esc(t)} · ✓${k.c} ½${k.p} ✗${k.n}</button>`;
+      }).join('');
+      return `<li><button type="button" class="h-excluir" data-excluir="${esc(a)}">Excluir</button>`
+        + `<span class="h-ativ">${esc(a)}</span><span class="h-data">${dataCurta(info.criada)}</span>`
+        + `<div class="h-turmas">${botoes}</div></li>`;
+    }).join('') + '</ul>';
+  }
+
+  $('historico').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.excluir) {
+      const a = b.dataset.excluir;
+      if (!confirm(`Excluir todos os vistos de ${a}? Não dá para desfazer.`)) return;
+      delete db.atividades[a];
+      if (db.atual.a === a) db.atual.a = '';
+      salvar();
+      render();
+      return;
+    }
+    db.atual = { a: b.dataset.a, t: b.dataset.t };
+    ultimo = null;
+    salvar();
+    render();
+    $('grade-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ------------------------------------------------------------------
+     Turmas
+     ------------------------------------------------------------------ */
+  function renderTurmas() {
+    $('lista-turmas').innerHTML = ordenarTurmas().map((t) => {
+      const tu = db.turmas[t];
+      const nomes = tu.nomes.filter(Boolean).length;
+      return `<li><span class="t-cod">${esc(t)}</span><span class="t-info">${tu.n} alunos${nomes ? ` · ${nomes} nomes` : ''}</span>`
+        + `<button type="button" data-editar="${esc(t)}">Editar</button>`
+        + `<button type="button" class="excluir" data-excluir="${esc(t)}">Excluir</button></li>`;
+    }).join('');
+  }
+
+  $('btn-salvar-turma').addEventListener('click', () => {
+    const t = normaliza($('t-cod').value);
+    if (!TURMA_RE.test(t)) { aviso('Código de turma inválido: letras, números e hífen (até 8).', 'erro'); return; }
+    const nomes = $('t-nomes').value.split('\n').map((s) => s.trim());
+    while (nomes.length && !nomes[nomes.length - 1]) nomes.pop();
+    const n = Math.max(Number($('t-n').value) || 0, nomes.length);
+    if (n < 1 || n > MAX_ALUNOS) { aviso(`Informe de 1 a ${MAX_ALUNOS} alunos.`, 'erro'); return; }
+    db.turmas[t] = { n, nomes };
+    if (!db.atual.t) db.atual.t = t;
+    salvar();
+    $('t-cod').value = ''; $('t-n').value = ''; $('t-nomes').value = '';
+    aviso(`Turma ${t} salva.`, 'ok');
+    render();
+  });
+
+  $('lista-turmas').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.editar) {
+      const t = b.dataset.editar;
+      $('t-cod').value = t;
+      $('t-n').value = db.turmas[t].n;
+      $('t-nomes').value = db.turmas[t].nomes.join('\n');
+      $('t-cod').focus();
+    } else if (b.dataset.excluir) {
+      const t = b.dataset.excluir;
+      if (!confirm(`Excluir a turma ${t}? Os vistos dela continuam guardados nas atividades.`)) return;
+      delete db.turmas[t];
+      if (db.atual.t === t) db.atual.t = '';
+      salvar();
+      render();
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     Exportar
+     ------------------------------------------------------------------ */
+  function baixar(nome, conteudo, tipo) {
+    const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+    const a = document.createElement('a');
+    a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  const hoje = () => new Date().toISOString().slice(0, 10);
+  const celCsv = (v) => (/[;"\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  // Ponto e vírgula e BOM: o Excel em português abre direto, com acentos.
+  const csv = (linhas) => '﻿' + linhas.map((l) => l.map(celCsv).join(';')).join('\r\n');
+
+  /* Alunos × atividades de uma turma, na ordem em que as atividades começaram. */
+  function tabelaDaTurma(t) {
+    const turma = db.turmas[t];
+    const ativs = Object.entries(db.atividades)
+      .filter(([, info]) => info.regs[t] && Object.keys(info.regs[t]).length)
+      .sort((x, y) => x[1].criada - y[1].criada)
+      .map(([a]) => a);
+    const linhas = [['Nº', 'Nome', ...ativs, 'Aproveitamento']];
+    for (let n = 1; n <= turma.n; n++) {
+      let soma = 0, conta = 0;
+      const cels = ativs.map((a) => {
+        const sit = db.atividades[a].regs[t][n]?.[0];
+        if (sit && SIT[sit].valor !== null) { soma += SIT[sit].valor; conta++; }
+        return sit ? SIT[sit].simb : '';
+      });
+      const pct = conta ? `${Math.round((soma / conta) * 100)}%` : '';
+      linhas.push([n, nomeDe(t, n), ...cels, pct]);
+    }
+    return linhas;
+  }
+
+  function turmaParaExportar() {
+    const t = db.atual.t;
+    if (!t || !db.turmas[t]) { aviso('Escolha uma turma primeiro.', 'erro'); return null; }
+    return t;
+  }
+
+  $('btn-copiar').addEventListener('click', async () => {
+    const t = turmaParaExportar();
+    if (!t) return;
+    const tsv = tabelaDaTurma(t).map((l) => l.join('\t')).join('\n');
+    try {
+      await navigator.clipboard.writeText(tsv);
+      aviso(`Tabela da turma ${t} copiada — cole na planilha.`, 'ok');
+    } catch {
+      aviso('Não foi possível copiar; use "Tabela da turma (CSV)".', 'erro');
+    }
+  });
+
+  $('btn-csv-turma').addEventListener('click', () => {
+    const t = turmaParaExportar();
+    if (t) baixar(`visto-${t}-${hoje()}.csv`, csv(tabelaDaTurma(t)), 'text/csv;charset=utf-8');
+  });
+
+  $('btn-csv').addEventListener('click', () => {
+    const linhas = [['Atividade', 'Turma', 'Nº', 'Nome', 'Situação', 'Valor', 'Data', 'Hora']];
+    for (const [a, info] of Object.entries(db.atividades)) {
+      for (const [t, regs] of Object.entries(info.regs)) {
+        for (const [n, [sit, quando]] of Object.entries(regs)) {
+          const d = new Date(quando);
+          linhas.push([a, t, n, nomeDe(t, Number(n)), SIT[sit].nome,
+            SIT[sit].valor === null ? '' : String(SIT[sit].valor).replace('.', ','),
+            d.toLocaleDateString('pt-BR'), d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })]);
+        }
+      }
+    }
+    if (linhas.length === 1) { aviso('Ainda não há registros.'); return; }
+    baixar(`visto-registros-${hoje()}.csv`, csv(linhas), 'text/csv;charset=utf-8');
+  });
+
+  $('btn-backup').addEventListener('click', () => {
+    baixar(`visto-backup-${hoje()}.json`, JSON.stringify(db), 'application/json');
+  });
+
+  $('restaurar').addEventListener('change', async (e) => {
+    const arq = e.target.files?.[0];
+    e.target.value = '';
+    if (!arq) return;
+    try {
+      const d = JSON.parse(await arq.text());
+      if (d?.v !== 1 || typeof d.atividades !== 'object' || typeof d.turmas !== 'object') throw new Error();
+      if (!confirm('Substituir todos os dados deste aparelho pela cópia escolhida?')) return;
+      db = { ...novo(), ...d };
+      ultimo = null;
+      salvar();
+      render();
+      aviso('Cópia restaurada.', 'ok');
+    } catch {
+      aviso('Arquivo inválido: escolha uma cópia de segurança do visto (.json).', 'erro');
+    }
+  });
+
+  // Quem chega pela primeira vez vê "Turmas" aberto; quem já tem dados, não.
+  if (!Object.keys(db.turmas).length) $('dobra-turmas').open = true;
+  render();
+</script>

@@ -26,7 +26,9 @@ function serviceWorker() {
           .sort();
         // A busca também vai para o precache: o índice é um arquivo estático e
         // pequeno, e sem ele /busca abre offline sem conseguir buscar nada.
-        const precache = ['/', '/ferramentas/', '/busca/', '/busca-index.json', ...ferramentas];
+        // O visto por QR (/visto/) é usado em sala, onde o Wi-Fi falha: entra
+        // no precache mesmo sendo página oculta, fora de /ferramentas/.
+        const precache = ['/', '/ferramentas/', '/busca/', '/busca-index.json', '/visto/', '/visto/etiquetas/', ...ferramentas];
         const dist = fileURLToPath(dir);
 
         // O HTML sozinho não abre ferramenta nenhuma: sem o CSS e o JS dela, a

@@ -558,3 +558,37 @@ Para publicar um exemplo:
 
 1. copie o PDF para `public/exemplos/<serie>/` (`9ano`, `1em` ou `2em`);
 2. acrescente uma linha em `src/data/exemplos.json` com `serie`, `data`, `titulo` e `arquivo`.
+
+## Visto por QR (`/visto`)
+
+Página oculta (como `/exemplos`: fora do menu, do sitemap, da busca e dos buscadores) para
+registrar o visto das atividades lendo QR codes com o celular. Dois códigos fazem o trabalho:
+
+| QR | Onde fica | Conteúdo |
+| :--- | :--- | :--- |
+| Atividade | cartão de `/visto/etiquetas` | `https://yuritobias.com/visto/?a=L07-PC` |
+| Atividade (lista em LaTeX) | cabeçalho da lista, com `\vistoQR{L07-PC}` (pacote `vistoqr.sty`, na pasta das listas) | `ATIV/L07-PC` — QR versão 1, cabe em 1,1 cm |
+| Aluno | adesivo colado no caderno, impresso uma vez por ano em `/visto/etiquetas` | `ALUNO/2A/17` (turma e nº de chamada) |
+
+Na aula: abrir `/visto`, ligar a câmera, ler o QR da lista e depois o adesivo de cada caderno
+aberto — quem é lido ganha ✓; tocar no número troca por ½, ✗ ou F (faltou). "Marcar quem
+ficou sem registro como ✗" fecha a turma. A grade também funciona sem câmera, só no toque.
+
+- **Nenhum dado sai do aparelho.** Turmas, nomes e vistos ficam no `localStorage` do
+  navegador (`visto:v1`); o site não recebe nada e o repositório não tem nome de aluno.
+  O adesivo leva só turma e número — o nome é ligado ao número na própria página.
+- **Exportar com frequência**: "Copiar tabela da turma" (alunos × atividades, para colar no
+  Google Planilhas), CSV da turma, CSV de todos os registros e cópia de segurança em JSON
+  (que também serve para levar os dados para outro aparelho).
+- **No iPhone**, o Safari e o ícone da tela de início guardam dados separados — usar sempre
+  o mesmo caminho. Por isso, prefira ler o QR da atividade pela própria página: a câmera
+  comum do celular abre o link no Safari.
+- **Leitura**: `BarcodeDetector` nativo quando o navegador tem (Chrome no Android); nos
+  outros (Safari), o [jsQR](https://github.com/cozmo/jsQR), empacotado e baixado só quando
+  a câmera liga. As duas páginas entram no precache do service worker e abrem offline.
+- **Formatos** dos códigos em `src/utils/visto.js` (página e etiquetas importam de lá).
+  O código do aluno usa só maiúsculas, dígitos e `/` para caber no modo alfanumérico do QR:
+  versão 1, 21×21 módulos — módulos de mais de 1 mm no adesivo.
+- **Etiquetas**: Pimaco A4260 / Avery L7160 (21 por folha), A4251 / L7651 (65 por folha) ou
+  papel comum para recortar, com "começar na etiqueta nº" para aproveitar folha usada e
+  ajuste fino em mm para impressoras que deslocam a impressão.
