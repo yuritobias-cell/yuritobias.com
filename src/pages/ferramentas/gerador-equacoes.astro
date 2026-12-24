@@ -5,7 +5,7 @@ import '../../styles/ferramenta-folha.css';
 
 <Layout
   title="Gerador de Equações"
-  description="Gere listas aleatórias de equações e inequações do 1º e do 2º grau — escolha os tipos, a natureza das raízes e a quantidade. Sai folha A4 pronta para imprimir, com gabarito do professor."
+  description="Gere listas de equações e inequações — 1º e 2º grau, biquadradas, fracionárias, irracionais, modulares, exponenciais e logarítmicas. Escolha os tipos, o nível e a natureza das raízes: sai folha A4 pronta para imprimir, com gabarito do professor."
 >
 
   <div class="ff-root" role="main">
@@ -17,27 +17,56 @@ import '../../styles/ferramenta-folha.css';
         <p class="lede">Escolha os tipos de questão, a <em>natureza das soluções</em> e quantas
         você quer: a lista sai sorteada na hora, com folha do aluno em A4 e gabarito do professor
         em página separada. As equações são montadas <em>a partir da resposta</em> — se você pediu
-        raiz inteira, toda raiz é inteira. Dá para gerar várias <em>versões</em> da mesma lista,
-        com questões diferentes e a mesma dificuldade. O que sai no papel é só a folha; os
-        controles não são impressos. Tudo roda no seu navegador.</p>
+        raiz inteira, toda raiz é inteira. Não gostou de uma questão? <em>Troque só ela</em>, no
+        botão ao lado do enunciado. Dá para gerar várias <em>versões</em> da mesma lista, com
+        questões diferentes e a mesma dificuldade. O que sai no papel é só a folha; os controles
+        não são impressos. Tudo roda no seu navegador.</p>
       </header>
 
       <!-- ================= CONTROLES (não imprimem) ================= -->
       <div class="toolbar">
 
-        <div class="blocos">
+        <div class="blocos quatro">
 
-          <section class="bloco">
+          <section class="bloco largo">
             <h2>Tipos de questão</h2>
             <p class="hint">A quantidade é dividida entre os tipos marcados.</p>
-            <div class="chips" id="tipos" role="group" aria-label="Tipos de questão">
-              <button class="chip" type="button" data-v="eq1"  aria-pressed="true">Equação 1º grau</button>
-              <button class="chip" type="button" data-v="eq1f" aria-pressed="false">1º grau · parênteses e frações</button>
-              <button class="chip" type="button" data-v="eq2i" aria-pressed="false">2º grau · incompletas</button>
-              <button class="chip" type="button" data-v="eq2"  aria-pressed="true">2º grau · completas</button>
-              <button class="chip" type="button" data-v="in1"  aria-pressed="false">Inequação 1º grau</button>
-              <button class="chip" type="button" data-v="in2"  aria-pressed="false">Inequação 2º grau</button>
-              <button class="chip" type="button" data-v="inpq" aria-pressed="false">Inequação-produto e quociente</button>
+            <div class="subgrupos" id="tipos" role="group" aria-label="Tipos de questão">
+              <div>
+                <span class="card-label">Equações do 1º grau</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="eq1"  aria-pressed="true">Simples</button>
+                  <button class="chip" type="button" data-v="eq1f" aria-pressed="false">Parênteses e frações</button>
+                  <button class="chip" type="button" data-v="eq1m" aria-pressed="false">Com MMC</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Equações do 2º grau</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="eq2i" aria-pressed="false">Incompletas</button>
+                  <button class="chip" type="button" data-v="eq2"  aria-pressed="true">Completas</button>
+                  <button class="chip" type="button" data-v="eqbi" aria-pressed="false">Biquadradas</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Outras equações</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="eqfr"  aria-pressed="false">Fracionárias</button>
+                  <button class="chip" type="button" data-v="eqir"  aria-pressed="false">Irracionais</button>
+                  <button class="chip" type="button" data-v="eqmod" aria-pressed="false">Modulares</button>
+                  <button class="chip" type="button" data-v="eqexp" aria-pressed="false">Exponenciais</button>
+                  <button class="chip" type="button" data-v="eqlog" aria-pressed="false">Logarítmicas</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Inequações</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="in1"   aria-pressed="false">1º grau</button>
+                  <button class="chip" type="button" data-v="in2"   aria-pressed="false">2º grau</button>
+                  <button class="chip" type="button" data-v="inpq"  aria-pressed="false">Produto e quociente</button>
+                  <button class="chip" type="button" data-v="inmod" aria-pressed="false">Modulares</button>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -48,7 +77,7 @@ import '../../styles/ferramenta-folha.css';
               <button class="chip" type="button" data-v="inteira"    aria-pressed="true">Inteiras</button>
               <button class="chip" type="button" data-v="racional"   aria-pressed="false">Racionais</button>
               <button class="chip" type="button" data-v="irracional" aria-pressed="false">Irracionais</button>
-              <button class="chip" type="button" data-v="vazio"      aria-pressed="false">Δ &lt; 0</button>
+              <button class="chip" type="button" data-v="vazio"      aria-pressed="false">Sem raiz real (Δ &lt; 0)</button>
             </div>
             <label class="check"><input type="checkbox" id="soPositivas" /> Preferir raízes positivas (naturais)</label>
             <label class="check"><input type="checkbox" id="raizDupla" /> Permitir raiz dupla (Δ = 0)</label>
@@ -64,6 +93,14 @@ import '../../styles/ferramenta-folha.css';
             </div>
             <p class="hint">Cada versão é uma folha com questões diferentes e a mesma dificuldade.</p>
             <div class="campo">
+              <span class="card-label">Nível</span>
+              <div class="chips" id="nivel" role="group" aria-label="Nível">
+                <button class="chip mini" type="button" data-v="basico" aria-pressed="false">introdutório</button>
+                <button class="chip mini" type="button" data-v="padrao" aria-pressed="true">padrão</button>
+              </div>
+            </div>
+            <p class="hint">Introdutório: números menores, coeficiente positivo na frente e termos já em ordem.</p>
+            <div class="campo">
               <span class="card-label">Incógnita</span>
               <div class="chips" id="incognita" role="group" aria-label="Incógnita">
                 <button class="chip mini" type="button" data-v="x"       aria-pressed="true">sempre x</button>
@@ -78,6 +115,10 @@ import '../../styles/ferramenta-folha.css';
             <div class="chips" id="layout" role="group" aria-label="Layout da folha">
               <button class="chip" type="button" data-v="compacta" aria-pressed="true">Compacta · 2 colunas</button>
               <button class="chip" type="button" data-v="espaco"   aria-pressed="false">Com espaço para resolver</button>
+            </div>
+            <div class="campo" id="campoLinhas" hidden>
+              <label class="num"><span class="card-label">Linhas por questão</span>
+                <input type="number" id="linhas" min="2" max="14" step="1" value="3" /></label>
             </div>
             <div class="campo">
               <label class="card-label" for="escola">Nome da escola</label>
@@ -113,6 +154,8 @@ import '../../styles/ferramenta-folha.css';
           <button class="btn sec" type="button" id="imprimir">Imprimir / Salvar PDF</button>
           <button class="btn sec" type="button" id="link">Copiar link da lista</button>
           <button class="btn sec" type="button" id="restaurar">Restaurar padrões</button>
+          <button class="btn sec" type="button" id="desfazer" hidden>Desfazer as trocas</button>
+          <input type="hidden" id="trocas" value="" />
         </div>
         <p class="aviso" id="aviso" hidden></p>
       </div>
@@ -137,6 +180,14 @@ import '../../styles/ferramenta-folha.css';
         nunca têm raiz irracional — por isso esses tipos ficam de fora quando só essa natureza
         está marcada.</p>
 
+        <h2>Raízes que não servem</h2>
+        <p>Algumas equações são montadas para <b>dar uma raiz a mais</b> no meio do caminho, porque
+        descartá-la é o que se quer cobrar. Na irracional, elevar ao quadrado pode criar uma raiz
+        estranha; na fracionária, uma das raízes pode anular o denominador; na logarítmica, deixar
+        um logaritmando negativo; na exponencial por troca de variável, pedir que uma potência seja
+        negativa. O gabarito comentado diz qual raiz sai e por quê. No nível <b>introdutório</b>
+        essas armadilhas não aparecem.</p>
+
         <h2>Notação do conjunto solução</h2>
         <p>As inequações são respondidas por compreensão —
         <span class="mat">S = &#123;<i>x</i> ∈ ℝ | <i>x</i> &gt; 2&#125;</span> — acompanhadas da reta numérica,
@@ -156,398 +207,20 @@ import '../../styles/ferramenta-folha.css';
 <script>
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
 
-import {
-  MENOS, REL, SINAIS, inteiro, naoZero, escolhe, moeda, maisMenos, embaralha, pesado, mdc,
-  rac, rSoma, rSub, rMul, rNeg, rVal, rZero, rInt, rIgual, quadradoPerfeito,
-  simplificaRadical, numR, numVal, numOrd, raizQuadratica, htmlVar, htmlFrac, htmlRadical,
-  htmlRac, txtRac, htmlNum, txtNum, htmlLado, htmlCoefFator, linha, nInt, par, mat, nota,
-  semear, novaSemente,
-} from '../../utils/matematica.js';
-import {
-  solucaoSinal, excluiPonto, solucaoLinear, conjuntoHtml, retaSvg
-} from '../../utils/intervalos.js';
+import { escolhe, pesado, semear, novaSemente } from '../../utils/matematica.js';
+import { FAMILIAS, PESO_NAT, VARIAVEIS } from '../../utils/equacoes.js';
+import { retaSvg } from '../../utils/intervalos.js';
 import { $, limita, chips, montaLista, montaFolhas, resumo } from '../../utils/folha.js';
+import { trocador } from '../../utils/trocas.js';
 import { aplicaUrl, guardaUrl, extrasDaFolha, copiaLink } from '../../utils/estado.js';
 
-/* ==========================================================================
-   5) GERADORES
-   Todos trabalham de trás para frente: sorteiam a resposta e montam a questão
-   em volta dela. A exceção é a raiz irracional, que não pode ser imposta — aí
-   os coeficientes vêm primeiro e só são aceitos se o Δ cooperar.
-   ========================================================================== */
-
-function sorteiaRaiz(nat, opts) {
-  if (nat === 'racional') {
-    for (let t = 0; t < 60; t++) {
-      const d = escolhe([2, 2, 3, 3, 4, 5]);
-      const n = opts.soPositivas ? inteiro(1, 14) : naoZero(-14, 14);
-      if (mdc(Math.abs(n), d) !== 1) continue;
-      return rac(n, d);
-    }
-    return rac(3, 2);
-  }
-  return rac(opts.soPositivas ? inteiro(1, 12) : naoZero(-10, 10));
-}
-
-/* --- núcleo linear: A·x + B = C·x + D, em quatro apresentações ------------ */
-function nucleoLinear(nat, opts, skins) {
-  for (let t = 0; t < 400; t++) {
-    const r = sorteiaRaiz(nat, opts);
-    const q = r.d;
-    const v = opts.varDe();
-    const skin = escolhe(skins);
-
-    if (skin === 'simples' || skin === 'doisLados') {
-      const dif = q * naoZero(1, 5) * maisMenos(0.3);
-      let A, C;
-      if (skin === 'simples') { C = 0; A = dif; }
-      else { C = naoZero(-6, 6); A = C + dif; }
-      if (A === 0 || Math.abs(A) > 22) continue;
-      const B = inteiro(-14, 14);
-      const D = rSoma(rMul(rac(dif), r), rac(B));
-      if (!rInt(D) || Math.abs(D.n) > 99) continue;
-      return {
-        v, skin, r,
-        esqHtml: htmlLado([{ c: rac(A), g: 1 }, { c: rac(B), g: 0 }], v),
-        dirHtml: htmlLado([{ c: rac(C), g: 1 }, { c: D, g: 0 }], v),
-        exp: { A, B, C, D: D.n }, abertura: null,
-      };
-    }
-
-    if (skin === 'parenteses') {
-      const k = naoZero(2, 5) * maisMenos(0.25);
-      const a = pesado([[1, 6], [2, 2], [3, 1]]);
-      const A = k * a;
-      const dif = q * naoZero(1, 4) * maisMenos(0.3);
-      const C = A - dif;
-      const m = naoZero(-9, 9);
-      const p = pesado([[0, 3], [inteiro(-10, 10), 5]]);
-      const B = k * m + p;
-      const D = rSoma(rMul(rac(dif), r), rac(B));
-      if (!rInt(D) || Math.abs(D.n) > 99 || Math.abs(C) > 22) continue;
-      const solto = p === 0 ? '' : (p > 0 ? ` + ${p}` : ` ${MENOS} ${Math.abs(p)}`);
-      return {
-        v, skin, r,
-        esqHtml: `${htmlCoefFator(k)}(${htmlLado([{ c: rac(a), g: 1 }, { c: rac(m), g: 0 }], v)})${solto}`,
-        dirHtml: htmlLado([{ c: rac(C), g: 1 }, { c: D, g: 0 }], v),
-        exp: { A, B, C, D: D.n }, abertura: 'Aplicando a distributiva:',
-      };
-    }
-
-    /* (A·x + B)/d + E = C·x + D — o passo de abrir é multiplicar tudo por d */
-    const d = escolhe([2, 3, 4, 5]);
-    const C = inteiro(-4, 4);
-    const dif = q * naoZero(1, 4) * maisMenos(0.3);
-    const A = d * C + dif;
-    if (A === 0 || Math.abs(A) > 30) continue;
-    const D0 = inteiro(-8, 8);
-    const E = moeda(0.45) ? naoZero(-6, 6) : 0;
-    const B = rSub(rac(d * (D0 - E)), rMul(rac(dif), r));
-    if (!rInt(B) || Math.abs(B.n) > 90) continue;
-    const solto = E === 0 ? '' : (E > 0 ? ` + ${E}` : ` ${MENOS} ${Math.abs(E)}`);
-    return {
-      v, skin, r,
-      esqHtml: htmlFrac(htmlLado([{ c: rac(A), g: 1 }, { c: B, g: 0 }], v), d) + solto,
-      dirHtml: htmlLado([{ c: rac(C), g: 1 }, { c: rac(D0), g: 0 }], v),
-      exp: { A, B: B.n + d * E, C: d * C, D: d * D0 },
-      abertura: `Multiplicando os dois lados por ${d}:`,
-    };
-  }
-  return null;
-}
-
-/* Passos comuns ao 1º grau: abrir (se preciso), juntar, isolar. */
-function passosLinear(nu, rel, relFinal) {
-  const v = nu.v, e = nu.exp;
-  const p = [];
-  if (nu.abertura) {
-    p.push(nota(nu.abertura));
-    p.push(mat(linha(
-      htmlLado([{ c: rac(e.A), g: 1 }, { c: rac(e.B), g: 0 }], v), rel,
-      htmlLado([{ c: rac(e.C), g: 1 }, { c: rac(e.D), g: 0 }], v))));
-  }
-  const m = e.A - e.C, n = e.D - e.B;
-  p.push(mat(linha(htmlLado([{ c: rac(m), g: 1 }], v), rel, htmlRac(rac(n)))));
-  if (rel !== 'eq' && m < 0) p.push(nota(`Dividindo por ${nInt(m)}, que é negativo, o sinal se inverte.`));
-  p.push(mat(linha(htmlVar(v), relFinal, htmlRac(rac(n, m))), false));
-  return p;
-}
-
-function eqLinear(nat, opts, skins, fam) {
-  const nu = nucleoLinear(nat, opts, skins);
-  if (!nu) return null;
-  const passos = passosLinear(nu, 'eq', 'eq');
-  passos.push(mat(`S = {${htmlRac(nu.r)}}`, true));
-  return {
-    fam, v: nu.v,
-    html: linha(nu.esqHtml, 'eq', nu.dirHtml),
-    resposta: `S = {${htmlRac(nu.r)}}`,
-    passos, reta: null,
-  };
-}
-
-function inLinear(nat, opts) {
-  const nu = nucleoLinear(nat, opts, ['simples', 'doisLados', 'doisLados', 'parenteses', 'fracao']);
-  if (!nu) return null;
-  const rel = escolhe(SINAIS);
-  const e = nu.exp;
-  const { sol, rel: relF, raiz } = solucaoLinear(rac(e.A - e.C), rac(e.D - e.B), rel);
-  const passos = passosLinear(nu, rel, relF);
-  passos.push(mat(conjuntoHtml(sol, nu.v), true));
-  return {
-    fam: 'in1', v: nu.v,
-    html: linha(nu.esqHtml, rel, nu.dirHtml),
-    resposta: conjuntoHtml(sol, nu.v),
-    passos, reta: { sol, marcas: [raiz] },
-  };
-}
-
-/* --- núcleo quadrático ---------------------------------------------------- */
-/* forma: 'completa' (b≠0 e c≠0), 'quadrado' (b=0) ou 'fatoravel' (c=0). */
-function nucleoQuadratico(nat, opts, forma) {
-  const construida = nat === 'inteira' || nat === 'racional';
-
-  for (let t = 0; t < 500; t++) {
-    let a, b, c;
-
-    if (construida) {
-      if (forma === 'fatoravel') {
-        const r = sorteiaRaiz(nat, opts);
-        const k = pesado([[1, 7], [2, 2]]) * maisMenos(0.2);
-        a = k * r.d; b = -k * r.n; c = 0;
-      } else if (forma === 'quadrado') {
-        const r = sorteiaRaiz(nat, opts);
-        const k = pesado([[1, 6], [2, 2], [3, 1]]) * maisMenos(0.2);
-        a = k * r.d * r.d; b = 0; c = -k * r.n * r.n;
-      } else {
-        let r1 = sorteiaRaiz(nat, opts);
-        let r2 = (nat === 'racional' && moeda(0.4)) ? sorteiaRaiz('inteira', opts) : sorteiaRaiz(nat, opts);
-        if (opts.raizDupla && moeda(0.14)) r2 = r1;
-        else if (rIgual(r1, r2)) continue;
-        const k = pesado([[1, 8], [2, 2]]) * maisMenos(0.2);
-        a = k * r1.d * r2.d;
-        b = -k * (r2.d * r1.n + r1.d * r2.n);
-        c = k * r1.n * r2.n;
-        if (b === 0 || c === 0) continue;             // cairia numa incompleta
-      }
-    } else {
-      if (forma === 'fatoravel') continue;            // c = 0 sempre dá raiz racional
-      const sinalA = maisMenos(0.25);
-      a = pesado([[1, 6], [2, 3], [3, 2], [4, 1]]) * sinalA;
-      b = forma === 'quadrado' ? 0 : naoZero(-12, 12);
-      c = naoZero(-14, 14);
-    }
-
-    if (Math.abs(a) > 12 || Math.abs(b) > 60 || Math.abs(c) > 99) continue;
-    const delta = b * b - 4 * a * c;
-
-    if (nat === 'vazio' && delta >= 0) continue;
-    if (nat === 'irracional' && (delta <= 0 || quadradoPerfeito(delta))) continue;
-    if (construida && delta < 0) continue;
-    if (nat === 'irracional' && simplificaRadical(delta).d > 60) continue;
-    if (delta === 0 && !opts.raizDupla) continue;
-
-    let raizes;
-    if (delta < 0) raizes = [];
-    else if (delta === 0) raizes = [raizQuadratica(a, b, 0, 1)];
-    else {
-      const r1 = raizQuadratica(a, b, delta, -1), r2 = raizQuadratica(a, b, delta, 1);
-      raizes = numOrd(r1, r2) <= 0 ? [r1, r2] : [r2, r1];
-    }
-    /* Em ax² + c = 0 as raízes são ±r — exigir só positivas ali é impossível. */
-    if (opts.soPositivas && forma !== 'quadrado' && raizes.some((r) => numVal(r) < -1e-9)) continue;
-
-    return { a, b, c, delta, raizes, forma };
-  }
-  return null;
-}
-
-/* Como a questão aparece no papel: em ordem, fora de ordem ou com termos
-   dos dois lados do sinal (mover termo não inverte relação nenhuma). */
-function apresentaQuad(a, b, c, v) {
-  let esq = [{ c: rac(a), g: 2 }, { c: rac(b), g: 1 }, { c: rac(c), g: 0 }].filter((t) => !rZero(t.c));
-  let dir = [];
-  const modo = pesado([['padrao', 5], ['desordem', 2], ['doisLados', 3]]);
-  if (modo === 'desordem' && esq.length > 1) esq = embaralha(esq);
-  if (modo === 'doisLados') {
-    const moveis = esq.filter((t) => t.g < 2);
-    if (moveis.length) {
-      const mover = embaralha(moveis).slice(0, moveis.length === 1 ? 1 : inteiro(1, 2));
-      esq = esq.filter((t) => !mover.includes(t));
-      dir = mover.map((t) => ({ c: rNeg(t.c), g: t.g }));
-    }
-  }
-  return { esqHtml: htmlLado(esq, v), dirHtml: htmlLado(dir, v) };
-}
-
-/* Passos até as raízes — o caminho muda conforme a forma da equação. */
-function passosRaizes(nq, v) {
-  const { a, b, c, delta, raizes, forma } = nq;
-  const p = [];
-
-  if (forma === 'fatoravel') {
-    p.push(nota('Sem termo independente: fatore.'));
-    p.push(mat(`${htmlVar(v)}(${htmlLado([{ c: rac(a), g: 1 }, { c: rac(b), g: 0 }], v)}) ${REL.eq} 0`));
-    p.push(mat(`${htmlVar(v)} = 0 &nbsp; ou &nbsp; ${htmlVar(v)} = ${htmlRac(rac(-b, a))}`));
-    return p;
-  }
-  if (forma === 'quadrado') {
-    p.push(nota(`Sem termo em ${v}: isole o quadrado.`));
-    p.push(mat(linha(htmlLado([{ c: rac(a), g: 2 }], v), 'eq', nInt(-c))));
-    p.push(mat(linha(`${htmlVar(v)}<sup>2</sup>`, 'eq', htmlRac(rac(-c, a)))));
-    if (delta < 0) {
-      p.push(nota('Nenhum quadrado é negativo — não há raiz real.'));
-    } else {
-      /* A raiz positiva já vem simplificada (8/3, 2√3) — nada de √(64/9) no gabarito. */
-      p.push(mat(`${htmlVar(v)} = ±${htmlNum(raizes[raizes.length - 1])}`));
-    }
-    return p;
-  }
-
-  p.push(nota(`a = ${nInt(a)}, b = ${nInt(b)}, c = ${nInt(c)}`));
-  p.push(mat(`Δ = ${par(b)}<sup>2</sup> ${MENOS} 4·${par(a)}·${par(c)} = ${nInt(delta)}`));
-  if (delta < 0) { p.push(nota('Δ &lt; 0: a equação não tem raiz real.')); return p; }
-  if (delta === 0) {
-    p.push(mat(`${htmlVar(v)} = ${htmlFrac(nInt(-b), `2·${par(a)}`)} = ${htmlNum(raizes[0])}`));
-    p.push(nota('Δ = 0: raiz dupla.'));
-    return p;
-  }
-  p.push(mat(`${htmlVar(v)} = ${htmlFrac(`${nInt(-b)} ± ${htmlRadical(delta)}`, `2·${par(a)}`)}`));
-  p.push(mat(`${htmlVar(v)}<sub>1</sub> = ${htmlNum(raizes[0])} &nbsp;&nbsp; ${htmlVar(v)}<sub>2</sub> = ${htmlNum(raizes[1])}`));
-  return p;
-}
-
-function respostaRaizes(raizes) {
-  if (!raizes.length) return 'S = ∅';
-  if (raizes.length === 1) return `S = {${htmlNum(raizes[0])}}`;
-  return `S = {${htmlNum(raizes[0])}, ${htmlNum(raizes[1])}}`;
-}
-
-function eqQuad(nat, opts, forma, fam) {
-  const nq = nucleoQuadratico(nat, opts, forma);
-  if (!nq) return null;
-  const v = opts.varDe();
-  const ap = apresentaQuad(nq.a, nq.b, nq.c, v);
-  const passos = passosRaizes(nq, v);
-  passos.push(mat(respostaRaizes(nq.raizes), true));
-  return {
-    fam, v,
-    html: linha(ap.esqHtml, 'eq', ap.dirHtml),
-    resposta: respostaRaizes(nq.raizes),
-    passos, reta: null,
-  };
-}
-
-/* Frase do estudo de sinal — é o passo que o aluno erra, então vale explicitar. */
-function descreveSinal(a, raizes, rel) {
-  const cima = a > 0;
-  const conc = `Concavidade para ${cima ? 'cima' : 'baixo'} (a ${cima ? '&gt;' : '&lt;'} 0):`;
-  if (!raizes.length) return `${conc} sem raízes reais, a expressão tem o sinal de a em todo ℝ.`;
-  if (raizes.length === 1) return `${conc} a expressão zera na raiz dupla e tem o sinal de a em todo o resto.`;
-  return `${conc} a expressão é ${cima ? 'negativa' : 'positiva'} entre as raízes e ${cima ? 'positiva' : 'negativa'} fora delas.`;
-}
-
-function inQuad(nat, opts) {
-  let forma = pesado([['completa', 7], ['quadrado', 2], ['fatoravel', 1]]);
-  if (forma === 'fatoravel' && nat !== 'inteira' && nat !== 'racional') forma = 'completa';
-  const nq = nucleoQuadratico(nat, opts, forma);
-  if (!nq) return null;
-  const v = opts.varDe();
-  const rel = escolhe(SINAIS);
-  const ap = apresentaQuad(nq.a, nq.b, nq.c, v);
-  const sol = solucaoSinal(nq.a > 0 ? 1 : -1, nq.raizes, rel);
-
-  const passos = passosRaizes(nq, v);
-  passos.push(nota(descreveSinal(nq.a, nq.raizes, rel)));
-  passos.push(mat(conjuntoHtml(sol, v), true));
-  return {
-    fam: 'in2', v,
-    html: linha(ap.esqHtml, rel, ap.dirHtml),
-    resposta: conjuntoHtml(sol, v),
-    passos, reta: { sol, marcas: nq.raizes },
-  };
-}
-
-/* --- inequação-produto e inequação-quociente ------------------------------ */
-function inProdQuo(nat, opts) {
-  const v = opts.varDe();
-  for (let t = 0; t < 300; t++) {
-    let r1 = sorteiaRaiz(nat, opts), r2 = sorteiaRaiz(nat, opts);
-    if (rIgual(r1, r2)) continue;
-    if (rVal(r1) > rVal(r2)) { const w = r1; r1 = r2; r2 = w; }
-
-    const fator = (r) => {
-      const k = pesado([[1, 8], [2, 2]]) * maisMenos(0.15);
-      return { a: k * r.d, b: -k * r.n };
-    };
-    const f1 = fator(r1), f2 = fator(r2);
-    if (Math.abs(f1.b) > 30 || Math.abs(f2.b) > 30) continue;
-
-    const tipo = moeda(0.5) ? 'produto' : 'quociente';
-    const rel = escolhe(SINAIS);
-    const L = f1.a * f2.a > 0 ? 1 : -1;
-    const raizes = [numR(r1), numR(r2)];
-    /* No quociente sorteia-se qual fator vai embaixo — a raiz dele nunca entra. */
-    const baixo = tipo === 'quociente' ? (moeda(0.5) ? 1 : 2) : 0;
-    let sol = solucaoSinal(L, raizes, rel);
-    const excluida = baixo === 1 ? numR(r1) : baixo === 2 ? numR(r2) : null;
-    if (excluida) sol = excluiPonto(sol, excluida);
-
-    const l1 = htmlLado([{ c: rac(f1.a), g: 1 }, { c: rac(f1.b), g: 0 }], v);
-    const l2 = htmlLado([{ c: rac(f2.a), g: 1 }, { c: rac(f2.b), g: 0 }], v);
-    const esqHtml = tipo === 'produto'
-      ? `(${l1})(${l2})`
-      : (baixo === 2 ? htmlFrac(l1, l2) : htmlFrac(l2, l1));
-
-    const passos = [];
-    passos.push(nota(`Raízes dos fatores: ${v} = ${txtRac(r1)} e ${v} = ${txtRac(r2)}.`));
-    if (excluida) passos.push(nota(`Condição de existência: ${v} ≠ ${txtNum(excluida)} — essa bolinha fica sempre aberta.`));
-    passos.push(nota(`Quadro de sinais: o ${tipo} é ${L > 0 ? 'positivo' : 'negativo'} fora do intervalo das raízes e ${L > 0 ? 'negativo' : 'positivo'} entre elas.`));
-    passos.push(mat(conjuntoHtml(sol, v), true));
-
-    return {
-      fam: 'inpq', v,
-      html: linha(esqHtml, rel, '0'),
-      resposta: conjuntoHtml(sol, v),
-      passos, reta: { sol, marcas: raizes },
-    };
-  }
-  return null;
-}
-
-/* --- catálogo ------------------------------------------------------------- */
-const FAMILIAS = {
-  eq1:  { nome: 'Equação do 1º grau', nats: ['inteira', 'racional'],
-          gerar: (nat, o) => eqLinear(nat, o, ['simples', 'simples', 'doisLados'], 'eq1') },
-  eq1f: { nome: 'Equação do 1º grau com parênteses e frações', nats: ['inteira', 'racional'],
-          gerar: (nat, o) => eqLinear(nat, o, ['parenteses', 'fracao'], 'eq1f') },
-  eq2i: { nome: 'Equação do 2º grau incompleta', nats: ['inteira', 'racional', 'irracional', 'vazio'],
-          gerar: (nat, o) => eqQuad(nat, o,
-            (nat === 'inteira' || nat === 'racional') && moeda(0.45) ? 'fatoravel' : 'quadrado', 'eq2i') },
-  eq2:  { nome: 'Equação do 2º grau', nats: ['inteira', 'racional', 'irracional', 'vazio'],
-          gerar: (nat, o) => eqQuad(nat, o, 'completa', 'eq2') },
-  in1:  { nome: 'Inequação do 1º grau', nats: ['inteira', 'racional'], gerar: inLinear },
-  in2:  { nome: 'Inequação do 2º grau', nats: ['inteira', 'racional', 'irracional', 'vazio'], gerar: inQuad },
-  inpq: { nome: 'Inequação-produto e quociente', nats: ['inteira', 'racional'], gerar: inProdQuo },
-};
-
-
-/* ==========================================================================
-   6) MONTAGEM DA LISTA
-   ========================================================================== */
-const PESO_NAT = { inteira: 1, racional: 0.75, irracional: 0.55, vazio: 0.35 };
-const VARIAVEIS = ['x', 'y', 't', 'm'];
-
-/* ==========================================================================
-   7) INTERFACE
-   ========================================================================== */
 const PADRAO = {
-  tipos: ['eq1', 'eq2'], naturezas: ['inteira'], incognita: 'x',
-  layout: 'compacta', gabTipo: 'compacto',
+  tipos: ['eq1', 'eq2'], naturezas: ['inteira'], nivel: 'padrao', incognita: 'x',
+  layout: 'compacta', linhas: 3, gabTipo: 'compacto',
   soPositivas: false, raizDupla: false, qtd: 12, versoes: 1, agrupar: false,
   escola: '', titulo: 'Equações e inequações',
   instrucao: 'Resolva em ℝ, apresentando os cálculos.',
-  ident: true, qr: false, temGab: true, reta: true,
+  ident: true, qr: false, temGab: true, reta: true, trocas: '',
 };
 
 let listas = [];
@@ -556,6 +229,7 @@ let semente;                 // sorteia a lista e volta com ela, pela URL
 const ctl = {
   tipos:     chips('tipos', true, gerar),
   naturezas: chips('naturezas', true, gerar),
+  nivel:     chips('nivel', false, gerar),
   incognita: chips('incognita', false, gerar),
   layout:    chips('layout', false, pintar),
   gabTipo:   chips('gabTipo', false, pintar),
@@ -570,6 +244,8 @@ function lerConfig() {
     versoes: limita($('versoes'), 1, 8),
     agrupar: $('agrupar').checked,
     layout: ctl.layout.ler(),
+    linhas: limita($('linhas'), 2, 14),
+    trocar: true,
     escola: $('escola').value.trim(),
     titulo: $('titulo').value.trim(),
     instrucao: $('instrucao').value.trim(),
@@ -578,6 +254,7 @@ function lerConfig() {
     gabTipo: ctl.gabTipo.ler(),
     reta: $('reta').checked,
     opts: {
+      basico: ctl.nivel.ler() === 'basico',
       soPositivas: $('soPositivas').checked,
       raizDupla: $('raizDupla').checked,
       varDe: () => (incognita === 'x' ? 'x' : escolhe(VARIAVEIS)),
@@ -593,7 +270,25 @@ function viaveisDe(cfg) {
   }));
 }
 
+const gerarDe = (f, cfg) => f.gerar(pesado(f.nats.map((x) => [x, PESO_NAT[x]])), cfg.opts);
+
+const troca = trocador({
+  semente: () => semente,
+  sorteia: (fam) => {
+    const cfg = lerConfig();
+    return gerarDe(viaveisDe(cfg).find((f) => f.k === fam), cfg);
+  },
+  aoTrocar: (novas) => { listas = novas; pintar(); },
+});
+
+/* Mexer num controle que muda as questões descarta as trocas. Quem só muda o
+   gabarito chama sortear() direto, e elas ficam. */
 function gerar() {
+  troca.esquece();
+  sortear();
+}
+
+function sortear() {
   semear(semente);
   const cfg = lerConfig();
   const todas = viaveisDe(cfg);
@@ -605,8 +300,8 @@ function gerar() {
     listas = [];
     aviso.hidden = false;
     aviso.textContent = 'Nenhum tipo marcado produz soluções com a natureza escolhida. '
-      + 'Equações e inequações do 1º grau (e os fatores lineares) só têm raízes racionais — '
-      + 'marque “Inteiras” ou “Racionais”, ou escolha um tipo do 2º grau.';
+      + 'Raiz irracional só sai do 2º grau e das biquadradas; no 1º grau, toda raiz é racional. '
+      + 'Marque “Inteiras” ou “Racionais”, ou escolha outro tipo.';
     $('saida').innerHTML = '';
     $('resumo').textContent = '';
     guardaUrl(PADRAO, ctl, semente);
@@ -615,21 +310,23 @@ function gerar() {
   if (fora.length) {
     aviso.hidden = false;
     aviso.textContent = `Fora da lista: ${fora.map((f) => f.nome).join(', ')} — `
-      + 'esses tipos não têm raiz irracional nem Δ < 0.';
+      + 'esses tipos não produzem soluções da natureza escolhida.';
   } else {
     aviso.hidden = true;
   }
 
-  const gerarDe = (f) => f.gerar(pesado(f.nats.map((x) => [x, PESO_NAT[x]])), cfg.opts);
-  listas = [];
-  for (let i = 0; i < cfg.versoes; i++) listas.push(montaLista(viaveis, cfg.qtd, cfg.agrupar, gerarDe));
-  pintar();
+  const novas = [];
+  for (let i = 0; i < cfg.versoes; i++) {
+    novas.push(montaLista(viaveis, cfg.qtd, cfg.agrupar, (f) => gerarDe(f, cfg)));
+  }
+  troca.recebe(novas);
 }
 
 function pintar() {
   const cfg = lerConfig();
   Object.assign(cfg, extrasDaFolha(PADRAO, ctl, semente));
   guardaUrl(PADRAO, ctl, semente);
+  $('campoLinhas').hidden = cfg.layout !== 'espaco';
   if (!listas.length) return;
   $('saida').innerHTML = montaFolhas(listas, cfg,
     (q) => (cfg.reta && q.reta ? retaSvg(q.reta.sol, q.reta.marcas) : ''));
@@ -643,14 +340,14 @@ function pintar() {
 ['qtd', 'versoes', 'soPositivas', 'raizDupla', 'agrupar'].forEach((id) =>
   $(id).addEventListener('change', gerar));
 ['escola', 'titulo', 'instrucao'].forEach((id) => $(id).addEventListener('input', pintar));
-['ident', 'qr', 'temGab', 'reta'].forEach((id) => $(id).addEventListener('change', pintar));
+['linhas', 'ident', 'qr', 'temGab', 'reta'].forEach((id) => $(id).addEventListener('change', pintar));
 
 $('gerar').addEventListener('click', () => { semente = novaSemente(); gerar(); });
 $('imprimir').addEventListener('click', () => window.print());
 $('link').addEventListener('click', (ev) => copiaLink(ev.currentTarget, PADRAO, ctl, semente));
 $('restaurar').addEventListener('click', () => {
   Object.entries(ctl).forEach(([campo, c]) => c.repor(PADRAO[campo]));
-  ['qtd', 'versoes', 'escola', 'titulo', 'instrucao'].forEach((id) => { $(id).value = PADRAO[id]; });
+  ['qtd', 'versoes', 'linhas', 'escola', 'titulo', 'instrucao'].forEach((id) => { $(id).value = PADRAO[id]; });
   ['soPositivas', 'raizDupla', 'agrupar', 'ident', 'qr', 'temGab', 'reta'].forEach((id) => {
     $(id).checked = PADRAO[id];
   });
@@ -660,5 +357,5 @@ $('restaurar').addEventListener('click', () => {
 
 /* A URL manda: quem abriu o link de uma lista recebe aquela lista, não outra. */
 semente = aplicaUrl(PADRAO, ctl) || novaSemente();
-gerar();
+sortear();
 </script>

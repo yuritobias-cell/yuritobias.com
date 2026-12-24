@@ -62,7 +62,8 @@ export function chips(id, multi, aoMudar) {
    Distribuição das questões entre os tipos viáveis: cota igual para cada um,
    o resto vai para tipos sorteados. `gerarDe(tipo)` devolve uma questão ou
    null; questões repetidas na mesma folha são recusadas enquanto houver
-   tentativa sobrando.
+   tentativa sobrando. Cada questão sai marcada com o tipo (`fam`), que é o que
+   permite trocá-la depois por outra igual (ver trocas.js).
    -------------------------------------------------------------------------- */
 export function montaLista(viaveis, qtd, agrupar, gerarDe) {
   const cotas = new Array(viaveis.length).fill(Math.floor(qtd / viaveis.length));
@@ -80,14 +81,16 @@ export function montaLista(viaveis, qtd, agrupar, gerarDe) {
         if (vistos.has(cand.html) && t < 34) continue;
         q = cand; break;
       }
-      if (q) { vistos.add(q.html); qs.push(q); }
+      if (q) { q.fam = f.k; vistos.add(q.html); qs.push(q); }
     }
   });
   return agrupar ? qs : embaralha(qs);
 }
 
 /* --------------------------------------------------------------------------
-   As folhas. `cfg` traz escola, titulo, instrucao, ident, layout e gabTipo.
+   As folhas. `cfg` traz escola, titulo, instrucao, ident, layout e gabTipo;
+   `linhas` (quantas linhas de pauta, 3 se não vier) e `trocar` (mostra em cada
+   questão o botão de trocar só aquela) são opcionais.
    -------------------------------------------------------------------------- */
 function cabecalho(cfg, rotulo, selo) {
   const ident = `<div class="ident">
@@ -107,10 +110,18 @@ function cabecalho(cfg, rotulo, selo) {
     </header>`;
 }
 
-export function folhaAluno(qs, cfg, rotulo) {
+const SETA_TROCA = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7A5.6 5.6 0 0 0 3.2 5M2.5 9a5.6 5.6 0 0 0 10.3 2"/>'
+  + '<path d="M3 2v3.2h3.2M13 14v-3.2H9.8"/></svg>';
+
+export function folhaAluno(qs, cfg, rotulo, iv = 0) {
+  const pauta = `<div class="pauta">${'<span></span>'.repeat(cfg.linhas || 3)}</div>`;
   const itens = qs.map((q, i) => {
-    const item = `<div class="q"><span class="n">${i + 1})</span><span class="enun">${q.html}</span></div>`;
-    return cfg.layout === 'espaco' ? `<div class="qbox">${item}<div class="pauta"></div></div>` : item;
+    const troca = cfg.trocar
+      ? `<button type="button" class="troca" data-v="${iv}" data-i="${i}" title="Trocar só esta questão" aria-label="Trocar só a questão ${i + 1}">${SETA_TROCA}</button>`
+      : '';
+    const item = `<div class="q"><span class="n">${i + 1})</span><span class="enun">${q.html}</span>${troca}</div>`;
+    return cfg.layout === 'espaco' ? `<div class="qbox">${item}${pauta}</div>` : item;
   }).join('');
   return `<article class="folha">${cabecalho(cfg, rotulo, false)}
       <div class="questoes" data-modo="${cfg.layout}">${itens}</div>
@@ -143,7 +154,7 @@ export function montaFolhas(listas, cfg, extraDe) {
   // cfg.soVersao mostra uma versão só, mantendo o rótulo que ela teria na lista
   // inteira — é assim que o link do QR abre exatamente a folha que foi impressa.
   const i0 = listas.map((_, i) => i).filter((i) => cfg.soVersao == null || i === cfg.soVersao);
-  const alunos = i0.map((i) => folhaAluno(listas[i], cfg, varias ? ROTULOS[i] : ''));
+  const alunos = i0.map((i) => folhaAluno(listas[i], cfg, varias ? ROTULOS[i] : '', i));
   const gabs = cfg.temGab ? i0.map((i) => folhaGabarito(listas[i], cfg, varias ? ROTULOS[i] : '', extraDe)) : [];
   return alunos.concat(gabs).join('');
 }

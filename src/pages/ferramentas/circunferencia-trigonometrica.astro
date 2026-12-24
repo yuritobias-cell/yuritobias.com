@@ -5,602 +5,551 @@ import '../../styles/matematica.css';
 
 <Layout
   title="Circunferência Trigonométrica"
-  description="Simulador da circunferência trigonométrica: arraste o ponto e veja seno, cosseno e tangente como segmentos, com os valores exatos dos ângulos notáveis, o quadrante, a redução ao 1º quadrante e o gráfico da função sendo traçado."
+  description="Circunferência trigonométrica interativa: seno, cosseno, tangente, secante, cossecante e cotangente como segmentos, em graus ou radianos, com valores exatos. Mais de uma volta, simétricos, equações e inequações, desafios e folha para completar."
 >
   <div class="ct-root" role="main">
     <header class="masthead">
       <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=simulacoes">Simulações</a> · Trigonometria</p>
       <h1>Circunferência <em>trigonométrica</em></h1>
-      <p class="lede">Arraste o ponto sobre a circunferência. Seno, cosseno e tangente aparecem
-      como <em>segmentos</em> nos seus eixos — não como números soltos — e o gráfico da função
-      vai sendo traçado ao lado, no mesmo ângulo. Nos ângulos notáveis o valor sai exato, com
-      radical e fração.</p>
+      <p class="lede">Arraste o ponto e veja seno, cosseno e tangente como <em>segmentos</em>, cada um no seu eixo.
+      De 15 em 15 graus o valor sai exato, com radical e fração. A mesma figura resolve equações e
+      inequações e vira folha para completar.</p>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Função em destaque" id="tabs">
-      <button class="tab" role="tab" data-f="sen">seno</button>
-      <button class="tab" role="tab" data-f="cos">cosseno</button>
-      <button class="tab" role="tab" data-f="tan">tangente</button>
+    <div class="familias" id="modos" role="group" aria-label="O que fazer">
+      <button class="fam" type="button" data-m="ang">Ângulos</button>
+      <button class="fam" type="button" data-m="eq">Equações e inequações</button>
+      <button class="fam" type="button" data-m="folha">Folha para completar</button>
     </div>
 
     <div class="stage">
-      <div class="canvas-card">
-        <svg class="board" id="board" viewBox="0 0 520 520" aria-label="Circunferência trigonométrica interativa">
-          <!-- eixos e grade -->
-          <g id="gGrade"></g>
-          <line class="eixo" x1="30" y1="260" x2="490" y2="260" />
-          <line class="eixo" x1="260" y1="30" x2="260" y2="490" />
-          <text class="rot rot-eixo" x="486" y="252" text-anchor="end">cos</text>
-          <text class="rot rot-eixo" x="268" y="42">sen</text>
-
-          <!-- eixo das tangentes: a reta x = 1 -->
-          <g id="gTan">
-            <line class="eixo-tan" x1="440" y1="40" x2="440" y2="480" />
-            <text class="rot rot-eixo" x="446" y="52">tg</text>
-          </g>
-
-          <circle class="circ" cx="260" cy="260" r="180" />
-
-          <!-- arco do ângulo -->
-          <path id="arco" class="arco" />
-
-          <!-- projeções tracejadas -->
-          <line id="projX" class="proj" />
-          <line id="projY" class="proj" />
-
-          <!-- os três segmentos -->
-          <line id="segCos" class="seg seg-cos" />
-          <line id="segSen" class="seg seg-sen" />
-          <line id="segTan" class="seg seg-tan" />
-          <line id="raio" class="raio" />
-          <line id="raioExt" class="raio-ext" />
-
-          <!-- rótulos dos segmentos -->
-          <text id="rotCos" class="rot rot-cos" text-anchor="middle"></text>
-          <text id="rotSen" class="rot rot-sen" text-anchor="middle"></text>
-          <text id="rotTan" class="rot rot-tan" text-anchor="start"></text>
-          <text id="rotAng" class="rot rot-ang" text-anchor="middle"></text>
-
-          <circle id="ponto" class="ponto" r="11" />
-        </svg>
-        <p class="dica">Arraste o ponto — ou use as setas do teclado depois de clicar nele.</p>
+      <div class="coluna">
+        <div class="card quadro" id="cartaCirculo">
+          <div class="plano" id="plano"><div id="desenho"></div><svg id="alcas"><circle class="pega" id="pega" r="24" tabindex="0" role="slider"></circle></svg></div>
+          <p class="dica" id="dica"></p>
+        </div>
+        <div class="card" id="cartaDesafio" hidden>
+          <div class="rotulo">Desafio</div>
+          <p class="texto mat" id="tarefa"></p>
+          <p class="recado" id="recado" role="status"></p>
+          <div class="barra"><button class="btn forte" type="button" id="conferir">Conferir</button><button class="btn" type="button" id="outro">Outro desafio</button><button class="btn" type="button" id="resposta">Ver a resposta</button><button class="btn" type="button" id="sair">Sair do desafio</button></div>
+        </div>
+        <div class="previa" id="previa" hidden><div class="folha" id="folha"></div></div>
       </div>
 
-      <div class="painel">
-        <div class="card card-valores">
-          <div class="rotulo">Ângulo</div>
-          <div class="angulo"><span id="vGrau"></span><span id="vRad" class="rad-txt"></span></div>
-          <div class="quadrante" id="vQuad"></div>
-
-          <div class="valores">
-            <div class="valor v-sen">
-              <span class="nome">sen</span>
-              <span class="exato" id="vSenEx"></span>
-              <span class="aprox" id="vSenAp"></span>
-            </div>
-            <div class="valor v-cos">
-              <span class="nome">cos</span>
-              <span class="exato" id="vCosEx"></span>
-              <span class="aprox" id="vCosAp"></span>
-            </div>
-            <div class="valor v-tan">
-              <span class="nome">tg</span>
-              <span class="exato" id="vTanEx"></span>
-              <span class="aprox" id="vTanAp"></span>
-            </div>
+      <div class="coluna" id="painelAng">
+        <div class="card" id="cartaAngulo">
+          <div class="topo"><div class="rotulo">Ângulo</div>
+            <div class="barra unid" role="group" aria-label="Unidade"><button class="mini" type="button" data-un="g">graus</button><button class="mini" type="button" data-un="r">radianos</button></div></div>
+          <div class="angulo mat"><span id="vA"></span> <span id="vB"></span></div>
+          <p class="onde" id="onde"></p>
+          <p class="onde mat" id="voltas" hidden></p>
+          <div class="barra digita">
+            <label>Digite <input type="text" id="tAng" autocomplete="off" spellcheck="false" title="Aceita 150, 5π/6, 5pi/6, −45°, 780° e 2 rad" /></label>
+            <button class="btn" type="button" data-volta="-1">− 1 volta</button><button class="btn" type="button" data-volta="1">+ 1 volta</button><button class="btn" type="button" id="girar" aria-pressed="false">Girar</button>
           </div>
         </div>
-
-        <div class="card">
-          <h2>Redução ao 1º quadrante</h2>
-          <p id="vReducao"></p>
+        <div class="card" id="cartaValores">
+          <div class="rotulo">Valores</div>
+          <div class="valores" id="valores"></div>
+          <p class="pita mat" id="pita"></p>
         </div>
+        <div class="card" id="cartaReducao">
+          <div class="rotulo">Redução ao 1º quadrante</div>
+          <div class="reducao" id="reducao"></div>
+        </div>
+      </div>
 
-        <div class="controles">
-          <label class="toggle on"><input type="checkbox" id="tSnap" checked> Prender nos notáveis</label>
-          <label class="toggle on"><input type="checkbox" id="tTan" checked> Eixo das tangentes</label>
-          <label class="toggle"><input type="checkbox" id="tGrade"> Grade</label>
-          <button class="btn" type="button" id="zerar">Voltar a 30°</button>
+      <div class="coluna" id="painelEq" hidden>
+        <div class="card" id="cartaEq">
+          <div class="rotulo">Resolver</div>
+          <div class="lei mat" id="sentenca"></div>
+          <div class="barra" id="eqFn" role="group" aria-label="Função"><button class="mini" type="button" data-fn="sen">sen</button><button class="mini" type="button" data-fn="cos">cos</button><button class="mini" type="button" data-fn="tg">tg</button></div>
+          <div class="barra" id="eqRel" role="group" aria-label="Sinal"><button class="mini" type="button" data-r="eq">=</button><button class="mini" type="button" data-r="gt">&gt;</button><button class="mini" type="button" data-r="ge">≥</button><button class="mini" type="button" data-r="lt">&lt;</button><button class="mini" type="button" data-r="le">≤</button></div>
+          <div class="barra" id="eqK" role="group" aria-label="Valores notáveis"></div>
+          <div class="barra digita"><label>Outro valor <input type="text" id="tK" autocomplete="off" spellcheck="false" title="Aceita 0,3, 1/2, √3/2 e raiz(3)/2" /></label>
+            <div class="barra unid" role="group" aria-label="Unidade"><button class="mini" type="button" data-un="g">graus</button><button class="mini" type="button" data-un="r">radianos</button></div></div>
+        </div>
+        <div class="card" id="cartaSol">
+          <div class="rotulo">Solução</div>
+          <dl class="props"><div class="item"><dt>Na 1ª volta</dt><dd id="sol1"></dd></div><div class="item"><dt>Geral</dt><dd id="solG"></dd></div></dl>
+          <p class="porque" id="porque"></p>
+        </div>
+      </div>
+
+      <div class="coluna" id="painelFolha" hidden>
+        <div class="card">
+          <div class="rotulo">O que vai na folha</div>
+          <div class="opcoes" id="opcoes"></div>
+          <div class="barra prontas"><button class="btn" type="button" data-fo="ebbb">Dar só os graus</button><button class="btn" type="button" data-fo="bebb">Dar só os radianos</button><button class="btn" type="button" data-fo="bbbb">Tudo em branco</button><button class="btn" type="button" data-fo="eeee">Gabarito</button></div>
+          <div class="barra"><button class="btn forte" type="button" id="imprimirFolha">Imprimir a folha</button><button class="btn" type="button" id="linkFolha">Copiar link</button></div>
         </div>
       </div>
     </div>
 
-    <div class="grafico-card">
-      <div class="rotulo" id="rotGrafico"></div>
-      <svg class="grafico" id="grafico" viewBox="0 0 1040 260" aria-label="Gráfico da função trigonométrica"></svg>
+    <div class="card grafico" id="cartaGrafico">
+      <div class="topo"><div class="rotulo" id="rotGrafico">Gráfico</div><div class="barra" id="grFn" role="group" aria-label="Função do gráfico"></div></div>
+      <div id="graf"></div>
     </div>
+
+    <section class="card acoes" aria-label="Opções" id="acoes">
+      <div class="linha">
+        <span class="rotulo">Mostrar</span>
+        <div class="barra" id="ver">
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="t" /> Tangente</label>
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="o" /> Secante, cossecante e cotangente</label>
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="s" /> Simétricos</label>
+          <label class="toggle"><input type="checkbox" data-v="n" /> Ângulos notáveis</label>
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="c" /> Coordenadas do ponto</label>
+          <label class="toggle"><input type="checkbox" data-v="g" /> Grade</label>
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="e" /> Esconder os valores</label>
+        </div>
+      </div>
+      <div class="linha">
+        <span class="rotulo">Arrastar</span>
+        <div class="barra" id="ver2">
+          <label class="toggle"><input type="checkbox" data-v="i" /> Prender nos notáveis</label>
+          <label class="toggle" data-so="ang"><input type="checkbox" data-v="v" /> Contar as voltas</label>
+        </div>
+      </div>
+      <div class="linha">
+        <span class="rotulo">Usar</span>
+        <div class="barra">
+          <button class="btn forte" type="button" id="desafiar">Desafio</button>
+          <button class="btn" type="button" id="restaurar">Restaurar</button>
+          <button class="btn" type="button" id="link">Copiar link</button>
+          <button class="btn" type="button" id="copiaImg">Copiar imagem</button>
+          <button class="btn" type="button" id="png">Baixar PNG</button>
+          <button class="btn" type="button" id="svg">Baixar SVG</button>
+          <button class="btn" type="button" id="imprimir">Imprimir</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="teoria">
+      <div><h2>De onde vem o sinal</h2><p>Ligue os simétricos em 30° e passe pelos quatro pontos. O tamanho dos segmentos não muda; muda o lado do eixo em que eles caem.</p></div>
+      <div><h2>Quando a tangente some</h2><p>Desligue o ímã e leve o ponto de 80° a 89°. O que acontece com a tangente? E em 90°? Compare com a assíntota no gráfico.</p></div>
+      <div><h2>Duas soluções ou uma?</h2><p>Em equações, arraste a reta do seno de 0 até 1. Os dois pontos se aproximam e viram um só. Passe de 1 e não sobra nenhum.</p></div>
+      <div><h2>Antes da prova</h2><p>Imprima a folha com os graus dados e o resto em branco. O gabarito é a mesma folha com tudo escrito.</p></div>
+    </section>
   </div>
 </Layout>
 
 <style is:global>
-  /* ============================================================
-     Ferramenta: Circunferência Trigonométrica.
-     Tudo escopado sob .ct-root para não vazar para o resto do site.
-     Sem CDN: as fontes são as que o Layout já serve, e a monoespaçada
-     é a do sistema — a página tem de abrir offline.
-     ============================================================ */
+  /* Escopado sob .ct-root. A fração e o radical vêm de src/styles/matematica.css, a mesma
+     folha das geradoras. */
   .ct-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule:#E2DDD6;
-    --papel:#FFFFFF; --grade:#EFEBE3;
-    --cor-sen:#B4531F;      /* terracota */
-    --cor-cos:#1B4F4F;      /* teal */
-    --cor-tan:#6E5B9B;      /* roxo */
-    --cor-ang:#936614;      /* ocre */
-    --font-display:'Playfair Display',Georgia,serif;
-    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --ink:#1C1917; --muted:#6B645D; --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
     --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-    --mat:Georgia,'Times New Roman',Times,serif;
-    --radius:14px;
-
-    font-family:var(--font-body); line-height:1.5; color:var(--ink);
+    --mat:'STIX Two Text',Cambria,'Times New Roman',Times,serif;   /* algarismos alinhados: na Georgia o zero parece a letra o */
+    font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; color:var(--ink);
     max-width:1180px; margin:0 auto; padding:30px 22px 56px;
-    -webkit-font-smoothing:antialiased;
   }
-  .ct-root, .ct-root *{box-sizing:border-box}
+  .ct-root, .ct-root *{ box-sizing:border-box; }
+  .ct-root [hidden]{ display:none !important; }
+  .ct-root .masthead{ margin-bottom:22px; }
+  .ct-root .eyebrow{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .ct-root .eyebrow a{ color:inherit; text-decoration:none; border-bottom:1px solid transparent; }
+  .ct-root .eyebrow a:hover{ border-bottom-color:currentColor; }
+  .ct-root h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(30px,5vw,46px); line-height:1.06; margin:0; letter-spacing:-.01em; }
+  .ct-root h1 em{ font-style:italic; font-weight:400; color:var(--accent); }
+  .ct-root .lede{ color:var(--muted); max-width:66ch; margin:12px 0 0; font-size:15px; }
+  .ct-root .lede em{ font-style:normal; color:var(--ink); font-weight:500; }
 
-  .ct-root header.masthead{margin-bottom:22px}
-  .ct-root .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-  .ct-root .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
-  .ct-root .eyebrow a:hover{border-bottom-color:currentColor}
-  .ct-root h1{font-family:var(--font-display);font-weight:700;
-    font-size:clamp(30px,5vw,46px);line-height:1.06;margin:0;letter-spacing:-.01em}
-  .ct-root h1 em{font-style:italic;font-weight:400;color:var(--accent)}
-  .ct-root .lede{color:var(--muted);max-width:64ch;margin:12px 0 0;font-size:15px}
-  .ct-root .lede em{font-style:normal;color:var(--ink);font-weight:500}
+  .ct-root .familias{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 18px; }
+  .ct-root .fam{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--ink); font:inherit; font-weight:500; font-size:14px; padding:8px 15px; border-radius:999px; cursor:pointer; }
+  .ct-root .fam:hover{ border-color:var(--accent); }
+  .ct-root .fam[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
 
-  /* ----- abas ----- */
-  .ct-root .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
-  .ct-root .tab{appearance:none;border:1px solid var(--rule);background:transparent;
-    color:var(--muted);font-family:var(--font-body);font-weight:500;font-size:12.5px;
-    letter-spacing:.04em;text-transform:uppercase;padding:9px 16px;border-radius:999px;
-    cursor:pointer;transition:.18s}
-  .ct-root .tab:hover{color:var(--ink);border-color:var(--muted)}
-  .ct-root .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ct-root .stage{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:20px; align-items:start; }
+  .ct-root .coluna{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .ct-root .card{ background:var(--papel); border:1px solid var(--rule); border-radius:14px; padding:16px 18px; }
+  .ct-root .quadro{ padding:10px; }
+  .ct-root .rotulo{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .ct-root .texto{ margin:0 0 10px; font-size:15px; }
 
-  /* ----- layout ----- */
-  .ct-root .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-  @media (max-width:900px){.ct-root .stage{grid-template-columns:1fr}}
+  .ct-root .plano{ position:relative; border-radius:8px; overflow:hidden; cursor:pointer; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .ct-root .plano svg{ display:block; width:100%; height:auto; }
+  .ct-root #alcas{ position:absolute; inset:0; height:100%; pointer-events:none; }
+  .ct-root #pega{ fill:transparent; stroke:none; pointer-events:all; cursor:grab; touch-action:none; outline:none; }
+  .ct-root #pega.anel{ fill:#fff; fill-opacity:.01; }
+  .ct-root #pega:focus-visible{ stroke:var(--accent); stroke-width:2.5; }
+  .ct-root .puxa, .ct-root .puxa #pega{ cursor:grabbing; }
+  .ct-root .dica{ font-size:13px; color:var(--muted); margin:6px 6px 2px; text-align:center; }
 
-  .ct-root .canvas-card,.ct-root .card,.ct-root .grafico-card{
-    background:var(--papel);border:1px solid var(--rule);border-radius:var(--radius)}
-  .ct-root .canvas-card{padding:10px 10px 4px;position:relative}
-  .ct-root svg.board{display:block;width:100%;height:auto;touch-action:none}
-  .ct-root .dica{font-size:12.5px;color:var(--muted);margin:0;padding:6px 8px 8px;text-align:center}
+  .ct-root .barra{ display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .ct-root .btn{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--accent); font:inherit; font-size:13.5px; font-weight:500; border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .ct-root .btn:hover{ border-color:var(--accent); }
+  .ct-root .btn.forte, .ct-root .btn[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .ct-root .mini{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--ink); font:inherit; font-size:14px; border-radius:8px; padding:5px 11px; min-width:2.4rem; cursor:pointer; }
+  .ct-root .mini:hover{ border-color:var(--accent); }
+  .ct-root .mini[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .ct-root :is(button,input,select,a):focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .ct-root input[type=text]{ width:7rem; border:1px solid var(--rule); border-radius:8px; padding:6px 8px; font:inherit; font-size:15px; text-align:center; color:var(--ink); background:var(--papel); margin-left:4px; }
+  .ct-root input[aria-invalid="true"]{ border-color:#A6402F; }
 
-  .ct-root .painel{display:flex;flex-direction:column;gap:16px}
-  .ct-root .card{padding:18px}
-  .ct-root .card h2{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px}
-  .ct-root .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-  .ct-root .card p b{color:var(--ink);font-weight:600}
-  .ct-root .rotulo{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ct-root .topo{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .ct-root .topo .rotulo{ margin:0; }
+  .ct-root .unid{ gap:0; }
+  .ct-root .unid .mini{ border-radius:0; font-size:13px; }
+  .ct-root .unid .mini:first-child{ border-radius:8px 0 0 8px; }
+  .ct-root .unid .mini:last-child{ border-radius:0 8px 8px 0; border-left:0; }
+  .ct-root .angulo{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; min-height:3.6rem; }
+  .ct-root #vA{ font-size:36px; line-height:1.1; }
+  .ct-root #vB{ font-size:20px; color:var(--muted); }
+  .ct-root .onde{ margin:4px 0 0; font-size:15px; color:var(--muted); }
+  .ct-root .onde b{ color:var(--ink); font-weight:600; }
+  .ct-root .digita{ margin-top:12px; font-size:14px; gap:8px; }
 
-  .ct-root .angulo{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .ct-root #vGrau{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1}
-  .ct-root .rad-txt{font-family:var(--mat);font-size:19px;color:var(--accent)}
-  .ct-root .quadrante{font-size:13px;color:var(--muted);margin-top:6px}
-  .ct-root .quadrante b{color:var(--ink)}
+  .ct-root .valores{ display:grid; gap:9px; }
+  .ct-root .valor{ display:grid; grid-template-columns:4rem minmax(0,1fr) auto; align-items:center; gap:10px; font-family:var(--mat); font-size:19px; min-height:2.3rem; }
+  .ct-root .valor .aprox{ font-size:15px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ct-root .valor small{ font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:13.5px; color:var(--muted); }
+  .ct-root .pita{ margin:12px 0 0; padding-top:12px; border-top:1px solid var(--rule); font-size:16px; }
+  .ct-root .reducao p{ margin:0; font-size:15px; }
+  .ct-root .reducao p + p{ margin-top:8px; }
+  .ct-root .reducao .mat{ font-size:17px; }
 
-  .ct-root .valores{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
-  .ct-root .valor{display:grid;grid-template-columns:3.1rem 1fr auto;align-items:center;gap:10px}
-  .ct-root .valor .nome{font-family:var(--mat);font-size:17px;font-style:italic}
-  .ct-root .valor .exato{font-family:var(--mat);font-size:19px}
-  .ct-root .valor .aprox{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);
-    font-variant-numeric:tabular-nums}
-  .ct-root .v-sen .nome,.ct-root .v-sen .exato{color:var(--cor-sen)}
-  .ct-root .v-cos .nome,.ct-root .v-cos .exato{color:var(--cor-cos)}
-  .ct-root .v-tan .nome,.ct-root .v-tan .exato{color:var(--cor-tan)}
+  .ct-root #cartaEq .barra{ margin-top:11px; }
+  .ct-root #cartaEq .unid{ margin-top:0; }
+  .ct-root .lei{ font-size:26px; line-height:3.2rem; white-space:nowrap; }
+  .ct-root #eqK .mini{ font-family:var(--mat); font-size:16px; min-width:2.7rem; min-height:2.7rem; }
+  .ct-root .props{ margin:0; display:grid; gap:12px; }
+  .ct-root .props .item{ display:grid; grid-template-columns:6rem minmax(0,1fr); gap:10px; align-items:center; }
+  .ct-root .props dt{ font-size:13.5px; color:var(--muted); }
+  .ct-root .props dd{ margin:0; font-family:var(--mat); font-size:18px; line-height:1.9; overflow-wrap:anywhere; }
+  .ct-root .porque{ margin:12px 0 0; font-size:14.5px; color:var(--muted); }
+  .ct-root .recado{ margin:0 0 10px; font-size:15px; min-height:1.4em; }
+  .ct-root .texto.mat{ font-size:18px; }
 
-  .ct-root .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .ct-root .toggle{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
-    border:1px solid var(--rule);background:var(--papel);border-radius:999px;padding:7px 13px;cursor:pointer}
-  .ct-root .toggle.on{color:var(--accent);border-color:var(--accent)}
-  .ct-root .btn{appearance:none;border:1px solid var(--rule);background:var(--papel);
-    color:var(--accent);font:inherit;font-size:12.5px;border-radius:999px;padding:7px 14px;cursor:pointer}
-  .ct-root .btn:hover{border-color:var(--accent)}
+  .ct-root .grafico{ margin-top:18px; }
+  .ct-root #graf{ overflow:hidden; border-radius:8px; cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .ct-root #graf.parado{ cursor:default; }
+  .ct-root #graf svg{ display:block; width:100%; height:auto; }
 
-  /* ----- desenho ----- */
-  .ct-root .circ{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.85}
-  .ct-root .eixo{stroke:var(--muted);stroke-width:1}
-  .ct-root .eixo-tan{stroke:var(--cor-tan);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
-  .ct-root .grade-l{stroke:var(--grade);stroke-width:1}
-  .ct-root .arco{fill:none;stroke:var(--cor-ang);stroke-width:3;opacity:.9}
-  .ct-root .proj{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.8}
-  .ct-root .raio{stroke:var(--ink);stroke-width:1.4;opacity:.55}
-  .ct-root .raio-ext{stroke:var(--cor-tan);stroke-width:1;stroke-dasharray:2 4;opacity:.8}
-  .ct-root .seg{stroke-width:4.5;stroke-linecap:round}
-  .ct-root .seg-cos{stroke:var(--cor-cos)}
-  .ct-root .seg-sen{stroke:var(--cor-sen)}
-  .ct-root .seg-tan{stroke:var(--cor-tan)}
-  .ct-root .ponto{fill:var(--papel);stroke:var(--ink);stroke-width:2.5;cursor:grab}
-  .ct-root .ponto:active{cursor:grabbing}
-  .ct-root .ponto:focus{outline:none;stroke:var(--accent);stroke-width:3.5}
-  .ct-root .rot{font-family:var(--mat);font-size:15px;font-style:italic}
-  .ct-root .rot-eixo{font-size:13px;fill:var(--muted);font-style:normal;font-family:var(--font-body)}
-  .ct-root .rot-cos{fill:var(--cor-cos)}
-  .ct-root .rot-sen{fill:var(--cor-sen)}
-  .ct-root .rot-tan{fill:var(--cor-tan)}
-  .ct-root .rot-ang{fill:var(--cor-ang)}
-  .ct-root .oculto{display:none}
+  .ct-root .acoes{ margin-top:18px; display:grid; gap:14px; }
+  .ct-root .acoes .linha{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:10px; align-items:baseline; }
+  .ct-root .toggle{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink); border:1px solid var(--rule); border-radius:999px; padding:6px 13px; cursor:pointer; }
+  .ct-root .toggle:has(:checked){ border-color:var(--accent); color:var(--accent); }
+  .ct-root .toggle input{ accent-color:var(--accent); }
 
-  /* ----- gráfico ----- */
-  .ct-root .grafico-card{margin-top:22px;padding:16px 18px 10px}
-  .ct-root svg.grafico{display:block;width:100%;height:auto}
-  .ct-root .g-eixo{stroke:var(--muted);stroke-width:1}
-  .ct-root .g-grade{stroke:var(--grade);stroke-width:1}
-  .ct-root .g-curva{fill:none;stroke-width:2.5}
-  .ct-root .g-feito{stroke-width:3.5}
-  .ct-root .g-marca{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
-  .ct-root .g-rot{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+  .ct-root .opcoes{ display:grid; gap:10px; margin-bottom:14px; }
+  .ct-root .opcoes label{ display:grid; grid-template-columns:minmax(0,1fr) 9.5rem; align-items:center; gap:10px; font-size:15px; }
+  .ct-root select{ font:inherit; font-size:14.5px; padding:6px 8px; border:1px solid var(--rule); border-radius:8px; background:var(--papel); color:var(--ink); }
+  .ct-root .prontas{ margin-bottom:12px; }
 
-  /* A fração e o radical do valor exato vêm de src/styles/matematica.css —
-     a mesma folha das geradoras e das listas. Nada de cópia local. */
+  /* A folha é montada no tamanho real; a prévia só a encolhe para caber na tela. */
+  .ct-root .previa{ background:var(--papel); border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  .ct-root .folha{ width:210mm; height:297mm; padding:12mm; transform-origin:0 0; background:#fff; color:#1C1917; }
+  .ct-root .folha .cab{ height:17mm; display:grid; grid-template-columns:1fr auto; align-content:space-between; font-size:10.5pt; }
+  .ct-root .folha .cab b{ font-family:'Playfair Display',Georgia,serif; font-size:15pt; line-height:1; grid-column:1/-1; }
+  .ct-root .folha .cab span{ display:flex; align-items:flex-end; gap:2mm; padding-bottom:1.5mm; }
+  .ct-root .folha .cab i{ display:block; border-bottom:.3mm solid #57534E; width:108mm; }
+  .ct-root .folha .cab span + span i{ width:30mm; }
+  .ct-root .folha .area{ position:relative; width:186mm; height:250mm; }
+  .ct-root .folha .area svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .ct-root .folha .r{ position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; font-family:var(--mat); font-size:11pt; line-height:1; white-space:nowrap; background:#fff; }
+  .ct-root .folha .r.vazio{ border:.25mm solid #A8A29E; border-radius:1mm; }
+  .ct-root .folha .r.escrito{ width:auto !important; height:auto !important; padding:.2mm .8mm; }
+
+  .ct-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px 28px; margin-top:32px; padding-top:24px; border-top:1px solid var(--rule); }
+  .ct-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:18px; margin:0 0 5px; color:var(--accent); }
+  .ct-root .teoria p{ margin:0; font-size:14.5px; color:var(--muted); }
+
+  @media (max-width:900px){ .ct-root .stage{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:560px){
+    .ct-root{ padding:22px 12px 44px; }
+    .ct-root .card{ padding:14px; }
+    .ct-root .quadro{ padding:6px; }
+    .ct-root .acoes .linha{ grid-template-columns:minmax(0,1fr); gap:2px; }
+    .ct-root .props .item{ grid-template-columns:minmax(0,1fr); gap:2px; }
+  }
 
   @media print{
-    body > nav, body > footer{display:none !important}
-    .ct-root .tabs,.ct-root .controles,.ct-root .dica,.ct-root .lede{display:none !important}
-    .ct-root .stage{grid-template-columns:1fr 1fr}
-    .ct-root *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{ size:A4; margin:12mm; }
+    html, body{ background:#fff !important; }
+    body > nav, body > footer{ display:none !important; }
+    .ct-root{ padding:0; max-width:none; }
+    .ct-root :is(.masthead,.familias,.dica,#alcas,.digita,.unid,#eqFn,#eqRel,#eqK,#grFn,.acoes,.teoria,#cartaDesafio,#painelFolha){ display:none !important; }
+    .ct-root .stage{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:6mm; }
+    .ct-root .card{ border:0; padding:0; break-inside:avoid; }
+    .ct-root .grafico{ margin-top:6mm; }
+    .ct-root .angulo{ min-height:0; }
+    .ct-root .previa{ border:0; border-radius:0; height:auto !important; overflow:visible; }
+    .ct-root .folha{ transform:none !important; width:186mm; height:267mm; padding:0; }
+    .ct-root .stage:has(#previa:not([hidden])){ display:block; }
+    .ct-root *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
 
-<script is:inline>
-"use strict";
-/* ============================================================
-   Circunferência trigonométrica — tudo em ângulo de grau inteiro.
-   O estado é um número só: `ang`, em graus. Todo o resto é derivado.
-   ============================================================ */
-const NS = "http://www.w3.org/2000/svg";
-const CX = 260, CY = 260, R = 180;      // centro e raio, em coordenadas do viewBox
-const XTAN = 440;                        // reta x = 1 (eixo das tangentes)
+<script>
+// @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
+import { rac } from '../../utils/matematica.js';
+import {
+  LIMITE, graus, gDe, escreve, leAngulo, paraTexto, gira, analisa, FUNCOES, dec4,
+  RELS, NOTAVEIS, leValor, numK, exK, textoK, resolve, porque, desafio,
+} from '../../utils/trigonometria.js';
+import { COR, quadro, desenhaCirculo, desenhaGrafico, janelaGrafico, folha, FOLHA } from '../../utils/circunferencia.js';
 
 const $ = (id) => document.getElementById(id);
-const board = $("board");
+const PADRAO = () => ({ modo: 'ang', a: graus(30), un: 'g', fn: 'sen', ver: new Set('ti'), rel: 'eq', k: leValor('1/2'), folha: 'ebbb' });
 
-let ang = 30;                 // graus
-let func = "sen";             // aba em destaque
-const mostrar = { snap: true, tan: true, grade: false };
-
-const rad = (g) => g * Math.PI / 180;
-const norm = (g) => ((g % 360) + 360) % 360;
-
-/* ---------- valores exatos dos ângulos notáveis ----------
-   Guardados como HTML pronto: são poucos e fixos, e assim a fração
-   empilhada e o radical saem com a mesma marcação do resto do site. */
-const frac = (n, d) => `<span class="fr"><span class="fr-n">${n}</span><span class="fr-d">${d}</span></span>`;
-const raiz = (n) => `<span class="rad">√<span class="rad-b">${n}</span></span>`;
-const MENOS = "−";
-
-const UM_MEIO = frac("1", "2");
-const R2_2 = frac(raiz(2), "2");
-const R3_2 = frac(raiz(3), "2");
-const R3_3 = frac(raiz(3), "3");
-
-// seno dos notáveis, por ângulo; o cosseno sai de sen(θ+90°) e a tangente da razão.
-const SENO = {
-  0: "0", 30: UM_MEIO, 45: R2_2, 60: R3_2, 90: "1",
-  120: R3_2, 135: R2_2, 150: UM_MEIO, 180: "0",
-  210: MENOS + UM_MEIO, 225: MENOS + R2_2, 240: MENOS + R3_2, 270: MENOS + "1",
-  300: MENOS + R3_2, 315: MENOS + R2_2, 330: MENOS + UM_MEIO,
+/* ---------- estado ---------- */
+const est = { ...PADRAO(), desafio: null };
+let W = 560, WG = 1100, acertos = 0, girando = 0;
+const plano = $('plano'), pega = $('pega'), graf = $('graf');
+const fnEq = () => (['sen', 'cos', 'tg'].includes(est.fn) ? est.fn : 'sen');
+const eqAtual = () => ({ fn: fnEq(), rel: est.rel, k: est.k, sol: resolve(fnEq(), est.rel, est.k, est.un) });
+const cego = () => !!est.desafio && !est.desafio.aberto;
+const cena = () => {
+  const ver = new Set(est.ver);
+  if (ver.has('e')) ver.delete('c');
+  return { modo: est.modo, a: est.a, un: est.un, ver, cego: cego(), eq: est.modo === 'eq' ? eqAtual() : null };
 };
-const TANGENTE = {
-  0: "0", 30: R3_3, 45: "1", 60: raiz(3), 90: null,
-  120: MENOS + raiz(3), 135: MENOS + "1", 150: MENOS + R3_3, 180: "0",
-  210: R3_3, 225: "1", 240: raiz(3), 270: null,
-  300: MENOS + raiz(3), 315: MENOS + "1", 330: MENOS + R3_3,
-};
-const RADIANOS = {
-  0: "0", 30: frac("π", "6"), 45: frac("π", "4"), 60: frac("π", "3"), 90: frac("π", "2"),
-  120: frac("2π", "3"), 135: frac("3π", "4"), 150: frac("5π", "6"), 180: "π",
-  210: frac("7π", "6"), 225: frac("5π", "4"), 240: frac("4π", "3"), 270: frac("3π", "2"),
-  300: frac("5π", "3"), 315: frac("7π", "4"), 330: frac("11π", "6"),
-};
+const medidas = () => quadro({ W, tg: est.modo === 'eq' ? fnEq() === 'tg' : est.ver.has('t'), outras: est.modo !== 'eq' && est.ver.has('o') });
 
-const ehNotavel = (g) => Object.prototype.hasOwnProperty.call(SENO, norm(g));
-const senoExato = (g) => SENO[norm(g)];
-const cossenoExato = (g) => SENO[norm(g + 90)];
-const tangenteExata = (g) => TANGENTE[norm(g)];
-
-/* ---------- utilidades de desenho ---------- */
-function el(tag, attrs) {
-  const n = document.createElementNS(NS, tag);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
+/* ---------- o link: tudo depois do #, que o navegador não manda ao servidor ---------- */
+function paraLink() {
+  const q = new URLSearchParams({ m: est.modo });
+  if (est.modo === 'folha') { q.set('fo', est.folha); return q.toString(); }
+  q.set('f', est.fn); q.set('u', est.un); q.set('ver', [...est.ver].sort().join(''));
+  if (est.modo === 'eq') { q.set('rel', est.rel); q.set('k', textoK(est.k)); }
+  else q.set('a', est.a.u === 'x' ? `x${est.a.v.toFixed(6)}` : `${est.a.u}${est.a.q.n}/${est.a.q.d}`);
+  return q.toString();
 }
-const põe = (id, attrs) => { const n = $(id); for (const k in attrs) n.setAttribute(k, attrs[k]); };
-const num = (v) => (Math.abs(v) < 5e-4 ? 0 : v);
-/* O decimal sai com o menos de verdade (U+2212), como no resto do site. */
-const dec = (v, casas = 4) => num(v).toFixed(casas).replace("-", MENOS);
+function doLink(h) {
+  const q = new URLSearchParams(h), p = PADRAO(), em = (v, l, d) => (l.includes(v) ? v : d);
+  p.modo = em(q.get('m'), ['ang', 'eq', 'folha'], 'ang'); p.un = em(q.get('u'), ['g', 'r'], 'g'); p.rel = em(q.get('rel'), Object.keys(RELS), 'eq');
+  p.fn = em(q.get('f'), Object.keys(FUNCOES), 'sen');
+  if (q.has('ver')) p.ver = new Set([...q.get('ver')].filter((c) => 'tosncgeiv'.includes(c)));
+  p.k = leValor(q.get('k') ?? '') ?? p.k;
+  if (/^[ebn]{4}$/.test(q.get('fo') ?? '')) p.folha = q.get('fo');
+  const m = (q.get('a') ?? '').match(/^([gr])(-?\d{1,9})\/(\d{1,6})$/), x = (q.get('a') ?? '').match(/^x(-?\d{1,4}\.\d{1,6})$/);
+  const a = m && +m[3] ? (m[1] === 'r' && +m[2] ? { u: 'r', q: rac(+m[2], +m[3]) } : graus(+m[2], +m[3])) : x ? { u: 'x', v: +x[1] } : null;
+  if (a && Math.abs(gDe(a)) <= LIMITE) p.a = a;
+  Object.assign(est, p, { desafio: null });
+}
+let espera = 0;
+function guarda() { clearTimeout(espera); espera = setTimeout(() => { if (!est.desafio) history.replaceState(null, '', `#${paraLink()}`); }, 350); }
 
-/* Arredonda para o notável mais próximo quando estiver a menos de 6°. */
-function prende(g) {
-  if (!mostrar.snap) return Math.round(g);
-  let melhor = Math.round(g), dist = 7;
-  for (const k of Object.keys(SENO)) {
-    const alvo = Number(k);
-    const d = Math.min(norm(g - alvo), norm(alvo - g));
-    if (d < dist) { dist = d; melhor = alvo; }
+/* ---------- na tela ---------- */
+const marca = (sel, chave, valor) => { for (const b of document.querySelectorAll(sel)) b.setAttribute('aria-pressed', String(b.dataset[chave] === valor)); };
+function painelAngulo() {
+  const outra = est.un === 'g' ? 'r' : 'g', A = escreve(est.a, est.un), B = escreve(est.a, outra), z = analisa(est.a, est.un), escondido = est.ver.has('e'), c = cego();
+  $('vA').innerHTML = `${A.ap ? '≈ ' : ''}${A.h}`;
+  $('vB').innerHTML = `${B.ap ? '≈' : '='} ${B.h}${outra === 'r' && !B.h.includes('rad<') && !B.t.endsWith('rad') ? ' rad' : ''}`;
+  $('onde').innerHTML = `<b>${z.onde[0].toUpperCase()}${z.onde.slice(1)}</b>`;
+  $('voltas').hidden = !z.voltas; $('voltas').innerHTML = z.voltas ?? '';
+  $('cartaAngulo').hidden = c; $('cartaValores').hidden = c || escondido; $('cartaReducao').hidden = c || escondido;
+  if (document.activeElement !== $('tAng')) { $('tAng').value = paraTexto(est.a, est.un); $('tAng').removeAttribute('aria-invalid'); }
+  const nomes = ['sen', 'cos', 'tg', ...(est.ver.has('o') ? ['cotg', 'sec', 'cossec'] : [])], falta = { tg: 'cos', sec: 'cos', cotg: 'sen', cossec: 'sen' };
+  $('valores').innerHTML = nomes.map((n) => {
+    const e = z.valores[n], cor = `style="color:${COR[n]}"`;
+    return e ? `<div class="valor"><span ${cor}>${n}</span><span ${cor}>${e.ap ? '≈ ' : ''}${e.h}</span><span class="aprox">${e.s ? `≈ ${dec4(e.v)}` : ''}</span></div>`
+      : `<div class="valor"><span ${cor}>${n}</span><small>não existe, porque ${falta[n]} = 0</small><span></span></div>`;
+  }).join('');
+  $('pita').innerHTML = `sen<sup>2</sup> + cos<sup>2</sup> = ${z.pitagoras}`;
+  $('reducao').innerHTML = !z.quad ? '<p>O ponto está sobre um eixo: não há o que reduzir. Os valores são 0, 1 ou −1, quando existem.</p>'
+    : !z.reducao ? '<p>O ponto já está no 1º quadrante.</p>'
+    : `${z.conta ? `<p>Ângulo de referência: <span class="mat">${z.conta}</span></p>` : ''}${z.reducao.map((l) => `<p class="mat">${l}</p>`).join('')}`;
+}
+function painelEquacao() {
+  const fn = fnEq(), { sol } = eqAtual(), k = exK(est.k), t = textoK(est.k);
+  $('sentenca').innerHTML = `${fn} <i>x</i> ${RELS[est.rel]} ${k.h}`;
+  marca('#eqFn .mini', 'fn', fn); marca('#eqRel .mini', 'r', est.rel);
+  if ($('eqK').dataset.fn !== (fn === 'tg' ? 'tg' : 'sen')) {
+    $('eqK').dataset.fn = fn === 'tg' ? 'tg' : 'sen';
+    $('eqK').innerHTML = NOTAVEIS[fn].map((v) => { const q = leValor(v); return `<button class="mini" type="button" data-k="${textoK(q)}" aria-label="${exK(q).t}">${exK(q).h}</button>`; }).join('');
   }
-  return norm(melhor);
+  marca('#eqK .mini', 'k', t);
+  if (document.activeElement !== $('tK')) { $('tK').value = exK(est.k).t; $('tK').removeAttribute('aria-invalid'); }
+  $('sol1').innerHTML = sol.volta1; $('solG').innerHTML = sol.geral; $('porque').innerHTML = porque(fn, est.k, est.un);
 }
-
-/* ---------- grade ---------- */
-function desenhaGrade() {
-  const g = $("gGrade");
-  g.innerHTML = "";
-  if (!mostrar.grade) return;
-  for (let i = -4; i <= 4; i++) {
-    if (i === 0) continue;
-    const p = i * (R / 4);
-    g.appendChild(el("line", { class: "grade-l", x1: 30, y1: CY + p, x2: 490, y2: CY + p }));
-    g.appendChild(el("line", { class: "grade-l", x1: CX + p, y1: 30, x2: CX + p, y2: 490 }));
-  }
-}
-
-/* ---------- o desenho principal ---------- */
-function desenha() {
-  const t = rad(ang);
-  const c = Math.cos(t), s = Math.sin(t);
-  const px = CX + R * c, py = CY - R * s;
-
-  põe("ponto", { cx: px, cy: py });
-  põe("raio", { x1: CX, y1: CY, x2: px, y2: py });
-
-  // cosseno no eixo horizontal, seno no vertical
-  põe("segCos", { x1: CX, y1: CY, x2: px, y2: CY });
-  põe("segSen", { x1: CX, y1: CY, x2: CX, y2: py });
-  põe("projX", { x1: px, y1: py, x2: px, y2: CY });
-  põe("projY", { x1: px, y1: py, x2: CX, y2: py });
-
-  // arco do ângulo, do eixo positivo até o ponto (sempre no sentido anti-horário)
-  const ra = 42;
-  const a1 = norm(ang);
-  const grande = a1 > 180 ? 1 : 0;
-  const ax = CX + ra * Math.cos(t), ay = CY - ra * Math.sin(t);
-  põe("arco", { d: `M ${CX + ra} ${CY} A ${ra} ${ra} 0 ${grande} 0 ${ax} ${ay}` });
-  const am = rad(a1 / 2);
-  põe("rotAng", { x: CX + (ra + 18) * Math.cos(am), y: CY - (ra + 18) * Math.sin(am) + 5 });
-  $("rotAng").textContent = `${Math.round(a1)}°`;
-
-  // tangente: só existe fora de 90° e 270°
-  const perto90 = Math.abs(Math.cos(t)) < 1e-9;
-  const gTan = $("gTan");
-  gTan.classList.toggle("oculto", !mostrar.tan);
-  const segTan = $("segTan"), raioExt = $("raioExt"), rotTan = $("rotTan");
-  if (mostrar.tan && !perto90) {
-    const tg = s / c;
-    const ty = CY - R * tg;
-    // o raio se estende (para a frente ou para trás) até encontrar a reta x = 1
-    const dentro = ty > 20 && ty < 500;
-    segTan.classList.toggle("oculto", !dentro);
-    raioExt.classList.toggle("oculto", !dentro);
-    rotTan.classList.toggle("oculto", !dentro);
-    if (dentro) {
-      põe("segTan", { x1: XTAN, y1: CY, x2: XTAN, y2: ty });
-      põe("raioExt", { x1: CX, y1: CY, x2: XTAN, y2: ty });
-      põe("rotTan", { x: XTAN + 8, y: (CY + ty) / 2 + 5 });
-      rotTan.textContent = "tg";
-    }
+function poePega() {
+  const Q = medidas(); let x, y, agora, min, max, texto;
+  if (est.modo === 'eq') {
+    const fn = fnEq(), lim = fn === 'cos' ? Q.ax : Q.ay, v = Math.max(-lim + 0.1, Math.min(lim - 0.1, numK(est.k)));
+    [x, y] = fn === 'sen' ? [Q.X(0), Q.Y(v)] : fn === 'cos' ? [Q.X(v), Q.Y(0)] : [Q.X(1), Q.Y(v)];
+    [agora, min, max, texto] = [numK(est.k).toFixed(3), -100, 100, exK(est.k).t];
   } else {
-    segTan.classList.add("oculto");
-    raioExt.classList.add("oculto");
-    rotTan.classList.add("oculto");
+    const t = (gDe(est.a) * Math.PI) / 180;
+    [x, y] = [Q.X(Math.cos(t)), Q.Y(Math.sin(t))]; [agora, min, max, texto] = [gDe(est.a).toFixed(2), -LIMITE, LIMITE, escreve(est.a, est.un).t];
   }
-
-  // rótulos dos segmentos, afastados do eixo para não cobrirem o traço
-  const rotCos = $("rotCos"), rotSen = $("rotSen");
-  rotCos.classList.toggle("oculto", Math.abs(c) < 0.08);
-  rotSen.classList.toggle("oculto", Math.abs(s) < 0.08);
-  põe("rotCos", { x: (CX + px) / 2, y: CY + (s >= 0 ? 20 : -10) });
-  rotCos.textContent = "cos";
-  // O rótulo do seno fica do lado oposto ao da bissetriz do ângulo — senão os
-  // dois se encontram no 2º quadrante, onde a bissetriz encosta no eixo vertical.
-  const ladoSen = Math.cos(rad(norm(ang) / 2)) > 0 ? -24 : 24;
-  põe("rotSen", { x: CX + ladoSen, y: (CY + py) / 2 + 5 });
-  rotSen.textContent = "sen";
+  $('alcas').setAttribute('viewBox', `0 0 ${Q.W} ${Q.H}`);
+  for (const [n, v] of Object.entries({ cx: x, cy: y, 'aria-valuenow': agora, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-valuetext': texto, 'aria-label': est.modo === 'eq' ? 'Valor da equação' : 'Ângulo' })) pega.setAttribute(n, v);
 }
-
-/* ---------- painel ---------- */
-function atualizaPainel() {
-  const a = norm(ang);
-  const t = rad(a);
-  const s = num(Math.sin(t)), c = num(Math.cos(t));
-
-  $("vGrau").textContent = `${a}°`;
-  $("vRad").innerHTML = RADIANOS[a] ? `${RADIANOS[a]} rad` : `${(t).toFixed(3)} rad`;
-
-  const quad = (a % 90 === 0)
-    ? `<b>${a === 0 ? "origem dos arcos" : a === 90 ? "eixo dos senos" : a === 180 ? "eixo dos cossenos, à esquerda" : "eixo dos senos, abaixo"}</b> — ângulo de quadrante`
-    : `<b>${Math.floor(a / 90) + 1}º quadrante</b> — sen ${s > 0 ? "+" : MENOS}, cos ${c > 0 ? "+" : MENOS}`;
-  $("vQuad").innerHTML = quad;
-
-  const notavel = ehNotavel(a);
-  $("vSenEx").innerHTML = notavel ? senoExato(a) : "";
-  $("vCosEx").innerHTML = notavel ? cossenoExato(a) : "";
-  $("vSenAp").textContent = dec(s);
-  $("vCosAp").textContent = dec(c);
-
-  if (Math.abs(c) < 1e-9) {
-    $("vTanEx").innerHTML = "não definida";
-    $("vTanAp").textContent = "";
-  } else {
-    const tg = s / c;
-    $("vTanEx").innerHTML = notavel ? (tangenteExata(a) ?? "") : "";
-    $("vTanAp").textContent = dec(tg);
-  }
-
-  atualizaReducao(a);
+function painelFolha() {
+  const o = Object.fromEntries(['g', 'r', 'c', 't'].map((k, i) => [k, est.folha[i].replace('n', '')])), { svg, rotulos } = folha(o);
+  $('folha').innerHTML = `<div class="cab"><b>Circunferência trigonométrica</b><span>Nome <i></i></span><span>Turma <i></i></span></div><div class="area">${svg}${rotulos.map((r) => `<div class="r ${r.html === null ? 'vazio' : 'escrito'}" style="left:${r.x.toFixed(2)}mm;top:${r.y.toFixed(2)}mm;width:${r.w}mm;height:${r.h}mm">${r.html ?? ''}</div>`).join('')}</div>`;
+  $('opcoes').querySelectorAll('select').forEach((s, i) => { s.value = est.folha[i]; });
+  encolhe();
 }
+function encolhe() { const w = $('previa').clientWidth, k = w / (210 * (96 / 25.4)); if (!w) return; $('folha').style.transform = `scale(${k})`; $('previa').style.height = `${297 * (96 / 25.4) * k}px`; }
 
-/* A regra que o aluno usa na prova: o ângulo de referência no 1º quadrante e
-   o sinal que cada função ganha naquele quadrante. */
-function atualizaReducao(a) {
-  const alvo = $("vReducao");
-  if (a % 90 === 0) {
-    alvo.innerHTML = `<b>${a}°</b> está sobre um eixo: não há redução a fazer — o valor é 0, 1 ou ${MENOS}1.`;
+function render() {
+  const fo = est.modo === 'folha', eq = est.modo === 'eq';
+  marca('#modos .fam', 'm', est.modo); marca('.unid .mini', 'un', est.un);
+  $('cartaCirculo').hidden = $('cartaGrafico').hidden = $('acoes').hidden = fo; $('previa').hidden = $('painelFolha').hidden = !fo;
+  $('painelAng').hidden = est.modo !== 'ang'; $('painelEq').hidden = !eq; $('cartaDesafio').hidden = !est.desafio;
+  if (fo) { painelFolha(); guarda(); return; }
+  $('desenho').innerHTML = desenhaCirculo({ W, ...cena(), titulo: cego() ? 'Circunferência trigonométrica' : eq ? `Circunferência com a solução de ${fnEq()} x e ${exK(est.k).t}` : `Circunferência trigonométrica em ${escreve(est.a, est.un).t}` });
+  poePega();
+  $('dica').textContent = eq ? 'Arraste a reta tracejada pelo ponto no eixo, ou use as setas do teclado.' : 'Arraste o ponto, toque na circunferência ou use as setas do teclado.';
+  if (eq) painelEquacao(); else painelAngulo();
+  const c = cena(), fn = eq ? fnEq() : est.fn;
+  $('cartaGrafico').hidden = cego();
+  graf.innerHTML = desenhaGrafico({ W: WG, H: WG < 560 ? 210 : 240, modo: est.modo, a: est.a, un: est.un, fn, eq: c.eq, cego: false });
+  graf.classList.toggle('parado', eq);
+  $('rotGrafico').textContent = `Gráfico ${eq ? 'da função' : 'até o ângulo'}`;
+  const nomes = ['sen', 'cos', 'tg', ...(est.ver.has('o') ? ['cotg', 'sec', 'cossec'] : [])];
+  $('grFn').hidden = eq;
+  if ($('grFn').childElementCount !== nomes.length) $('grFn').innerHTML = nomes.map((n) => `<button class="mini" type="button" data-fn="${n}">${FUNCOES[n].nome}</button>`).join('');
+  marca('#grFn .mini', 'fn', fn);
+  for (const l of document.querySelectorAll('[data-so]')) l.hidden = eq;
+  $('desafiar').hidden = eq;
+  guarda();
+}
+function controles() { for (const c of document.querySelectorAll('.toggle input')) c.checked = est.ver.has(c.dataset.v); }
+
+/* ---------- mover o ponto ---------- */
+const ima = (g) => { const m = Math.round(g / 15) * 15; return est.ver.has('i') && Math.abs(g - m) < 3.5 ? m : Math.round(g); };
+const resto = (g) => ((g % 360) + 360) % 360;
+function poeAngulo(g) { est.a = graus(Math.max(-LIMITE, Math.min(LIMITE, g))); }
+function doPonteiro(e) {
+  const q = plano.getBoundingClientRect(), Q = medidas(), x = (((e.clientX - q.left) / q.width) * Q.W - Q.cx) / Q.R, y = (Q.cy - ((e.clientY - q.top) / q.height) * Q.H) / Q.R;
+  if (est.modo === 'eq') return poeK(fnEq() === 'cos' ? x : y);
+  const g = (Math.atan2(y, x) * 180) / Math.PI;
+  if (est.ver.has('v') && !est.desafio) { const antes = gDe(est.a), d = ((g - antes + 540) % 360 + 360) % 360 - 180; poeAngulo(ima(antes + d)); } else poeAngulo(resto(ima(g)));
+  render();
+}
+function poeK(v) {
+  const fn = fnEq(), lim = fn === 'tg' ? 1.8 : 1.3, perto = est.ver.has('i') && NOTAVEIS[fn].map(leValor).find((q) => Math.abs(numK(q) - v) < 0.045);
+  est.k = perto || { c: rac(Math.round(Math.max(-lim, Math.min(lim, v)) * 100), 100), d: 1 };
+  render();
+}
+let puxando = null;
+function comeca(e) { if (e.button) return; para(); e.preventDefault(); puxando = e.pointerId; plano.setPointerCapture(e.pointerId); plano.classList.add('puxa'); if (e.target !== pega) doPonteiro(e); pega.focus({ preventScroll: true }); }
+pega.addEventListener('pointerdown', (e) => { e.stopPropagation(); comeca(e); });
+plano.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') comeca(e); });
+plano.addEventListener('click', (e) => { if (e.pointerType === 'touch' && e.target !== pega) { para(); doPonteiro(e); } });   // no celular, o toque simples; arrastar fora do ponto rola a página
+plano.addEventListener('pointermove', (e) => { if (puxando === e.pointerId) doPonteiro(e); });
+for (const t of ['pointerup', 'pointercancel']) plano.addEventListener(t, () => { puxando = null; plano.classList.remove('puxa'); });
+pega.addEventListener('keydown', (e) => {
+  const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+  if (!s) return;
+  e.preventDefault(); para();
+  const i = est.ver.has('i');
+  if (est.modo === 'eq') {
+    const v = numK(est.k), l = NOTAVEIS[fnEq()].map(leValor), q = i ? (s > 0 ? l.find((z) => numK(z) > v + 1e-9) : l.findLast((z) => numK(z) < v - 1e-9)) : { c: rac(Math.round(v * 100) + s, 100), d: 1 };
+    if (q && Math.abs(numK(q)) <= 100) { est.k = q; render(); }
     return;
   }
-  const q = Math.floor(a / 90) + 1;
-  const ref = q === 1 ? a : q === 2 ? 180 - a : q === 3 ? a - 180 : 360 - a;
-  const conta = q === 1 ? `${a}°`
-    : q === 2 ? `180° ${MENOS} ${a}° = ${ref}°`
-    : q === 3 ? `${a}° ${MENOS} 180° = ${ref}°`
-    : `360° ${MENOS} ${a}° = ${ref}°`;
-  const sinais = { 1: ["+", "+", "+"], 2: ["+", MENOS, MENOS], 3: [MENOS, MENOS, "+"], 4: [MENOS, "+", MENOS] }[q];
-  alvo.innerHTML = `Está no <b>${q}º quadrante</b>. O ângulo de referência é <b>${conta}</b>.<br>`
-    + `Então sen ${a}° = ${sinais[0] === "+" ? "" : MENOS} sen ${ref}°, `
-    + `cos ${a}° = ${sinais[1] === "+" ? "" : MENOS} cos ${ref}° e `
-    + `tg ${a}° = ${sinais[2] === "+" ? "" : MENOS} tg ${ref}°.`;
+  const g = gDe(est.a), p = i ? 15 : 1, n = s > 0 ? Math.floor(g / p + 1e-9) * p + p : Math.ceil(g / p - 1e-9) * p - p;
+  poeAngulo(est.ver.has('v') && !est.desafio ? n : resto(n)); render();
+});
+// no gráfico, arrastar na horizontal também muda o ângulo
+let noGraf = null;
+function doGrafico(e) {
+  const q = graf.getBoundingClientRect(), j = janelaGrafico('ang', est.a, est.fn), x = j.cx - j.rx + ((e.clientX - q.left) / q.width) * 2 * j.rx, G = (v) => (v * 180) / Math.PI;
+  let g = ima(Math.max(G(j.x0), Math.min(G(j.x1), G(x)))); if (g >= Math.round(G(j.x1))) g = Math.round(G(j.x1)) - 1;
+  poeAngulo(g); render();
 }
+graf.addEventListener('pointerdown', (e) => { if (est.modo !== 'ang' || e.button) return; para(); noGraf = e.pointerId; graf.setPointerCapture(e.pointerId); if (e.pointerType !== 'touch') { e.preventDefault(); doGrafico(e); } });
+graf.addEventListener('pointermove', (e) => { if (noGraf === e.pointerId) doGrafico(e); });
+for (const t of ['pointerup', 'pointercancel']) graf.addEventListener(t, () => { noGraf = null; });
 
-/* ---------- gráfico da função em destaque ---------- */
-const G = { x0: 60, x1: 1010, y0: 20, y1: 240 };
-const gxDe = (g) => G.x0 + (g / 360) * (G.x1 - G.x0);
-const CORES = { sen: "var(--cor-sen)", cos: "var(--cor-cos)", tan: "var(--cor-tan)" };
-const NOMES = { sen: "seno", cos: "cosseno", tan: "tangente" };
-
-function desenhaGrafico() {
-  const svg = $("grafico");
-  svg.innerHTML = "";
-  const meio = (G.y0 + G.y1) / 2;
-  const escala = (G.y1 - G.y0) / 2 / (func === "tan" ? 3 : 1.15);
-
-  const gy = (v) => meio - v * escala;
-
-  // grade de 30° em 30° e eixos
-  for (let g = 0; g <= 360; g += 30) {
-    const x = gxDe(g);
-    svg.appendChild(el("line", { class: "g-grade", x1: x, y1: G.y0, x2: x, y2: G.y1 }));
-    if (g % 90 === 0) {
-      const r = el("text", { class: "g-rot", x: x, y: G.y1 + 16, "text-anchor": "middle" });
-      r.textContent = `${g}°`;
-      svg.appendChild(r);
-    }
-  }
-  svg.appendChild(el("line", { class: "g-eixo", x1: G.x0, y1: meio, x2: G.x1, y2: meio }));
-  svg.appendChild(el("line", { class: "g-eixo", x1: G.x0, y1: G.y0, x2: G.x0, y2: G.y1 }));
-  for (const v of [-1, 1]) {
-    const y = gy(v);
-    if (y > G.y0 && y < G.y1) {
-      const r = el("text", { class: "g-rot", x: G.x0 - 8, y: y + 4, "text-anchor": "end" });
-      r.textContent = v > 0 ? "1" : MENOS + "1";
-      svg.appendChild(r);
-    }
-  }
-
-  const f = func === "sen" ? Math.sin : func === "cos" ? Math.cos : Math.tan;
-
-  /* A curva é desenhada em dois traços: até o ângulo atual, em cheio; depois
-     dele, apagada. É o que faz o gráfico "ser traçado" conforme o ponto anda. */
-  const trechos = (ate) => {
-    const ds = [];
-    let d = "", quebrou = true;
-    for (let g = 0; g <= ate + 0.001; g += 1) {
-      const v = f(rad(g));
-      // a tangente estoura perto de 90° e 270°: corta o traço ali
-      if (func === "tan" && Math.abs(Math.cos(rad(g))) < 0.02) { quebrou = true; continue; }
-      const y = gy(v);
-      if (y < G.y0 - 40 || y > G.y1 + 40) { quebrou = true; continue; }
-      d += `${quebrou ? "M" : "L"} ${gxDe(g).toFixed(1)} ${y.toFixed(1)} `;
-      quebrou = false;
-    }
-    if (d) ds.push(d);
-    return ds;
+/* ---------- girar sozinho ---------- */
+function para() { if (girando) cancelAnimationFrame(girando); girando = 0; $('girar').setAttribute('aria-pressed', 'false'); $('girar').textContent = 'Girar'; }
+function comecaGiro() {
+  let antes = performance.now(), g = Math.round(gDe(est.a)), falta = 0;
+  $('girar').setAttribute('aria-pressed', 'true'); $('girar').textContent = 'Parar';
+  const passo = (t) => {
+    falta += Math.min(100, t - antes) * 0.036; antes = t;
+    const n = Math.floor(falta);
+    if (n) { falta -= n; g += n; if (g > LIMITE) return para(); if (!est.ver.has('v')) g = resto(g); poeAngulo(g); render(); }
+    girando = requestAnimationFrame(passo);
   };
-
-  const a = norm(ang);
-  svg.appendChild(el("path", { class: "g-curva", d: trechos(360)[0] || "", stroke: CORES[func], opacity: .22 }));
-  const feito = trechos(a)[0];
-  if (feito) svg.appendChild(el("path", { class: "g-curva g-feito", d: feito, stroke: CORES[func] }));
-
-  // marca no ângulo atual
-  const v = f(rad(a));
-  const x = gxDe(a), y = gy(v);
-  if (y > G.y0 - 20 && y < G.y1 + 20 && !(func === "tan" && Math.abs(Math.cos(rad(a))) < 0.02)) {
-    svg.appendChild(el("line", { class: "g-marca", x1: x, y1: meio, x2: x, y2: y }));
-    svg.appendChild(el("circle", { cx: x, cy: y, r: 6, fill: CORES[func] }));
-  } else {
-    svg.appendChild(el("line", { class: "g-marca", x1: x, y1: G.y0, x2: x, y2: G.y1 }));
-  }
-
-  $("rotGrafico").textContent = `Gráfico de ${NOMES[func]} — 0° a 360°`;
+  girando = requestAnimationFrame(passo);
 }
-
-/* ---------- render ---------- */
-function render() {
-  desenha();
-  atualizaPainel();
-  desenhaGrafico();
-}
-
-/* ---------- arraste e teclado ---------- */
-function anguloDoEvento(evt) {
-  const r = board.getBoundingClientRect();
-  const x = (evt.clientX - r.left) / r.width * 520;
-  const y = (evt.clientY - r.top) / r.height * 520;
-  return norm(Math.atan2(-(y - CY), x - CX) * 180 / Math.PI);
-}
-
-let arrastando = false;
-const ponto = $("ponto");
-ponto.setAttribute("tabindex", "0");
-ponto.setAttribute("role", "slider");
-ponto.setAttribute("aria-label", "Ângulo na circunferência, em graus");
-
-ponto.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  arrastando = true;
-  ponto.setPointerCapture(e.pointerId);
-});
-board.addEventListener("pointerdown", (e) => {
-  if (e.target === ponto) return;
-  ang = prende(anguloDoEvento(e));
-  render();
-});
-window.addEventListener("pointermove", (e) => {
-  if (!arrastando) return;
-  ang = prende(anguloDoEvento(e));
-  render();
-}, { passive: true });
-window.addEventListener("pointerup", () => { arrastando = false; });
-
-ponto.addEventListener("keydown", (e) => {
-  const passo = e.shiftKey ? 15 : mostrar.snap ? 15 : 1;
-  if (e.key === "ArrowRight" || e.key === "ArrowUp") { ang = norm(ang + passo); }
-  else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { ang = norm(ang - passo); }
-  else return;
-  e.preventDefault();
-  if (mostrar.snap) ang = prende(ang);
-  render();
-});
 
 /* ---------- controles ---------- */
-document.querySelectorAll(".tab").forEach((b) => {
-  b.addEventListener("click", () => {
-    func = b.dataset.f;
-    document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    desenhaGrafico();
-  });
+$('modos').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m || m === est.modo) return; para(); est.modo = m; est.desafio = null; if (m === 'eq') est.fn = fnEq(); render(); });
+document.querySelector('.stage').addEventListener('click', (e) => {
+  const d = e.target.closest('button')?.dataset; if (!d) return;
+  if (d.un) { est.un = d.un; render(); }
+  else if (d.volta) { para(); const a = gira(est.a, 360 * d.volta); if (Math.abs(gDe(a)) <= LIMITE) { est.a = a; render(); } }
+  else if (d.fn) { est.fn = d.fn; render(); }
+  else if (d.r) { est.rel = d.r; render(); }
+  else if (d.k) { est.k = leValor(d.k); render(); }
+  else if (d.fo) { est.folha = d.fo; render(); }
 });
-
-function liga(id, chave, aoMudar) {
-  const cb = $(id);
-  cb.addEventListener("change", () => {
-    mostrar[chave] = cb.checked;
-    cb.closest(".toggle").classList.toggle("on", cb.checked);
-    if (aoMudar) aoMudar();
-    render();
-  });
+$('grFn').addEventListener('click', (e) => { const f = e.target.closest('[data-fn]')?.dataset.fn; if (f) { est.fn = f; render(); } });
+for (const [id, le, poe] of [['tAng', (t) => leAngulo(t, est.un), (a) => { para(); est.a = a; }], ['tK', leValor, (k) => { est.k = k; }]]) {
+  $(id).addEventListener('input', () => { const v = le($(id).value); $(id).setAttribute('aria-invalid', String(!v)); if (v) { poe(v); render(); } });
+  $(id).addEventListener('blur', () => setTimeout(render));
 }
-liga("tSnap", "snap", () => { if (mostrar.snap) ang = prende(ang); });
-liga("tTan", "tan");
-liga("tGrade", "grade", desenhaGrade);
+$('girar').addEventListener('click', () => (girando ? para() : comecaGiro()));
+$('acoes').addEventListener('change', (e) => {
+  const v = e.target.dataset.v; if (!v) return;
+  e.target.checked ? est.ver.add(v) : est.ver.delete(v);
+  if (v === 'o' && !e.target.checked && !['sen', 'cos', 'tg'].includes(est.fn)) est.fn = 'sen';
+  render();
+});
+$('restaurar').addEventListener('click', () => { para(); Object.assign(est, PADRAO(), { modo: est.modo, desafio: null }); controles(); render(); });
 
-$("zerar").addEventListener("click", () => { ang = 30; render(); });
+/* ---------- desafio ---------- */
+function novoDesafio() {
+  para(); let d; do d = desafio(est.un); while (d.html === est.desafio?.html);
+  est.desafio = d; est.a = graus(0); if (d.confere(est.a)) est.a = graus(90);
+  $('tarefa').innerHTML = d.html; $('recado').textContent = 'Arraste o ponto e confira.'; $('conferir').hidden = $('resposta').hidden = false;
+  render();
+}
+function abreDesafio(html) { est.desafio.aberto = true; $('recado').innerHTML = html; $('conferir').hidden = $('resposta').hidden = true; render(); }
+$('desafiar').addEventListener('click', () => { acertos = 0; est.modo = 'ang'; novoDesafio(); $('cartaDesafio').scrollIntoView({ block: 'nearest' }); });
+$('outro').addEventListener('click', novoDesafio);
+$('conferir').addEventListener('click', () => {
+  if (est.desafio.confere(est.a)) { acertos++; abreDesafio(`<b>Certo!</b> ${est.desafio.porque} ${acertos === 1 ? 'Primeiro acerto.' : `${acertos} acertos.`}`); }
+  else $('recado').textContent = 'Ainda não. Tente outro lugar.';
+});
+$('resposta').addEventListener('click', () => { est.a = graus(est.desafio.resposta); abreDesafio(est.desafio.porque); });
+$('sair').addEventListener('click', () => { est.desafio = null; render(); });
+
+/* ---------- a folha ---------- */
+$('opcoes').innerHTML = [['Graus', 0], ['Radianos', 1], ['Coordenadas dos pontos', 2], ['Tabela de 30°, 45° e 60°', 3]].map(([n, i]) => `<label>${n}<select data-i="${i}"><option value="e">escrito</option><option value="b">em branco</option><option value="n">não pôr</option></select></label>`).join('');
+$('opcoes').addEventListener('change', (e) => { const l = [...est.folha]; l[e.target.dataset.i] = e.target.value; est.folha = l.join(''); render(); });
+
+/* ---------- levar para fora ---------- */
+async function recado(b, fazer) {
+  const antes = b.dataset.rotulo ??= b.textContent;
+  try { b.textContent = await fazer(); } catch { b.textContent = 'Não deu certo'; }
+  setTimeout(() => { b.textContent = antes; }, 1800);
+}
+const svgTexto = () => desenhaCirculo({ W: 600, ...cena() });
+async function pngBlob() {
+  const t = svgTexto(), [, w, h] = t.match(/width="(\d+)" height="(\d+)"/), img = new Image(), url = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' }));
+  try {
+    img.src = url; await img.decode();
+    const c = document.createElement('canvas'); c.width = w * 3; c.height = h * 3;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro()), 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+function baixa(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'Baixado'; }
+for (const id of ['link', 'linkFolha']) $(id).addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${paraLink()}`); return 'Copiado'; }));
+$('copiaImg').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]); return 'Copiada'; }));
+$('png').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(await pngBlob(), 'circunferencia.png')));
+$('svg').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(new Blob([svgTexto()], { type: 'image/svg+xml' }), 'circunferencia.svg')));
+for (const id of ['imprimir', 'imprimirFolha']) $(id).addEventListener('click', () => { para(); window.print(); });
 
 /* ---------- início ---------- */
-document.querySelector('.tab[data-f="sen"]').setAttribute("aria-selected", "true");
-desenhaGrade();
-render();
+const abre = () => { para(); doLink(location.hash.slice(1)); controles(); render(); };
+addEventListener('hashchange', abre);
+new ResizeObserver(() => {
+  if (matchMedia('print').matches) return;
+  const w = Math.round(plano.clientWidth) || W, g = Math.round(graf.clientWidth) || WG;
+  encolhe();
+  if (w !== W || g !== WG) { W = w; WG = g; render(); }
+}).observe(document.querySelector('.stage'));
+W = Math.round(plano.clientWidth) || W; WG = Math.round(graf.clientWidth) || WG;
+abre();
 </script>

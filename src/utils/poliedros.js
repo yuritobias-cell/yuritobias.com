@@ -369,6 +369,9 @@ function redeDeArvore(s, viz, pai, raiz) {
   return { raiz, dobra, ordem };
 }
 
+/** A rede de uma árvore escolhida à mão: `pai[f]` é a face em que f fica presa. */
+export const redeDePais = (s, pai, raiz) => redeDeArvore(s, vizinhanca(s), pai, raiz);
+
 /** Transformação de cada face com a rede aberta na fração `t` (0 = fechado, 1 = plano). */
 export function transformacoes(s, rede, t) {
   const M = s.F.map(() => IDENT);
@@ -509,11 +512,36 @@ function arvoreEstrela(s, viz) {
   return pai.every((p, f) => p === -1 || viz[f].some((v) => v.g === p)) ? pai : null;
 }
 
+/** Quantas colagens ficam sem lugar para a aba: as duas arestas do par encostadas em
+    outra face da rede, sem vão entre elas. */
+function colagensPresas(s, rede, polys) {
+  const lados = new Map();
+  s.F.forEach((f, k) => f.forEach((i, j) => {
+    const b = f[(j + 1) % f.length], ch = i < b ? `${i}-${b}` : `${b}-${i}`;
+    if (!lados.has(ch)) lados.set(ch, []);
+    lados.get(ch).push([k, polys[k][j], polys[k][(j + 1) % f.length]]);
+  }));
+  const dobras = new Set(rede.dobra.filter(Boolean).map((d) => `${Math.min(d.a, d.b)}-${Math.max(d.a, d.b)}`));
+  const dentroDe = ([x, y], p) => p.reduce((c, a, i) => {
+    const b = p[(i + 1) % p.length];
+    return (a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0] ? !c : c;
+  }, false);
+  const presa = ([k, a, b]) => {
+    // um ponto logo do lado de fora do meio da aresta (a face está à esquerda de a→b)
+    const q = [(a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.03, (a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.03];
+    return polys.some((p, g) => g !== k && dentroDe(q, p));
+  };
+  let n = 0;
+  for (const [ch, l] of lados) if (!dobras.has(ch) && l.length === 2 && l.every(presa)) n++;
+  return n;
+}
+
 /**
  * Escolhe a planificação. `estilo` diz que árvores tentar primeiro ('tira',
  * 'estrela' ou nada); depois vêm as genéricas — em largura e em profundidade a
  * partir de cada raiz candidata, com sementes fixas. Entre as sem sobreposição,
- * fica a de caixa mais compacta (ou a primeira das preferidas, se servir).
+ * fica a que tem lugar para todas as abas e, dessas, a de caixa mais compacta (ou a
+ * primeira das preferidas, se servir).
  */
 export function planifica(s, { estilo, raizes, tentativas = 160 } = {}) {
   const viz = vizinhanca(s);
@@ -547,8 +575,8 @@ export function planifica(s, { estilo, raizes, tentativas = 160 } = {}) {
       const ok = testa(pai, raiz);
       if (!ok) continue;
       achadas++;
-      const area = areaCaixa(ok.polys);
-      if (!melhor || area < melhor.area - 1e-9) melhor = { area, rede: ok.rede };
+      const area = areaCaixa(ok.polys), presas = colagensPresas(s, ok.rede, ok.polys);
+      if (!melhor || presas < melhor.presas || (presas === melhor.presas && area < melhor.area - 1e-9)) melhor = { area, presas, rede: ok.rede };
     }
     if (melhor) return melhor.rede;
   }

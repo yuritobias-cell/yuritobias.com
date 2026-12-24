@@ -4,16 +4,17 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Planificações para Imprimir"
-  description="Planificações de poliedros em folhas A4 prontas para recortar e montar: os cinco de Platão, prismas e pirâmides, arquimedianos e côncavos — com abas de colagem numeradas, escala pela aresta em centímetros, impressão direta e download em PDF ou SVG."
+  description="Planificações em folhas A4 prontas para recortar e montar: poliedros de Platão, prismas, pirâmides, cilindro, cone e as 11 planificações do cubo — com abas numeradas, medidas em centímetros, folha de respostas com área e volume, impressão e download em PDF ou SVG."
 >
   <div class="pi-root" role="main">
     <header class="masthead">
       <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Geometria espacial</p>
       <h1>Planificações para <em>imprimir</em></h1>
-      <p class="lede">Escolha os poliedros e saem folhas A4 prontas para <em>recortar, dobrar e
+      <p class="lede">Escolha os sólidos e saem folhas A4 prontas para <em>recortar, dobrar e
       colar</em>: linha contínua para cortar, tracejada para dobrar e abas com o
-      <em>mesmo número</em> da aresta onde entram. Imprima direto ou baixe em PDF ou SVG — tudo é
-      gerado no seu navegador. Para ver cada sólido abrindo e fechando em 3D, use o
+      <em>mesmo número</em> da aresta onde entram. As medidas podem ser as <em>do seu
+      problema</em>, em centímetros, e a folha de respostas traz área e volume. Imprima direto ou
+      baixe em PDF ou SVG — tudo é gerado no seu navegador. Para ver cada sólido abrindo e fechando em 3D, use o
       <a href="/ferramentas/simulador-poliedros">Simulador de Poliedros</a>.</p>
     </header>
 
@@ -24,9 +25,10 @@ import Layout from '../../layouts/Layout.astro';
           <div class="export">
             <button class="primary" id="btnImprimir" type="button">Imprimir</button>
             <button class="ghost" id="btnPdf" type="button">Baixar PDF</button>
+            <button class="ghost" id="btnLink" type="button">Copiar link</button>
           </div>
         </div>
-        <div class="vazio" id="vazio" hidden>Nenhuma planificação escolhida. Marque ao menos um poliedro ao lado.</div>
+        <div class="vazio" id="vazio" hidden>Nenhuma planificação escolhida. Marque ao menos um sólido ao lado.</div>
         <div class="pilha" id="pilha"></div>
         <p class="export-nota">Na caixa de impressão, escolha papel <b>A4</b> e escala <b>100%</b> — se a
         impressora “ajustar à página”, a aresta sai menor do que a pedida. Papel de 180 g ou mais
@@ -36,13 +38,13 @@ import Layout from '../../layouts/Layout.astro';
       <div class="panel">
         <div class="card">
           <div class="card-cab">
-            <h2>Poliedros</h2>
+            <h2>Sólidos</h2>
             <div class="mini-acoes">
-              <button type="button" class="link" id="todos">Todos</button>
+              <button type="button" class="link" id="todos" title="Uma folha de cada sólido">Todos</button>
               <button type="button" class="link" id="nenhum">Nenhum</button>
             </div>
           </div>
-          <p class="hint">Cada poliedro marcado vira uma folha.</p>
+          <p class="hint">Cada item marcado vira uma folha.</p>
           <div id="grupos"></div>
         </div>
 
@@ -51,12 +53,31 @@ import Layout from '../../layouts/Layout.astro';
           <div class="chips" id="modoTam" role="group" aria-label="Tamanho da planificação">
             <button class="chip" type="button" data-v="max" aria-pressed="true">O maior que couber</button>
             <button class="chip" type="button" data-v="aresta" aria-pressed="false">Aresta fixa</button>
+            <button class="chip" type="button" data-v="medidas" aria-pressed="false">Medidas em cm</button>
           </div>
           <div class="slider" id="blocoAresta" hidden>
             <label for="aresta">Maior aresta <b id="arestaVal"></b></label>
             <input type="range" id="aresta" min="1.5" max="10" step="0.5" value="4" />
             <p class="dica">Com a mesma aresta em todas as folhas, os sólidos montados ficam na mesma
-            escala. Se a planificação não couber na folha, ela é reduzida — e a folha avisa.</p>
+            escala. Nos corpos redondos, a medida vale para a geratriz (na esfera, para o raio). Se a
+            planificação não couber na folha, ela é reduzida — e a folha avisa.</p>
+          </div>
+          <div id="blocoMedidas" hidden>
+            <div class="medidas">
+              <label data-med="a"><span id="rotA">Aresta da base</span><input type="number" id="medA" min="1" max="20" step="0.1" inputmode="decimal" /></label>
+              <label data-med="l"><span>Largura da caixa</span><input type="number" id="medL" min="1" max="20" step="0.1" inputmode="decimal" /></label>
+              <label data-med="r"><span>Raio</span><input type="number" id="medR" min="1" max="10" step="0.1" inputmode="decimal" /></label>
+              <label data-med="h"><span>Altura</span><input type="number" id="medH" min="1" max="25" step="0.1" inputmode="decimal" /></label>
+            </div>
+            <p class="dica" id="notaMedidas"></p>
+          </div>
+          <div class="campo-folha">
+            <p class="rot">Cópias na mesma folha</p>
+            <div class="chips" id="copias" role="group" aria-label="Cópias na mesma folha">
+              <button class="chip" type="button" data-v="1" aria-pressed="true">1</button>
+              <button class="chip" type="button" data-v="2" aria-pressed="false">2</button>
+              <button class="chip" type="button" data-v="4" aria-pressed="false">4</button>
+            </div>
           </div>
         </div>
 
@@ -77,6 +98,17 @@ import Layout from '../../layouts/Layout.astro';
           <label class="toggle on" id="lNum"><input type="checkbox" id="num" checked /> Numerar as colagens</label>
           <label class="toggle on" id="lAluno"><input type="checkbox" id="aluno" checked /> Espaço para nome, turma e data</label>
           <p class="dica">Sem cor, a folha sai só com o traço — para o aluno colorir antes de montar.</p>
+          <div class="campo-folha">
+            <p class="rot">Vértices, arestas e faces</p>
+            <div class="chips" id="cont" role="group" aria-label="Contagem no cabeçalho">
+              <button class="chip" type="button" data-v="escrita" aria-pressed="true">Escritos</button>
+              <button class="chip" type="button" data-v="completar" aria-pressed="false">Para completar</button>
+              <button class="chip" type="button" data-v="nada" aria-pressed="false">Sem</button>
+            </div>
+            <p class="dica">“Para completar” deixa espaço para o aluno preencher as contagens, a relação de
+            Euler, a área total e o volume.</p>
+          </div>
+          <label class="toggle" id="lResp"><input type="checkbox" id="resp" /> Folha de respostas no final</label>
         </div>
       </div>
     </div>
@@ -86,17 +118,28 @@ import Layout from '../../layouts/Layout.astro';
       <p><b>Vinque antes de dobrar.</b> Passe uma caneta sem tinta (ou a ponta da tesoura) com uma
       régua por cima de cada linha tracejada: a dobra sai reta, mesmo em papel grosso.</p>
       <p><b>Recorte com as abas.</b> As abas cinzas ficam do lado de dentro do sólido. Cada uma tem
-      um número, e o mesmo número aparece na aresta onde ela deve ser colada.</p>
+      um número, e o mesmo número aparece na aresta onde ela deve ser colada. No icosaedro truncado
+      alguns vãos são tão estreitos que a aba sai fininha: ali, fita adesiva por dentro resolve.</p>
+      <p><b>Nos corpos redondos, feche primeiro a lateral.</b> Cole a aba 1, dobre os dentes para
+      dentro e só então encaixe as bases por cima deles.</p>
       <p><b>Feche por último a face mais difícil.</b> Cole as abas de baixo para cima, deixando para
       o fim a face que fecha o sólido — com cola em bastão dá tempo de ajustar.</p>
+      <h2>Ideias de uso</h2>
+      <p><b>Três pirâmides, um cubo.</b> Imprima três cópias da pirâmide <i>Um terço do cubo</i>: montadas,
+      elas se encaixam e formam um cubo. É a fórmula do volume da pirâmide na mão.</p>
+      <p><b>As 11 planificações do cubo.</b> Comece por <i>Monta ou não monta?</i>, que sorteia figuras
+      certas e erradas, e entregue depois a folha com as 11 para a turma recortar e conferir.</p>
+      <p><b>Do papel para a conta.</b> Em <i>Medidas em cm</i>, use os números do exercício: o aluno monta
+      o sólido, preenche a área e o volume e confere com a folha de respostas. Um cone de raio 3 cm e
+      altura 4 cm, por exemplo, tem geratriz de 5 cm — e dá para medir com a régua.</p>
       <h2>Escala</h2>
       <p>Em <b>o maior que couber</b>, cada planificação ocupa a folha toda e a medida da maior
-      aresta sai impressa no cabeçalho. Em <b>aresta fixa</b>, todas as folhas usam a mesma
+      aresta sai impressa no cabeçalho, sempre num número inteiro de milímetros. Em <b>aresta fixa</b>, todas as folhas usam a mesma
       medida: um cubo e um octaedro de aresta 4 cm montados lado a lado mostram de verdade a
       diferença de tamanho. Os arquimedianos têm muitas faces e, em geral, não comportam
       aresta grande numa A4.</p>
-      <p class="nota-final">As planificações são as mesmas do Simulador de Poliedros, escolhidas
-      entre várias possíveis por não terem faces sobrepostas. Nada é enviado para servidor nenhum.</p>
+      <p class="nota-final">As planificações dos poliedros são as mesmas do Simulador de Poliedros,
+      escolhidas entre várias possíveis por não terem faces sobrepostas. Nada é enviado para servidor nenhum.</p>
     </section>
   </div>
 </Layout>
@@ -153,6 +196,17 @@ import Layout from '../../layouts/Layout.astro';
   .pi-root .pilha.uma{grid-template-columns:minmax(0,1fr)}
   .pi-root .pilha:empty{display:none}
   @media (max-width:520px){.pi-root .pilha{grid-template-columns:minmax(0,1fr)}}
+  .pi-root [hidden]{display:none !important}
+  .pi-root .medidas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px;margin-top:14px}
+  .pi-root .medidas label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;color:var(--muted)}
+  .pi-root .medidas input{font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--rule-c);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+  .pi-root .medidas input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .pi-root .campo-folha{margin-top:16px}
+  .pi-root .campo-folha + .toggle{margin-top:14px}
+  .pi-root .rot{margin:0 0 7px;font-size:.84rem;color:var(--muted)}
+  .pi-root .chip.rede{display:inline-flex;align-items:center;gap:7px}
+  .pi-root .chip.rede svg{display:block;fill:currentColor;opacity:.75}
+  .pi-root .grupo .sorteio{margin:8px 0 0;font-size:.84rem;color:var(--muted)}
   .pi-root .folha{display:flex;flex-direction:column;gap:6px}
   .pi-root .folha svg{display:block;width:100%;height:auto;background:#fff;
     outline:1px solid var(--rule-c);box-shadow:0 14px 34px -26px rgba(28,25,23,.6)}
@@ -215,16 +269,17 @@ import Layout from '../../layouts/Layout.astro';
     @page{size:A4 portrait;margin:0}
     html, body{background:#fff !important;margin:0 !important}
     body > nav, body > footer{display:none !important}
-    .pi-root{padding:0;max-width:none}
+    .pi-root{margin:0;padding:0;max-width:none}
     .pi-root .masthead,.pi-root .panel,.pi-root .theory,.pi-root .barra,.pi-root .export-nota,
     .pi-root .folha-pe,.pi-root .vazio{display:none !important}
     .pi-root .stage{display:block;margin:0}
     .pi-root .canvas-card{border:0;padding:0;box-shadow:none;border-radius:0}
     .pi-root .pilha{display:block;padding:0;background:none}
-    .pi-root .folha{display:block;break-after:page;page-break-after:always}
+    /* A folha tem o tamanho exato da A4. A caixa em volta é 1 mm menor e recorta só
+       margem em branco: se ela passasse da página, sairia uma folha vazia a mais. */
+    .pi-root .folha{display:block;width:209mm;height:296mm;overflow:hidden;break-after:page;page-break-after:always}
     .pi-root .folha:last-child{break-after:auto;page-break-after:auto}
-    /* um fio abaixo da A4 inteira: arredondamento não empurra uma página em branco */
-    .pi-root .folha svg{width:209.5mm !important;height:296.3mm !important;outline:0;box-shadow:none}
+    .pi-root .folha svg{width:210mm !important;height:297mm !important;max-width:none;outline:0;box-shadow:none}
     .pi-root.so-uma .folha:not(.esta){display:none !important}
     .pi-root.so-uma .folha.esta{break-after:auto;page-break-after:auto}
     .pi-root *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -233,87 +288,144 @@ import Layout from '../../layouts/Layout.astro';
 
 <script>
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
-import { GRUPOS, LADOS, doGrupo, monta, valor } from '../../utils/poliedros-catalogo.js';
-import { folhaDaPlanificacao } from '../../utils/folha-planificacao.js';
+import { GRUPOS, LADOS, doGrupo, monta, porId, valor } from '../../utils/poliedros-catalogo.js';
+import { REDONDOS, montaRedondo } from '../../utils/redondos.js';
+import { REDES_CUBO, cuboComRede, tamanho } from '../../utils/redes-cubo.js';
+import { folhaDaPlanificacao, folhaDasOnze, folhasMontaCubo, folhasDeRespostas } from '../../utils/folha-planificacao.js';
 import { pdfDePaginas, svgDaPagina } from '../../utils/pdf.js';
 
 const $ = (id) => document.getElementById(id);
 const INCLINACAO = 25;   // graus em relação à vertical: a aresta lateral faz 65° com a base
 const ALTURA = 2.2;
 
-/* ---------- os itens imprimíveis: prismas e pirâmides viram um por número de lados ---------- */
+/* ---------- os itens imprimíveis ----------
+   Prismas e pirâmides viram um por número de lados. `mede` diz que medidas em
+   centímetros o item aceita: a (aresta), l (largura), r (raio), h (altura). */
 const ITENS = [];
 for (const g of GRUPOS) {
   for (const e of doGrupo(g.id)) {
     if (e.parametrico) {
-      for (const n of LADOS) ITENS.push({ id: `${e.id}-${n}`, grupo: g.id, entrada: e, n, rotulo: valor(e.curto, { n }).replace(/^(Prisma|Pirâmide) /, '') });
+      for (const n of LADOS) ITENS.push({ id: `${e.id}-${n}`, grupo: g.id, entrada: e, n, mede: 'ah', rotulo: valor(e.curto, { n }).replace(/^(Prisma|Pirâmide) /, '') });
     } else {
-      ITENS.push({ id: e.id, grupo: g.id, entrada: e, rotulo: valor(e.curto, {}) });
+      ITENS.push({ id: e.id, grupo: g.id, entrada: e, mede: { paralelepipedo: 'alh', 'tronco-piramide': 'ah' }[e.id] || 'a', rotulo: valor(e.curto, {}) });
     }
   }
 }
+for (const e of REDONDOS) ITENS.push({ id: e.id, grupo: 'redondos', redondo: e, mede: e.id === 'esfera' ? 'r' : 'rh', rotulo: e.curto });
+ITENS.push({ id: 'cubo-monta', grupo: 'cubo', folha: 'monta', extra: true, mede: '', rotulo: 'Monta ou não monta?' });
+ITENS.push({ id: 'cubo-onze', grupo: 'cubo', folha: 'onze', extra: true, mede: '', rotulo: 'As 11 numa folha' });
+REDES_CUBO.forEach((c, i) => ITENS.push({ id: `cubo-r${i + 1}`, grupo: 'cubo', rede: c, extra: true, mede: 'a', rotulo: String(i + 1), nome: `Cubo — planificação ${i + 1} de 11` }));
 const item = (id) => ITENS.find((i) => i.id === id);
+const SOLIDOS = ITENS.filter((i) => !i.extra);        // o que "Todos" marca
 
-const PADRAO = { sel: ['cubo'], modo: 'max', aresta: 4, obliquo: false, cor: true, abas: true, num: true, aluno: true };
+const ABAS_GRUPO = [
+  ...GRUPOS.slice(0, 3), { id: 'redondos', nome: 'Corpos redondos' }, { id: 'cubo', nome: 'As 11 planificações do cubo' }, ...GRUPOS.slice(3),
+];
+
+const PADRAO = {
+  sel: ['cubo'], modo: 'max', aresta: 4, a: 4, l: 3, r: 3, h: 5, obliquo: false, copias: '1',
+  cor: true, abas: true, num: true, aluno: true, cont: 'escrita', resp: false, sorteio: 1,
+};
 const est = { ...PADRAO, sel: [...PADRAO.sel] };
+const MEDIDAS = { a: ['medA', 1, 20], l: ['medL', 1, 20], r: ['medR', 1, 10], h: ['medH', 1, 25] };
+const CAIXAS = { cor: 'lCor', abas: 'lAbas', num: 'lNum', aluno: 'lAluno', resp: 'lResp' };
 
 /* sólidos montados: guardados, porque a planificação custa (até ~70 ms no icosaedro truncado) */
 const montados = new Map();
 function montado(it) {
-  const params = it.entrada.parametrico ? { n: it.n, h: ALTURA, inclinacao: est.obliquo ? INCLINACAO : 0 } : {};
-  const ch = `${it.id}|${params.inclinacao ?? ''}`;
-  if (!montados.has(ch)) montados.set(ch, monta(it.entrada, params));
+  const med = est.modo === 'medidas' ? Object.fromEntries([...it.mede].map((m) => [m, est[m]])) : {};
+  const params = it.entrada?.parametrico ? { n: it.n, h: ALTURA, inclinacao: est.obliquo ? INCLINACAO : 0, ...med } : med;
+  const ch = `${it.id}|${JSON.stringify(params)}`;
+  if (!montados.has(ch)) {
+    if (montados.size > 400) montados.clear();        // arrastar uma medida cria um sólido por valor
+    montados.set(ch, it.redondo ? montaRedondo(it.redondo, med)
+      : it.rede ? cuboComRede(monta(porId('cubo')), it.rede, it.nome) : monta(it.entrada, params));
+  }
   return montados.get(ch);
 }
-const opcoesFolha = () => ({
+/* Quem aceita altura, largura ou raio é montado direto em centímetros; os outros só têm
+   uma medida, a aresta, e vão pela escala. */
+const opcoesFolha = (it) => ({
   cor: est.cor ? 'cor' : 'branco', abas: est.abas, numeros: est.num, aluno: est.aluno,
-  aresta: est.modo === 'aresta' ? est.aresta : null,
+  copias: Number(est.copias), contagem: est.cont,
+  real: est.modo === 'medidas' && it.mede !== 'a',
+  aresta: est.modo === 'aresta' ? est.aresta : est.modo === 'medidas' && it.mede === 'a' ? est.a : null,
 });
 
 /* ---------- painel de escolha ---------- */
+const icone = (c) => {
+  const [w, h] = tamanho(c), l = 4;
+  return `<svg width="${w * l}" height="${h * l}" viewBox="0 0 ${w * l} ${h * l}" aria-hidden="true">` +
+    c.map(([x, y]) => `<rect x="${x * l}" y="${(h - 1 - y) * l}" width="${l - 0.6}" height="${l - 0.6}"/>`).join('') + '</svg>';
+};
 function desenhaGrupos() {
-  $('grupos').innerHTML = GRUPOS.map((g) => {
+  $('grupos').innerHTML = ABAS_GRUPO.map((g) => {
     const itens = ITENS.filter((i) => i.grupo === g.id);
     return `<div class="grupo"><div class="grupo-cab"><span>${g.nome}</span>` +
       `<button type="button" class="link" data-grupo="${g.id}">${itens.every((i) => est.sel.includes(i.id)) ? 'desmarcar' : 'marcar todos'}</button></div>` +
-      `<div class="chips">${itens.map((i) => `<button type="button" class="chip mini" data-id="${i.id}" aria-pressed="${est.sel.includes(i.id)}">${i.rotulo}</button>`).join('')}</div></div>`;
+      `<div class="chips">${itens.map((i) => `<button type="button" class="chip mini${i.rede ? ' rede' : ''}" data-id="${i.id}"${i.nome ? ` aria-label="${i.nome}"` : ''} aria-pressed="${est.sel.includes(i.id)}">${i.rotulo}${i.rede ? icone(i.rede) : ''}</button>`).join('')}</div>` +
+      (g.id === 'cubo' && est.sel.includes('cubo-monta') ? `<p class="sorteio">Figuras nº ${est.sorteio} · <button type="button" class="link" id="sortear">sortear outras</button></p>` : '') + '</div>';
   }).join('');
 }
 $('grupos').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.id) {
+  let foco = null;
+  if (b.id === 'sortear') {
+    let n = est.sorteio;
+    while (n === est.sorteio) n = 1 + Math.floor(Math.random() * 999);
+    est.sorteio = n;
+    foco = '#sortear';
+  } else if (b.dataset.id) {
     const id = b.dataset.id;
     est.sel = est.sel.includes(id) ? est.sel.filter((x) => x !== id) : [...est.sel, id];
+    foco = `[data-id="${id}"]`;
   } else if (b.dataset.grupo) {
     const ids = ITENS.filter((i) => i.grupo === b.dataset.grupo).map((i) => i.id);
     const todos = ids.every((id) => est.sel.includes(id));
     est.sel = todos ? est.sel.filter((id) => !ids.includes(id)) : [...new Set([...est.sel, ...ids])];
+    foco = `[data-grupo="${b.dataset.grupo}"]`;
   }
   ordenaSel();
   render();
+  // o painel é redesenhado: devolve o foco para quem navega pelo teclado
+  $('grupos').querySelector(foco)?.focus({ preventScroll: true });
 });
-$('todos').addEventListener('click', () => { est.sel = ITENS.map((i) => i.id); render(); });
+$('todos').addEventListener('click', () => { est.sel = SOLIDOS.map((i) => i.id); render(); });
 $('nenhum').addEventListener('click', () => { est.sel = []; render(); });
 /* as folhas saem na ordem do catálogo, não na ordem dos cliques */
 const ordenaSel = () => { est.sel = ITENS.map((i) => i.id).filter((id) => est.sel.includes(id)); };
 
 /* ---------- folhas ---------- */
-let folhas = [];   // { it, M, f }
+let folhas = [];   // { nome, itens, reduzida, arestaCm }
+function monteFolhas() {
+  const out = [], respostas = [], tabela = [];
+  for (const it of est.sel.map(item).filter(Boolean)) {
+    const op = opcoesFolha(it);
+    if (it.folha === 'onze') out.push({ nome: 'As 11 planificações do cubo', itens: folhaDasOnze(op) });
+    else if (it.folha === 'monta') {
+      const f = folhasMontaCubo(est.sorteio, op);
+      out.push({ nome: 'Monta ou não monta?', itens: f.aluno });
+      if (est.resp) respostas.push({ nome: 'Monta ou não monta? — respostas', itens: f.respostas });
+    } else {
+      const M = montado(it), f = folhaDaPlanificacao(M, op);
+      out.push({ nome: M.nome, itens: f.itens, reduzida: f.reduzida, arestaCm: f.arestaCm, solido: true, redondo: !!it.redondo });
+      tabela.push({ M, escala: f.escala });
+    }
+  }
+  if (est.resp && tabela.length) folhasDeRespostas(tabela).forEach((itens, i, l) => respostas.push({ nome: `Respostas${l.length > 1 ? ` (${i + 1} de ${l.length})` : ''}`, itens }));
+  return [...out, ...respostas];
+}
 function render() {
   sincroniza();
-  const op = opcoesFolha();
-  folhas = est.sel.map(item).filter(Boolean).map((it) => {
-    const M = montado(it);
-    return { it, M, f: folhaDaPlanificacao(M, op) };
-  });
+  folhas = monteFolhas();
   const pilha = $('pilha');
   pilha.classList.toggle('uma', folhas.length === 1);
-  pilha.innerHTML = folhas.map(({ it, M, f }, i) => `
+  pilha.innerHTML = folhas.map((f, i) => `
     <figure class="folha" data-i="${i}" style="margin:0">
-      ${svgDaPagina(f.itens, 'Planificação: ' + M.nome)}
+      ${svgDaPagina(f.itens, f.solido ? 'Planificação: ' + f.nome : f.nome)}
       <figcaption class="folha-pe">
-        <span class="folha-nome">${M.nome}${f.reduzida ? ' <span class="aviso">· reduzida</span>' : ''}</span>
+        <span class="folha-nome">${f.nome}${f.reduzida ? ' <span class="aviso">· reduzida</span>' : ''}</span>
         <span class="folha-acoes">
           <button type="button" data-acao="imprimir" title="Imprimir só esta folha">Imprimir</button>
           <button type="button" data-acao="pdf">PDF</button>
@@ -326,17 +438,21 @@ function render() {
   const n = folhas.length;
   $('btnImprimir').textContent = n > 1 ? `Imprimir as ${n} folhas` : 'Imprimir';
   $('btnPdf').textContent = n > 1 ? `Baixar PDF (${n} folhas)` : 'Baixar PDF';
-  const reduzidas = folhas.filter((x) => x.f.reduzida).length;
-  $('caption').textContent = !n ? '' : `${n} ${n === 1 ? 'folha' : 'folhas'} A4 · ` +
-    (est.modo === 'aresta'
-      ? `maior aresta de ${est.aresta.toLocaleString('pt-BR')} cm${reduzidas ? ` (${reduzidas} reduzida${reduzidas > 1 ? 's' : ''} para caber)` : ''}`
-      : n === 1 ? `maior aresta de ${folhas[0].f.arestaCm.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} cm` : 'cada uma no maior tamanho que cabe');
+  const reduzidas = folhas.filter((x) => x.reduzida).length, solidos = folhas.filter((x) => x.solido);
+  const aviso = reduzidas ? ` (${reduzidas} reduzida${reduzidas > 1 ? 's' : ''} para caber)` : '';
+  const num = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const detalhe = !solidos.length ? ''
+    : est.modo === 'aresta' ? ` · maior aresta de ${num(est.aresta)} cm${aviso}`
+      : est.modo === 'medidas' ? ` · nas medidas pedidas${aviso}`
+        : n === 1 && !solidos[0].redondo ? ` · maior aresta de ${num(solidos[0].arestaCm)} cm` : n === 1 ? ' · no maior tamanho que cabe' : ' · cada uma no maior tamanho que cabe';
+  $('caption').textContent = !n ? '' : `${n} ${n === 1 ? 'folha' : 'folhas'} A4${detalhe}`;
   guardaUrl();
 }
 
 /* ---------- impressão e downloads ---------- */
-const nomeArquivo = (M) => 'planificacao-' + M.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+const nomeArquivo = (f) => (f.solido ? 'planificacao-' : '') + f.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tituloDe = (f) => (f.solido ? `Planificação — ${f.nome}` : f.nome);
 function baixa(blob, nome) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -350,16 +466,22 @@ function baixa(blob, nome) {
 $('btnImprimir').addEventListener('click', () => window.print());
 $('btnPdf').addEventListener('click', () => {
   if (!folhas.length) return;
-  const titulo = folhas.length === 1 ? `Planificação — ${folhas[0].M.nome}` : 'Planificações de poliedros';
-  baixa(pdfDePaginas(folhas.map((x) => x.f.itens), titulo), folhas.length === 1 ? nomeArquivo(folhas[0].M) + '.pdf' : 'planificacoes-poliedros.pdf');
+  const uma = folhas.length === 1;
+  baixa(pdfDePaginas(folhas.map((f) => f.itens), uma ? tituloDe(folhas[0]) : 'Planificações de sólidos'), uma ? nomeArquivo(folhas[0]) + '.pdf' : 'planificacoes.pdf');
+});
+$('btnLink').addEventListener('click', async () => {
+  const b = $('btnLink');
+  try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copiado'; }
+  catch { b.textContent = 'Copie da barra de endereço'; }
+  setTimeout(() => { b.textContent = 'Copiar link'; }, 1800);
 });
 $('pilha').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-acao]');
   if (!b) return;
   const fig = b.closest('.folha');
-  const { M, f } = folhas[Number(fig.dataset.i)];
-  if (b.dataset.acao === 'pdf') baixa(pdfDePaginas([f.itens], `Planificação — ${M.nome}`), nomeArquivo(M) + '.pdf');
-  else if (b.dataset.acao === 'svg') baixa(new Blob([svgDaPagina(f.itens, 'Planificação: ' + M.nome)], { type: 'image/svg+xml' }), nomeArquivo(M) + '.svg');
+  const f = folhas[Number(fig.dataset.i)];
+  if (b.dataset.acao === 'pdf') baixa(pdfDePaginas([f.itens], tituloDe(f)), nomeArquivo(f) + '.pdf');
+  else if (b.dataset.acao === 'svg') baixa(new Blob([svgDaPagina(f.itens, tituloDe(f))], { type: 'image/svg+xml' }), nomeArquivo(f) + '.svg');
   else {
     // só esta folha: a classe esconde as outras na impressão e sai logo depois
     document.querySelector('.pi-root').classList.add('so-uma');
@@ -383,42 +505,82 @@ function ligaChips(id, aplica) {
 }
 ligaChips('modoTam', (v) => { est.modo = v; });
 ligaChips('incl', (v) => { est.obliquo = v === 'obliquo'; });
+ligaChips('copias', (v) => { est.copias = v; });
+ligaChips('cont', (v) => { est.cont = v; });
 $('aresta').addEventListener('input', (e) => { est.aresta = Number(e.target.value); render(); });
-for (const [id, chave] of [['cor', 'cor'], ['abas', 'abas'], ['num', 'num'], ['aluno', 'aluno']]) {
-  $(id).addEventListener('change', (e) => { est[chave] = e.target.checked; render(); });
+const medida = (v, [, min, max]) => { const n = Math.round(Number(String(v).replace(',', '.')) * 10) / 10; return n >= min && n <= max ? n : null; };
+for (const [ch, m] of Object.entries(MEDIDAS)) {
+  $(m[0]).addEventListener('input', (e) => { const v = medida(e.target.value, m); if (v) { est[ch] = v; render(); } });
+  // fora da faixa, o campo volta à última medida que valeu
+  $(m[0]).addEventListener('change', (e) => { e.target.value = String(est[ch]); });
 }
+for (const ch of Object.keys(CAIXAS)) $(ch).addEventListener('change', (e) => { est[ch] = e.target.checked; render(); });
 
 function sincroniza() {
   desenhaGrupos();
-  $('modoTam').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === est.modo)));
-  $('incl').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === 'obliquo') === est.obliquo)));
+  for (const [id, v] of [['modoTam', est.modo], ['incl', est.obliquo ? 'obliquo' : 'reto'], ['copias', est.copias], ['cont', est.cont]]) {
+    $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  }
   $('blocoAresta').hidden = est.modo !== 'aresta';
+  $('blocoMedidas').hidden = est.modo !== 'medidas';
   $('aresta').value = String(est.aresta);
   $('arestaVal').textContent = est.aresta.toLocaleString('pt-BR') + ' cm';
-  for (const [id, chave, rot] of [['cor', 'cor', 'lCor'], ['abas', 'abas', 'lAbas'], ['num', 'num', 'lNum'], ['aluno', 'aluno', 'lAluno']]) {
-    $(id).checked = est[chave];
-    $(rot).classList.toggle('on', est[chave]);
+
+  // só aparecem os campos que algum sólido marcado usa
+  const sel = est.sel.map(item).filter(Boolean), usa = new Set(sel.flatMap((i) => [...i.mede]));
+  for (const [ch, [id]] of Object.entries(MEDIDAS)) {
+    document.querySelector(`[data-med="${ch}"]`).hidden = !usa.has(ch);
+    if (document.activeElement !== $(id)) $(id).value = String(est[ch]);
+  }
+  $('rotA').textContent = !sel.some((i) => i.mede.includes('h') && i.mede.includes('a')) ? 'Aresta'
+    : sel.every((i) => i.id === 'paralelepipedo') ? 'Comprimento da caixa' : 'Aresta da base';
+  const so = sel.filter((i) => i.mede === 'a').length;
+  $('notaMedidas').textContent = !usa.size ? 'Nada do que está marcado usa medidas.'
+    : 'Em centímetros, com uma casa decimal. O que não couber na folha sai reduzido, com aviso.' +
+      (so && so < sel.length ? ' Nos sólidos sem altura própria, como o cubo, vale só a aresta.' : '') +
+      (sel.some((i) => /^tronco/.test(i.id)) ? ' Nos troncos, a base menor tem metade da medida da maior.' : '');
+
+  for (const [ch, rot] of Object.entries(CAIXAS)) {
+    $(ch).checked = est[ch];
+    $(rot).classList.toggle('on', est[ch]);
   }
 }
 
 /* ---------- endereço: a seleção e as opções vão para a URL (só o que difere do padrão) ---------- */
 function guardaUrl() {
-  const u = new URL(location.href);
+  const u = new URL(location.href), q = u.searchParams;
   u.search = '';
-  const todos = est.sel.length === ITENS.length;
-  if (est.sel.join(',') !== PADRAO.sel.join(',')) u.searchParams.set('s', todos ? 'todos' : est.sel.join(',') || '-');
-  if (est.modo === 'aresta') u.searchParams.set('aresta', est.aresta);
-  if (est.obliquo) u.searchParams.set('obliquo', '1');
-  for (const ch of ['cor', 'abas', 'num', 'aluno']) if (!est[ch]) u.searchParams.set(ch, '0');
+  const todos = est.sel.join() === SOLIDOS.map((i) => i.id).join();
+  if (est.sel.join(',') !== PADRAO.sel.join(',')) q.set('s', todos ? 'todos' : est.sel.join(',') || '-');
+  if (est.modo === 'aresta') q.set('aresta', est.aresta);
+  if (est.modo === 'medidas') {
+    q.set('med', '1');
+    for (const ch of Object.keys(MEDIDAS)) if (est[ch] !== PADRAO[ch]) q.set(ch, est[ch]);
+  }
+  if (est.obliquo) q.set('obliquo', '1');
+  if (est.copias !== PADRAO.copias) q.set('copias', est.copias);
+  if (est.cont !== PADRAO.cont) q.set('cont', est.cont);
+  if (est.resp) q.set('resp', '1');
+  if (est.sorteio !== PADRAO.sorteio && est.sel.includes('cubo-monta')) q.set('sorteio', est.sorteio);
+  for (const ch of ['cor', 'abas', 'num', 'aluno']) if (!est[ch]) q.set(ch, '0');
   // vírgula não precisa ser escapada na querystring — o link fica legível
   history.replaceState(null, '', u.toString().replace(/%2C/g, ','));
 }
 function leUrl() {
   const q = new URLSearchParams(location.search);
-  if (q.has('s')) est.sel = q.get('s') === 'todos' ? ITENS.map((i) => i.id) : q.get('s').split(',').filter((id) => item(id));
+  if (q.has('s')) est.sel = q.get('s') === 'todos' ? SOLIDOS.map((i) => i.id) : q.get('s').split(',').filter((id) => item(id));
   const a = Number(q.get('aresta'));
   if (a >= 1.5 && a <= 10) { est.modo = 'aresta'; est.aresta = Math.round(a * 2) / 2; }
+  if (q.get('med') === '1') {
+    est.modo = 'medidas';
+    for (const [ch, m] of Object.entries(MEDIDAS)) est[ch] = (q.has(ch) && medida(q.get(ch), m)) || est[ch];
+  }
   est.obliquo = q.get('obliquo') === '1';
+  if (['2', '4'].includes(q.get('copias'))) est.copias = q.get('copias');
+  if (['completar', 'nada'].includes(q.get('cont'))) est.cont = q.get('cont');
+  est.resp = q.get('resp') === '1';
+  const n = Number(q.get('sorteio'));
+  if (Number.isInteger(n) && n > 0 && n < 1000) est.sorteio = n;
   for (const ch of ['cor', 'abas', 'num', 'aluno']) if (q.get(ch) === '0') est[ch] = false;
   ordenaSel();
 }

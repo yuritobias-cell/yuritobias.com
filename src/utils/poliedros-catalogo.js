@@ -111,6 +111,8 @@ const ARQUIMEDIANOS = [
 /* ---------------- prismas e pirâmides ---------------- */
 
 export const LADOS = [3, 4, 5, 6, 7, 8, 10];
+/* com `a` (aresta da base) o sólido sai nessa medida; sem ela, na proporção do simulador */
+const raioDaAresta = (n, a) => a / (2 * Math.sin(Math.PI / n));
 const raioBase = (n) => (n === 3 ? 1.25 : n === 4 ? 1.15 : 1.1);
 
 const PRISMA = {
@@ -120,9 +122,9 @@ const PRISMA = {
   resumo: ({ n, inclinacao }) => inclinacao
     ? `Duas bases iguais e paralelas — ${nomePoligono(n, 2)} — ligadas por ${n} paralelogramos. As arestas laterais são inclinadas em relação às bases — por isso medem mais que a altura.`
     : `Duas bases iguais e paralelas — ${nomePoligono(n, 2)} — ligadas por ${n} retângulos. As arestas laterais são perpendiculares às bases e medem exatamente a altura. Base regular e prisma reto: é um prisma regular.`,
-  construir({ n, h, inclinacao }) {
+  construir({ n, h, inclinacao, a }) {
     const d = h * Math.tan((inclinacao * Math.PI) / 180);
-    const base = poligonoRegular(n, raioBase(n));
+    const base = poligonoRegular(n, a ? raioDaAresta(n, a) : raioBase(n));
     const s = prisma(base, [d, h, 0]);
     // aresta lateral e altura destacadas: as do vértice da frente, à direita
     const k = 0;
@@ -143,9 +145,9 @@ const PIRAMIDE = {
   resumo: ({ n, inclinacao }) => inclinacao
     ? `Uma base (um ${nomePoligono(n)}) e ${n} triângulos que se encontram no vértice. O pé da altura não é o centro da base, e as arestas laterais deixam de ser iguais — às vezes o pé cai até fora da base.`
     : `Uma base (um ${nomePoligono(n)}) e ${n} triângulos isósceles iguais que se encontram no vértice. O pé da altura é o centro da base e todas as arestas laterais têm a mesma medida. Base regular e pirâmide reta: é uma pirâmide regular.`,
-  construir({ n, h, inclinacao }) {
+  construir({ n, h, inclinacao, a }) {
     const d = h * Math.tan((inclinacao * Math.PI) / 180);
-    const s = piramide(poligonoRegular(n, raioBase(n) * 1.1), [d, h, 0]);
+    const s = piramide(poligonoRegular(n, a ? raioDaAresta(n, a) : raioBase(n) * 1.1), [d, h, 0]);
     const A = s.V[n];
     s.extras = { altura: [A, [A[0], 0, A[2]]], centro: [0, 0, 0] };
     return s;
@@ -162,7 +164,7 @@ const OUTROS = [
   {
     id: 'paralelepipedo', nome: 'Paralelepípedo reto-retângulo', curto: 'Paralelepípedo', estilo: ['tira'],
     resumo: 'O formato da caixa de sapato: seis retângulos, opostos dois a dois. É um prisma reto de base retangular — e qualquer par de faces opostas pode ser tomado como base.',
-    construir: () => prisma([[-1.3, -0.75], [1.3, -0.75], [1.3, 0.75], [-1.3, 0.75]], [0, 1.4, 0]),
+    construir: ({ a = 2.6, l = 1.5, h = 1.4 } = {}) => prisma([[-a / 2, -l / 2], [a / 2, -l / 2], [a / 2, l / 2], [-a / 2, l / 2]], [0, h, 0]),
     legenda: () => [
       { papel: 'base', texto: '2 bases: retângulos' },
       { papel: 'lateral', texto: '4 faces laterais: retângulos' },
@@ -171,11 +173,31 @@ const OUTROS = [
   {
     id: 'tronco-piramide', nome: 'Tronco de pirâmide quadrangular', curto: 'Tronco de pirâmide', estilo: ['estrela', 'tira'],
     resumo: 'O que sobra de uma pirâmide cortada por um plano paralelo à base: duas bases quadradas de tamanhos diferentes e quatro trapézios.',
-    construir: () => tronco(poligonoRegular(4, 1.45), 0.5, 1.5),
+    construir: ({ a, h = 1.5 } = {}) => tronco(poligonoRegular(4, a ? raioDaAresta(4, a) : 1.45), 0.5, h),
     legenda: () => [
       { papel: 'base', texto: '2 bases: quadrados de tamanhos diferentes' },
       { papel: 'lateral', texto: '4 faces laterais: trapézios isósceles' },
     ],
+  },
+  {
+    id: 'terco-cubo', nome: 'Pirâmide que é um terço do cubo', curto: 'Um terço do cubo', estilo: ['estrela'],
+    resumo: 'Base quadrada e altura igual à aresta da base, com o vértice bem acima de um dos cantos. Três cópias se encaixam e formam um cubo: é a fórmula V = (área da base · altura) ÷ 3 na mão.',
+    construir: () => piramide([[-1, -1], [1, -1], [1, 1], [-1, 1]], [-1, 2, -1]),
+    legenda: () => [
+      { papel: 'base', texto: '1 base: quadrado' },
+      { papel: 'lateral', texto: '4 faces laterais: triângulos retângulos' },
+    ],
+  },
+  {
+    id: 'dodecaedro-rombico', nome: 'Dodecaedro rômbico', curto: 'Dodecaedro rômbico',
+    resumo: 'Doze losangos iguais. Tem doze faces, como o dodecaedro regular, mas não é regular: em alguns vértices chegam três faces e em outros, quatro. Cópias dele preenchem o espaço sem deixar vão.',
+    construir: () => {
+      const s = [-1, 1], v = [];
+      for (const x of s) for (const y of s) for (const z of s) v.push([x, y, z]);
+      for (const x of s) v.push([2 * x, 0, 0], [0, 2 * x, 0], [0, 0, 2 * x]);
+      return papelPorLados(escalaPara(casco(v), 1.6));
+    },
+    legenda: () => [{ papel: 'n4', texto: '12 losangos' }],
   },
   {
     id: 'bipiramide', nome: 'Bipirâmide pentagonal', curto: 'Bipirâmide',

@@ -62,11 +62,24 @@ src/
 │   ├── intervalos.js             # conjunto solução em ℝ + reta numérica (inequações)
 │   ├── estado.js                 # a lista gerada na URL: configuração + semente, permalink e QR
 │   ├── qr.js                     # o QR do permalink, desenhado em SVG para a folha
+│   ├── qr-arte.js                # o gerador-qrcode: conteúdos, desenho, folha A4 e teste de leitura
+│   ├── silabas.js                # separação silábica do português, usada pelo cifrador
+│   ├── cifras.js                 # as cifras do cifrador-silabico: cada uma devolve a ficha em dados
+│   ├── grupos.js                 # leitura da lista da turma e sorteio do sorteador-grupos
+│   ├── funcoes.js                # as famílias do explorador-de-funcoes e a análise exata de cada uma
+│   ├── plano.js                  # o plano cartesiano do explorador e o gráfico da circunferência, em SVG
+│   ├── trigonometria.js          # ângulos, valores exatos, equações e desafios da circunferencia-trigonometrica
+│   ├── circunferencia.js         # os desenhos dela: a circunferência, o gráfico e a folha para completar
+│   ├── monty.js                  # o jogo do monty-hall: a rodada, os cinco apresentadores e as probabilidades exatas
+│   ├── monty-figuras.js          # os desenhos dele: árvore, gráfico das frequências, pontos da turma e folha
 │   ├── poliedros.js              # geometria do simulador de poliedros: sólidos, planificação, teste do segmento
 │   ├── poliedros-catalogo.js     # os sólidos do simulador: nomes, textos e parâmetros
 │   ├── cavalieri.js              # os pares do Princípio de Cavalieri, descritos pelas seções horizontais
 │   ├── planificacao.js           # a rede pronta para o papel: dobras, cortes e abas de colagem
-│   ├── folha-planificacao.js     # a folha A4 de uma planificação (cabeçalho, escala, abas numeradas)
+│   ├── malhas.js                 # as folhas de malhas-para-imprimir: cada tipo de malha, em milímetros
+│   ├── redondos.js               # cilindro, cone, tronco de cone e esfera em gomos: a planificação e as medidas
+│   ├── redes-cubo.js             # os 35 hexaminós e quais deles são as 11 planificações do cubo
+│   ├── folha-planificacao.js     # a folha A4 de uma planificação (cabeçalho, escala, abas numeradas, respostas)
 │   ├── pdf.js                    # PDF vetorial mínimo escrito à mão (e o SVG do mesmo desenho)
 │   ├── desenhos-cartesianos.js   # os desenhos secretos do plano cartesiano (traços de pontos inteiros)
 │   ├── folha-cartesiana.js       # a folha A4 do desenho secreto: plano, lista de coordenadas e gabarito
@@ -117,6 +130,9 @@ cartão genérico do site. O `Layout` deduz o endereço da imagem pelo próprio 
 página — não há `ogImage` repetido em cada página, e ferramenta nova já nasce com o cartão
 certo.
 
+A `descricao` do manifesto vale também como `<meta name="description">` da página, a menos
+que ela passe uma `description` própria ao `Layout`.
+
 `"destaque": true` põe a ferramenta na vitrine da home (as três primeiras marcadas, na
 ordem do manifesto). Qual ferramenta aparece lá é decisão de catálogo, não de página — e o
 build falha se nenhuma estiver marcada, porque a seção ficaria vazia.
@@ -126,7 +142,7 @@ build falha se nenhuma estiver marcada, porque a seção ficaria vazia.
 
 As **geradoras de lista** (`gerador-equacoes`, `gerador-sistemas`, `gerador-progressoes`,
 `gerador-fatoracao`) são a exceção à regra do
-"JS próprio por página": elas compartilham quatro arquivos, porque um bug no renderizador de
+"JS próprio por página": elas compartilham estes arquivos, porque um bug no renderizador de
 fração não deve precisar de correção em dois lugares. O `explorador-de-funcoes` também
 importa `matematica.js` — é dele que vêm as raízes exatas, com radical simplificado, em vez
 do decimal arredondado.
@@ -134,8 +150,13 @@ do decimal arredondado.
 | Arquivo | O que traz |
 | :--- | :--- |
 | `src/utils/matematica.js` | Sorteios, racionais exatos (`rac`, `rSoma`, …), radicais simplificados e a tipografia da matemática em HTML — fração empilhada e radical com barra, **sem KaTeX nem MathJax** |
+| `src/utils/equacoes.js` | Só do `gerador-equacoes`: as famílias de questão, com enunciado, resposta e passos do gabarito. Sem DOM — dá para testar no Node |
+| `src/utils/sistemas.js` | O mesmo para o `gerador-sistemas`, mais o desenho das retas (a malha da folha do aluno e o esboço do gabarito) em SVG |
+| `src/utils/progressoes.js` | O mesmo para o `gerador-progressoes`: cada família é uma progressão (PA ou PG) com um tipo de questão |
+| `src/utils/fatoracao.js` | O mesmo para o `gerador-fatoracao`: o motor de polinômios, as fábricas de fatores (um caso cada) e os tipos de questão |
 | `src/utils/intervalos.js` | Conjunto solução como lista de intervalos, notação por compreensão e a reta numérica em SVG |
 | `src/utils/folha.js` | Cabeçalho, folha do aluno, gabarito, versões A–H, distribuição das questões entre os tipos e o comportamento dos chips |
+| `src/utils/trocas.js` | O botão de trocar uma questão só: sorteia a substituta, guarda as trocas e as desfaz |
 | `src/utils/estado.js` | A lista gerada na URL: configuração, semente, permalink e o QR da folha (ver "A lista tem endereço") |
 | `src/styles/ferramenta-folha.css` | Todo o visual comum, escopado em `.ff-root` — barra de controles, folha A4 e as regras de `@media print` |
 | `src/styles/matematica.css` | Fração empilhada, radical com barra e a serifada da matemática — usadas também pelas listas em HTML |
@@ -161,14 +182,74 @@ o simulador também importa). Cada folha é uma lista de itens em milímetros mo
 `folha-planificacao.js`; `pdf.js` transforma essa lista em SVG (a pré-visualização, a
 impressão e o download SVG) ou em PDF — escrito à mão, com a Helvetica padrão do PDF e
 codificação WinAnsi, sem biblioteca. O que aparece na tela é exatamente o que sai no arquivo.
+A aresta com aba é dobra, não corte (`vincosDeAba`), e a aba é escolhida para caber na face em
+que será colada. Os corpos redondos ficam em `redondos.js`, porque não são poliedros: cada um
+devolve as peças prontas e as fórmulas de área e volume. `redes-cubo.js` dobra cada hexaminó para
+saber se ele fecha o cubo — é daí que saem as 11 planificações e o "Monta ou não monta?".
+
+`malhas-para-imprimir` também: `malhas.js` monta a folha (cabeçalho, quadros, linhas para
+escrever) e cada tipo de malha é uma entrada em `TIPOS`, com a função que o desenha no espaço
+livre. Pontos e linhas vão agrupados num item `segs`, que continua vetor na impressão — um
+`<pattern>` de SVG o Chrome imprime como imagem de baixa resolução.
+
+`cifrador-silabico` é o Cifrador de Mensagens; o endereço ficou o antigo para não quebrar links.
+Cifra nova é uma entrada em `CIFRAS`, em `cifras.js`: a função `cifra(o)` devolve os blocos da
+ficha, a chave e a regra, e a página só desenha. A separação de sílabas (`silabas.js`) é por
+regras, com uma lista curta de exceções; na página, `|` corrige o que escapar. O texto da
+mensagem vai no link depois do `#`, que o navegador não envia ao servidor.
+
+`sorteador-grupos` guarda as turmas só no `localStorage` (`sorteador:turmas`), e por isso não tem
+link que as leve: a cópia em arquivo faz esse papel. O sorteio fica em `grupos.js`, sem DOM. Sem
+histórico, ele sorteia até as regras valerem, e toda divisão válida tem a mesma chance; com duplas
+a evitar, melhora um sorteio por trocas. Campo novo da turma entra em `TURMA_NOVA`, e
+`limpaTurma()` completa as turmas antigas.
+
+`explorador-de-funcoes` separa a conta do desenho. Família nova é uma entrada em `FAMILIAS`, em
+`funcoes.js`: os coeficientes, a lei, o valor exato e os fatos (domínio, zeros, vértice,
+assíntotas); crescimento, sinal, tabela, desafio e link saem dali. O plano é um texto SVG feito por
+`plano.js`, o mesmo na tela, na imagem baixada e no papel. O estado inteiro vai no link depois do `#`.
+
+`circunferencia-trigonometrica` segue a mesma divisão: a conta em `trigonometria.js`, o desenho em
+`circunferencia.js`. O ângulo é guardado em graus, como racional, porque assim todo múltiplo de π é
+exato; só o que foi digitado em radianos sem π (2 rad) vira aproximação. Os valores exatos saem de
+tabelas de 15 em 15 graus. A folha para completar é montada em milímetros, com os números em HTML
+sobre o SVG, para a fração sair empilhada.
+
+`monty-hall` joga de verdade: a tela, a simulação e o desafio chamam a mesma `rodada` de `monty.js`,
+que esconde o carro, escolhe, abre portas e decide. As probabilidades exatas são outra conta, no mesmo
+arquivo, e só aparecem quando o usuário pede. Apresentador novo é uma entrada em `APRESENTADORES`, com
+o que ele faz em `apresenta` e a chance em `chances`, `depois`, `caminhos` e `aberturas`. O registro
+das rodadas e os grupos da turma ficam só no navegador.
 
 `desenhos-no-plano-cartesiano` segue o mesmo caminho: `folha-cartesiana.js` monta a folha e
 `pdf.js` a desenha. Desenho novo é uma entrada em `desenhos-cartesianos.js` — traços de pontos
-inteiros no 1º quadrante; os quatro quadrantes (translação inteira para a origem) e as
-coordenadas com meios (tudo dividido por 2) saem desses mesmos pontos, e o nível vem da
-contagem de pontos.
+inteiros no 1º quadrante e um `tema` da lista `TEMAS`, que alimenta o filtro do painel; os
+quatro quadrantes (translação inteira para a origem) e as coordenadas com meios (tudo dividido
+por 2) saem desses mesmos pontos, e o nível e a ordem do catálogo vêm da contagem de pontos.
 
-O princípio das duas geradoras é o mesmo: **sorteie a resposta e monte a questão em volta
+Tipo novo no `gerador-equacoes` é uma função que devolve `questao(...)` e uma entrada em
+`FAMILIAS`, mais o chip na página. O nível introdutório chega em `opts.basico`; no nível
+padrão, não acrescente sorteios às famílias que já existem, ou as listas antigas mudam.
+
+No `gerador-sistemas` é igual, com o nível em `cfg.basico`. Lá a família também declara as
+classificações que sabe gerar (`casos`; `null` quando o filtro não se aplica), e a questão que
+tem desenho leva um `graf`. Molde de problema novo entra em `MOLDES_CLASSICOS` ou `MOLDES_TRES`:
+um a mais no mesmo conjunto muda o sorteio, então só vale a pena antes de divulgar listas dele.
+
+No `gerador-progressoes`, a chave da família é `progressão-tipo` (`pa-termo`, `pg-diz`) e o que ela
+declara são as razões que sabe gerar (`razoes`; `null` quando o filtro não se aplica). Vale a mesma
+regra dos moldes: os de `MOLDES` ficam como estão, e problema novo entra em `MOLDES_MAIS`.
+
+No `gerador-fatoracao` a questão cruza duas listas: o que ela pede (`FAMILIAS`) e o caso
+(`FABRICA`, que devolve fatores prontos para multiplicar). Caso novo é uma fábrica, mais o chip; o
+tipo declara em `casos` os que sabe usar.
+
+O botão de trocar uma questão é de `trocas.js`. A substituta é do mesmo tipo e depende só da
+semente, da posição e do número da troca; as trocas ficam no campo escondido `trocas`, que
+`estado.js` leva para a URL como qualquer outro. Na página, controle que muda as questões
+chama `gerar()`, que descarta as trocas; controle que só muda o gabarito chama `sortear()`.
+
+O princípio das geradoras é o mesmo: **sorteie a resposta e monte a questão em volta
 dela**. É o que garante que o filtro de natureza da solução valha sempre — e não "quase
 sempre", como aconteceria sorteando coeficientes e torcendo. As exceções estão documentadas
 na seção "teoria" de cada página.
@@ -189,10 +270,12 @@ seguir o mesmo formato das quatro geradoras:
 | :--- | :--- |
 | `import` | `semear, novaSemente` de `matematica.js`; `aplicaUrl, guardaUrl, extrasDaFolha, copiaLink` de `estado.js` |
 | marcação | a caixa `id="qr"` e o botão `id="link"` |
-| `PADRAO` | `qr: false` |
-| `gerar()` | `semear(semente)` como primeira linha |
+| marcação da troca | o botão `id="desfazer"` e o campo escondido `id="trocas"` |
+| `PADRAO` | `qr: false` e `trocas: ''` |
+| `lerConfig()` | `trocar: true` |
+| `sortear()` | `semear(semente)` como primeira linha e `troca.recebe(novas)` como última |
 | `pintar()` | `Object.assign(cfg, extrasDaFolha(PADRAO, ctl, semente))` e `guardaUrl(PADRAO, ctl, semente)` |
-| fim do script | `semente = aplicaUrl(PADRAO, ctl) \|\| novaSemente();` antes do `gerar()` inicial |
+| fim do script | `semente = aplicaUrl(PADRAO, ctl) \|\| novaSemente();` antes do `sortear()` inicial |
 
 Detalhes que importam:
 

@@ -5,495 +5,553 @@ import '../../styles/matematica.css';
 
 <Layout
   title="Explorador de Funções"
-  description="Mexa nos coeficientes a, b e c e veja a reta ou a parábola responder na hora — com raízes, vértice, discriminante e imagem em valores exatos, com fração e radical."
+  description="Mexa nos coeficientes e veja o gráfico responder: 1º, 2º e 3º graus, modular, raiz, racional, exponencial, logarítmica, seno e cosseno. Zeros, vértice, assíntotas e sinal com valores exatos, comparação de curvas e desafio."
 >
   <div class="ef-root" role="main">
     <header class="masthead">
       <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=simulacoes">Simulações</a> · Funções</p>
       <h1>Explorador de <em>funções</em></h1>
-      <p class="lede">Puxe os coeficientes e veja o gráfico responder. O que muda quando
-      <em>a</em> troca de sinal? E quando <em>c</em> sobe? Deixe o <em>rastro</em> ligado para
-      comparar as curvas. As raízes, o vértice e o discriminante saem <em>exatos</em> —
-      com fração e radical, e não com o decimal arredondado.</p>
+      <p class="lede">Escolha uma família, puxe os coeficientes e veja o gráfico responder. Os pontos com anel
+      podem ser arrastados. Zeros, vértice e assíntotas saem <em>exatos</em>, com fração, radical e π,
+      e não só com o decimal arredondado.</p>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Tipo de função" id="tabs">
-      <button class="tab" role="tab" data-t="afim">1º grau · <i>ax</i> + <i>b</i></button>
-      <button class="tab" role="tab" data-t="quad">2º grau · <i>ax</i>² + <i>bx</i> + <i>c</i></button>
-    </div>
+    <div class="familias" id="familias" role="group" aria-label="Família da função"></div>
 
     <div class="stage">
-      <div class="canvas-card">
-        <svg class="board" id="board" viewBox="0 0 560 560" aria-label="Plano cartesiano com o gráfico da função"></svg>
+      <div class="coluna">
+        <div class="card quadro">
+          <div class="plano" id="plano"><div id="desenho"></div><svg id="alcas" aria-hidden="true"></svg></div>
+          <div class="barra" role="group" aria-label="Janela do gráfico">
+            <button class="btn" type="button" data-z="menos" aria-label="Afastar">−</button>
+            <button class="btn" type="button" data-z="mais" aria-label="Aproximar">+</button>
+            <button class="btn" type="button" data-z="ymenos" aria-label="Encolher só o eixo y">y −</button>
+            <button class="btn" type="button" data-z="ymais" aria-label="Esticar só o eixo y">y +</button>
+            <button class="btn" type="button" data-z="enquadra">Enquadrar</button>
+            <button class="btn" type="button" data-z="padrao">−10 a 10</button>
+          </div>
+        </div>
+        <div class="card" id="leitura" hidden></div>
+        <div class="card" id="fixas" hidden></div>
+        <div class="card" id="cartaDesafio" hidden>
+          <div class="rotulo">Desafio</div>
+          <p class="texto" id="recadoDesafio" role="status"></p>
+          <div class="barra"><button class="btn" type="button" id="outroDesafio">Outro desafio</button><button class="btn" type="button" id="verResposta">Ver a resposta</button><button class="btn" type="button" id="sairDesafio">Sair do desafio</button></div>
+        </div>
       </div>
 
-      <div class="painel">
-        <div class="card card-lei">
+      <div class="coluna">
+        <div class="card">
           <div class="rotulo">A função</div>
           <div class="lei mat" id="lei"></div>
+          <div class="geral mat" id="geral"></div>
         </div>
-
-        <div class="card">
+        <div class="card" id="cartaCoef">
           <div class="rotulo">Coeficientes</div>
-          <div class="sliders" id="sliders">
-            <label class="sl" data-k="a">
-              <span class="k mat"><i>a</i></span>
-              <input type="range" id="sa" min="-10" max="10" step="0.5" value="1" />
-              <output id="oa">1</output>
-            </label>
-            <label class="sl" data-k="b">
-              <span class="k mat"><i>b</i></span>
-              <input type="range" id="sb" min="-10" max="10" step="0.5" value="0" />
-              <output id="ob">0</output>
-            </label>
-            <label class="sl" data-k="c">
-              <span class="k mat"><i>c</i></span>
-              <input type="range" id="sc" min="-10" max="10" step="0.5" value="-4" />
-              <output id="oc">−4</output>
-            </label>
-          </div>
-          <p class="aviso" id="aviso" hidden></p>
+          <div class="sliders" id="sliders"></div>
+          <p class="aviso" id="aviso" role="status" hidden></p>
         </div>
-
-        <div class="card">
+        <div class="card" id="cartaProps">
           <div class="rotulo">O que o gráfico diz</div>
           <dl class="props" id="props"></dl>
         </div>
-
-        <div class="controles">
-          <label class="toggle on"><input type="checkbox" id="tRaizes" checked> Raízes</label>
-          <label class="toggle on" id="lbVertice"><input type="checkbox" id="tVertice" checked> Vértice</label>
-          <label class="toggle"><input type="checkbox" id="tRastro"> Rastro</label>
-          <div class="zoom" role="group" aria-label="Escala do eixo y" id="zoom">
-            <button type="button" class="z" data-z="5">±5</button>
-            <button type="button" class="z" data-z="10">±10</button>
-            <button type="button" class="z" data-z="25">±25</button>
-            <button type="button" class="z" data-z="50">±50</button>
+        <div class="card" id="cartaTabela" hidden>
+          <div class="rotulo">Tabela de valores</div>
+          <div class="barra tabCtl">
+            <label>Começa em <input type="text" id="tabIni" inputmode="text" autocomplete="off" /></label>
+            <label>de quanto em quanto <input type="text" id="tabPasso" inputmode="text" autocomplete="off" /></label>
           </div>
-          <button class="btn" type="button" id="limpar">Limpar rastro</button>
-          <button class="btn" type="button" id="restaurar">Restaurar</button>
+          <table class="tabela"><thead><tr><th scope="col" class="mat"><i>x</i></th><th scope="col" class="mat"><i>f</i>(<i>x</i>)</th></tr></thead><tbody id="tabela"></tbody></table>
         </div>
       </div>
     </div>
+
+    <section class="card acoes" aria-label="Opções">
+      <div class="linha">
+        <span class="rotulo">Mostrar</span>
+        <div class="barra" id="ver">
+          <label class="toggle"><input type="checkbox" data-v="z" /> Zeros</label>
+          <label class="toggle"><input type="checkbox" data-v="p" /> Outros pontos</label>
+          <label class="toggle"><input type="checkbox" data-v="a" /> Assíntotas e eixo de simetria</label>
+          <label class="toggle"><input type="checkbox" data-v="r" /> Rastro</label>
+          <label class="toggle"><input type="checkbox" data-v="P" /> Ponto P</label>
+          <label class="toggle"><input type="checkbox" data-v="Q" /> Taxa de variação</label>
+          <label class="toggle"><input type="checkbox" data-v="t" /> Tabela</label>
+          <label class="toggle"><input type="checkbox" data-v="o" /> Esconder a lei</label>
+        </div>
+      </div>
+      <div class="linha">
+        <span class="rotulo">Usar</span>
+        <div class="barra">
+          <button class="btn forte" type="button" id="fixar">Fixar para comparar</button>
+          <button class="btn forte" type="button" id="desafiar">Desafio: descubra a lei</button>
+          <button class="btn" type="button" id="restaurar">Restaurar</button>
+          <button class="btn" type="button" id="link">Copiar link</button>
+          <button class="btn" type="button" id="copiaImg">Copiar imagem</button>
+          <button class="btn" type="button" id="png">Baixar PNG</button>
+          <button class="btn" type="button" id="svg">Baixar SVG</button>
+          <button class="btn" type="button" id="imprimir">Imprimir</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="teoria">
+      <div><h2>Uma família por vez</h2><p>Fixe <i>x</i>² e mexa só no <i>a</i>. Depois só no <i>c</i>. O que cada coeficiente faz com a curva fixada? Repita com o módulo e veja se a resposta muda.</p></div>
+      <div><h2>Inequação pelo gráfico</h2><p>Para resolver <i>x</i>² − <i>x</i> &lt; 6, fixe a reta <i>y</i> = 6 e desenhe <i>x</i>² − <i>x</i>. A solução fica entre os dois encontros.</p></div>
+      <div><h2>Reta ou não?</h2><p>Ligue a taxa de variação e arraste P e Q. Na reta ela não muda. Na parábola, na exponencial e no logaritmo, depende de onde você está.</p></div>
+      <div><h2>Para a prova</h2><p>Esconda a lei, copie o link e mande o gráfico para a turma escrever a função. A imagem baixada sai com fundo branco, pronta para colar.</p></div>
+    </section>
   </div>
 </Layout>
 
 <style is:global>
-  /* ============================================================
-     Ferramenta: Explorador de Funções.
-     Escopado sob .ef-root. A fração e o radical vêm de
-     src/styles/matematica.css, a mesma folha das geradoras — o
-     htmlNum() de matematica.js devolve exatamente essa marcação.
-     ============================================================ */
+  /* Escopado sob .ef-root. A fração e o radical vêm de src/styles/matematica.css, a mesma
+     folha das geradoras. */
   .ef-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule:#E2DDD6;
-    --papel:#FFFFFF; --grade:#EFEBE3; --grade-forte:#DFD9CF;
-    --curva:#1B4F4F;
-    --raiz:#B4531F;
-    --vertice:#6E5B9B;
-    --font-display:'Playfair Display',Georgia,serif;
-    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --ink:#1C1917; --muted:#6B645D; --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
     --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-    --radius:14px;
-
-    font-family:var(--font-body); line-height:1.5; color:var(--ink);
+    --mat:'STIX Two Text',Cambria,'Times New Roman',Times,serif;   /* algarismos alinhados: na Georgia o zero parece a letra o */
+    font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; color:var(--ink);
     max-width:1180px; margin:0 auto; padding:30px 22px 56px;
-    -webkit-font-smoothing:antialiased;
   }
-  .ef-root, .ef-root *{box-sizing:border-box}
+  .ef-root, .ef-root *{ box-sizing:border-box; }
+  .ef-root [hidden]{ display:none !important; }
+  .ef-root .masthead{ margin-bottom:22px; }
+  .ef-root .eyebrow{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .ef-root .eyebrow a{ color:inherit; text-decoration:none; border-bottom:1px solid transparent; }
+  .ef-root .eyebrow a:hover{ border-bottom-color:currentColor; }
+  .ef-root h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(30px,5vw,46px); line-height:1.06; margin:0; letter-spacing:-.01em; }
+  .ef-root h1 em{ font-style:italic; font-weight:400; color:var(--accent); }
+  .ef-root .lede{ color:var(--muted); max-width:66ch; margin:12px 0 0; font-size:15px; }
+  .ef-root .lede em{ font-style:normal; color:var(--ink); font-weight:500; }
 
-  .ef-root header.masthead{margin-bottom:22px}
-  .ef-root .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-  .ef-root .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
-  .ef-root .eyebrow a:hover{border-bottom-color:currentColor}
-  .ef-root h1{font-family:var(--font-display);font-weight:700;
-    font-size:clamp(30px,5vw,46px);line-height:1.06;margin:0;letter-spacing:-.01em}
-  .ef-root h1 em{font-style:italic;font-weight:400;color:var(--accent)}
-  .ef-root .lede{color:var(--muted);max-width:64ch;margin:12px 0 0;font-size:15px}
-  .ef-root .lede em{font-style:italic;color:var(--ink);font-weight:500}
+  .ef-root .familias{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 18px; }
+  .ef-root .fam{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--ink); font:inherit; font-weight:500; font-size:14px; padding:8px 15px; border-radius:999px; cursor:pointer; }
+  .ef-root .fam:hover{ border-color:var(--accent); }
+  .ef-root .fam[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
 
-  .ef-root .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
-  .ef-root .tab{appearance:none;border:1px solid var(--rule);background:transparent;
-    color:var(--muted);font-family:var(--font-body);font-weight:500;font-size:13px;
-    padding:9px 16px;border-radius:999px;cursor:pointer;transition:.18s}
-  .ef-root .tab i{font-family:Georgia,serif;font-style:italic}
-  .ef-root .tab:hover{color:var(--ink);border-color:var(--muted)}
-  .ef-root .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ef-root .stage{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:20px; align-items:start; }
+  .ef-root .coluna{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .ef-root .card{ background:var(--papel); border:1px solid var(--rule); border-radius:14px; padding:16px 18px; }
+  .ef-root .quadro{ padding:10px; }
+  .ef-root .rotulo{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .ef-root .texto{ margin:0 0 10px; font-size:15px; }
 
-  .ef-root .stage{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
-  @media (max-width:900px){.ef-root .stage{grid-template-columns:1fr}}
+  .ef-root .plano{ position:relative; border-radius:8px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .ef-root .plano.puxa{ cursor:grabbing; }
+  .ef-root .plano svg{ display:block; width:100%; height:auto; }
+  .ef-root #alcas{ position:absolute; inset:0; height:100%; pointer-events:none; }
+  .ef-root #alcas circle{ fill:transparent; stroke:var(--accent); stroke-width:2; pointer-events:none; }
+  .ef-root #alcas .pega{ stroke:none; pointer-events:all; cursor:move; touch-action:none; }
+  .ef-root #alcas .pq{ stroke:#7A3B52; }
 
-  .ef-root .canvas-card,.ef-root .card{background:var(--papel);border:1px solid var(--rule);
-    border-radius:var(--radius)}
-  .ef-root .canvas-card{padding:10px}
-  .ef-root svg.board{display:block;width:100%;height:auto}
+  .ef-root .barra{ display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .ef-root .quadro .barra{ margin-top:10px; }
+  .ef-root .btn{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--accent); font:inherit; font-size:13.5px; font-weight:500; border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .ef-root .btn:hover{ border-color:var(--accent); }
+  .ef-root .btn.forte{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .ef-root .btn:disabled{ opacity:.45; cursor:default; }
+  .ef-root :is(button,input,a):focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
-  .ef-root .painel{display:flex;flex-direction:column;gap:16px}
-  .ef-root .card{padding:16px 18px}
-  .ef-root .rotulo{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .ef-root .lei{ font-size:23px; line-height:1.5; overflow-wrap:anywhere; }
+  .ef-root .geral{ font-size:15px; color:var(--muted); margin-top:4px; }
+  .ef-root .sliders{ display:grid; gap:10px; }
+  .ef-root .sl{ display:grid; grid-template-columns:1.4rem minmax(0,1fr) 5rem; align-items:center; gap:12px; }
+  .ef-root .sl .k{ font-size:19px; color:var(--accent); font-style:italic; }
+  .ef-root input[type=range]{ width:100%; accent-color:var(--accent); cursor:pointer; }
+  .ef-root input[type=text]{ width:100%; border:1px solid var(--rule); border-radius:8px; padding:5px 8px; font:inherit; font-size:15px; text-align:center; color:var(--ink); background:var(--papel); }
+  .ef-root input[aria-invalid="true"]{ border-color:#A6402F; }
+  .ef-root .aviso{ margin:12px 0 0; font-size:14px; color:#A6402F; }
 
-  .ef-root .lei{font-size:22px;color:var(--ink);line-height:1.5}
+  .ef-root .props{ margin:0; display:grid; gap:9px; }
+  .ef-root .props .item{ display:grid; grid-template-columns:8.6rem minmax(0,1fr); gap:10px; align-items:baseline; }
+  .ef-root .props dt{ font-size:13.5px; color:var(--muted); }
+  .ef-root .props dd{ margin:0; font-family:var(--mat); font-size:16px; overflow-wrap:anywhere; }
 
-  /* ----- sliders ----- */
-  .ef-root .sliders{display:grid;gap:12px}
-  .ef-root .sl{display:grid;grid-template-columns:1.6rem 1fr 3rem;align-items:center;gap:12px}
-  .ef-root .sl .k{font-size:19px;color:var(--accent)}
-  .ef-root .sl output{font-family:var(--font-mono);font-size:13px;text-align:right;
-    font-variant-numeric:tabular-nums;color:var(--ink)}
-  .ef-root .sl.oculto{display:none}
-  .ef-root input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
-  .ef-root .aviso{margin:12px 0 0;font-size:13px;color:#A6402F;line-height:1.5}
+  .ef-root .fixa{ display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; padding:7px 0; border-top:1px solid var(--rule); font-size:15px; }
+  .ef-root .fixa:first-of-type{ border-top:0; }
+  .ef-root .fixa .cor{ width:22px; height:4px; border-radius:2px; }
+  .ef-root .fixa .lei2{ flex:1 1 9rem; }
+  .ef-root .fixa .onde{ flex-basis:100%; color:var(--muted); font-size:14.5px; }
+  .ef-root .lk{ background:none; border:0; padding:2px; font:inherit; font-size:14px; color:var(--accent); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
+  .ef-root #leitura p{ margin:0; font-size:16px; }
+  .ef-root #leitura p + p{ margin-top:6px; }
 
-  /* ----- propriedades ----- */
-  .ef-root .props{margin:0;display:grid;gap:9px}
-  .ef-root .props .linha{display:grid;grid-template-columns:8.2rem 1fr;gap:10px;align-items:baseline}
-  .ef-root .props dt{font-size:13px;color:var(--muted)}
-  .ef-root .props dd{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:var(--ink)}
-  .ef-root .props dd.txt{font-family:var(--font-body);font-size:13.5px}
+  .ef-root .tabCtl{ font-size:14px; margin-bottom:10px; gap:8px 16px; }
+  .ef-root .tabCtl input{ width:5rem; margin-left:6px; }
+  .ef-root .tabela{ width:100%; border-collapse:collapse; font-family:var(--mat); font-size:16px; }
+  .ef-root .tabela :is(th,td){ border-bottom:1px solid var(--rule); padding:5px 8px; text-align:center; font-weight:400; }
 
-  .ef-root .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .ef-root .toggle[hidden]{display:none}
-  .ef-root .toggle{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
-    border:1px solid var(--rule);background:var(--papel);border-radius:999px;padding:7px 13px;cursor:pointer}
-  .ef-root .toggle.on{color:var(--accent);border-color:var(--accent)}
-  .ef-root .btn{appearance:none;border:1px solid var(--rule);background:var(--papel);
-    color:var(--accent);font:inherit;font-size:12.5px;border-radius:999px;padding:7px 14px;cursor:pointer}
-  .ef-root .btn:hover{border-color:var(--accent)}
-  .ef-root .zoom{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--papel)}
-  .ef-root .z{appearance:none;border:0;background:transparent;font:inherit;font-size:12px;
-    color:var(--muted);padding:7px 11px;cursor:pointer}
-  .ef-root .z[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .ef-root .acoes{ margin-top:18px; display:grid; gap:14px; }
+  .ef-root .acoes .linha{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:10px; align-items:baseline; }
+  .ef-root .toggle{ display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink); border:1px solid var(--rule); border-radius:999px; padding:6px 13px; cursor:pointer; }
+  .ef-root .toggle:has(:checked){ border-color:var(--accent); color:var(--accent); }
+  .ef-root .toggle input{ accent-color:var(--accent); }
 
-  /* ----- plano ----- */
-  .ef-root .g-1{stroke:var(--grade);stroke-width:1}
-  .ef-root .g-5{stroke:var(--grade-forte);stroke-width:1}
-  .ef-root .g-eixo{stroke:var(--muted);stroke-width:1.3}
-  .ef-root .g-rot{font-family:var(--font-mono);font-size:10px;fill:var(--muted)}
-  .ef-root .curva{fill:none;stroke:var(--curva);stroke-width:3;stroke-linecap:round}
-  .ef-root .rastro{fill:none;stroke:var(--curva);stroke-width:2;opacity:.16}
-  .ef-root .eixo-sim{stroke:var(--vertice);stroke-width:1;stroke-dasharray:4 4;opacity:.8}
-  .ef-root .pt-raiz{fill:var(--raiz)}
-  .ef-root .pt-vert{fill:var(--vertice)}
-  .ef-root .pt-rot{font-family:var(--font-mono);font-size:11px}
-  .ef-root .pt-rot.r{fill:var(--raiz)}
-  .ef-root .pt-rot.v{fill:var(--vertice)}
+  .ef-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px 28px; margin-top:32px; padding-top:24px; border-top:1px solid var(--rule); }
+  .ef-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:18px; margin:0 0 5px; color:var(--accent); }
+  .ef-root .teoria p{ margin:0; font-size:14.5px; color:var(--muted); }
+
+  @media (max-width:900px){ .ef-root .stage{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:560px){
+    .ef-root{ padding:22px 12px 44px; }
+    .ef-root .card{ padding:14px; }
+    .ef-root .quadro{ padding:6px; }
+    .ef-root .props .item{ grid-template-columns:6.8rem minmax(0,1fr); }
+    .ef-root .acoes .linha{ grid-template-columns:minmax(0,1fr); gap:2px; }
+  }
 
   @media print{
-    body > nav, body > footer{display:none !important}
-    .ef-root .tabs,.ef-root .controles,.ef-root .lede,.ef-root .sliders .k{display:none !important}
-    .ef-root .stage{grid-template-columns:1fr 1fr}
-    .ef-root *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{ size:A4; margin:12mm; }
+    html, body{ background:#fff !important; }
+    body > nav, body > footer{ display:none !important; }
+    .ef-root{ padding:0; max-width:none; }
+    .ef-root :is(.masthead,.familias,.quadro .barra,#alcas,#cartaCoef,.acoes,.teoria,.lk,.tabCtl,#cartaDesafio){ display:none !important; }
+    .ef-root .stage{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:6mm; }
+    .ef-root .card{ border:0; padding:0; break-inside:avoid; }
+    .ef-root .props .item{ grid-template-columns:6.4rem minmax(0,1fr); }
+    .ef-root *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
 
 <script>
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
-
-/* Aritmética exata e tipografia da matemática: os mesmos utilitários das
-   geradoras de lista. É o que permite dizer que a raiz é (3 − √17)/2, e não
-   −0,5616. */
+import { rac, rSub, rDiv, rVal, rIgual, rSoma, rMul, rZero, htmlFrac } from '../../utils/matematica.js';
 import {
-  MENOS, rac, rSoma, rSub, rMul, rDiv, rNeg, rVal, rZero,
-  htmlRac, htmlLado, htmlNum, numVal, raizQuadratica, simplificaRadical, quadradoPerfeito,
-} from '../../utils/matematica.js';
+  FAMILIAS, paramsPadrao, analisa, leiHtml, funcao, valorEm, encontros, zerosNaJanela, desafio, mesmaFuncao,
+  leNumero, escreveNumero, valida, doPasso, dec, aprox, hh, parOrd, exR, exAp, exPi,
+} from '../../utils/funcoes.js';
+import { desenha, escala, rotuloPi } from '../../utils/plano.js';
 
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
-const board = $('board');
+const COR = { f: '#1B4F4F', zero: '#B4531F', extremo: '#6E5B9B', corte: '#2C5474', auxiliar: '#8B8178', pq: '#7A3B52', alvo: '#D97706' };
+const FIXAS = [['g', '#2C6E9B'], ['h', '#8A5E10'], ['j', '#9B3B6A']];
+const JANELA = { cx: 0, cy: 0, rx: 10, ry: 10 };
 
 /* ---------- estado ---------- */
-const PADRAO = { tipo: 'quad', a: 1, b: 0, c: -4, zoom: 10 };
-const est = { ...PADRAO };
-const mostrar = { raizes: true, vertice: true, rastro: false };
-let rastro = [];                 // caminhos das curvas anteriores
+const est = { id: 'quad', p: paramsPadrao('quad'), jan: { ...JANELA }, ver: new Set('zpa'), fixas: [], P: null, Q: null, tab: null, desafio: null };
+const guardados = {};                                  // coeficientes de cada família, para ir e voltar
+let rastro = [], an = null, W = 560, acertos = 0;
+const fam = () => FAMILIAS[est.id];
+const trig = () => !!fam().trig;
+const xDe = (q) => (trig() ? rVal(q) * Math.PI : rVal(q));
+const exX = (q) => (trig() ? exPi(q) : exR(q));
 
-/* ---------- plano ---------- */
-const M = 44, W = 560 - 2 * M, H = 560 - 2 * M;
-const XMIN = -10, XMAX = 10;
-const px = (x) => M + ((x - XMIN) / (XMAX - XMIN)) * W;
-const py = (y) => M + ((est.zoom - y) / (2 * est.zoom)) * H;
+/* ---------- link ---------- */
+function paraLink() {
+  const s = new URLSearchParams({ f: est.id });
+  for (const { k } of fam().params) s.set(k, `${est.p[k].n}${est.p[k].d > 1 ? `/${est.p[k].d}` : ''}`);
+  const j = est.jan, ver = [...est.ver].sort().join('');
+  if (Object.keys(JANELA).some((k) => j[k] !== JANELA[k])) s.set('jan', [j.cx, j.cy, j.rx, j.ry].map((v) => +v.toPrecision(5)).join('_'));
+  if (ver !== 'apz') s.set('ver', ver || '-');
+  const q = (x) => `${x.n}/${x.d}`;
+  if (est.ver.has('P') || est.ver.has('Q')) s.set('P', q(est.P));
+  if (est.ver.has('Q')) s.set('Q', q(est.Q));
+  if (est.ver.has('t')) s.set('tab', `${q(est.tab.ini)}_${q(est.tab.passo)}`);
+  if (est.fixas.length) s.set('fix', est.fixas.map((x) => [x.id, ...FAMILIAS[x.id].params.map(({ k }) => q(x.p[k]))].join('_')).join('.'));
+  return s.toString();
+}
+function doLink(texto) {
+  const s = new URLSearchParams(texto), id = s.get('f');
+  if (!Object.hasOwn(FAMILIAS, id)) return false;
+  const le = (t) => { const m = /^(-?\d{1,6})(?:\/(\d{1,4}))?$/.exec(t ?? ''); return m && Number(m[2] ?? 1) ? rac(Number(m[1]), Number(m[2] ?? 1)) : null; };
+  const params = (i, l) => Object.fromEntries(FAMILIAS[i].params.map((par, k) => [par.k, valida(par, le(l[k])) ?? par.padrao]));
+  est.id = id; est.p = params(id, FAMILIAS[id].params.map(({ k }) => s.get(k)));
+  const j = (s.get('jan') ?? '').split('_').map(Number);
+  est.jan = j.length === 4 && j.every(Number.isFinite) && j[2] >= 0.05 && j[3] >= 0.05 && j.every((v) => Math.abs(v) <= 1e5) ? { cx: j[0], cy: j[1], rx: j[2], ry: j[3] } : { ...JANELA };
+  est.ver = new Set([...(s.get('ver') ?? 'zpa')].filter((c) => 'zparPQto'.includes(c)));
+  est.P = le(s.get('P')); est.Q = le(s.get('Q'));
+  const t = (s.get('tab') ?? '').split('_').map(le);
+  est.tab = t.length === 2 && t[0] && t[1] && t[1].n > 0 ? { ini: t[0], passo: t[1] } : null;
+  est.fixas = (s.get('fix') ?? '').split('.').map((x) => x.split('_')).filter((x) => Object.hasOwn(FAMILIAS, x[0])).slice(0, 3).map(([i, ...l]) => ({ id: i, p: params(i, l) }));
+  est.desafio = null; rastro = [];
+  return true;
+}
+let relogio;
+function anota() { clearTimeout(relogio); relogio = setTimeout(() => history.replaceState(null, '', `#${paraLink()}`), 350); }
 
-const el = (tag, attrs) => {
-  const n = document.createElementNS(NS, tag);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
-};
-
-/* ---------- coeficientes como racionais exatos ----------
-   Os controles andam de meio em meio, então todo coeficiente é n/2 — e a conta
-   inteira acontece em racionais, sem ponto flutuante. */
-const racDe = (v) => rac(Math.round(v * 2), 2);
-
-/* Para as raízes, a equação é multiplicada pelo denominador comum: as raízes
-   não mudam, e raizQuadratica() precisa de coeficientes inteiros. */
-function inteiros(a, b, c) {
-  const k = a.d * b.d * c.d;
-  return [a.n * (k / a.d), b.n * (k / b.d), c.n * (k / c.d)];
+/* ---------- mudar a função ---------- */
+function muda(p, { rastreia = true } = {}) {
+  for (const par of fam().params) if (!valida(par, p[par.k])) return;
+  if (fam().params.every(({ k }) => rIgual(p[k], est.p[k]))) return;
+  if (rastreia && est.ver.has('r')) rastro = [...rastro, est.p].slice(-8);
+  est.p = p; guardados[est.id] = p;
+  render();
+}
+function trocaFamilia(id) {
+  guardados[est.id] = est.p;
+  const era = trig();
+  est.id = id; est.p = guardados[id] ?? paramsPadrao(id); rastro = [];
+  if (era !== trig()) { est.P = est.Q = null; est.tab = null; }        // x passa a ser contado em múltiplos de π
+  if (est.desafio) novoDesafio(); else { controles(); render(); }
 }
 
-const txt = (r) => htmlRac(r);
+/* ---------- desenho ---------- */
+const curva = (f, a, cor, o = {}) => ({ f, cor, quebras: a.quebra ? [a.quebra.v] : [], especiais: [...a.pontos.map((p) => p.x.v), ...(a.comeco ? [a.comeco.ex.v, a.comeco.ex.v + 1e-9] : [])], ...o });
+const rotulo = (e) => (e.pi || (e.r && e.r.d <= 12) ? e.t : dec(e.v));
+const rotuloX = (x) => { const q = (x / Math.PI) * 12; return Math.abs(q - Math.round(q)) < 1e-6 ? rotuloPi(x) : dec(x); };
 
-/* ---------- a lei da função, escrita ----------
-   Quem monta é o htmlLado() de matematica.js, o mesmo das geradoras: com
-   coeficiente fracionário a variável entra DENTRO do numerador — ½x² sai como
-   x²/2, e não como uma fração com o x² solto ao lado. */
-function leiHtml(a, b, c) {
-  const termos = est.tipo === 'quad'
-    ? [{ c: a, g: 2 }, { c: b, g: 1 }, { c: c, g: 0 }]
-    : [{ c: a, g: 1 }, { c: b, g: 0 }];
-  return `<i>f</i>(<i>x</i>) = ${htmlLado(termos, 'x')}`;
+function cena() {
+  const { jan } = est, x0 = jan.cx - jan.rx, x1 = jan.cx + jan.rx, v = est.ver, pontos = [], retas = [], guias = [];
+  const curvas = [curva(an.f, an, COR.f)];
+  const alvo = est.desafio && analisa(est.desafio.id, est.desafio.p);
+  if (alvo) curvas.push(curva(alvo.f, alvo, COR.alvo, { traco: '9 7', larg: 4 }));
+  est.fixas.forEach((x, i) => curvas.push(curva(funcao(x.id, x.p), analisa(x.id, x.p), FIXAS[i][1], { larg: 2.4 })));
+  for (const p of rastro) curvas.push(curva(funcao(est.id, p), analisa(est.id, p), COR.f, { larg: 2, op: 0.2 }));
+  if (v.has('a') && !an.invalida) {
+    for (const a of an.assint) retas.push({ ...(a.x ? { x: a.x.v } : { y: a.y.v }), cor: COR.auxiliar });
+    if (an.eixo !== undefined) retas.push({ x: an.eixo, cor: COR.extremo });
+    if (an.eixoOnda) retas.push({ y: an.eixoOnda, cor: COR.auxiliar });
+  }
+  if (v.has('z')) {
+    if (trig() && !an.todas) { const z = zerosNaJanela(an.f, x0, x1); for (const x of z) pontos.push({ x, y: 0, cor: COR.zero, rot: z.length <= 9 ? rotuloX(x) : '' }); }
+    for (const p of an.pontos) if (p.tipo === 'raiz') pontos.push({ x: p.x.v, y: 0, cor: COR.zero, rot: rotulo(p.x) });
+  }
+  if (v.has('p')) for (const p of an.pontos) if (p.tipo !== 'raiz' && !pontos.some((q) => Math.abs(q.x - p.x.v) < 1e-9 && Math.abs(q.y - p.y.v) < 1e-9)) pontos.push({ x: p.x.v, y: p.y.v, cor: p.tipo === 'corte' ? COR.corte : COR.extremo, rot: `(${rotulo(p.x)}; ${rotulo(p.y)})` });
+  est.fixas.forEach((x, i) => { for (const e of encontros(est, x, x0, x1).l.slice(0, 12)) pontos.push({ x: e.x.v, y: e.y.v, cor: FIXAS[i][1], raio: 4.5 }); });
+  const pq = marcados();
+  for (const m of pq) if (m.y) {
+    pontos.push({ x: m.x.v, y: m.y.v, cor: COR.pq, rot: m.nome });
+    if (pq.length === 1) guias.push({ x0: m.x.v, y0: 0, x1: m.x.v, y1: m.y.v, cor: COR.pq }, { x0: 0, y0: m.y.v, x1: m.x.v, y1: m.y.v, cor: COR.pq });
+  }
+  if (pq.length === 2 && pq[0].y && pq[1].y && pq[0].x.v !== pq[1].x.v) {
+    const [a, b] = pq, k = (b.y.v - a.y.v) / (b.x.v - a.x.v);
+    guias.push({ x0, y0: a.y.v + k * (x0 - a.x.v), x1, y1: a.y.v + k * (x1 - a.x.v), cor: COR.pq, cheia: true });
+    guias.push({ x0: a.x.v, y0: a.y.v, x1: b.x.v, y1: a.y.v, cor: COR.pq }, { x0: b.x.v, y0: a.y.v, x1: b.x.v, y1: b.y.v, cor: COR.pq });
+  }
+  return { jan, pi: trig(), curvas, retas, pontos, guias, titulo: est.ver.has('o') ? 'Gráfico de uma função com a lei escondida' : `Gráfico de ${semTags(an.lei)}` };
+}
+const semTags = (h) => h.replace(/<span class="fr-d">/g, '/').replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&lt;/g, 'menor que').replace(/&gt;/g, 'maior que').replace(/"/g, '');
+function marcados() {
+  const l = est.ver.has('Q') ? ['P', 'Q'] : est.ver.has('P') ? ['P'] : [];
+  return l.map((nome) => ({ nome, q: est[nome], x: exX(est[nome]), y: an.invalida ? null : valorEm(est.id, est.p, est[nome]) }));
 }
 
-/* ---------- propriedades exatas ---------- */
-function propsAfim(a, b) {
-  const linhas = [];
-  if (rZero(a)) {
-    linhas.push(['Tipo', 'Função constante — a reta é horizontal', true]);
-    linhas.push(['Raiz', rZero(b) ? 'todo x real' : 'não tem', true]);
-  } else {
-    const raiz = rDiv(rNeg(b), a);
-    linhas.push(['Raiz (zero)', `<i>x</i> = ${txt(raiz)}`, false]);
-    linhas.push(['Crescimento', a.n > 0 ? 'crescente — <i>a</i> > 0' : 'decrescente — <i>a</i> < 0', true]);
-  }
-  linhas.push(['Corta o eixo <i>y</i>', `(0, ${txt(b)})`, false]);
-  return linhas;
-}
-
-function propsQuad(a, b, c) {
-  const linhas = [];
-  // Δ = b² − 4ac, exato
-  const delta = rSub(rMul(b, b), rMul(rac(4), rMul(a, c)));
-  const dv = rVal(delta);
-
-  linhas.push(['Concavidade', a.n > 0 ? 'para cima — <i>a</i> > 0' : 'para baixo — <i>a</i> < 0', true]);
-  linhas.push(['Discriminante', `Δ = ${txt(delta)}`, false]);
-
-  // vértice: xv = −b/2a e yv = f(xv) — os dois sempre racionais
-  const xv = rDiv(rNeg(b), rMul(rac(2), a));
-  const yv = rSoma(rSoma(rMul(a, rMul(xv, xv)), rMul(b, xv)), c);
-  linhas.push(['Vértice', `(${txt(xv)}, ${txt(yv)})`, false]);
-  linhas.push(['Eixo de simetria', `<i>x</i> = ${txt(xv)}`, false]);
-  linhas.push(['Imagem', a.n > 0
-    ? `<i>y</i> ≥ ${txt(yv)}`
-    : `<i>y</i> ≤ ${txt(yv)}`, false]);
-
-  if (dv < 0) {
-    linhas.push(['Raízes', 'Δ &lt; 0 — não corta o eixo <i>x</i>', true]);
-  } else {
-    const [A, B, C] = inteiros(a, b, c);
-    const D = B * B - 4 * A * C;
-    if (D === 0) {
-      linhas.push(['Raiz (dupla)', `<i>x</i> = ${htmlNum(raizQuadratica(A, B, 0, 1))}`, false]);
-    } else {
-      const r1 = raizQuadratica(A, B, D, -1);
-      const r2 = raizQuadratica(A, B, D, 1);
-      const [menor, maior] = numVal(r1) <= numVal(r2) ? [r1, r2] : [r2, r1];
-      linhas.push(['Raízes', `${htmlNum(menor)} e ${htmlNum(maior)}`, false]);
-      if (!quadradoPerfeito(D)) {
-        const { d } = simplificaRadical(D);
-        linhas.push(['', `Δ não é quadrado perfeito: as raízes são irracionais (√${d}).`, true]);
-      }
-    }
-  }
-  linhas.push(['Corta o eixo <i>y</i>', `(0, ${txt(c)})`, false]);
-  return linhas;
-}
-
-/* ---------- desenho do plano ---------- */
-function desenhaPlano(svg) {
-  const Z = est.zoom;
-  const passo = Z <= 5 ? 1 : Z <= 10 ? 1 : Z <= 25 ? 5 : 10;
-  const forte = Z <= 10 ? 5 : Z <= 25 ? 10 : 50;
-
-  for (let x = XMIN; x <= XMAX; x++) {
-    svg.appendChild(el('line', { class: x % 5 === 0 ? 'g-5' : 'g-1', x1: px(x), y1: M, x2: px(x), y2: M + H }));
-  }
-  for (let y = -Z; y <= Z; y += passo) {
-    svg.appendChild(el('line', { class: y % forte === 0 ? 'g-5' : 'g-1', x1: M, y1: py(y), x2: M + W, y2: py(y) }));
-  }
-
-  svg.appendChild(el('line', { class: 'g-eixo', x1: M, y1: py(0), x2: M + W, y2: py(0) }));
-  svg.appendChild(el('line', { class: 'g-eixo', x1: px(0), y1: M, x2: px(0), y2: M + H }));
-
-  for (let x = XMIN; x <= XMAX; x += 5) {
-    if (x === 0) continue;
-    const t = el('text', { class: 'g-rot', x: px(x), y: py(0) + 14, 'text-anchor': 'middle' });
-    t.textContent = String(x).replace('-', MENOS);
-    svg.appendChild(t);
-  }
-  for (let y = -Z; y <= Z; y += forte) {
-    if (y === 0) continue;
-    const t = el('text', { class: 'g-rot', x: px(0) - 7, y: py(y) + 4, 'text-anchor': 'end' });
-    t.textContent = String(y).replace('-', MENOS);
-    svg.appendChild(t);
-  }
-}
-
-/* Caminho da curva, cortado quando sai muito da área visível. */
-function caminho(f) {
-  const Z = est.zoom;
-  let d = '', quebrou = true;
-  const passos = 480;
-  for (let i = 0; i <= passos; i++) {
-    const x = XMIN + (i / passos) * (XMAX - XMIN);
-    const y = f(x);
-    if (!Number.isFinite(y) || y < -Z * 2.5 || y > Z * 2.5) { quebrou = true; continue; }
-    d += `${quebrou ? 'M' : 'L'} ${px(x).toFixed(1)} ${py(y).toFixed(1)} `;
-    quebrou = false;
-  }
-  return d;
-}
-
-/* ---------- render ---------- */
 function render() {
-  const a = racDe(est.a), b = racDe(est.b), c = racDe(est.c);
-  const av = rVal(a), bv = rVal(b), cv = rVal(c);
-  const quad = est.tipo === 'quad';
-
-  $('lei').innerHTML = leiHtml(a, b, quad ? c : null);
-
-  const aviso = $('aviso');
-  if (quad && av === 0) {
-    aviso.hidden = false;
-    aviso.innerHTML = 'Com <b>a = 0</b> o termo do 2º grau some e o que sobra é uma função do '
-      + '1º grau — a parábola vira reta. É o caso que a definição exclui.';
-  } else {
-    aviso.hidden = true;
+  est.P ??= trig() ? rac(1, 6) : rac(1); est.Q ??= trig() ? rac(1, 2) : rac(3);
+  est.tab ??= trig() ? { ini: rac(0), passo: rac(1, 6) } : { ini: rac(-3), passo: rac(1) };
+  an = analisa(est.id, est.p);
+  confereDesafio();
+  $('desenho').innerHTML = desenha({ W, H: W, ...cena() });
+  poeAlcas();
+  const oculta = est.ver.has('o');
+  $('lei').innerHTML = oculta ? 'Que função é esta?' : an.lei;
+  $('geral').innerHTML = oculta ? 'A lei está escondida. Descubra pelo gráfico.' : `forma geral: ${fam().geral}`;
+  $('cartaCoef').hidden = $('cartaProps').hidden = oculta;
+  $('cartaTabela').hidden = !est.ver.has('t');
+  $('aviso').hidden = !an.aviso; $('aviso').innerHTML = an.aviso ?? '';
+  $('props').innerHTML = an.linhas.map(([k, h]) => `<div class="item"><dt>${k}</dt><dd>${h}</dd></div>`).join('');
+  $('cartaProps').hidden ||= !an.linhas.length;
+  for (const par of fam().params) {
+    const s = $(`s-${par.k}`), t = $(`t-${par.k}`), q = est.p[par.k], txt = escreveNumero(q, par.pi);
+    s.value = Math.round(rVal(q) / par.passo); s.setAttribute('aria-valuetext', txt);
+    if (document.activeElement !== t) { t.value = txt; t.removeAttribute('aria-invalid'); }
   }
-
-  const f = quad ? (x) => av * x * x + bv * x + cv : (x) => av * x + bv;
-
-  const svg = board;
-  svg.innerHTML = '';
-  desenhaPlano(svg);
-
-  for (const d of rastro) svg.appendChild(el('path', { class: 'rastro', d }));
-
-  const d = caminho(f);
-  svg.appendChild(el('path', { class: 'curva', d }));
-
-  // pontos notáveis
-  const dentro = (x, y) => x >= XMIN && x <= XMAX && y >= -est.zoom && y <= est.zoom;
-
-  if (quad && av !== 0) {
-    const xv = rDiv(rNeg(b), rMul(rac(2), a));
-    const yv = rSoma(rSoma(rMul(a, rMul(xv, xv)), rMul(b, xv)), c);
-    const xvv = rVal(xv), yvv = rVal(yv);
-    if (mostrar.vertice && dentro(xvv, yvv)) {
-      svg.appendChild(el('line', { class: 'eixo-sim', x1: px(xvv), y1: M, x2: px(xvv), y2: M + H }));
-      svg.appendChild(el('circle', { class: 'pt-vert', cx: px(xvv), cy: py(yvv), r: 5.5 }));
-      const t = el('text', { class: 'pt-rot v', x: px(xvv) + 9, y: py(yvv) + (av > 0 ? 16 : -8) });
-      t.textContent = `V(${fmt(xvv)}, ${fmt(yvv)})`;
-      svg.appendChild(t);
-    }
-    if (mostrar.raizes) {
-      const D = bv * bv - 4 * av * cv;
-      if (D >= 0) {
-        for (const sg of [-1, 1]) {
-          const x = (-bv + sg * Math.sqrt(D)) / (2 * av);
-          if (!dentro(x, 0)) continue;
-          svg.appendChild(el('circle', { class: 'pt-raiz', cx: px(x), cy: py(0), r: 5 }));
-          const t = el('text', { class: 'pt-rot r', x: px(x), y: py(0) - 10, 'text-anchor': 'middle' });
-          t.textContent = fmt(x);
-          svg.appendChild(t);
-          if (D === 0) break;
-        }
-      }
-    }
-  } else if (!quad && av !== 0 && mostrar.raizes) {
-    const x = -bv / av;
-    if (dentro(x, 0)) {
-      svg.appendChild(el('circle', { class: 'pt-raiz', cx: px(x), cy: py(0), r: 5 }));
-      const t = el('text', { class: 'pt-rot r', x: px(x), y: py(0) - 10, 'text-anchor': 'middle' });
-      t.textContent = fmt(x);
-      svg.appendChild(t);
-    }
-  }
-
-  // propriedades
-  const linhas = quad && av !== 0 ? propsQuad(a, b, c) : propsAfim(quad ? b : a, quad ? c : b);
-  $('props').innerHTML = linhas.map(([dt, dd, plano]) =>
-    `<div class="linha"><dt>${dt}</dt><dd class="${plano ? 'txt' : ''}">${dd}</dd></div>`).join('');
+  pintaLeitura(); pintaFixas(); pintaTabela();
+  anota();
 }
 
-/* Decimal curto para o rótulo dentro do gráfico (o valor exato está no painel). */
-function fmt(v) {
-  const r = Math.sign(v) * Math.round(Math.abs(v) * 100) / 100;
-  return String(r).replace('-', MENOS).replace('.', ',');
+function pintaLeitura() {
+  const m = marcados();
+  $('leitura').hidden = !m.length;
+  const l = m.map((x) => `<p class="mat"><b>${x.nome}</b> = ${x.y ? `${parOrd(x.x, x.y)}${x.y.s ? `, com <i>y</i> ≈ ${aprox(x.y.v)}` : ''}` : `(${hh(x.x)}, ?): fora do domínio`}</p>`);
+  if (m.length === 2 && m[0].y && m[1].y) {
+    const [a, b] = m, dx = rSub(b.q, a.q);
+    if (rZero(dx)) l.push('<p>Separe P de Q para medir a variação.</p>');
+    else {
+      const exata = a.y.r && b.y.r && !trig(), taxa = exata ? exR(rDiv(rSub(b.y.r, a.y.r), dx)) : exAp((b.y.v - a.y.v) / (b.x.v - a.x.v));
+      l.push(`<p class="mat">Taxa de variação de P a Q: ${htmlFrac('Δ<i>y</i>', 'Δ<i>x</i>')} ${exata ? `= ${htmlFrac(hh(exR(rSub(b.y.r, a.y.r))), hh(exR(dx)))} = ${taxa.h}` : `≈ ${taxa.h}`}</p>`);
+    }
+  }
+  $('leitura').innerHTML = l.join('');
 }
+
+function pintaFixas() {
+  $('fixas').hidden = !est.fixas.length;
+  $('fixar').disabled = est.fixas.length >= FIXAS.length;
+  const { cx, rx } = est.jan;
+  $('fixas').innerHTML = est.fixas.map((x, i) => {
+    const [nome, cor] = FIXAS[i], e = encontros(est, x, cx - rx, cx + rx), n = e.l.length;
+    const onde = e.mesmas ? `<i>f</i> e <i>${nome}</i> são a mesma função.` : !n ? `<i>f</i> e <i>${nome}</i> não se encontram${e.exato ? '' : ' nesta janela'}.`
+      : `<i>f</i> = <i>${nome}</i> em ${e.l.slice(0, 6).map((q) => (q.y ? parOrd(q.x, q.y) : hh(q.x))).join(n === 2 ? ' e ' : '; ')}${n > 6 ? '…' : ''}`;
+    return `<div class="fixa"><span class="cor" style="background:${cor}"></span><span class="lei2 mat">${est.ver.has('o') ? `<i>${nome}</i>` : leiHtml(x.id, x.p, nome)}</span><button class="lk" type="button" data-tira="${i}" aria-label="Tirar ${nome}">Tirar</button><span class="onde mat">${onde}</span></div>`;
+  }).join('');
+}
+$('fixas').addEventListener('click', (e) => { const i = e.target.closest('[data-tira]')?.dataset.tira; if (i != null) { est.fixas.splice(Number(i), 1); render(); } });
+
+function pintaTabela() {
+  if (!est.ver.has('t')) return;
+  for (const [id, q] of [['tabIni', est.tab.ini], ['tabPasso', est.tab.passo]]) if (document.activeElement !== $(id)) { $(id).value = escreveNumero(q, trig()); $(id).removeAttribute('aria-invalid'); }
+  $('tabela').innerHTML = Array.from({ length: 9 }, (_, i) => {
+    const x = rSoma(est.tab.ini, rMul(est.tab.passo, rac(i))), y = an.invalida ? null : valorEm(est.id, est.p, x);
+    return `<tr><td>${hh(exX(x))}</td><td>${y ? hh(y) + (y.s ? ` ≈ ${aprox(y.v)}` : '') : 'não existe'}</td></tr>`;
+  }).join('');
+}
+for (const [id, k] of [['tabIni', 'ini'], ['tabPasso', 'passo']]) $(id).addEventListener('input', () => {
+  const q = leNumero($(id).value, trig()), ok = q && Math.abs(rVal(q)) <= 1000 && q.d <= 360 && (k === 'ini' || q.n > 0);
+  $(id).setAttribute('aria-invalid', String(!ok));
+  if (ok) { est.tab = { ...est.tab, [k]: q }; pintaTabela(); anota(); }
+});
+for (const id of ['tabIni', 'tabPasso']) $(id).addEventListener('blur', pintaTabela);
+
+/* ---------- alças: os pontos que se arrastam ----------
+   Ficam em um SVG à parte, que não é refeito durante o arraste. */
+function listaAlcas() {
+  const l = an.invalida || est.ver.has('o') ? [] : fam().alcas(est.p).map((a) => ({ ...a, vx: rVal(a.x), vy: rVal(a.y) }));
+  for (const m of marcados()) l.push({ pq: m.nome, vx: m.x.v, vy: m.y ? m.y.v : 0 });
+  return l;
+}
+function poeAlcas() {
+  const svg = $('alcas'), l = listaAlcas(), { sx, sy } = escala(est.jan, W, W);
+  svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
+  while (svg.childElementCount < l.length * 2) svg.append(document.createElementNS(NS, 'circle'));
+  while (svg.childElementCount > l.length * 2) svg.lastChild.remove();
+  l.forEach((a, i) => {
+    const [anel, pega] = [svg.children[2 * i], svg.children[2 * i + 1]], fora = !(a.vx >= est.jan.cx - est.jan.rx && a.vx <= est.jan.cx + est.jan.rx && a.vy >= est.jan.cy - est.jan.ry && a.vy <= est.jan.cy + est.jan.ry);
+    for (const [c, r, cl] of [[anel, 9, a.pq ? 'pq' : ''], [pega, 17, 'pega']]) { c.setAttribute('cx', fora ? -99 : sx(a.vx)); c.setAttribute('cy', fora ? -99 : sy(a.vy)); c.setAttribute('r', r); c.setAttribute('class', cl); }
+    pega.dataset.i = i;
+  });
+}
+const plano = $('plano');
+let gesto = null;
+plano.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  const i = e.target.dataset?.i, a = i != null && listaAlcas()[i];
+  gesto = { id: e.pointerId, a: a || null, i: Number(i), x: e.clientX, y: e.clientY, jan: { ...est.jan } };
+  plano.setPointerCapture(e.pointerId); plano.classList.add('puxa');
+  if (a) e.preventDefault();
+});
+const passoDoArraste = (r) => (r <= 3 ? rac(1, 4) : r <= 15 ? rac(1, 2) : r <= 40 ? rac(1) : rac(5));
+const encaixa = (v, passo) => rMul(rac(Math.round(v / rVal(passo))), passo);
+plano.addEventListener('pointermove', (e) => {
+  if (!gesto || e.pointerId !== gesto.id) return;
+  const q = plano.getBoundingClientRect();
+  if (!gesto.a) {
+    est.jan = { ...gesto.jan, cx: gesto.jan.cx - ((e.clientX - gesto.x) / q.width) * 2 * gesto.jan.rx, cy: gesto.jan.cy + ((e.clientY - gesto.y) / q.height) * 2 * gesto.jan.ry };
+    return render();
+  }
+  const { ux, uy } = escala(est.jan, W, W), x = ux(((e.clientX - q.left) / q.width) * W), y = uy(((e.clientY - q.top) / q.height) * W);
+  if (gesto.a.pq) {
+    const v = trig() ? encaixa(x / Math.PI, rac(1, 12)) : encaixa(x, passoDoArraste(est.jan.rx));
+    if (!rIgual(v, est[gesto.a.pq])) { est[gesto.a.pq] = v; render(); }
+    return;
+  }
+  const agora = fam().alcas(est.p)[gesto.i];
+  if (agora) muda(agora.move(encaixa(x, passoDoArraste(est.jan.rx)), encaixa(y, passoDoArraste(est.jan.ry))));
+});
+for (const t of ['pointerup', 'pointercancel']) plano.addEventListener(t, (e) => { if (gesto?.id === e.pointerId) { gesto = null; plano.classList.remove('puxa'); } });
+
+/* ---------- janela ---------- */
+function aproxima(kx, ky, px = 0.5, py = 0.5) {
+  const j = est.jan, rx = Math.max(0.1, Math.min(2000, j.rx * kx)), ry = Math.max(0.1, Math.min(2000, j.ry * ky));
+  // o ponto sob o cursor não sai do lugar
+  est.jan = { rx, ry, cx: j.cx + (2 * px - 1) * (j.rx - rx), cy: j.cy + (1 - 2 * py) * (j.ry - ry) };
+  render();
+}
+plano.addEventListener('wheel', (e) => {
+  if (!e.ctrlKey && !e.metaKey) return;                                  // sem Ctrl a roda continua rolando a página
+  e.preventDefault();
+  const q = plano.getBoundingClientRect(), k = Math.exp(Math.max(-40, Math.min(40, e.deltaY)) * 0.01);
+  aproxima(k, k, (e.clientX - q.left) / q.width, (e.clientY - q.top) / q.height);
+}, { passive: false });
+function enquadra() {
+  const xs = an.pontos.map((p) => p.x.v), ys = an.pontos.map((p) => p.y.v);
+  if (an.periodo) { xs.push(an.periodo * 1.5); ys.push(...[0, 1, 2, 3].map((i) => an.f(((i / 4) * an.periodo) + 0.0001)), Math.abs(rVal(est.p.a)) + Math.abs(rVal(est.p.b))); }
+  for (const m of marcados()) if (m.y) { xs.push(m.x.v); ys.push(m.y.v); }
+  for (const a of an.assint) a.x ? xs.push(a.x.v) : ys.push(a.y.v);
+  const meia = (l) => { const m = Math.max(1, ...l.map(Math.abs)) * 1.3, k = 10 ** Math.floor(Math.log10(m)); return [1, 2, 3, 4, 5, 6, 8, 10].map((x) => x * k).find((x) => x >= m * 0.999); };
+  let rx = Math.max(4, meia(xs)), ry = Math.max(4, meia(ys));
+  if (Math.max(rx, ry) / Math.min(rx, ry) <= 3) rx = ry = Math.max(rx, ry);     // mesma escala sempre que couber
+  est.jan = { cx: 0, cy: 0, rx, ry };
+  render();
+}
+document.querySelector('.ef-root .quadro .barra').addEventListener('click', (e) => {
+  const z = e.target.closest('[data-z]')?.dataset.z, k = 1.5;
+  if (z === 'mais') aproxima(1 / k, 1 / k); else if (z === 'menos') aproxima(k, k);
+  else if (z === 'ymais') aproxima(1, 1 / k); else if (z === 'ymenos') aproxima(1, k);
+  else if (z === 'enquadra') enquadra(); else if (z === 'padrao') { est.jan = { ...JANELA }; render(); }
+});
+
+/* ---------- desafio ---------- */
+function novoDesafio() {
+  let p; do p = desafio(est.id); while (mesmaFuncao({ id: est.id, p }, { id: est.id, p: paramsPadrao(est.id) }));
+  est.desafio = { id: est.id, p, estado: 'aberto' }; est.p = paramsPadrao(est.id); est.jan = { ...JANELA }; est.fixas = []; rastro = [];
+  est.ver.delete('o');
+  controles(); render();
+}
+function confereDesafio() {
+  const d = est.desafio;
+  $('cartaDesafio').hidden = !d;
+  if (!d) return;
+  if (d.estado === 'aberto' && mesmaFuncao(d, est)) { d.estado = 'certo'; acertos++; }
+  $('recadoDesafio').innerHTML = d.estado === 'certo' ? `<b>Acertou!</b> É <span class="mat">${leiHtml(d.id, d.p)}</span>. ${acertos === 1 ? 'Primeiro acerto.' : `Já são ${acertos} acertos.`}`
+    : d.estado === 'visto' ? `Era <span class="mat">${leiHtml(d.id, d.p)}</span>.` : 'Mexa nos coeficientes até a sua curva cobrir a tracejada.';
+  $('verResposta').hidden = d.estado !== 'aberto';
+}
+$('desafiar').addEventListener('click', () => { novoDesafio(); $('cartaDesafio').scrollIntoView({ block: 'nearest' }); });
+$('outroDesafio').addEventListener('click', novoDesafio);
+$('verResposta').addEventListener('click', () => { est.desafio.estado = 'visto'; render(); });
+$('sairDesafio').addEventListener('click', () => { est.desafio = null; render(); });
 
 /* ---------- controles ---------- */
-function guardaRastro() {
-  if (!mostrar.rastro) return;
-  const atual = board.querySelector('.curva');
-  if (!atual) return;
-  rastro.push(atual.getAttribute('d'));
-  if (rastro.length > 6) rastro.shift();
+function controles() {
+  for (const b of $('familias').children) b.setAttribute('aria-pressed', String(b.dataset.f === est.id));
+  for (const c of $('ver').querySelectorAll('input')) c.checked = est.ver.has(c.dataset.v);
+  $('sliders').replaceChildren(...fam().params.map((par) => {
+    const d = document.createElement('div'); d.className = 'sl';
+    const n = (v) => Math.round(v / par.passo);
+    d.innerHTML = `<span class="k mat">${par.k}</span><input type="range" id="s-${par.k}" min="${n(par.min)}" max="${n(par.max)}" step="1" aria-label="Coeficiente ${par.k}" /><input type="text" id="t-${par.k}" autocomplete="off" aria-label="Valor de ${par.k}" title="Aceita decimal e fração, como 0,75 ou 3/4${par.pi ? '; aqui em π ou graus, como π/6 ou 30°' : ''}" />`;
+    const [, s, t] = d.children;
+    s.addEventListener('input', () => muda({ ...est.p, [par.k]: doPasso(par, s.value * par.passo) }));
+    t.addEventListener('input', () => { const q = valida(par, leNumero(t.value, par.pi)); t.setAttribute('aria-invalid', String(!q)); if (q) muda({ ...est.p, [par.k]: q }); });
+    t.addEventListener('blur', () => { t.value = escreveNumero(est.p[par.k], par.pi); t.removeAttribute('aria-invalid'); });
+    return d;
+  }));
 }
-
-for (const k of ['a', 'b', 'c']) {
-  const inp = $('s' + k);
-  inp.addEventListener('input', () => {
-    guardaRastro();
-    est[k] = parseFloat(inp.value);
-    $('o' + k).textContent = String(est[k]).replace('-', MENOS).replace('.', ',');
-    render();
-  });
-}
-
-document.querySelectorAll('.tab').forEach((b) => {
-  b.addEventListener('click', () => {
-    est.tipo = b.dataset.t;
-    document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    // No 1º grau só existem dois coeficientes: a reta é ax + b.
-    document.querySelector('.sl[data-k="c"]').classList.toggle('oculto', est.tipo === 'afim');
-    $('lbVertice').hidden = est.tipo === 'afim';
-    rastro = [];
-    render();
-  });
-});
-
-function liga(id, chave) {
-  const cb = $(id);
-  cb.addEventListener('change', () => {
-    mostrar[chave] = cb.checked;
-    cb.closest('.toggle').classList.toggle('on', cb.checked);
-    if (chave === 'rastro' && !cb.checked) rastro = [];
-    render();
-  });
-}
-liga('tRaizes', 'raizes');
-liga('tVertice', 'vertice');
-liga('tRastro', 'rastro');
-
-document.querySelectorAll('.z').forEach((b) => {
-  b.addEventListener('click', () => {
-    est.zoom = Number(b.dataset.z);
-    document.querySelectorAll('.z').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    rastro = [];
-    render();
-  });
-});
-
-$('limpar').addEventListener('click', () => { rastro = []; render(); });
-$('restaurar').addEventListener('click', () => {
-  Object.assign(est, PADRAO);
-  rastro = [];
-  for (const k of ['a', 'b', 'c']) {
-    $('s' + k).value = est[k];
-    $('o' + k).textContent = String(est[k]).replace('-', MENOS).replace('.', ',');
-  }
-  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.t === est.tipo)));
-  document.querySelector('.sl[data-k="c"]').classList.toggle('oculto', est.tipo === 'afim');
-  $('lbVertice').hidden = est.tipo === 'afim';
-  document.querySelectorAll('.z').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.z) === est.zoom)));
+$('familias').replaceChildren(...Object.entries(FAMILIAS).map(([id, f]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fam'; b.dataset.f = id; b.textContent = f.nome; return b; }));
+$('familias').addEventListener('click', (e) => { const id = e.target.closest('[data-f]')?.dataset.f; if (id && id !== est.id) trocaFamilia(id); });
+$('ver').addEventListener('change', (e) => {
+  const v = e.target.dataset.v;
+  e.target.checked ? est.ver.add(v) : est.ver.delete(v);
+  if (v === 'r') rastro = [];
+  if (v === 'o' && est.desafio) est.desafio = null;
   render();
 });
+$('fixar').addEventListener('click', () => { if (est.fixas.length < FIXAS.length) { est.fixas.push({ id: est.id, p: est.p }); render(); } });
+$('restaurar').addEventListener('click', () => {
+  Object.assign(est, { p: paramsPadrao(est.id), jan: { ...JANELA }, ver: new Set('zpa'), fixas: [], P: null, Q: null, tab: null, desafio: null });
+  guardados[est.id] = est.p; rastro = [];
+  controles(); render();
+});
+
+/* ---------- levar para fora ---------- */
+async function recado(b, fazer) {
+  const antes = b.dataset.rotulo ??= b.textContent;
+  try { b.textContent = await fazer(); } catch { b.textContent = 'Não deu certo'; }
+  setTimeout(() => { b.textContent = antes; }, 1800);
+}
+const svgTexto = () => desenha({ W: 600, H: 600, ...cena() });
+async function pngBlob() {
+  const img = new Image(), url = URL.createObjectURL(new Blob([svgTexto()], { type: 'image/svg+xml' }));
+  try {
+    img.src = url; await img.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 1800;
+    c.getContext('2d').drawImage(img, 0, 0, 1800, 1800);
+    return await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro()), 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+function baixa(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'Baixado'; }
+$('link').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${paraLink()}`); return 'Copiado'; }));
+$('copiaImg').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]); return 'Copiada'; }));
+$('png').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(await pngBlob(), 'grafico.png')));
+$('svg').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(new Blob([svgTexto()], { type: 'image/svg+xml' }), 'grafico.svg')));
+$('imprimir').addEventListener('click', () => window.print());
 
 /* ---------- início ---------- */
-document.querySelector('.tab[data-t="quad"]').setAttribute('aria-selected', 'true');
-document.querySelector('.z[data-z="10"]').setAttribute('aria-pressed', 'true');
-render();
+const abre = () => { doLink(location.hash.slice(1)); controles(); render(); };
+addEventListener('hashchange', abre);
+new ResizeObserver(() => { const w = Math.round(plano.clientWidth); if (w && w !== W && !matchMedia('print').matches) { W = w; render(); } }).observe(plano);
+W = Math.round(plano.clientWidth) || 560;
+abre();
 </script>

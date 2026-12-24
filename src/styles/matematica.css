@@ -30,8 +30,9 @@
   margin: 0 .12em;
   line-height: 1.12;
 }
-.fr-n { padding: 0 .25em; }
-.fr-d { padding: 0 .25em; border-top: 1px solid currentColor; }
+/* stretch: o traço acompanha o maior dos dois, e não só a largura do denominador. */
+.fr-n, .fr-d { align-self: stretch; text-align: center; padding: 0 .25em; }
+.fr-d { border-top: 1px solid currentColor; }
 
 .rad { white-space: nowrap; }
 .rad .rad-b { border-top: 1px solid currentColor; padding: 0 .12em 0 .06em; margin-left: .02em; }

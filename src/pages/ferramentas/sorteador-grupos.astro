@@ -4,563 +4,628 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Sorteador de Grupos"
-  description="Distribua os alunos da turma em grupos aleatórios: escolha o tamanho de cada grupo ou o número de grupos, sorteie e copie o resultado. A lista fica salva no seu navegador."
+  description="Sorteie os grupos da turma: tamanho ou número de grupos, faltas do dia, quem fica junto ou separado, sem repetir os grupos anteriores. Com telão, funções e folha para imprimir. A lista fica só no seu navegador."
 >
-
-
   <div class="srt-root" role="main">
-
-    <header class="masthead">
-      <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Sala de aula</p>
-      <h1>Sorteador de <em>grupos</em></h1>
-      <p class="lede">Cole a lista da turma — um nome por linha — e decida se você quer fixar o
-      <em>tamanho</em> de cada grupo ou o <em>número</em> de grupos. O sorteio distribui os nomes
-      da forma mais equilibrada possível: quando a divisão não é exata, a diferença é sempre de
-      um aluno. A lista fica guardada no seu navegador, então recarregar a página não perde a
-      turma — e nada é enviado para lugar nenhum.</p>
-    </header>
-
-    <!-- ================= CONTROLES ================= -->
-    <section class="card">
-      <div class="campo">
-        <label class="card-label" for="names">Lista de alunos (um por linha)</label>
-        <textarea id="names" rows="6" spellcheck="false"
-          placeholder="Ana Lima&#10;Bruno Souza&#10;Carla Mendes&#10;Daniel Costa&#10;..."></textarea>
-      </div>
-
-      <div class="campo">
-        <label class="card-label" for="titulo">Título da folha (opcional)</label>
-        <input type="text" id="titulo" placeholder="Ex.: Trabalho de Geometria — 8º B" />
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label class="card-label" for="mode">Modo</label>
-          <select id="mode">
-            <option value="per_group">Alunos por grupo</option>
-            <option value="num_groups">Número de grupos</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="card-label" for="qty" id="qty-label">Alunos por grupo</label>
-          <input type="number" id="qty" value="4" min="1" max="99" />
-        </div>
-        <div class="field acao">
-          <button class="primary" id="btn-sortear" type="button">Sortear grupos</button>
-        </div>
-      </div>
-
-      <p id="error-box" class="error" role="alert"></p>
-    </section>
-
-    <!-- ================= RESULTADO ================= -->
-    <section id="results-section" aria-live="polite">
-      <div class="info-bar">
-        <p class="stat" id="stat-text"></p>
-        <div class="info-actions">
-          <button class="ghost" id="btn-copy" type="button">Copiar grupos</button>
-          <button class="ghost" id="btn-resortear" type="button">Sortear novamente</button>
-          <button class="primary" id="btn-imprimir" type="button">Imprimir / Salvar PDF</button>
-        </div>
-      </div>
-
-      <!-- Cabeçalho que só existe no papel; na tela essa informação já está na info-bar. -->
-      <header class="folha-cab">
-        <h2 id="folha-titulo">Grupos sorteados</h2>
-        <p id="folha-sub"></p>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Sala de aula</p>
+        <h1>Sorteador de <em>grupos</em></h1>
+        <p class="lede">Cole a lista da turma, diga o tamanho dos grupos e sorteie. Dá para marcar quem faltou,
+        separar ou juntar colegas e evitar que as mesmas pessoas caiam juntas de novo. Os nomes ficam só
+        neste navegador: nada é enviado.</p>
       </header>
 
-      <div class="groups-grid" id="groups-grid"></div>
-    </section>
+      <!-- ================= TURMA ================= -->
+      <section class="toolbar" aria-label="Turma">
+        <div class="turmas" id="turmas"></div>
+        <div class="linhaControles">
+          <label class="campo cresce"><span class="mini">Nome da turma</span><input type="text" id="nomeTurma" maxlength="60" autocomplete="off" /></label>
+          <button class="btn sec" id="apagarTurma" type="button">Apagar turma</button>
+        </div>
+        <label class="mini acima" for="names">Lista de alunos, um por linha</label>
+        <textarea id="names" rows="7" spellcheck="false" autocomplete="off" placeholder="Ana Lima&#10;Bruno Souza&#10;Carla Mendes&#10;Daniel Costa"></textarea>
+        <p class="nota"><span id="contagem"></span>
+          <button class="lk" id="ordenar" type="button">Pôr em ordem alfabética</button>
+          <button class="lk" id="caixa" type="button">Arrumar MAIÚSCULAS</button></p>
+        <p class="aviso" id="repetidos" hidden></p>
+      </section>
 
+      <!-- ================= FALTAS E COMBINADOS ================= -->
+      <details class="toolbar" id="regras">
+        <summary><span class="mini">Faltas e combinados</span> <span class="resumo" id="resumoRegras"></span></summary>
+        <p class="nota">Toque nos nomes e depois escolha o que vale para eles.</p>
+        <div class="chips" id="alunos"></div>
+        <div class="acoes" id="acoesRegras">
+          <button class="btn sec" data-r="faltas" type="button">Faltaram hoje</button>
+          <button class="btn sec" data-r="separados" type="button">Separar</button>
+          <button class="btn sec" data-r="juntos" type="button">Manter juntos</button>
+          <button class="btn sec" data-r="monitores" type="button">Monitores</button>
+        </div>
+        <p class="nota" id="dicaRegras" role="status"></p>
+        <ul class="combinados" id="combinados"></ul>
+      </details>
+
+      <!-- ================= GRUPOS ================= -->
+      <section class="toolbar" aria-label="Grupos">
+        <div class="linhaControles primeira">
+          <div class="campo"><span class="mini" id="lModo">Dividir por</span>
+            <div class="seg" id="modo" role="group" aria-labelledby="lModo">
+              <button data-v="per_group" type="button">Alunos por grupo</button><button data-v="num_groups" type="button">Número de grupos</button>
+            </div></div>
+          <label class="campo"><span class="mini" id="rotuloQtd">Alunos por grupo</span><input type="number" id="qty" min="1" max="99" inputmode="numeric" /></label>
+          <div class="campo"><span class="mini" id="lSobra">Vai ficar assim</span>
+            <div class="seg" id="sobra" role="group" aria-labelledby="lSobra"></div><span class="previa" id="previa"></span></div>
+        </div>
+        <div class="linhaControles">
+          <label class="campo"><span class="mini">Nome dos grupos</span><select id="estilo"></select></label>
+          <label class="campo cresce"><span class="mini">Funções no grupo (opcional)</span><input type="text" id="funcoes" placeholder="líder, relator, porta-voz" autocomplete="off" /></label>
+          <label class="campo cresce"><span class="mini">Título da folha (opcional)</span><input type="text" id="titulo" placeholder="Trabalho de Geometria" autocomplete="off" /></label>
+        </div>
+        <div class="opcoes">
+          <label class="check"><input type="checkbox" id="evitar" /> <span id="rotuloEvitar">Evitar quem já trabalhou junto</span></label>
+          <label class="check"><input type="checkbox" id="curto" /> Mostrar só o primeiro nome</label>
+          <label class="check"><input type="checkbox" id="grande" /> Letra grande no papel</label>
+        </div>
+        <div class="acoes"><button class="btn" id="btn-sortear" type="button">Sortear grupos</button></div>
+        <p id="error-box" class="aviso" role="alert" hidden></p>
+      </section>
+
+      <!-- ================= RESULTADO ================= -->
+      <section id="resultado" aria-label="Grupos sorteados" hidden>
+        <div class="barra">
+          <p class="stat" id="stat-text" role="status"></p>
+          <div class="acoes">
+            <button class="btn" id="guardar" type="button">Guardar sorteio</button>
+            <button class="btn sec" id="btn-resortear" type="button">Sortear de novo</button>
+            <button class="btn sec" id="desfazer" type="button">Desfazer</button>
+            <button class="btn sec" id="ordem" type="button">Sortear a ordem de apresentação</button>
+            <button class="btn sec" id="abrirTelao" type="button">Mostrar no telão</button>
+            <button class="btn sec" id="btn-imprimir" type="button">Imprimir ou salvar em PDF</button>
+            <button class="btn sec" id="btn-copy" type="button">Copiar para mensagem</button>
+            <button class="btn sec" id="copiarPlanilha" type="button">Copiar para planilha</button>
+          </div>
+          <p class="nota" id="dicaTroca" role="status"></p>
+          <p class="aviso" id="quebras" role="alert" hidden></p>
+          <p class="nota" id="repetidas" hidden></p>
+        </div>
+        <header class="folha-cab"><h2 id="folha-titulo"></h2><p id="folha-sub"></p></header>
+        <button class="btn sec fechar" id="fecharTelao" type="button">Fechar o telão</button>
+        <div class="grupos" id="groups-grid"></div>
+      </section>
+
+      <!-- ================= GUARDADOS ================= -->
+      <details class="toolbar" id="guardados">
+        <summary><span class="mini">Sorteios guardados</span> <span class="resumo" id="resumoGuardados"></span></summary>
+        <p class="nota">Guarde os sorteios que forem usados em aula. Com a opção de evitar ligada, os próximos fogem das duplas que já se formaram.</p>
+        <ul class="historico" id="historico"></ul>
+        <div class="acoes copia">
+          <button class="btn sec" id="baixarCopia" type="button">Baixar cópia das turmas</button>
+          <label class="btn sec arquivo">Abrir uma cópia<input type="file" id="abrirCopia" accept=".json,application/json" /></label>
+        </div>
+        <p class="nota" id="recadoCopia" role="status">A cópia é um arquivo com as listas, os combinados e os sorteios de todas as turmas, para levar a outro computador.</p>
+      </details>
+
+      <section class="teoria">
+        <div><h2>De quantas maneiras?</h2><p id="contaDivisoes"></p></div>
+        <div><h2>Até quando dá para não repetir</h2><p id="contaRodadas"></p></div>
+        <div><h2>Onde ficam os nomes</h2><p>Só neste navegador. Em um computador da escola, use <b>Apagar turma</b> ao terminar; para continuar em outro, baixe a cópia.</p></div>
+      </section>
+    </div>
   </div>
 </Layout>
 
 <style is:global>
-  /* ============================================================
-     Ferramenta: Sorteador de Grupos
-     CSS escopado sob .srt-root para não vazar para o resto do site.
-     is:global (e não scoped) porque os cards de grupo são criados
-     por JavaScript e não carregam o atributo data-astro-cid.
-     ============================================================ */
+  /* Tudo sob .srt-root, para não vazar para o resto do site. É global porque os
+     cartões são criados por JavaScript e não carregam o atributo do Astro. */
+  .srt-root{
+    --papel:#F8F6F1; --tinta:#1B4F4F; --tinta-2:#2f6b6b; --traco:#d8d2c4; --realce:#A8442B; --neutro:#6b6459;
+    background:var(--papel); color:var(--tinta);
+    font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; padding:2rem 1.2rem 4rem;
+  }
+  .srt-root [hidden]{ display:none !important; }
+  .srt-root *{ box-sizing:border-box; }
+  .srt-root .wrap{ max-width:900px; margin:0 auto; }
+  .srt-root .masthead{ margin-bottom:1.4rem; }
+  .srt-root .eyebrow{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--neutro); margin:0 0 .6rem; }
+  .srt-root .eyebrow a{ color:inherit; text-decoration:none; }
+  .srt-root .eyebrow a:hover{ color:var(--tinta); }
+  .srt-root h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(1.6rem,4vw,2.2rem); margin:0 0 .2rem; }
+  .srt-root h1 em{ font-style:italic; font-weight:400; }
+  .srt-root .lede{ color:var(--neutro); margin:0; font-size:.95rem; }
 
-  .srt-root {
-    --bg:     #F8F6F1;
-    --ink:    #1C1917;
-    --accent: #1B4F4F;
-    --muted:  #78716C;
-    --rule:   #E2DDD6;
-    --paper:  #FFFFFF;
+  /* ---------- controles ---------- */
+  .srt-root .toolbar{ background:#fff; border:1px solid var(--traco); border-radius:12px; padding:1.1rem 1.2rem; margin-bottom:1rem; }
+  .srt-root .mini{ font-weight:600; font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; color:var(--tinta-2); }
+  .srt-root .acima{ display:block; margin:1rem 0 .4rem; }
+  .srt-root :is(input[type=text],input[type=number],textarea,select){ background:#fff; border:1px solid var(--traco); border-radius:9px; padding:.5rem .7rem; font:inherit; color:var(--tinta); max-width:100%; }
+  .srt-root textarea{ width:100%; resize:vertical; line-height:1.6; }
+  .srt-root input[type=number]{ width:5rem; text-align:center; }
+  .srt-root :is(input,textarea)::placeholder{ color:#8d877c; }
+  .srt-root :is(input,textarea,select,button,a,summary):focus-visible, .srt-root .arquivo:focus-within{ outline:2px solid var(--tinta); outline-offset:2px; }
+  .srt-root summary{ cursor:pointer; border-radius:6px; }
+  .srt-root .resumo{ font-size:.88rem; color:var(--neutro); margin-left:.4rem; }
+  .srt-root .nota{ margin:.6rem 0 0; font-size:.88rem; color:var(--neutro); overflow-wrap:anywhere; }
+  .srt-root .nota:empty{ display:none; }
+  .srt-root .aviso{ margin:.7rem 0 0; color:var(--realce); font-weight:600; font-size:.9rem; overflow-wrap:anywhere; }
+  .srt-root .lk{ background:none; border:0; padding:0; margin-left:.8rem; font:inherit; color:var(--tinta); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
+  .srt-root :is(.chips,.turmas){ display:flex; flex-wrap:wrap; gap:.4rem; }
+  .srt-root .chips{ margin-top:.7rem; }
+  .srt-root .chip{ background:#fff; color:var(--tinta); border:1px solid var(--traco); border-radius:99px; font:inherit; font-size:.92rem; font-weight:500; padding:.32rem .85rem; cursor:pointer; max-width:100%; overflow-wrap:anywhere; }
+  .srt-root .chip:hover{ border-color:var(--tinta-2); }
+  .srt-root .chip.faltou{ text-decoration:line-through; color:var(--neutro); background:var(--papel); }
+  .srt-root .chip.monitor::after{ content:" ★"; }
+  .srt-root .chip[aria-pressed="true"]{ background:var(--tinta); color:var(--papel); border-color:var(--tinta); }
+  .srt-root .chip.novo{ border-style:dashed; }
+  .srt-root .linhaControles{ display:flex; flex-wrap:wrap; gap:.9rem 1.3rem; align-items:flex-end; margin-top:1rem; }
+  .srt-root .linhaControles.primeira{ margin-top:0; align-items:flex-start; }
+  .srt-root .campo{ display:flex; flex-direction:column; gap:.35rem; max-width:100%; }
+  .srt-root .campo.cresce{ flex:1 1 13rem; }
+  .srt-root .campo.cresce input{ width:100%; }
+  .srt-root .seg{ display:inline-flex; flex-wrap:wrap; border:1px solid var(--traco); border-radius:8px; overflow:hidden; align-self:flex-start; }
+  .srt-root .seg:empty{ display:none; }
+  .srt-root .seg button{ background:#fff; color:var(--tinta); border:0; font:inherit; font-weight:500; padding:.5rem .8rem; cursor:pointer; }
+  .srt-root .seg button:focus-visible{ outline-offset:-3px; }
+  .srt-root .seg button[aria-pressed="true"]{ background:var(--tinta); color:var(--papel); }
+  .srt-root .previa{ padding:.5rem 0; }
+  .srt-root .previa:empty{ display:none; }
+  .srt-root .btn{ background:var(--tinta); color:var(--papel); border:1px solid var(--tinta); border-radius:8px; padding:.5rem .85rem; font:inherit; font-weight:600; cursor:pointer; }
+  .srt-root .btn:hover{ background:var(--tinta-2); }
+  .srt-root .btn.sec{ background:#fff; color:var(--tinta); border-color:var(--traco); }
+  .srt-root .btn.sec:hover{ background:var(--papel); }
+  .srt-root .btn:disabled{ opacity:.45; cursor:default; }
+  .srt-root .arquivo{ position:relative; }
+  .srt-root .arquivo input{ position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+  .srt-root .check{ display:inline-flex; align-items:center; gap:.4rem; font-size:.9rem; color:var(--tinta-2); font-weight:500; cursor:pointer; }
+  .srt-root .opcoes{ display:flex; flex-wrap:wrap; gap:.6rem 1.3rem; margin-top:1rem; padding-top:.9rem; border-top:1px solid var(--traco); }
+  .srt-root .acoes{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .srt-root :is(.combinados,.historico){ list-style:none; margin:.8rem 0 0; padding:0; font-size:.93rem; }
+  .srt-root :is(.combinados,.historico) li{ display:flex; flex-wrap:wrap; gap:.2rem .8rem; align-items:baseline; padding:.4rem 0; border-top:1px solid var(--traco); overflow-wrap:anywhere; }
+  .srt-root :is(.combinados,.historico):empty{ display:none; }
+  .srt-root :is(.combinados,.historico) .lk{ margin-left:0; }
+  .srt-root :is(.combinados,.historico) span{ flex:1 1 12rem; }
 
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-body:    'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+  /* ---------- os grupos ---------- */
+  .srt-root #resultado{ margin:1.6rem 0; scroll-margin-top:1rem; }
+  .srt-root .stat{ margin:0; font-weight:600; font-size:1.05rem; }
+  .srt-root .folha-cab, .srt-root .fechar{ display:none; }
+  .srt-root .grupos{ display:grid; grid-template-columns:repeat(var(--cols,auto-fill),minmax(var(--min,200px),1fr)); gap:.8em; margin-top:1.1rem; font-size:1rem; }
+  .srt-root .cartao{ background:#fff; border:1px solid var(--traco); border-top:.22em solid var(--c); border-radius:.6em; padding:.7em .9em; min-width:0; }
+  .srt-root .cartao header{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.1em .5em; border-bottom:1px solid var(--traco); padding-bottom:.35em; margin-bottom:.35em; }
+  .srt-root .cartao h3{ font-family:'Playfair Display',Georgia,serif; font-size:1.1em; line-height:1.25; font-weight:700; margin:0; color:var(--c); }
+  .srt-root .cartao .vez{ order:1; flex-basis:100%; font-size:.82em; font-weight:600; color:#1a1a1a; }
+  .srt-root .cartao .quantos{ margin-left:auto; font-size:.82em; color:var(--neutro); font-variant-numeric:lining-nums; }
+  .srt-root .cartao .trazer{ order:2; flex-basis:100%; text-align:left; margin:0; font-size:.88em; }
+  .srt-root .cartao ul{ list-style:none; margin:0; padding:0; }
+  .srt-root .aluno{ background:none; border:0; border-radius:.35em; font:inherit; line-height:1.35; text-align:left; color:#1a1a1a; padding:.16em .35em; margin:0 -.35em; cursor:pointer; max-width:calc(100% + .7em); overflow-wrap:anywhere; }
+  .srt-root .aluno:hover{ background:var(--papel); }
+  .srt-root .aluno[aria-pressed="true"]{ background:var(--tinta); color:#fff; }
+  .srt-root .aluno small{ font-size:.82em; color:var(--neutro); }
+  .srt-root .aluno[aria-pressed="true"] small{ color:inherit; }
 
-    color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.55;
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
-  }
-  .srt-root, .srt-root * { box-sizing: border-box; }
+  /* ---------- telão ---------- */
+  .srt-root #resultado.telao{ position:fixed; inset:0; z-index:1000; margin:0; background:var(--papel); padding:2vh 2vw; display:flex; flex-direction:column; }
+  .srt-root .telao .barra{ display:none; }
+  .srt-root .telao .folha-cab{ display:block; padding-right:11rem; }
+  .srt-root .telao .folha-cab h2{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(1.3rem,3.6vh,2.4rem); line-height:1.2; margin:0; overflow-wrap:anywhere; }
+  .srt-root .telao .folha-cab p{ display:none; }
+  .srt-root .telao .fechar{ display:block; position:absolute; top:2vh; right:2vw; }
+  .srt-root .telao .grupos{ flex:1; min-height:0; margin-top:1.5vh; align-content:start; overflow:auto; }
+  .srt-root .telao .aluno{ overflow-wrap:normal; }
 
-  /* ---------- masthead ---------- */
-  .srt-root .masthead {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
-  }
-  .srt-root .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 0.5rem;
-  }
-  .srt-root .eyebrow a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-  .srt-root .eyebrow a:hover { border-bottom-color: currentColor; }
-  .srt-root .masthead h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 0.6rem;
-  }
-  .srt-root .masthead h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
-  .srt-root .lede {
-    color: var(--muted);
-    max-width: 62ch;
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  .srt-root .lede em { font-style: normal; color: var(--ink); }
+  .srt-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem 1.8rem; margin-top:2rem; padding-top:1.6rem; border-top:1px solid var(--traco); }
+  .srt-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; margin:0 0 .3rem; }
+  .srt-root .teoria p{ margin:0; font-size:.92rem; color:var(--neutro); }
+  .srt-root .teoria b{ color:var(--tinta); font-weight:600; }
 
-  /* ---------- card de controles ---------- */
-  .srt-root .card {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 1.75rem;
-  }
-  .srt-root .card-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 9px;
-    display: block;
-  }
-  .srt-root .campo { margin-bottom: 16px; }
-
-  .srt-root textarea {
-    width: 100%;
-    resize: vertical;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .srt-root textarea::placeholder { color: #A8A29E; }
-
-  .srt-root .row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
-  .srt-root .field { display: flex; flex-direction: column; }
-  .srt-root .field.acao { margin-left: auto; }
-
-  .srt-root select,
-  .srt-root input[type="number"] {
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 9px 12px;
-  }
-  .srt-root input[type="text"] {
-    width: 100%;
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 9px 12px;
-  }
-  .srt-root input[type="text"]::placeholder { color: #A8A29E; }
-  .srt-root select { min-width: 11rem; }
-  .srt-root input[type="number"] { width: 6rem; font-family: var(--font-mono); }
-
-  .srt-root textarea:focus-visible,
-  .srt-root select:focus-visible,
-  .srt-root input:focus-visible,
-  .srt-root button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
+  @media (max-width:640px){
+    .srt-root{ padding:1.4rem .8rem 3rem; }
+    .srt-root .toolbar{ padding:1rem .9rem; }
+    .srt-root .lk{ margin:.3rem .8rem 0 0; padding:.2rem 0; }
+    .srt-root .nota .lk:first-of-type{ margin-left:0; }
+    .srt-root #contagem{ display:block; }
+    .srt-root .telao .folha-cab{ padding-right:0; padding-top:3rem; }
   }
 
-  /* ---------- botões ---------- */
-  .srt-root .primary, .srt-root .ghost {
-    appearance: none;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 999px;
-    padding: 10px 18px;
-    cursor: pointer;
-    transition: 0.16s;
-  }
-  .srt-root .primary {
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: #fff;
-    box-shadow: 0 8px 20px -12px var(--accent);
-  }
-  .srt-root .primary:hover { filter: brightness(1.12); }
-  .srt-root .ghost {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--rule);
-  }
-  .srt-root .ghost:hover { color: var(--ink); border-color: var(--muted); }
-
-  /* ---------- erro ---------- */
-  .srt-root .error {
-    display: none;
-    font-size: 13px;
-    color: #A8442B;
-    background: color-mix(in srgb, #A8442B 8%, var(--bg));
-    border: 1px solid color-mix(in srgb, #A8442B 30%, var(--bg));
-    border-radius: 10px;
-    padding: 9px 12px;
-    margin: 16px 0 0;
-  }
-  .srt-root .error.on { display: block; }
-
-  /* ---------- resultado ---------- */
-  .srt-root #results-section { display: none; }
-  .srt-root #results-section.on { display: block; }
-
-  .srt-root .info-bar {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-bottom: 0.9rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .srt-root .info-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .srt-root .stat { margin: 0; font-size: 13px; color: var(--muted); }
-  .srt-root .stat b { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
-
-  .srt-root .groups-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 12px;
-  }
-
-  .srt-root .group-card {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-top: 3px solid var(--c);
-    border-radius: 12px;
-    padding: 14px 16px;
-    animation: srt-fade-up 0.25s ease both;
-  }
-  @keyframes srt-fade-up {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .srt-root .group-header {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 11px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .srt-root .group-badge {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--c);
-    background: color-mix(in srgb, var(--c) 13%, var(--bg));
-  }
-  .srt-root .group-title {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .srt-root .group-count {
-    margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .srt-root .student-list { list-style: none; margin: 0; padding: 0; }
-  .srt-root .student-item {
-    font-size: 13.5px;
-    color: var(--ink);
-    padding: 3px 0;
-    line-height: 1.45;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .srt-root .dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--c);
-    opacity: 0.55;
-    flex-shrink: 0;
-  }
-
-  /* Cabeçalho da folha: existe só na impressão. */
-  .srt-root .folha-cab { display: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .srt-root .group-card { animation: none; }
-  }
-
-  /* ---------- IMPRESSÃO: só os grupos saem no papel ---------- */
-  @media print {
-    @page { size: A4; margin: 14mm; }
-    html, body { background: #fff !important; }
-    body > nav, body > footer { display: none !important; }
-
-    /* O body do site é flex-column: com `margin: 0 auto` o item encolheria
-       para a largura do conteúdo assim que os controles saem da folha. */
-    .srt-root { max-width: none; padding: 0; margin: 0; width: 100%; }
-    .srt-root .masthead,
-    .srt-root .card,
-    .srt-root .info-bar { display: none !important; }
-
-    .srt-root .folha-cab {
-      display: block;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-    .srt-root .folha-cab h2 {
-      font-family: var(--font-display);
-      font-size: 17pt;
-      font-weight: 700;
-      margin: 0 0 2px;
-    }
-    .srt-root .folha-cab p {
-      font-family: var(--font-mono);
-      font-size: 8.5pt;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .srt-root #results-section { display: block !important; }
-    .srt-root .groups-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .srt-root .group-card {
-      animation: none;
-      break-inside: avoid;
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .srt-root .group-title { font-size: 11pt; }
-    .srt-root .student-item { font-size: 9.5pt; padding: 2px 0; }
-    .srt-root .group-count, .srt-root .group-badge { font-size: 8pt; }
-
-    .srt-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-  @media (max-width: 560px) {
-    .srt-root .field.acao { margin-left: 0; width: 100%; }
-    .srt-root .primary { width: 100%; }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    html, body{ background:#fff !important; }
+    body > nav, body > footer{ display:none !important; }
+    .srt-root{ background:#fff; padding:0; }
+    .srt-root .wrap{ max-width:none; }
+    .srt-root :is(.masthead,.toolbar,.barra,.teoria,.fechar,.trazer){ display:none !important; }
+    .srt-root #resultado, .srt-root #resultado.telao{ position:static; display:block; margin:0; padding:0; background:#fff; }
+    .srt-root .folha-cab, .srt-root .telao .folha-cab{ display:block; padding:0; margin-bottom:5mm; }
+    .srt-root .folha-cab h2, .srt-root .telao .folha-cab h2{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:20pt; line-height:1.2; margin:0 0 1mm; overflow-wrap:anywhere; }
+    .srt-root .folha-cab p, .srt-root .telao .folha-cab p{ display:block; font-size:10pt; margin:0; color:#444; }
+    .srt-root .grupos, .srt-root .telao .grupos{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) !important; font-size:11pt !important; gap:4mm; margin:0; overflow:visible; }
+    .srt-root .grupos.grande, .srt-root .telao .grupos.grande{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; font-size:var(--pt,17pt) !important; }
+    .srt-root .cartao{ break-inside:avoid; }
+    .srt-root .grupos.enormes .cartao{ break-inside:auto; }
+    .srt-root .aluno, .srt-root .aluno[aria-pressed="true"]{ background:none; color:#1a1a1a; overflow-wrap:anywhere; }
+    .srt-root *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
 
 <script>
   // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
-
-  // Uma cor por grupo, na paleta terrosa do site. O tom entra como --c no card
-  // e o CSS deriva dele o fundo do badge (color-mix), a borda e o marcador.
-  const CORES = [
-    '#1B4F4F', // teal (accent)
-    '#936614', // ocre
-    '#A8442B', // terracota
-    '#3C5A3C', // verde-oliva
-    '#4C4470', // ardósia
-    '#7A3B52', // vinho
-    '#2C5474', // azul-petróleo
-    '#6B5A2E', // bronze
-  ];
+  import {
+    leNomes, arrumaCaixa, emOrdem, nomesCurtos, tamanhos, descreve, quantasDivisoes, embaralha,
+    sorteia, confere, troca, move, lista, NOMES_DE_GRUPO, nomeDoGrupo, TURMA_NOVA, limpaTurma,
+  } from '../../utils/grupos.js';
 
   const $ = (id) => document.getElementById(id);
+  const cria = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; if (tag === 'button') e.type = 'button'; return e; };
+  const CORES = ['#1B4F4F', '#8A5E10', '#A8442B', '#3C5A3C', '#4C4470', '#7A3B52', '#2C5474', '#6B5A2E'];
+  const conta = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const alunos = (n) => conta(n, 'aluno', 'alunos');
+  const hoje = () => new Date().toLocaleDateString('pt-BR');
+  const temNomeProprio = (n) => !/^(Minha|Nova) turma( \d+)?$/.test(n);
 
-  // Persistência: a lista da turma e as opções sobrevivem ao recarregar a página
-  const STORE_KEY = 'sorteador:estado';
-  try {
-    const salvo = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (salvo) {
-      $('names').value = salvo.nomes ?? '';
-      $('mode').value = salvo.modo ?? 'per_group';
-      $('qty').value = salvo.qtd ?? 4;
-      $('titulo').value = salvo.titulo ?? '';
-    }
-  } catch { /* estado corrompido: ignora e segue com os padrões */ }
+  /* ---------- as turmas guardadas no navegador ---------- */
+  const CHAVE = 'sorteador:turmas', CHAVE_ANTIGA = 'sorteador:estado';
+  let dados = { atual: '', turmas: {} }, t = null;
+  let selecao = new Set(), pego = null, passado = [];          // nomes marcados, aluno a trocar, sorteios a desfazer
 
-  function persistir() {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      nomes: $('names').value,
-      modo: $('mode').value,
-      qtd: $('qty').value,
-      titulo: $('titulo').value,
-    }));
-  }
-  $('names').addEventListener('input', persistir);
-  $('qty').addEventListener('input', persistir);
-  $('titulo').addEventListener('input', persistir);
+  const novoId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const nomeLivre = (base) => { const usados = new Set(Object.values(dados.turmas).map((x) => x.nome)); let n = base; for (let i = 2; usados.has(n); i++) n = `${base} ${i}`; return n; };
 
-  function atualizarLabelModo() {
-    $('qty-label').textContent =
-      $('mode').value === 'per_group' ? 'Alunos por grupo' : 'Número de grupos';
-  }
-  $('mode').addEventListener('change', () => {
-    atualizarLabelModo();
-    persistir();
-  });
-  atualizarLabelModo();
-
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function erro(msg) {
-    const box = $('error-box');
-    box.textContent = msg;
-    box.classList.add('on');
-  }
-
-  // Copiar grupos como texto (para colar no WhatsApp da turma)
-  let ultimosGrupos = [];
-  let ultimaEstatistica = '';
-  $('btn-copy').addEventListener('click', async function () {
-    if (ultimosGrupos.length === 0) return;
-    const texto = ultimosGrupos
-      .map((g, i) => `Grupo ${i + 1}: ${g.join(', ')}`)
-      .join('\n');
+  function carrega() {
+    dados = { atual: '', turmas: {} };
     try {
-      await navigator.clipboard.writeText(texto);
-      this.textContent = 'Copiado ✓';
-    } catch {
-      this.textContent = 'Não foi possível copiar';
-    }
-    setTimeout(() => { this.textContent = 'Copiar grupos'; }, 1800);
-  });
-
-  // O cabeçalho só aparece no papel, então é montado na hora de imprimir —
-  // assim o título digitado depois do sorteio também entra na folha.
-  function montarCabecalho() {
-    const titulo = $('titulo').value.trim();
-    $('folha-titulo').textContent = titulo || 'Grupos sorteados';
-    const data = new Date().toLocaleDateString('pt-BR');
-    $('folha-sub').textContent = ultimaEstatistica
-      ? `${ultimaEstatistica} · ${data}`
-      : data;
+      const lido = JSON.parse(localStorage.getItem(CHAVE));
+      for (const [id, x] of Object.entries(lido?.turmas ?? {})) dados.turmas[id] = limpaTurma(x);
+      dados.atual = lido?.atual;
+      // a versão anterior da página guardava uma turma só, em outra chave
+      const antigo = JSON.parse(localStorage.getItem(CHAVE_ANTIGA));
+      if (antigo?.nomes) { const id = novoId(); dados.turmas[id] = limpaTurma({ ...antigo, nome: nomeLivre(TURMA_NOVA.nome) }); if (!dados.turmas[dados.atual]) dados.atual = id; }
+      if (antigo && salva()) localStorage.removeItem(CHAVE_ANTIGA);
+    } catch { /* guardado ilegível ou navegador que não guarda: segue com uma turma vazia */ }
+    if (!Object.keys(dados.turmas).length) dados.turmas[novoId()] = limpaTurma(null);
+    if (!dados.turmas[dados.atual]) dados.atual = Object.keys(dados.turmas)[0];
   }
-  window.addEventListener('beforeprint', montarCabecalho);
+  function salva() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(dados)); return true; } catch { return false; }
+  }
 
-  $('btn-imprimir').addEventListener('click', () => {
-    montarCabecalho();
-    window.print();
+  /* ---------- turma ---------- */
+  let turma = { nomes: [], repetidos: [] }, curtos = new Map();
+  const presentes = () => turma.nomes.filter((n) => !t.faltas.includes(n));
+  const curto = (n) => curtos.get(n) ?? n;
+
+  function abreTurma(id) {
+    dados.atual = id; t = dados.turmas[id];
+    selecao = new Set(); pego = null; passado = [];
+    if (t.diaFaltas !== hoje()) t.faltas = [];              // falta vale só no dia
+    for (const c of ['nomeTurma:nome', 'names:nomes', 'qty:qtd', 'titulo:titulo', 'funcoes:funcoes', 'estilo:estilo']) { const [el, k] = c.split(':'); $(el).value = t[k]; }
+    for (const c of ['evitar', 'curto', 'grande']) $(c).checked = t[c];
+    erro('');
+    tudo();
+  }
+  function pintaTurmas() {
+    $('turmas').replaceChildren(...Object.entries(dados.turmas).map(([id, x]) => {
+      const b = cria('button', 'chip', x.nome); b.dataset.id = id; b.setAttribute('aria-pressed', id === dados.atual); return b;
+    }), cria('button', 'chip novo', '+ Nova turma'));
+  }
+  function pintaLista() {
+    turma = leNomes(t.nomes); curtos = nomesCurtos(turma.nomes);
+    selecao = new Set([...selecao].filter((n) => turma.nomes.includes(n)));
+    $('contagem').textContent = turma.nomes.length ? `${alunos(turma.nomes.length)} na lista.` : 'Pode colar da planilha: números e outras colunas saem sozinhos.';
+    $('ordenar').hidden = turma.nomes.length < 2 || emOrdem(turma.nomes).every((n, i) => n === turma.nomes[i]);
+    $('caixa').hidden = turma.nomes.every((n) => arrumaCaixa(n) === n);
+    $('repetidos').hidden = !turma.repetidos.length;
+    $('repetidos').textContent = turma.repetidos.length ? `Nome repetido na lista: ${lista(turma.repetidos)}. Numerei os repetidos; se for a mesma pessoa, apague uma linha.` : '';
+  }
+
+  /* ---------- faltas e combinados ---------- */
+  const ROTULO = { juntos: 'Juntos', separados: 'Separados' };
+  function pintaRegras() {
+    $('regras').hidden = turma.nomes.length < 2;
+    $('alunos').replaceChildren(...turma.nomes.map((n) => {
+      const b = cria('button', `chip${t.faltas.includes(n) ? ' faltou' : ''}${t.monitores.includes(n) ? ' monitor' : ''}`, curto(n));
+      b.dataset.n = n; b.title = n; b.setAttribute('aria-pressed', selecao.has(n));
+      const s = [t.faltas.includes(n) && 'faltou', t.monitores.includes(n) && 'monitor'].filter(Boolean);
+      if (s.length) b.setAttribute('aria-label', `${n}, ${s.join(', ')}`);
+      return b;
+    }));
+    const sel = [...selecao], todos = (k) => sel.length > 0 && sel.every((n) => t[k].includes(n));
+    for (const b of $('acoesRegras').children) { const r = b.dataset.r; b.disabled = sel.length < (r === 'faltas' || r === 'monitores' ? 1 : 2); }
+    $('acoesRegras').querySelector('[data-r=faltas]').textContent = todos('faltas') ? 'Vieram' : 'Faltaram hoje';
+    $('acoesRegras').querySelector('[data-r=monitores]').textContent = todos('monitores') ? 'Deixar de ser monitores' : 'Monitores';
+    const naLista = (l) => l.filter((n) => turma.nomes.includes(n)), itens = [];
+    const item = (rotulo, nomes, apaga) => { const li = cria('li'), s = cria('span'); s.append(cria('b', '', `${rotulo}: `), nomes.map(curto).join(', ')); const x = cria('button', 'lk', 'Tirar'); x.setAttribute('aria-label', `Tirar: ${rotulo.toLowerCase()} ${lista(nomes)}`); x.onclick = () => { apaga(); mudaRegras(); }; li.append(s, x); itens.push(li); };
+    const faltas = naLista(t.faltas), mon = naLista(t.monitores);
+    if (faltas.length) item('Faltaram hoje', faltas, () => { t.faltas = []; });
+    for (const k of ['separados', 'juntos']) for (const l of t[k]) if (naLista(l).length > 1) item(ROTULO[k], naLista(l), () => { t[k] = t[k].filter((x) => x !== l); });
+    if (mon.length) item('Monitores, um pouco em cada grupo', mon, () => { t.monitores = []; });
+    $('combinados').replaceChildren(...itens);
+    const regras = ['separados', 'juntos'].reduce((s, k) => s + t[k].filter((l) => naLista(l).length > 1).length, 0) + (mon.length ? 1 : 0);
+    $('resumoRegras').textContent = [faltas.length && conta(faltas.length, 'falta hoje', 'faltas hoje'), regras && conta(regras, 'combinado', 'combinados')].filter(Boolean).join(' · ') || 'quem faltou, quem fica junto, quem fica separado';
+  }
+  function mudaRegras(recado = '') { salva(); pintaRegras(); pintaPrevia(); pintaResultado(); $('dicaRegras').textContent = recado; }
+
+  $('alunos').addEventListener('click', (e) => {
+    const n = e.target.closest('[data-n]')?.dataset.n;
+    if (!n) return;
+    selecao.has(n) ? selecao.delete(n) : selecao.add(n);
+    $('dicaRegras').textContent = '';
+    pintaRegras();
+    [...$('alunos').children].find((b) => b.dataset.n === n)?.focus();
   });
+  $('acoesRegras').addEventListener('click', (e) => {
+    const r = e.target.closest('[data-r]')?.dataset.r, sel = turma.nomes.filter((n) => selecao.has(n));
+    if (!r || !sel.length) return;
+    if (r === 'faltas' || r === 'monitores') {
+      const tira = sel.every((n) => t[r].includes(n));
+      t[r] = tira ? t[r].filter((n) => !selecao.has(n)) : [...new Set([...t[r], ...sel])];
+      if (r === 'faltas') t.diaFaltas = hoje();
+    } else if (!t[r].some((l) => l.length === sel.length && sel.every((n) => l.includes(n)))) t[r].push(sel);
+    selecao = new Set();
+    mudaRegras(t.grupos && r !== 'monitores' ? 'Anotado. Vale a partir do próximo sorteio.' : 'Anotado.');
+  });
+
+  /* ---------- tamanho dos grupos ---------- */
+  const tamanhosAgora = () => { const n = presentes().length; return n < 2 || t.qtd > n ? null : tamanhos(n, t.modo, t.qtd, t.sobra); };
+  function pintaPrevia() {
+    const n = presentes().length, tam = tamanhosAgora();
+    for (const b of $('modo').children) b.setAttribute('aria-pressed', b.dataset.v === t.modo);
+    $('rotuloQtd').textContent = t.modo === 'per_group' ? 'Alunos por grupo' : 'Número de grupos';
+    let opcoes = [];
+    if (tam && t.modo === 'per_group') {
+      const m = new Map(['maior', 'menor'].map((s) => [descreve(tamanhos(n, t.modo, t.qtd, s)), s]));
+      if (m.size > 1) opcoes = [...m];
+    }
+    const atual = tam && descreve(tam);
+    $('sobra').replaceChildren(...opcoes.map(([d, s]) => { const b = cria('button', '', d); b.dataset.v = s; b.setAttribute('aria-pressed', d === atual); return b; }));
+    $('previa').textContent = opcoes.length ? '' : atual || (n < 2 ? 'Faltam nomes na lista.' : `Só há ${alunos(n)}${t.faltas.length ? ' hoje' : ''}.`);
+    $('rotuloEvitar').textContent = `Evitar quem já trabalhou junto${t.historico.length ? ` (${conta(t.historico.length, 'sorteio guardado', 'sorteios guardados')})` : ''}`;
+    pintaTeoria(n, tam);
+  }
+  const SOBE = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function numerao(b) {
+    const s = b.toString();
+    if (s.length <= 9) return Number(b).toLocaleString('pt-BR');
+    return `cerca de ${(Number(s.slice(0, 4)) / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} · 10${[...String(s.length - 1)].map((c) => SOBE[c]).join('')}`;
+  }
+  function pintaTeoria(n, tam) {
+    if (!tam) { n = 28; tam = tamanhos(28, 'per_group', 4); }
+    const total = quantasDivisoes(tam), maior = Math.max(...tam), menor = Math.min(...tam);
+    $('contaDivisoes').textContent = `${alunos(n)} em ${descreve(tam)}: ${total === 1n ? 'uma maneira só' : `${numerao(total)} maneiras diferentes`}, sem contar a ordem dos grupos. É um bom problema de combinação para a turma conferir.`;
+    $('contaRodadas').textContent = menor < 2 || tam.length < 2
+      ? 'Em grupos de 4, cada aluno conhece 3 colegas por rodada. Divida o total de colegas por 3 e terá o máximo de rodadas sem repetir ninguém.'
+      : `Cada aluno tem ${n - 1} colegas e encontra ${menor === maior ? '' : 'pelo menos '}${menor - 1} por rodada: não há como passar de ${conta(Math.floor((n - 1) / (menor - 1)), 'rodada', 'rodadas')} sem repetir. As repetições costumam aparecer antes disso, e o sorteio escolhe a divisão com menos delas.`;
+  }
+
+  /* ---------- sorteio ---------- */
+  function erro(msg) { $('error-box').textContent = msg; $('error-box').hidden = !msg; }
+  const regrasDe = () => ({ juntos: t.juntos, separados: t.separados, monitores: t.monitores, historico: t.evitar ? t.historico.filter((h) => h.id !== t.guardado) : [] });
+  function lembra() { if (t.grupos) { passado.push(structuredClone({ grupos: t.grupos, ordem: t.ordem, guardado: t.guardado })); passado = passado.slice(-30); } }
 
   function sortear() {
-    const raw = $('names').value;
-    const qty = parseInt($('qty').value, 10);
-    const mode = $('mode').value;
-    const grid = $('groups-grid');
-    const section = $('results-section');
-
-    $('error-box').classList.remove('on');
-    grid.innerHTML = '';
-    section.classList.remove('on');
-
-    const names = raw.split('\n').map((n) => n.trim()).filter((n) => n.length > 0);
-
-    if (names.length < 2) return erro('Adicione pelo menos 2 alunos na lista.');
-    if (!qty || qty < 1) return erro('Informe um valor válido (mínimo 1).');
-
-    let numGroups;
-    if (mode === 'per_group') {
-      if (qty > names.length) return erro(`Você tem apenas ${names.length} alunos. Diminua o tamanho do grupo.`);
-      numGroups = Math.ceil(names.length / qty);
-    } else {
-      if (qty > names.length) return erro(`Não é possível criar ${qty} grupos com apenas ${names.length} alunos.`);
-      numGroups = qty;
-    }
-
-    const shuffled = shuffle(names);
-    const groups = Array.from({ length: numGroups }, () => []);
-    shuffled.forEach((name, i) => groups[i % numGroups].push(name));
-    ultimosGrupos = groups;
-
-    const sizes = [...new Set(groups.map((g) => g.length))];
-    const sizeText = sizes.length === 1 ? `${sizes[0]} alunos` : `${sizes.join(' ou ')} alunos`;
-    $('stat-text').innerHTML =
-      `<b>${names.length}</b> alunos em <b>${numGroups}</b> grupos · ${sizeText} cada`;
-    ultimaEstatistica = `${names.length} alunos em ${numGroups} grupos · ${sizeText} cada`;
-
-    groups.forEach((group, idx) => {
-      const card = document.createElement('div');
-      card.className = 'group-card';
-      card.style.setProperty('--c', CORES[idx % CORES.length]);
-      card.style.animationDelay = idx * 0.05 + 's';
-      card.innerHTML = `
-        <div class="group-header">
-          <span class="group-badge">${idx + 1}</span>
-          <span class="group-title">Grupo ${idx + 1}</span>
-          <span class="group-count">${group.length}</span>
-        </div>
-        <ul class="student-list"></ul>
-      `;
-      const list = card.querySelector('.student-list');
-      group.forEach((n) => {
-        const li = document.createElement('li');
-        li.className = 'student-item';
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        li.appendChild(dot);
-        li.appendChild(document.createTextNode(n));
-        list.appendChild(li);
-      });
-      grid.appendChild(card);
-    });
-
-    section.classList.add('on');
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const nomes = presentes(), tam = tamanhosAgora();
+    if (nomes.length < 2) return erro('Escreva pelo menos 2 nomes na lista.');
+    if (!tam) return erro(t.modo === 'per_group' ? `Só há ${alunos(nomes.length)}. Diminua o tamanho do grupo.` : `Não dá para fazer ${t.qtd} grupos com ${alunos(nomes.length)}.`);
+    // um sorteio novo leva em conta também o que está na tela, se já foi guardado
+    const r = sorteia(nomes, tam, { ...regrasDe(), historico: t.evitar ? t.historico : [] });
+    if (r.erro) return erro(r.erro);
+    erro('');
+    lembra();
+    Object.assign(t, { grupos: r.grupos, ordem: null, guardado: null });
+    pego = null;
+    salva(); pintaResultado(true); pintaGuardados();
+    $('resultado').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
+  const funcoesDe = () => t.funcoes.split(/[,;]/).map((f) => f.trim()).filter(Boolean);
+  /** As funções de quem está na posição i de um grupo; se há mais funções que gente, alguém acumula. */
+  const papel = (i, tam, fs) => fs.filter((_, k) => k % tam === i).join(' e ');
+  const nomeGrupo = (i) => nomeDoGrupo(t.estilo, i);
+  const estatistica = () => `${alunos(t.grupos.flat().length)}: ${descreve(t.grupos.map((g) => g.length))}`;
+  const exibido = (n) => (t.curto ? curto(n) : n);
+
+  function pintaResultado() {
+    $('resultado').hidden = !t.grupos;
+    if (!t.grupos) { fechaTelao(); return; }
+    const fs = funcoesDe(), dono = pego && t.grupos.findIndex((g) => g.includes(pego));
+    $('stat-text').textContent = estatistica();
+    // no papel, a letra grande diminui para o maior grupo caber em uma página
+    const maior = Math.max(...t.grupos.map((g) => g.length));
+    $('groups-grid').classList.toggle('grande', t.grande); $('groups-grid').classList.toggle('enormes', maior > 20);
+    $('groups-grid').style.setProperty('--pt', `${maior <= 12 ? 17 : maior <= 16 ? 14 : 12}pt`);
+    $('groups-grid').replaceChildren(...t.grupos.map((g, i) => {
+      const c = cria('article', 'cartao'), h = cria('header'), ul = cria('ul');
+      c.style.setProperty('--c', CORES[i % CORES.length]);
+      h.append(cria('h3', '', nomeGrupo(i)));
+      if (t.ordem) h.append(cria('span', 'vez', `${t.ordem.indexOf(i) + 1}º a apresentar`));
+      const q = cria('span', 'quantos', g.length); q.title = alunos(g.length); h.append(q);
+      if (pego && i !== dono) { const b = cria('button', 'lk trazer', `Trazer ${curto(pego)} para cá`); b.dataset.g = i; h.append(b); }
+      ul.append(...g.map((n, k) => {
+        const li = cria('li'), b = cria('button', 'aluno', exibido(n)), f = papel(k, g.length, fs);
+        b.dataset.n = n; b.setAttribute('aria-pressed', n === pego);
+        if (f) b.append(cria('small', '', ` · ${f}`));
+        li.append(b); return li;
+      }));
+      c.append(h, ul); return c;
+    }));
+    $('dicaTroca').textContent = pego ? `Agora toque em quem troca de lugar com ${curto(pego)}, ou em “Trazer” no grupo de destino.` : 'Para trocar duas pessoas de grupo, toque em uma e depois na outra.';
+    const v = confere(t.grupos, regrasDe());
+    $('quebras').hidden = !v.quebras.length; $('quebras').textContent = v.quebras.join(' ');
+    $('repetidas').hidden = !v.repetidas.length;
+    $('repetidas').textContent = v.repetidas.length ? `${conta(v.repetidas.length, 'dupla já trabalhou junta', 'duplas já trabalharam juntas')}: ${v.repetidas.slice(0, 6).map(([a, b]) => `${curto(a)} e ${curto(b)}`).join('; ')}${v.repetidas.length > 6 ? '…' : '.'}` : '';
+    $('desfazer').hidden = !passado.length;
+    $('guardar').disabled = !!t.guardado; $('guardar').textContent = t.guardado ? 'Sorteio guardado' : 'Guardar sorteio';
+    cabecalho();
+    if ($('resultado').classList.contains('telao')) ajustaTelao();
+  }
+  function cabecalho() {
+    $('folha-titulo').textContent = t.titulo.trim() || (temNomeProprio(t.nome) ? `Grupos: ${t.nome}` : 'Grupos sorteados');
+    $('folha-sub').textContent = [t.titulo.trim() && temNomeProprio(t.nome) && t.nome, estatistica(), new Date(t.guardado ?? Date.now()).toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
+  }
+
+  /* Trocar gente de lugar. Um sorteio já guardado acompanha a troca. */
+  function mudaGrupos(novos) {
+    lembra();
+    const cheios = novos.filter((g) => g.length);
+    if (cheios.length !== t.grupos.length) t.ordem = null;
+    t.grupos = cheios; pego = null;
+    const h = t.historico.find((x) => x.id === t.guardado);
+    if (h) h.grupos = structuredClone(t.grupos);
+    salva(); pintaResultado(); pintaGuardados();
+  }
+  $('groups-grid').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-g]')?.dataset.g, n = e.target.closest('.aluno')?.dataset.n;
+    const foca = (quem) => [...document.querySelectorAll('.srt-root .aluno')].find((b) => b.dataset.n === quem)?.focus();
+    if (g != null) { const quem = pego; mudaGrupos(move(t.grupos, quem, Number(g))); return foca(quem); }
+    if (!n) return;
+    if (!pego || pego === n || t.grupos.some((x) => x.includes(n) && x.includes(pego))) pego = pego === n ? null : n;
+    else { mudaGrupos(troca(t.grupos, pego, n)); return foca(n); }
+    pintaResultado(); foca(n);
+  });
+  $('desfazer').addEventListener('click', () => {
+    const p = passado.pop();
+    if (!p) return;
+    Object.assign(t, p); pego = null;
+    const h = t.historico.find((x) => x.id === t.guardado);
+    if (h) h.grupos = structuredClone(t.grupos); else t.guardado = null;
+    salva(); pintaResultado(); pintaGuardados();
+  });
+  $('ordem').addEventListener('click', () => { lembra(); t.ordem = embaralha(t.grupos.map((_, i) => i)); salva(); pintaResultado(); });
+
+  /* ---------- sorteios guardados ---------- */
+  $('guardar').addEventListener('click', () => {
+    const id = Date.now();
+    t.historico.unshift({ id, titulo: t.titulo.trim(), grupos: structuredClone(t.grupos) });
+    t.historico = t.historico.slice(0, 40); t.guardado = id;
+    const ok = salva();
+    pintaResultado(); pintaGuardados(); pintaPrevia();
+    if (!ok) erro('Este navegador não está deixando guardar dados. O sorteio vale só enquanto a página estiver aberta.');
+  });
+  function pintaGuardados() {
+    $('resumoGuardados').textContent = t.historico.length ? conta(t.historico.length, 'sorteio', 'sorteios') : 'nenhum ainda';
+    $('historico').replaceChildren(...t.historico.map((h) => {
+      const li = cria('li'), dia = new Date(h.id).toLocaleDateString('pt-BR'), nome = `${dia}${h.titulo ? ` · ${h.titulo}` : ''} · ${descreve(h.grupos.map((g) => g.length))}`;
+      const abre = cria('button', 'lk', h.id === t.guardado ? 'Na tela' : 'Abrir'), apaga = cria('button', 'lk', 'Apagar');
+      abre.disabled = h.id === t.guardado; abre.setAttribute('aria-label', `Abrir o sorteio de ${dia}`); apaga.setAttribute('aria-label', `Apagar o sorteio de ${dia}`);
+      abre.onclick = () => { lembra(); Object.assign(t, { grupos: structuredClone(h.grupos), ordem: null, guardado: h.id }); pego = null; salva(); pintaResultado(); pintaGuardados(); $('resultado').scrollIntoView({ block: 'start' }); };
+      apaga.onclick = () => { t.historico = t.historico.filter((x) => x !== h); if (t.guardado === h.id) t.guardado = null; salva(); pintaResultado(); pintaGuardados(); pintaPrevia(); };
+      li.append(cria('span', '', nome), abre, apaga); return li;
+    }));
+  }
+  $('baixarCopia').addEventListener('click', () => {
+    const a = cria('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tipo: 'sorteador-grupos', turmas: dados.turmas }, null, 1)], { type: 'application/json' }));
+    a.download = `turmas-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+  $('abrirCopia').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    let novas = [];
+    try { const l = JSON.parse(await f.text()); if (l.tipo === 'sorteador-grupos') novas = Object.values(l.turmas).map(limpaTurma); } catch { /* arquivo de outra coisa: cai no aviso abaixo */ }
+    if (!novas.length) { $('recadoCopia').textContent = 'Este arquivo não é uma cópia das turmas.'; return; }
+    let id;
+    for (const x of novas) { x.nome = nomeLivre(x.nome); id = novoId(); dados.turmas[id] = x; }
+    // uma turma vazia que estava só esperando nomes dá lugar às que chegaram
+    if (!t.nomes.trim() && !t.historico.length) delete dados.turmas[dados.atual];
+    abreTurma(id); salva();
+    $('recadoCopia').textContent = `${conta(novas.length, 'turma aberta', 'turmas abertas')}: ${lista(novas.map((x) => x.nome))}.`;
+  });
+
+  /* ---------- telão: a maior letra que cabe na tela ---------- */
+  function ajustaTelao() {
+    const g = $('groups-grid'), G = g.children.length;
+    const cabe = (cols, px) => {
+      g.style.setProperty('--cols', cols); g.style.setProperty('--min', '0px'); g.style.fontSize = px + 'px';
+      return g.scrollHeight <= g.clientHeight && [...g.children].every((c) => c.scrollWidth <= c.clientWidth);
+    };
+    let melhor = [Math.min(G, 4), 12];
+    for (let c = 1; c <= Math.min(G, 10); c++) {
+      if (!cabe(c, melhor[1] + 1)) continue;
+      let a = melhor[1] + 1, b = 97;
+      while (b - a > 1) { const m = (a + b) >> 1; cabe(c, m) ? (a = m) : (b = m); }
+      melhor = [c, a];
+    }
+    cabe(...melhor);
+  }
+  const foraDoTelao = () => [...document.querySelectorAll('body > nav, body > footer, .srt-root .wrap > :not(#resultado)')];
+  function abreTelao() {
+    pego = null; $('resultado').classList.add('telao'); document.body.style.overflow = 'hidden';
+    for (const e of foraDoTelao()) e.inert = true;
+    pintaResultado(); $('fecharTelao').focus();
+    $('resultado').requestFullscreen?.().catch(() => { /* sem tela cheia, o telão ocupa a janela */ });
+  }
+  function fechaTelao() {
+    if (!$('resultado').classList.contains('telao')) return;
+    $('resultado').classList.remove('telao'); document.body.style.overflow = '';
+    for (const e of foraDoTelao()) e.inert = false;
+    const g = $('groups-grid'); g.style.fontSize = ''; g.style.removeProperty('--cols'); g.style.removeProperty('--min');
+    if (document.fullscreenElement) document.exitFullscreen();
+    $('abrirTelao').focus();
+  }
+  $('abrirTelao').addEventListener('click', abreTelao);
+  $('fecharTelao').addEventListener('click', fechaTelao);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) fechaTelao(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pego) { pego = null; pintaResultado(); } else fechaTelao(); } });
+  addEventListener('resize', () => { if ($('resultado').classList.contains('telao')) ajustaTelao(); });
+
+  /* ---------- levar para fora ---------- */
+  async function copia(botao, texto) {
+    const antes = botao.dataset.rotulo ??= botao.textContent;
+    try { await navigator.clipboard.writeText(texto); botao.textContent = 'Copiado'; } catch { botao.textContent = 'Não foi possível copiar'; }
+    setTimeout(() => { botao.textContent = antes; }, 1800);
+  }
+  $('btn-copy').addEventListener('click', (e) => {
+    const fs = funcoesDe(), ordem = t.ordem ?? t.grupos.map((_, i) => i);
+    const linhas = ordem.map((i, k) => `${t.ordem ? `${k + 1}º, ` : ''}${nomeGrupo(i)}: ${t.grupos[i].map((n, j) => { const f = papel(j, t.grupos[i].length, fs); return exibido(n) + (f ? ` (${f})` : ''); }).join(', ')}`);
+    copia(e.currentTarget, [t.titulo.trim(), ...linhas].filter(Boolean).join('\n'));
+  });
+  $('copiarPlanilha').addEventListener('click', (e) => {
+    const fs = funcoesDe();
+    const linhas = t.grupos.flatMap((g, i) => g.map((n, j) => [nomeGrupo(i), n, ...(fs.length ? [papel(j, g.length, fs)] : []), ...(t.ordem ? [t.ordem.indexOf(i) + 1] : [])]));
+    copia(e.currentTarget, [['Grupo', 'Nome', ...(fs.length ? ['Função'] : []), ...(t.ordem ? ['Ordem'] : [])], ...linhas].map((l) => l.join('\t')).join('\n'));
+  });
+  $('btn-imprimir').addEventListener('click', () => { cabecalho(); window.print(); });
+
+  /* ---------- controles ---------- */
+  function tudo() { pintaTurmas(); pintaLista(); pintaRegras(); pintaPrevia(); pintaResultado(); pintaGuardados(); armado(false); }
+  $('turmas').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.id) abreTurma(b.dataset.id);
+    else { const id = novoId(); dados.turmas[id] = limpaTurma({ nome: nomeLivre('Nova turma') }); abreTurma(id); $('nomeTurma').select(); $('nomeTurma').focus(); }
+    salva();
+  });
+  $('nomeTurma').addEventListener('input', () => { t.nome = $('nomeTurma').value.trim() || TURMA_NOVA.nome; salva(); pintaTurmas(); if (t.grupos) cabecalho(); });
+  // apagar pede um segundo toque: leva junto os combinados e os sorteios guardados
+  let relogio;
+  function armado(sim) { clearTimeout(relogio); $('apagarTurma').dataset.armado = sim ? '1' : ''; $('apagarTurma').textContent = sim ? 'Toque de novo para apagar' : 'Apagar turma'; if (sim) relogio = setTimeout(() => armado(false), 4000); }
+  $('apagarTurma').addEventListener('click', () => {
+    if (!$('apagarTurma').dataset.armado) return armado(true);
+    delete dados.turmas[dados.atual];
+    if (!Object.keys(dados.turmas).length) dados.turmas[novoId()] = limpaTurma(null);
+    abreTurma(Object.keys(dados.turmas)[0]); salva();
+  });
+  function mudaLista() { t.nomes = $('names').value; salva(); pintaLista(); pintaRegras(); pintaPrevia(); if (t.grupos) pintaResultado(); }
+  $('names').addEventListener('input', mudaLista);
+  $('ordenar').addEventListener('click', () => { $('names').value = emOrdem(turma.nomes).join('\n'); mudaLista(); });
+  $('caixa').addEventListener('click', () => {
+    const m = new Map(turma.nomes.map((n) => [n, arrumaCaixa(n)])), l = (x) => x.map((n) => m.get(n) ?? n);
+    $('names').value = turma.nomes.map((n) => m.get(n)).join('\n');
+    // os combinados, as faltas e os sorteios acompanham a nova grafia
+    Object.assign(t, { faltas: l(t.faltas), monitores: l(t.monitores), juntos: t.juntos.map(l), separados: t.separados.map(l), grupos: t.grupos && t.grupos.map(l), historico: t.historico.map((h) => ({ ...h, grupos: h.grupos.map(l) })) });
+    passado = []; pego = null; selecao = new Set(l([...selecao]));
+    mudaLista();
+  });
+  $('modo').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; t.modo = v; t.sobra = 'perto'; erro(''); salva(); pintaPrevia(); });
+  $('sobra').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; t.sobra = v; salva(); pintaPrevia(); $('sobra').querySelector(`[data-v="${v}"]`)?.focus(); });
+  $('qty').addEventListener('input', () => { const q = parseInt($('qty').value, 10); if (q >= 1 && q <= 99) { t.qtd = q; t.sobra = 'perto'; erro(''); salva(); pintaPrevia(); } });
+  $('qty').addEventListener('change', () => { $('qty').value = t.qtd; });
+  for (const c of ['titulo', 'funcoes', 'estilo']) $(c).addEventListener('input', () => { t[c] = $(c).value; salva(); pintaResultado(); });
+  for (const c of ['evitar', 'curto', 'grande']) $(c).addEventListener('change', () => { t[c] = $(c).checked; salva(); pintaResultado(); });
   $('btn-sortear').addEventListener('click', sortear);
   $('btn-resortear').addEventListener('click', sortear);
+  // a mesma página aberta em outra aba
+  addEventListener('storage', (e) => { if (e.key === CHAVE) { const id = dados.atual; carrega(); abreTurma(dados.turmas[id] ? id : dados.atual); } });
+
+  $('estilo').replaceChildren(...Object.entries(NOMES_DE_GRUPO).map(([k, v]) => { const o = cria('option', '', v.rotulo); o.value = k; return o; }));
+  carrega();
+  abreTurma(dados.atual);
 </script>

@@ -21,7 +21,7 @@
       "titulo": "Gerador de Fatoração",
       "assunto": "Álgebra",
       "tipo": "suporte",
-      "descricao": "Listas sorteadas de fatoração e produtos notáveis: fator comum, agrupamento, diferença de quadrados, trinômio quadrado perfeito e do 2º grau. Pede fatorar, desenvolver, simplificar fração algébrica ou completar a identidade.",
+      "descricao": "Listas sorteadas de fatoração e produtos notáveis, do fator comum à soma de cubos e à fatoração completa. Pede fatorar, desenvolver, operar com frações algébricas, julgar igualdades, fazer contas com números ou resolver problemas de área.",
       "assuntos": [
         "algebra"
       ]
@@ -31,7 +31,7 @@
       "titulo": "Gerador de Progressões",
       "assunto": "Álgebra",
       "tipo": "suporte",
-      "descricao": "Listas sorteadas de PA e PG: termo geral, somas — inclusive a dos infinitos termos — e problemas de juros, população e empilhamento. Razão inteira, fracionária ou alternada, com gabarito que abre pela fórmula.",
+      "descricao": "Listas sorteadas de PA e PG: reconhecer a sequência, termo geral, interpolação, somas, dízimas, três termos e problemas. Dois níveis, razão inteira, fracionária ou alternada, e gabarito que abre pela fórmula.",
       "assuntos": [
         "algebra"
       ]
@@ -41,7 +41,7 @@
       "titulo": "Gerador de Sistemas",
       "assunto": "Álgebra",
       "tipo": "suporte",
-      "descricao": "Listas sorteadas de sistemas lineares 2×2 e 3×3, com parâmetro ou vestidos de problema — possíveis, indeterminados ou impossíveis. Gabarito por adição, substituição, comparação, Cramer ou escalonamento.",
+      "descricao": "Listas sorteadas de sistemas 2×2 e 3×3: para arrumar antes, resolver no gráfico, com equação do 2º grau, com parâmetro ou em problemas. Escolha o nível e a classificação — gabarito por adição, substituição, comparação, Cramer ou escalonamento, com o desenho das retas.",
       "assuntos": [
         "algebra"
       ]
@@ -52,7 +52,7 @@
       "titulo": "Gerador de Equações",
       "assunto": "Álgebra",
       "tipo": "suporte",
-      "descricao": "Listas sorteadas de equações e inequações do 1º e do 2º grau. Escolha os tipos, a natureza das raízes e a quantidade — sai folha A4 pronta, com gabarito do professor e várias versões da mesma prova.",
+      "descricao": "Listas sorteadas de equações e inequações, do 1º grau às exponenciais e logarítmicas. Escolha os tipos, o nível e a natureza das raízes, troque só a questão que não agradou — sai folha A4 pronta, com gabarito do professor e várias versões da mesma prova.",
       "assuntos": [
         "algebra"
       ]
@@ -62,7 +62,7 @@
       "titulo": "Gerador de QR Code",
       "assunto": "Utilidades",
       "tipo": "suporte",
-      "descricao": "Crie QR codes personalizados a partir de um link ou texto: cores, formato dos módulos, margem e a sua imagem no centro. Baixe em PNG ou SVG — tudo gerado no navegador, sem enviar nada.",
+      "descricao": "Crie QR codes de link, Wi-Fi, WhatsApp, e-mail ou contato, com as suas cores e imagem no centro. A página testa a leitura na hora e monta a folha A4 com vários códigos para recortar. Baixe em PNG ou SVG — tudo no navegador, sem enviar nada.",
       "assuntos": [
         "sala-de-aula"
       ]
@@ -72,7 +72,7 @@
       "titulo": "Malhas para Imprimir",
       "assunto": "Geometria",
       "tipo": "suporte",
-      "descricao": "Folhas A4 de malha quadriculada, pontilhada ou isométrica. Escolha o passo em centímetros, a espessura do traço e o cabeçalho — com nome da escola e espaço para o aluno — ou imprima a malha pura.",
+      "descricao": "Folhas A4 de malha quadriculada, milimetrada, pontilhada, isométrica ou hexagonal, planos cartesianos, retas numéricas e eixos em π. Escolha o passo em centímetros, os quadros por folha e o cabeçalho — e imprima ou baixe em PDF, em tamanho real.",
       "assuntos": [
         "geometria",
         "sala-de-aula"
@@ -83,7 +83,7 @@
       "titulo": "Planificações para Imprimir",
       "assunto": "Geometria espacial",
       "tipo": "suporte",
-      "descricao": "Planificações de 34 poliedros em folhas A4 para recortar e montar — Platão, prismas e pirâmides retos ou oblíquos, arquimedianos e côncavos. Abas de colagem numeradas, aresta em centímetros, impressão direta e download em PDF ou SVG.",
+      "descricao": "Planificações de 40 sólidos em folhas A4 para recortar e montar — poliedros de Platão, prismas, pirâmides, cilindro, cone e as 11 planificações do cubo. Abas numeradas, medidas em centímetros, folha de respostas com área e volume, e download em PDF ou SVG.",
       "assuntos": [
         "geometria-espacial",
         "sala-de-aula"
@@ -94,7 +94,7 @@
       "titulo": "Desenhos no Plano Cartesiano",
       "assunto": "Geometria analítica",
       "tipo": "suporte",
-      "descricao": "O desenho secreto: o aluno marca os pares ordenados, liga os pontos e descobre a figura. 16 desenhos do fácil ao desafio, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 com plano, lista e gabarito.",
+      "descricao": "O desenho secreto: o aluno marca os pares ordenados, liga os pontos e descobre a figura. Mais de 60 desenhos do fácil ao desafio — de bichos a personagens de games e filmes —, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 com plano, lista e gabarito.",
       "assuntos": [
         "geometria-analitica",
         "sala-de-aula"
@@ -102,11 +102,13 @@
     },
     {
       "slug": "cifrador-silabico",
-      "titulo": "Cifrador Silábico",
-      "assunto": "Alfabetização",
+      "titulo": "Cifrador de Mensagens",
+      "assunto": "Criptografia",
       "tipo": "suporte",
-      "descricao": "Gere fichas imprimíveis com palavras ou frases cifradas por sílabas ou letras — com emojis ou símbolos, chave, linhas de escrita e gabarito do professor. Para atividades de alfabetização.",
+      "descricao": "Fichas para imprimir com mensagens cifradas de 13 jeitos: figuras por sílaba para a alfabetização, contas, função, matriz, binário, cifra de César, palavra-chave e outras. Com chave completa, só a regra ou desafio, e gabarito.",
       "assuntos": [
+        "algebra",
+        "funcoes",
         "sala-de-aula"
       ]
     },
@@ -115,7 +117,7 @@
       "titulo": "Sorteador de Grupos",
       "assunto": "Sala de aula",
       "tipo": "suporte",
-      "descricao": "Distribua alunos em grupos aleatórios a partir de uma lista. Escolha o número de grupos ou o tamanho de cada um.",
+      "descricao": "Sorteie os grupos da turma marcando faltas, quem fica junto e quem fica separado, sem repetir as duplas dos sorteios anteriores. Com funções, ordem de apresentação, telão e folha para imprimir.",
       "assuntos": [
         "sala-de-aula"
       ]
@@ -126,7 +128,7 @@
       "titulo": "Explorador de Funções",
       "assunto": "Funções",
       "tipo": "simulacoes",
-      "descricao": "Mexa nos coeficientes a, b e c e veja a reta ou a parábola responder na hora. Raízes, vértice, discriminante e imagem saem exatos, com fração e radical — e o rastro guarda as curvas anteriores para comparar.",
+      "descricao": "Dez famílias de funções, da reta ao cosseno: mexa nos coeficientes ou arraste a curva e veja domínio, imagem, zeros e crescimento responderem na hora, com fração, radical e π exatos. Compare até quatro gráficos, meça a taxa de variação, descubra a lei no desafio e baixe a imagem para a prova.",
       "assuntos": [
         "funcoes"
       ]
@@ -137,7 +139,7 @@
       "titulo": "Circunferência Trigonométrica",
       "assunto": "Trigonometria",
       "tipo": "simulacoes",
-      "descricao": "Arraste o ponto e veja seno, cosseno e tangente como segmentos nos seus eixos, com os valores exatos dos ângulos notáveis, o quadrante, a redução ao 1º quadrante e o gráfico da função sendo traçado.",
+      "descricao": "Arraste o ponto e veja seno, cosseno e tangente como segmentos, em graus ou radianos, com valores exatos, voltas completas e redução ao 1º quadrante. Resolva equações e inequações na figura, pratique com desafios e imprima a folha para completar.",
       "assuntos": [
         "trigonometria"
       ]
@@ -147,7 +149,7 @@
       "titulo": "Paradoxo de Monty Hall",
       "assunto": "Probabilidade",
       "tipo": "simulacoes",
-      "descricao": "Simule o famoso problema das três portas: jogue rodada a rodada, registre os resultados e rode milhares de simulações comparando manter × trocar — com 3, 10 ou até 100 portas.",
+      "descricao": "Trocar de porta ajuda? Jogue com 3 a 100 portas, simule milhares de rodadas e junte os dados da turma. Mude o apresentador e veja a conta mudar, com explicação passo a passo e folha para jogar em dupla.",
       "assuntos": [
         "probabilidade"
       ]

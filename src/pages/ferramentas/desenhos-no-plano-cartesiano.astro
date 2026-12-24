@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Desenhos no Plano Cartesiano"
-  description="Atividade de desenho secreto no plano cartesiano: o aluno marca os pares ordenados, liga os pontos na ordem e descobre a figura. Escolha entre 16 desenhos do fácil ao desafio, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 pronta com gabarito, para imprimir ou baixar em PDF."
+  description="Atividade de desenho secreto no plano cartesiano: o aluno marca os pares ordenados, liga os pontos na ordem e descobre a figura. Mais de 60 desenhos do fácil ao desafio — bichos, objetos, games e personagens —, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 pronta com gabarito, para imprimir ou baixar em PDF."
 >
   <div class="dc-root" role="main">
     <header class="masthead">
@@ -42,8 +42,9 @@ import Layout from '../../layouts/Layout.astro';
               <button type="button" class="link" id="nenhum">Nenhum</button>
             </div>
           </div>
-          <p class="hint">Cada desenho marcado vira uma folha do aluno.</p>
-          <div id="grupos"></div>
+          <p class="hint">Cada desenho marcado vira uma folha do aluno. <b id="contagem"></b></p>
+          <div class="chips temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
+          <div class="grupos" id="grupos"></div>
         </div>
 
         <div class="card">
@@ -76,9 +77,10 @@ import Layout from '../../layouts/Layout.astro';
 
     <section class="theory">
       <h2>Como aplicar</h2>
-      <p><b>Comece pelos fáceis.</b> Pipa, casa e coração têm poucos pontos e um ou dois traços:
-      servem para o aluno entender a ordem — primeiro o <b>x</b>, andando na horizontal, depois o
-      <b>y</b>, subindo. O robô, o dinossauro e o castelo pedem atenção por mais tempo.</p>
+      <p><b>Comece pelos fáceis.</b> Avião de papel, estrela e coração têm poucos pontos e um ou
+      dois traços: servem para o aluno entender a ordem — primeiro o <b>x</b>, andando na
+      horizontal, depois o <b>y</b>, subindo. O robô, o castelo e o Homem-Aranha pedem atenção
+      por mais tempo.</p>
       <p><b>Traços separados.</b> A lista é dividida em traços. Dentro de um traço, cada ponto é
       ligado ao seguinte; quando começa um traço novo, o lápis sai do papel. Um traço de um
       ponto só — o olho do peixe, por exemplo — é um ponto solto: só se marca.</p>
@@ -90,8 +92,13 @@ import Layout from '../../layouts/Layout.astro';
       <b>quatro quadrantes</b> (7º ano, com inteiros negativos) e <b>com meios</b> (números
       racionais). Uma ideia é dar a mesma figura em duas versões e pedir que a turma descubra o
       que mudou: a translação que leva uma na outra.</p>
+      <p><b>Para o 9º ano e o Ensino Médio.</b> Na Pokébola, no Pac-Man e nos anéis do Capitão
+      América, os pontos do contorno estão <b>todos à mesma distância do centro</b>. Peça que a
+      turma ache o centro e confira com Pitágoras: na Pokébola, cada ponto do círculo maior está
+      a √65 de (9, 9), no 1º quadrante com coordenadas inteiras.</p>
       <p class="nota-final">Os pontos ficam sempre nos cruzamentos da malha. Nada é enviado para
-      servidor nenhum.</p>
+      servidor nenhum. Personagens e marcas são de seus respectivos donos e aparecem aqui em
+      versão simplificada, para uso em sala de aula.</p>
     </section>
   </div>
 </Layout>
@@ -164,6 +171,11 @@ import Layout from '../../layouts/Layout.astro';
   .dc-root .mini-acoes{display:flex;gap:10px}
   .dc-root .link{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:12.5px;
     color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .dc-root .card .hint b{color:var(--ink);font-weight:600}
+  .dc-root .temas{margin:10px 0 2px}
+  .dc-root .temas .chip{padding:5px 11px;font-size:12px}
+  /* o catálogo é longo: rola dentro do cartão, para Plano e Folha ficarem à mão */
+  .dc-root .grupos{max-height:min(560px,70vh);overflow-y:auto;margin:0 -8px 0 -2px;padding:0 8px 2px 2px}
   .dc-root .grupo{margin-top:12px}
   .dc-root .grupo-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
   .dc-root .grupo-cab span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
@@ -211,16 +223,17 @@ import Layout from '../../layouts/Layout.astro';
     @page{size:A4 portrait;margin:0}
     html, body{background:#fff !important;margin:0 !important}
     body > nav, body > footer{display:none !important}
-    .dc-root{padding:0;max-width:none}
+    .dc-root{margin:0;padding:0;max-width:none}
     .dc-root .masthead,.dc-root .panel,.dc-root .theory,.dc-root .barra,.dc-root .export-nota,
     .dc-root .folha-pe,.dc-root .vazio{display:none !important}
     .dc-root .stage{display:block;margin:0}
     .dc-root .canvas-card{border:0;padding:0;box-shadow:none;border-radius:0}
     .dc-root .pilha{display:block;padding:0;background:none}
-    .dc-root .folha{display:block;break-after:page;page-break-after:always}
+    /* A folha tem o tamanho exato da A4. A caixa em volta é 1 mm menor e recorta só
+       margem em branco: se ela passasse da página, sairia uma folha vazia a mais. */
+    .dc-root .folha{display:block;width:209mm;height:296mm;overflow:hidden;break-after:page;page-break-after:always}
     .dc-root .folha:last-child{break-after:auto;page-break-after:auto}
-    /* um fio abaixo da A4 inteira: arredondamento não empurra uma página em branco */
-    .dc-root .folha svg{width:209.5mm !important;height:296.3mm !important;outline:0;box-shadow:none}
+    .dc-root .folha svg{width:210mm !important;height:297mm !important;max-width:none;outline:0;box-shadow:none}
     .dc-root.so-uma .folha:not(.esta){display:none !important}
     .dc-root.so-uma .folha.esta{break-after:auto;page-break-after:auto}
     .dc-root *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -229,7 +242,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <script>
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
-import { DESENHOS, NIVEIS, nivelDe, totalPontos, desenho } from '../../utils/desenhos-cartesianos.js';
+import { DESENHOS, NIVEIS, TEMAS, nivelDe, totalPontos, desenho } from '../../utils/desenhos-cartesianos.js';
 import { folhaDoDesenho, miniatura } from '../../utils/folha-cartesiana.js';
 import { pdfDePaginas, svgDaPagina } from '../../utils/pdf.js';
 
@@ -239,17 +252,42 @@ const PADRAO = { sel: ['casa'], quadrantes: 1, meios: false, gab: true, aluno: t
 const est = { ...PADRAO, sel: [...PADRAO.sel] };
 const MINIS = Object.fromEntries(DESENHOS.map((d) => [d.id, miniatura(d)]));
 
-/* ---------- painel de escolha: miniaturas agrupadas por nível ---------- */
+/* ---------- painel de escolha: miniaturas agrupadas por nível, filtradas por tema ---------- */
+let tema = 'todos';   // só filtra o que aparece: o que já foi marcado continua marcado
+const visiveis = () => DESENHOS.filter((d) => tema === 'todos' || d.tema === tema);
+const doNivel = (id) => visiveis().filter((d) => nivelDe(d).id === id).map((d) => d.id);
+
+$('temas').innerHTML = [{ id: 'todos', nome: 'Todos os temas' }, ...TEMAS]
+  .map((t) => `<button class="chip" type="button" data-tema="${t.id}">${t.nome}</button>`).join('');
+
 function desenhaGrupos() {
   $('grupos').innerHTML = NIVEIS.map((n) => {
-    const ds = DESENHOS.filter((d) => nivelDe(d) === n);
+    const ds = visiveis().filter((d) => nivelDe(d) === n);
     if (!ds.length) return '';
     return `<div class="grupo"><div class="grupo-cab"><span>${n.nome}</span>` +
-      `<button type="button" class="link" data-nivel="${n.id}">${ds.every((d) => est.sel.includes(d.id)) ? 'desmarcar' : 'marcar todos'}</button></div>` +
-      `<div class="minis">${ds.map((d) => `<button type="button" class="mini" data-id="${d.id}" aria-pressed="${est.sel.includes(d.id)}">` +
+      `<button type="button" class="link" data-nivel="${n.id}"></button></div>` +
+      `<div class="minis">${ds.map((d) => `<button type="button" class="mini" data-id="${d.id}">` +
         `${MINIS[d.id]}<span>${d.nome}</span><small>${totalPontos(d)} pontos</small></button>`).join('')}</div></div>`;
   }).join('');
+  marcaGrupos();
 }
+/* só atualiza o que está marcado: refazer as miniaturas a cada clique perderia o foco e a rolagem */
+function marcaGrupos() {
+  $('temas').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === tema)));
+  $('grupos').querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-pressed', String(est.sel.includes(b.dataset.id))));
+  $('grupos').querySelectorAll('[data-nivel]').forEach((b) => {
+    b.textContent = doNivel(b.dataset.nivel).every((id) => est.sel.includes(id)) ? 'desmarcar' : 'marcar todos';
+  });
+  const n = est.sel.length;
+  $('contagem').textContent = !n ? '' : n === 1 ? '1 marcado.' : `${n} marcados.`;
+}
+$('temas').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tema]');
+  if (!b) return;
+  tema = b.dataset.tema;
+  desenhaGrupos();
+  $('grupos').scrollTop = 0;
+});
 $('grupos').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -257,14 +295,15 @@ $('grupos').addEventListener('click', (e) => {
     const id = b.dataset.id;
     est.sel = est.sel.includes(id) ? est.sel.filter((x) => x !== id) : [...est.sel, id];
   } else if (b.dataset.nivel) {
-    const ids = DESENHOS.filter((d) => nivelDe(d).id === b.dataset.nivel).map((d) => d.id);
+    const ids = doNivel(b.dataset.nivel);
     const todos = ids.every((id) => est.sel.includes(id));
     est.sel = todos ? est.sel.filter((id) => !ids.includes(id)) : [...new Set([...est.sel, ...ids])];
   }
   ordenaSel();
   render();
 });
-$('todos').addEventListener('click', () => { est.sel = DESENHOS.map((d) => d.id); render(); });
+/* "Todos" marca o que o filtro mostra; "Nenhum" limpa tudo, inclusive o que está fora do filtro */
+$('todos').addEventListener('click', () => { est.sel = [...new Set([...est.sel, ...visiveis().map((d) => d.id)])]; ordenaSel(); render(); });
 $('nenhum').addEventListener('click', () => { est.sel = []; render(); });
 /* as folhas saem na ordem do catálogo (do mais fácil ao mais difícil), não na ordem dos cliques */
 const ordenaSel = () => { est.sel = DESENHOS.map((d) => d.id).filter((id) => est.sel.includes(id)); };
@@ -354,7 +393,7 @@ const TOGGLES = [['gab', 'lGab'], ['aluno', 'lAluno'], ['caixas', 'lCaixas'], ['
 for (const [id] of TOGGLES) $(id).addEventListener('change', (e) => { est[id] = e.target.checked; render(); });
 
 function sincroniza() {
-  desenhaGrupos();
+  marcaGrupos();
   $('quad').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === est.quadrantes)));
   $('meios').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === est.meios)));
   for (const [id, rot] of TOGGLES) {
@@ -385,5 +424,6 @@ function leUrl() {
 }
 
 leUrl();
+desenhaGrupos();
 render();
 </script>

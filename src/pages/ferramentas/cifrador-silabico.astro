@@ -1,478 +1,564 @@
 ---
+/* Cifrador de mensagens. O endereço continua /cifrador-silabico, de quando a ferramenta só
+   cifrava por sílabas: há links antigos para ele.
+
+   As cifras ficam em src/utils/cifras.js (cada uma é uma entrada em CIFRAS) e a separação
+   silábica em src/utils/silabas.js. Aqui estão só os controles e o desenho das folhas. */
 import Layout from '../../layouts/Layout.astro';
+import { CIFRAS, CONTAS } from '../../utils/cifras.js';
+
+const grupos = ['Figuras', 'Números', 'Letras'].map((g) => ({ nome: g, cifras: CIFRAS.filter((c) => c.grupo === g) }));
 ---
 
 <Layout
-  title="Cifrador Silábico"
-  description="Crie fichas imprimíveis de palavras e frases cifradas por sílabas ou letras — com emojis ou símbolos — para atividades de alfabetização."
+  title="Cifrador de Mensagens"
+  description="Fichas imprimíveis com mensagens cifradas: figuras por sílaba ou letra para a alfabetização, contas, função, matriz, binário, cifra de César, palavra-chave e outras — com chave, dica ou desafio e gabarito."
 >
-
-
   <div class="cif-root" role="main">
     <div class="wrap">
 
       <header class="masthead">
-        <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Alfabetização</p>
-        <h1>Cifrador silábico</h1>
-        <p class="lede">Cifre o texto, ajuste a ficha e imprima (ou salve em PDF). Cada linha digitada vira uma linha da ficha — dá para usar uma frase ou uma lista de palavras. O que sai no papel é só a <strong>ficha</strong> abaixo — os controles não são impressos. No modo sílaba, <code>|</code> força cortes manuais. Tudo roda no navegador.</p>
+        <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Criptografia</p>
+        <h1>Cifrador de mensagens</h1>
+        <p class="lede">Escreva a mensagem, escolha a cifra e imprima a ficha (ou salve em PDF). Há <strong>figuras por sílaba</strong> para a alfabetização, <strong>contas</strong> em que o resultado aponta a letra e cifras com <strong>função, matriz e base 2</strong>, além das clássicas. Cada linha digitada vira uma linha da ficha, e só as folhas abaixo saem no papel. Tudo roda no navegador.</p>
       </header>
 
-      <!-- ================= CONTROLES ================= -->
       <div class="toolbar">
-        <label class="mini" for="frase">Texto (uma frase, ou uma palavra por linha)</label>
-        <textarea id="frase" class="frase-in" rows="3" spellcheck="false" autocomplete="off">O SAPO PULA NA LAGOA</textarea>
+        <div class="linhaTopo">
+          <label class="mini" for="frase">Mensagem (uma frase, ou uma palavra por linha)</label>
+          <select id="exemplos" aria-label="Exemplos de texto"></select>
+        </div>
+        <textarea id="frase" class="frase-in" rows="3" spellcheck="false" autocomplete="off"></textarea>
+        <p class="nota" id="divisao" hidden></p>
+
+        <div class="cifras" id="cifras">
+          {grupos.map((g) => (
+            <div class="grupo" role="group" aria-label={`Cifras com ${g.nome.toLowerCase()}`}>
+              <span class="mini">{g.nome}</span>
+              <div class="chips">
+                {g.cifras.map((c) => <button type="button" class="chip" data-v={c.id} aria-pressed="false">{c.nome}</button>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="resumoCifra" id="resumoCifra"></p>
 
         <div class="linhaControles">
-          <div class="campo"><label class="mini">Cifrar por</label>
-            <div class="seg" id="modo" role="group">
-              <button data-v="silaba" aria-pressed="true">sílaba</button>
-              <button data-v="letra" aria-pressed="false">letra</button>
+          <div class="campo" data-so="figuras contas"><span class="mini">Cifrar por</span>
+            <div class="seg" id="unidade" role="group" aria-label="Cifrar por">
+              <button type="button" data-v="silaba">sílaba</button>
+              <button type="button" data-v="letra">letra</button>
             </div></div>
-          <div class="campo"><label class="mini">Chave</label>
-            <div class="seg" id="chaveTipo" role="group">
-              <button data-v="aleatoria" aria-pressed="true">aleatória</button>
-              <button data-v="fixa" aria-pressed="false" aria-disabled="true">fixa</button>
+          <div class="campo" data-so="figuras"><span class="mini">Figuras</span>
+            <div class="seg" id="figuras" role="group" aria-label="Figuras">
+              <button type="button" data-v="emoji">emojis</button>
+              <button type="button" data-v="simbolo">símbolos</button>
+              <button type="button" data-v="forma">formas</button>
             </div></div>
-          <div class="campo"><label class="mini">Acentos e ç</label>
-            <div class="seg" id="acentos" role="group">
-              <button data-v="manter" aria-pressed="true">manter</button>
-              <button data-v="normalizar" aria-pressed="false">normalizar</button>
+          <div class="campo" data-so="figuras" id="campoFixa"><span class="mini">Sorteio</span>
+            <div class="seg" id="fixa" role="group" aria-label="Sorteio das figuras">
+              <button type="button" data-v="0">aleatório</button>
+              <button type="button" data-v="1" title="A figura começa pela letra: abacaxi para A, banana para B">pela inicial</button>
             </div></div>
-          <div class="campo"><label class="mini">Caixa</label>
-            <div class="seg" id="caixa" role="group">
-              <button data-v="alta" aria-pressed="true">ABC</button>
-              <button data-v="baixa" aria-pressed="false">abc</button>
+          <div class="campo" data-so="contas"><label class="mini" for="conta">Tipo de conta</label>
+            <select id="conta">{Object.entries(CONTAS).map(([id, c]) => <option value={id}>{c.nome}</option>)}</select></div>
+          <div class="campo" data-so="cesar"><label class="mini" for="k">Casas (1 a 25)</label>
+            <input id="k" type="number" min="1" max="25" /></div>
+          <div class="campo" data-so="funcao"><span class="mini">f(x) = ax + b</span>
+            <div class="semente"><label>a <input id="a" type="number" min="2" max="20" /></label><label>b <input id="b" type="number" min="-50" max="50" /></label></div></div>
+          <div class="campo" data-so="palavra"><label class="mini" for="palavra">Palavra-chave</label>
+            <input id="palavra" type="text" maxlength="20" autocomplete="off" spellcheck="false" /></div>
+          <div class="campo" data-so="colunas"><label class="mini" for="colunas">Colunas (2 a 12)</label>
+            <input id="colunas" type="number" min="2" max="12" /></div>
+          <div class="campo" data-so="figuras contas matriz"><label class="mini" for="semente">Variação</label>
+            <input id="semente" type="number" min="1" max="99999" /></div>
+          <div class="campo" data-so="figuras contas matriz cesar funcao">
+            <button type="button" class="btn sec" id="trocar">Trocar a chave</button></div>
+          <div class="campo" data-so="figuras contas"><span class="mini">Acentos e ç</span>
+            <div class="seg" id="acentos" role="group" aria-label="Acentos e cedilha">
+              <button type="button" data-v="manter">manter</button>
+              <button type="button" data-v="normalizar">tirar</button>
             </div></div>
-          <div class="campo"><label class="mini">Figuras</label>
-            <div class="seg" id="figuras" role="group">
-              <button data-v="emoji" aria-pressed="true">emojis</button>
-              <button data-v="simbolo" aria-pressed="false">símbolos</button>
+          <div class="campo" data-so="figuras contas"><span class="mini">Caixa</span>
+            <div class="seg" id="caixa" role="group" aria-label="Caixa das letras">
+              <button type="button" data-v="alta">ABC</button>
+              <button type="button" data-v="baixa">abc</button>
             </div></div>
-          <div class="campo"><label class="mini">Variação</label>
-            <div class="semente"><input id="semente" type="number" min="1" value="1" aria-label="Variação"><button class="btn sec" id="trocar">trocar</button></div>
-          </div>
+        </div>
+
+        <div class="linhaControles divisa">
+          <div class="campo" id="campoSentido"><span class="mini">O aluno vai</span>
+            <div class="seg" id="sentido" role="group" aria-label="O aluno vai">
+              <button type="button" data-v="decifrar">decifrar</button>
+              <button type="button" data-v="cifrar">cifrar</button>
+            </div></div>
+          <div class="campo"><span class="mini">Chave na ficha</span>
+            <div class="seg" id="ajuda" role="group" aria-label="Chave na ficha">
+              <button type="button" data-v="toda">completa</button>
+              <button type="button" data-v="parte">metade</button>
+              <button type="button" data-v="dica">só a regra</button>
+              <button type="button" data-v="nada">sem chave</button>
+            </div></div>
+          <div class="campo" id="campoVersoes"><span class="mini">Fichas com chaves diferentes</span>
+            <div class="seg" id="versoes" role="group" aria-label="Fichas com chaves diferentes">
+              <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button>
+            </div></div>
+          <div class="campo"><span class="mini">Tamanho</span>
+            <div class="seg" id="tam" role="group" aria-label="Tamanho das figuras e letras">
+              <button type="button" data-v="normal">normal</button>
+              <button type="button" data-v="grande">grande</button>
+            </div></div>
         </div>
 
         <div class="linhaControles">
-          <div class="campo" style="flex:1 1 260px"><label class="mini" for="titulo">Título da ficha</label>
-            <input id="titulo" type="text" value="Vamos decifrar!"></div>
-          <div class="campo" style="flex:1 1 320px"><label class="mini" for="instrucao">Instrução</label>
-            <input id="instrucao" type="text" value="Use a chave e escreva embaixo de cada figura."></div>
+          <div class="campo" style="flex:1 1 240px"><label class="mini" for="titulo">Título da ficha</label>
+            <input id="titulo" type="text" /></div>
+          <div class="campo" style="flex:2 1 320px"><label class="mini" for="instrucao">Instrução</label>
+            <input id="instrucao" type="text" /></div>
         </div>
 
         <div class="opcoes">
-          <label class="check"><input type="checkbox" id="optIdent" checked> Nome / Data / Turma</label>
-          <label class="check"><input type="checkbox" id="optLinhas" checked> Linhas para escrever</label>
-          <label class="check"><input type="checkbox" id="optGabarito"> Incluir gabarito (folha do professor)</label>
+          <label class="check"><input type="checkbox" id="ident" /> Nome / Data / Turma</label>
+          <label class="check"><input type="checkbox" id="linhas" /> Espaço para escrever</label>
+          <label class="check"><input type="checkbox" id="reescrita" /> Linhas para copiar a mensagem</label>
+          <label class="check"><input type="checkbox" id="gab" /> Gabarito (folha do professor)</label>
+          <label class="check" id="campoDisco"><input type="checkbox" id="disco" /> Disco para recortar</label>
         </div>
 
         <div class="acoes">
-          <button class="btn" id="imprimir">Imprimir / Salvar PDF</button>
-          <button class="btn sec" id="copiarCifra">Copiar texto cifrado</button>
-          <button class="btn sec" id="copiarChave">Copiar chave</button>
+          <button type="button" class="btn" id="imprimir">Imprimir / Salvar PDF</button>
+          <button type="button" class="btn sec" id="copiarCifra">Copiar texto cifrado</button>
+          <button type="button" class="btn sec" id="copiarChave">Copiar chave</button>
+          <button type="button" class="btn sec" id="copiarLink">Copiar link</button>
         </div>
-        <div class="aviso" id="aviso" hidden></div>
+        <div class="aviso" id="aviso" role="status" hidden></div>
       </div>
 
-      <!-- ================= FICHA (imprime) ================= -->
-      <div class="ficha" id="ficha">
-        <h2 class="titulo" id="fTitulo"></h2>
-        <p class="instrucao" id="fInstrucao"></p>
-        <div class="ident" id="fIdent">
-          <span>Nome: <span class="identline"></span></span>
-          <span>Data: <span class="identline" style="min-width:5rem"></span></span>
-          <span>Turma: <span class="identline" style="min-width:4rem"></span></span>
-        </div>
-
-        <div class="puzzle" id="fPuzzle"></div>
-
-        <div class="secao-titulo">Chave</div>
-        <div class="chave" id="fChave"></div>
-
-        <div class="gabarito-page" id="fGabarito" hidden>
-          <span class="selo">Gabarito — folha do professor</span>
-          <div class="puzzle" id="fGabPuzzle"></div>
-        </div>
-      </div>
-
+      <div id="folhas" class="folhas"></div>
       <p class="rodape" id="resumo"></p>
+
+      <section class="teoria" aria-label="Ideias de uso">
+        <div><h2>Na alfabetização</h2>
+          <p>Use <b>Figuras</b> por sílaba, com a chave completa e o tamanho grande. A linha <b>Sílabas</b>, embaixo do texto, mostra a divisão antes de imprimir. Se quiser outra, corte com <code>|</code>: <code>CA|SI|NHA</code>.</p>
+          <p>As <b>formas</b> são desenhadas para impressora em preto e branco: não dependem de cor.</p></div>
+        <div><h2>Contas que viram texto</h2>
+          <p>Em <b>Contas</b>, a mensagem só aparece para quem acerta. Um erro de cálculo salta aos olhos, porque a palavra fica sem sentido. Dá para usar tabuada, inteiros, potências, porcentagem e equações.</p></div>
+        <div><h2>Função e inversa</h2>
+          <p>Em <b>Função</b>, decifrar é resolver <i>ax + b = y</i> ou montar a inversa. Sem a chave, a ficha dá duas letras já cifradas: é achar a função do 1º grau por dois pontos.</p></div>
+        <div><h2>Matrizes</h2>
+          <p>A mensagem vira a matriz <i>M</i>, e a ficha mostra <i>C = A · M</i>. Todas as matrizes <i>A</i> têm determinante 1 ou −1, então a inversa tem só números inteiros.</p></div>
+        <div><h2>Restos e relógio</h2>
+          <p>Na cifra de <b>César</b>, 25 + 3 dá 2: depois do Z vem o A, como as horas no relógio. O <b>disco</b> para recortar mostra isso girando. Serve também para a <b>Palavra-chave</b>.</p></div>
+        <div><h2>Divisores</h2>
+          <p>Em <b>Colunas</b> sem chave, o tamanho do quadro é um par de divisores do total de letras. A turma lista os possíveis e testa um por um.</p></div>
+      </section>
     </div>
   </div>
-
 </Layout>
 
 <style is:global>
-  /* ============================================================
-     Ferramenta: Cifrador silábico
-     CSS escopado sob .cif-root para não vazar para o resto do site.
-     Variáveis no próprio .cif-root.
-     ============================================================ */
-
+  /* Tudo sob .cif-root, para não vazar para o resto do site. */
   .cif-root{
     --papel:#F8F6F1; --tinta:#1B4F4F; --tinta-2:#2f6b6b;
     --traco:#d8d2c4; --realce:#c2410c; --neutro:#6b6459;
-
     background:var(--papel); color:var(--tinta);
     font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5;
     padding:2rem 1.2rem 4rem;
   }
   .cif-root [hidden]{ display:none !important; }   /* vence display:flex/grid explícitos */
+  .cif-root *{ box-sizing:border-box; }
   .cif-root .wrap{ max-width:900px; margin:0 auto; }
 
   .cif-root .masthead{ margin-bottom:1.4rem; }
-  .cif-root .masthead .eyebrow{
-    font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:0.75rem;
-    letter-spacing:0.12em; text-transform:uppercase; color:var(--neutro); margin:0 0 .6rem;
-  }
+  .cif-root .masthead .eyebrow{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.75rem;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--neutro); margin:0 0 .6rem; }
   .cif-root .masthead .eyebrow a{ color:inherit; text-decoration:none; }
   .cif-root .masthead .eyebrow a:hover{ color:var(--tinta); }
-  .cif-root .masthead h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700;
-    font-size:clamp(1.6rem,4vw,2.2rem); margin:0 0 .2rem; }
+  .cif-root .masthead h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(1.6rem,4vw,2.2rem); margin:0 0 .2rem; }
   .cif-root .masthead .lede{ color:var(--neutro); margin:0; font-size:.95rem; }
-  .cif-root .masthead .lede code{ background:#fff; padding:.05em .35em; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:.85em; }
+  .cif-root code{ background:#fff; padding:.05em .35em; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:.85em; }
 
-  /* ---------- barra de controles (não imprime) ---------- */
+  /* ---------- controles (não imprimem) ---------- */
   .cif-root .toolbar{ background:#fff; border:1px solid var(--traco); border-radius:12px; padding:1.1rem 1.2rem; }
-  .cif-root label.mini{ display:block; font-weight:600; font-size:.74rem; text-transform:uppercase;
-    letter-spacing:.06em; margin:0 0 .35rem; color:var(--tinta-2); }
-  .cif-root input[type=text], .cif-root textarea{ width:100%; background:#fff; border:1px solid var(--traco); border-radius:9px;
-    padding:.6rem .8rem; font:inherit; color:var(--tinta); }
-  .cif-root input[type=text]:focus, .cif-root input:focus, .cif-root textarea:focus{ outline:2px solid var(--tinta); outline-offset:1px; }
+  .cif-root .mini{ display:block; font-weight:600; font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; margin:0; color:var(--tinta-2); }
+  .cif-root .linhaTopo{ display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center; justify-content:space-between; margin-bottom:.45rem; }
+  .cif-root input[type=text], .cif-root input[type=number], .cif-root textarea, .cif-root select{ background:#fff; border:1px solid var(--traco);
+    border-radius:9px; padding:.5rem .7rem; font:inherit; color:var(--tinta); max-width:100%; }
+  .cif-root textarea, .cif-root #titulo, .cif-root #instrucao{ width:100%; }
+  .cif-root input[type=number]{ width:5rem; text-align:center; }
+  .cif-root #palavra{ width:11rem; text-transform:uppercase; }
+  .cif-root #exemplos{ font-size:.85rem; padding:.3rem .5rem; }
+  .cif-root :is(input,textarea,select,button,a):focus-visible{ outline:2px solid var(--tinta); outline-offset:2px; }
   .cif-root .frase-in{ font-size:1.1rem; resize:vertical; line-height:1.5; }
-  .cif-root .linhaControles{ display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:flex-end; margin-top:1rem; }
-  .cif-root .campo{ display:flex; flex-direction:column; gap:.35rem; }
-  .cif-root .seg{ display:inline-flex; border:1px solid var(--traco); border-radius:8px; overflow:hidden; }
-  .cif-root .seg button{ background:#fff; color:var(--tinta); border:0; border-radius:0; font:inherit;
-    font-weight:500; padding:.45rem .8rem; cursor:pointer; }
+  .cif-root .nota{ margin:.45rem 0 0; font-size:.88rem; color:var(--neutro); overflow-wrap:anywhere; }
+  .cif-root .nota b{ color:var(--tinta); font-weight:600; }
+  .cif-root .cifras{ display:flex; flex-direction:column; gap:.6rem; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--traco); }
+  .cif-root .grupo{ display:grid; grid-template-columns:5.2rem 1fr; gap:.3rem .8rem; align-items:center; }
+  .cif-root .chips{ display:flex; flex-wrap:wrap; gap:.4rem; }
+  .cif-root .chip{ background:#fff; color:var(--tinta); border:1px solid var(--traco); border-radius:99px; font:inherit; font-size:.92rem; font-weight:500; padding:.32rem .85rem; cursor:pointer; }
+  .cif-root .chip:hover{ border-color:var(--tinta-2); }
+  .cif-root .chip[aria-pressed="true"]{ background:var(--tinta); color:var(--papel); border-color:var(--tinta); }
+  .cif-root .resumoCifra{ margin:.8rem 0 0; font-size:.93rem; color:var(--neutro); }
+  .cif-root .linhaControles{ display:flex; flex-wrap:wrap; gap:.9rem 1.3rem; align-items:flex-end; margin-top:.9rem; }
+  .cif-root .divisa{ padding-top:.9rem; border-top:1px solid var(--traco); }
+  .cif-root .campo{ display:flex; flex-direction:column; gap:.35rem; max-width:100%; }
+  .cif-root .seg{ display:inline-flex; flex-wrap:wrap; border:1px solid var(--traco); border-radius:8px; overflow:hidden; align-self:flex-start; }
+  .cif-root .seg button{ background:#fff; color:var(--tinta); border:0; border-radius:0; font:inherit; font-weight:500; padding:.45rem .8rem; cursor:pointer; }
+  .cif-root .seg button:focus-visible{ outline-offset:-3px; }
   .cif-root .seg button[aria-pressed="true"]{ background:var(--tinta); color:var(--papel); }
-  .cif-root .seg button[aria-disabled="true"]{ color:#b7b0a3; cursor:not-allowed; background:#f3f0e8; }
-  .cif-root .semente{ display:flex; gap:.4rem; align-items:center; }
-  .cif-root .semente input{ width:4rem; background:#fff; border:1px solid var(--traco); border-radius:8px; padding:.45rem; font:inherit; text-align:center; }
-  .cif-root .btn{ background:var(--tinta); color:var(--papel); border:0; border-radius:8px; padding:.5rem .85rem; font:inherit; font-weight:600; cursor:pointer; }
+  .cif-root .semente{ display:flex; gap:.7rem; align-items:center; }
+  .cif-root .btn{ background:var(--tinta); color:var(--papel); border:1px solid var(--tinta); border-radius:8px; padding:.5rem .85rem; font:inherit; font-weight:600; cursor:pointer; }
   .cif-root .btn:hover{ background:var(--tinta-2); }
-  .cif-root .btn.sec{ background:#fff; color:var(--tinta); border:1px solid var(--traco); }
+  .cif-root .btn.sec{ background:#fff; color:var(--tinta); border-color:var(--traco); }
   .cif-root .btn.sec:hover{ background:var(--papel); }
   .cif-root .check{ display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; color:var(--tinta-2); font-weight:500; cursor:pointer; }
   .cif-root .opcoes{ display:flex; flex-wrap:wrap; gap:.6rem 1.3rem; margin-top:1rem; padding-top:.9rem; border-top:1px solid var(--traco); }
   .cif-root .acoes{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
   .cif-root .aviso{ margin-top:.7rem; color:var(--realce); font-weight:600; font-size:.9rem; }
 
-  /* ---------- a FICHA (isto é o que imprime) ---------- */
-  .cif-root .ficha{ background:#fff; margin:1.6rem auto 0; padding:16mm 15mm; max-width:210mm;
-    border:1px solid var(--traco); border-radius:6px; box-shadow:0 8px 30px rgba(27,79,79,.08);
-    color:#1a1a1a; }
-  .cif-root .ficha .titulo{ font-family:'Playfair Display',serif; font-weight:700; font-size:1.8rem; margin:0 0 .3rem; color:var(--tinta); }
+  /* ---------- as FOLHAS (é o que imprime) ---------- */
+  .cif-root .ficha{ --esc:1; position:relative; background:#fff; margin:1.6rem auto 0; padding:14mm 12mm; max-width:210mm;
+    border:1px solid var(--traco); border-radius:6px; box-shadow:0 8px 30px rgba(27,79,79,.08); color:#1a1a1a; }
+  .cif-root .ficha.grande{ --esc:1.4; }
+  .cif-root .ficha .titulo{ font-family:'Playfair Display',serif; font-weight:700; font-size:1.8rem; line-height:1.2; margin:0 0 .3rem; color:var(--tinta); overflow-wrap:anywhere; }
+  .cif-root .ficha .versao{ float:right; font-weight:600; font-size:.9rem; color:#444; border:1px solid #999; border-radius:99px; padding:.1rem .7rem; margin:.3rem 0 0 1rem; }
   .cif-root .ficha .instrucao{ font-size:1rem; margin:0 0 1rem; color:#333; }
-  .cif-root .ficha .ident{ display:flex; gap:1.5rem; flex-wrap:wrap; font-size:.95rem; color:#333;
-    border-bottom:1px solid var(--traco); padding-bottom:.8rem; margin-bottom:1.2rem; }
-  .cif-root .ficha .ident span{ flex:1 1 auto; }
-  .cif-root .ficha .identline{ display:inline-block; border-bottom:1px solid #999; min-width:8rem; }
+  .cif-root .ficha .ident{ display:flex; gap:.6rem 1.2rem; flex-wrap:wrap; font-size:.95rem; color:#333; margin-bottom:1.3rem; }
+  .cif-root .ficha .ident span{ flex:1 1 7rem; display:flex; gap:.4rem; align-items:flex-end; }
+  .cif-root .ficha .ident span:first-child{ flex:4 1 15rem; }
+  .cif-root .ficha .ident i{ flex:1; border-bottom:1px solid #777; min-width:2rem; }
 
   .cif-root .puzzle{ display:flex; flex-direction:column; gap:.3rem; }
-  .cif-root .plinha{ display:flex; flex-wrap:wrap; }   /* uma linha do texto digitado */
-  .cif-root .word{ display:inline-flex; gap:.35rem; margin:.35rem 1.1rem .35rem 0; padding:.2rem; }
-  .cif-root .unit{ display:inline-flex; flex-direction:column; align-items:center; min-width:2.5em; }
-  .cif-root .unit .emoji{ font-size:2.1rem; line-height:1.3; }
-  .cif-root .unit .linha{ width:100%; min-width:2.4em; height:2.2em; border-bottom:1.6px solid #444; margin-top:.15rem; }
-  .cif-root .unit .sol{ font-family:'IBM Plex Mono',monospace; font-size:1.05rem; font-weight:600; color:var(--realce); margin-top:.2rem; }
+  .cif-root .plinha{ display:flex; flex-wrap:wrap; }                                   /* uma linha do texto digitado */
+  .cif-root .word{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.35rem 1.5rem .35rem 0; max-width:100%; }
+  .cif-root .unit{ display:inline-flex; flex-direction:column; align-items:center; min-width:calc(2.4rem * var(--esc)); }
+  .cif-root .fig{ display:flex; align-items:center; justify-content:center; min-height:calc(2.8rem * var(--esc)); font-size:calc(1.35rem * var(--esc)); font-weight:600; line-height:1.2; white-space:nowrap; }
+  .cif-root .fig.emoji{ font-size:calc(2.1rem * var(--esc)); font-weight:400; }
+  .cif-root .fig.simbolo{ font-size:calc(2.2rem * var(--esc)); font-weight:400; }
+  .cif-root .fig svg{ width:calc(2.15rem * var(--esc)); height:calc(2.15rem * var(--esc)); display:block; }
+  .cif-root .fig.num{ font-variant-numeric:lining-nums tabular-nums; padding:0 .3rem; }
+  .cif-root .unit .k{ font-size:.85rem; color:#555; height:1.2rem; line-height:1.2rem; }
+  .cif-root .unit .res{ align-self:stretch; display:flex; align-items:flex-end; gap:.2rem; height:1.7rem; font-size:.95rem; color:#333; padding:0 .15rem; white-space:nowrap; }
+  .cif-root .unit .res i{ flex:1; min-width:1.5rem; border-bottom:1px dotted #555; margin-bottom:.25rem; }
+  .cif-root .unit .linha{ width:100%; height:calc(2.1rem * var(--esc)); border-bottom:1.6px solid #333; }
+  .cif-root .unit .caixa{ width:calc(2.7rem * var(--esc)); height:calc(2.7rem * var(--esc)); border:1.4px solid #333; border-radius:4px; margin-top:.15rem; }
+  .cif-root .unit .sol{ font-size:calc(1.1rem * var(--esc)); font-weight:700; color:var(--realce); }
+  .cif-root .unit.solto{ min-width:.9rem; }
+  .cif-root .unit.solto .fig{ font-size:calc(1.5rem * var(--esc)); font-weight:500; color:#333; }
+  .cif-root .conta .unit{ border:1px solid #bbb; border-radius:7px; padding:0 .35rem .35rem; }
+  .cif-root .conta .unit.solto{ border:0; }
+  .cif-root .conta .fig{ font-size:calc(1.05rem * var(--esc)); min-height:calc(2rem * var(--esc)); }
 
-  .cif-root .secao-titulo{ font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:.8rem; text-transform:uppercase;
-    letter-spacing:.08em; color:var(--tinta-2); margin:1.6rem 0 .7rem; }
+  .cif-root .secao{ break-inside:avoid; margin-top:1.5rem; }
+  .cif-root .secao-titulo{ font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--tinta-2); margin:0 0 .6rem; }
+  .cif-root .regra{ margin:0; font-size:1rem; color:#222; }
+  .cif-root .regra + *{ margin-top:.9rem; }
   .cif-root .chave{ display:flex; flex-wrap:wrap; gap:.5rem; }
-  .cif-root .card{ display:flex; align-items:center; gap:.4rem; border:1.4px solid var(--traco);
-    border-radius:8px; padding:.3rem .6rem; }
-  .cif-root .card .emoji{ font-size:1.5rem; }
-  .cif-root .card .eq{ color:#999; }
-  .cif-root .card .u{ font-weight:700; font-size:1.05rem; font-family:'IBM Plex Mono',monospace; }
+  .cif-root .card{ display:flex; align-items:center; gap:.45rem; border:1.4px solid var(--traco); border-radius:8px; padding:.2rem .6rem; break-inside:avoid; }
+  .cif-root .card .fig{ min-height:0; font-size:calc(1.05rem * var(--esc)); }
+  .cif-root .card .fig.emoji, .cif-root .card .fig.simbolo{ font-size:calc(1.5rem * var(--esc)); }
+  .cif-root .card .fig svg{ width:calc(1.6rem * var(--esc)); height:calc(1.6rem * var(--esc)); }
+  .cif-root .card .eq{ color:#777; }
+  .cif-root .card .u{ font-weight:700; font-size:calc(1.1rem * var(--esc)); min-width:1.2rem; min-height:1.5em; }
+  .cif-root .card .u.falta{ min-width:2.2rem; border-bottom:1.4px solid #333; }
 
-  .cif-root .gabarito-page{ margin-top:2rem; }
-  .cif-root .selo{ display:inline-block; background:var(--realce); color:#fff; font-size:.72rem; font-weight:700;
-    text-transform:uppercase; letter-spacing:.08em; padding:.2em .6em; border-radius:99px; margin-bottom:.6rem; }
+  .cif-root .alfa{ width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:lining-nums tabular-nums; }
+  .cif-root .alfa + .alfa{ margin-top:.6rem; }
+  .cif-root .alfa th{ width:3.6rem; text-align:left; font-size:.74rem; font-weight:600; color:#444; padding-right:.3rem; }
+  .cif-root .alfa td{ border:1px solid #999; text-align:center; padding:.18rem 0; font-size:1rem; }
+  .cif-root .alfa tr:last-child td{ font-weight:700; }
+  .cif-root .quadro{ border-collapse:collapse; }
+  .cif-root .quadro :is(td,th){ width:2.4rem; height:2.2rem; text-align:center; font-size:1.1rem; }
+  .cif-root .quadro td{ border:1.2px solid #444; font-weight:600; }
+  .cif-root .quadro th{ font-weight:600; color:var(--tinta-2); }
+  .cif-root .quadro.vazio td{ height:2.4rem; }
+  .cif-root .quadro.cheio td{ color:var(--realce); }
+  .cif-root .casinhas{ display:flex; flex-wrap:wrap; gap:1rem 1.6rem; }
+  .cif-root .casinhas svg{ width:36mm; height:36mm; }
+  .cif-root .tabula{ width:100%; height:auto; display:block; }
 
-  .cif-root .rodape{ margin-top:2rem; font-size:.82rem; color:var(--neutro); }
+  .cif-root .conta-matriz{ display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.1rem; margin:.5rem 0 1rem; font-size:1.1rem; break-inside:avoid; }
+  .cif-root .mat{ display:inline-grid; gap:.25rem .75rem; padding:.3rem .6rem; border:solid #1a1a1a; border-width:0 1.6px; position:relative; justify-items:end; font-variant-numeric:lining-nums tabular-nums; font-weight:600; }
+  .cif-root .mat::before, .cif-root .mat::after{ content:""; position:absolute; inset:0 auto 0 0; width:.4rem; border:solid #1a1a1a; border-width:1.6px 0; }
+  .cif-root .mat::after{ inset:0 0 0 auto; }
+  .cif-root .mat.branco{ gap:.35rem; }
+  .cif-root .mat.branco i{ width:2.3rem; height:2rem; border:1px solid #888; border-radius:3px; }
+  .cif-root .mat.sol{ color:var(--realce); }
+  .cif-root .par{ display:inline-flex; align-items:center; gap:.45rem; max-width:100%; }
+  .cif-root .cifradas{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:calc(1.35rem * var(--esc)); font-weight:600; letter-spacing:.14em; margin:.3rem 0 1rem; overflow-wrap:anywhere; }
+  .cif-root .cifradas small{ font-size:.75rem; font-weight:500; letter-spacing:0; color:#555; margin-right:.35rem; }
+  .cif-root .clara{ font-size:calc(1.15rem * var(--esc)); font-weight:600; margin:.2rem 0 .6rem; overflow-wrap:anywhere; }
+  .cif-root .pauta{ height:2.6rem; border-bottom:1.4px solid #333; break-inside:avoid; }
 
-  /* ---------- IMPRESSÃO: só a ficha sai no papel ---------- */
+  .cif-root .selo{ display:inline-block; background:var(--realce); color:#fff; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:.2em .7em; border-radius:99px; margin-bottom:.6rem; }
+  .cif-root .gab .regra{ margin-bottom:.8rem; }
+  .cif-root .discos{ text-align:center; }
+  .cif-root .discos svg{ display:block; margin:0 auto; max-width:100%; height:auto; }
+  .cif-root .vazio{ color:#777; margin:0; }
+  .cif-root .rodape{ margin-top:1.4rem; font-size:.82rem; color:var(--neutro); }
+  .cif-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem 1.8rem; margin-top:2.4rem; padding-top:1.6rem; border-top:1px solid var(--traco); }
+  .cif-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; margin:0 0 .3rem; }
+  .cif-root .teoria p{ margin:0 0 .5rem; font-size:.92rem; color:var(--neutro); }
+  .cif-root .teoria b{ color:var(--tinta); }
+
+  @media (max-width:640px){
+    .cif-root{ padding:1.4rem .8rem 3rem; }
+    .cif-root .grupo{ grid-template-columns:1fr; }
+    .cif-root .ficha{ padding:1.2rem 1rem; }
+    .cif-root .alfa th{ width:2.6rem; font-size:.62rem; }
+    .cif-root .alfa td{ font-size:.72rem; }
+    .cif-root .quadro :is(td,th){ width:2rem; }
+  }
+
   @media print{
     @page{ size:A4; margin:12mm; }
     html, body{ background:#fff !important; }
-    body > nav{ display:none !important; }   /* navegação do site */
+    body > nav, body > footer{ display:none !important; }
     .cif-root{ background:#fff; padding:0; }
-    .cif-root .masthead, .cif-root .toolbar, .cif-root .rodape{ display:none !important; }
+    .cif-root .wrap{ max-width:none; }
+    .cif-root :is(.masthead,.toolbar,.rodape,.teoria){ display:none !important; }
     .cif-root .ficha{ margin:0; padding:0; max-width:none; border:0; border-radius:0; box-shadow:none; }
-    .cif-root .word, .cif-root .card, .cif-root .unit{ break-inside:avoid; }
-    .cif-root .gabarito-page{ break-before:page; }
+    .cif-root .ficha + .ficha{ break-before:page; }
+    .cif-root .unit{ break-inside:avoid; }          /* a palavra pode quebrar: há palavras maiores que meia folha */
     .cif-root *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
 
-<script is:inline>
-/* ==========================================================================
-   1) SILABADOR
-   ========================================================================== */
-const VOGAIS="aeiouáàâãéêíóôõúäëïöüy", FORTE="aeoáàâãéêóôõ", FRACA="iuü",
-      FRACA_ACENT="íúìùû", MUDA="pbtdcgfv", LIQUIDA="lr";
-const ehVogal=c=>VOGAIS.includes(c);
-function juntaVogais(a,b){
-  if(FRACA_ACENT.includes(a)||FRACA_ACENT.includes(b))return false;
-  if(FORTE.includes(a)&&FORTE.includes(b))return false;
-  if(FRACA.includes(a)&&FRACA.includes(b))return true;
-  if(FORTE.includes(a)&&FRACA.includes(b))return true;
-  if(FRACA.includes(a)&&FORTE.includes(b))return false;
-  return false;
-}
-function dividirCorridaVogais(run,prev){
-  const nuc=[]; let atual=run[0];
-  for(let p=1;p<run.length;p++){
-    const a=atual[atual.length-1], b=run[p];
-    let junta=(p===1&&atual==="u"&&(prev==="g"||prev==="q")&&FORTE.includes(b))?true:juntaVogais(a,b);
-    if(junta)atual+=b; else{ nuc.push(atual); atual=b; }
-  }
-  nuc.push(atual); return nuc;
-}
-function silabar(palavra){
-  const orig=palavra, w=palavra.toLowerCase(), n=w.length;
-  if(n===0)return[orig];
-  const tokens=[]; let i=0;
-  while(i<n){
-    const c=w[i],c2=w[i+1]||"",c3=w[i+2]||"";
-    if((c==="c"&&c2==="h")||(c==="l"&&c2==="h")||(c==="n"&&c2==="h")){tokens.push({type:"C",ini:i,fim:i+2});i+=2;continue;}
-    if((c==="q"||c==="g")&&c2==="u"&&"eiéêí".includes(c3)){tokens.push({type:"C",ini:i,fim:i+2});i+=2;continue;}
-    if(ehVogal(c)){
-      let j=i; while(j<n&&ehVogal(w[j]))j++;
-      const prev=i>0?w[i-1]:"";
-      const nucs=dividirCorridaVogais(w.slice(i,j),prev);
-      let k=i; for(const nu of nucs){tokens.push({type:"V",ini:k,fim:k+nu.length});k+=nu.length;}
-      i=j; continue;
-    }
-    tokens.push({type:"C",ini:i,fim:i+1}); i++;
-  }
-  const nuc=[]; tokens.forEach((t,idx)=>{if(t.type==="V")nuc.push(idx);});
-  if(nuc.length===0)return[orig];
-  const syl=new Array(tokens.length).fill(-1);
-  nuc.forEach((tk,s)=>syl[tk]=s);
-  for(let t=0;t<nuc[0];t++)syl[t]=0;
-  for(let t=nuc[nuc.length-1]+1;t<tokens.length;t++)syl[t]=nuc.length-1;
-  for(let s=0;s<nuc.length-1;s++){
-    const esq=nuc[s],dir=nuc[s+1],run=[];
-    for(let t=esq+1;t<dir;t++)run.push(t);
-    const m=run.length; if(m===0)continue;
-    let ataque=1;
-    if(m>=2){
-      const t1=tokens[run[m-2]],t2=tokens[run[m-1]];
-      const a1=(t1.fim-t1.ini===1)?w[t1.ini]:null, a2=(t2.fim-t2.ini===1)?w[t2.ini]:null;
-      if(a1&&a2&&MUDA.includes(a1)&&LIQUIDA.includes(a2))ataque=2;
-    }
-    for(let x=0;x<m;x++)syl[run[x]]=(x<m-ataque)?s:s+1;
-  }
-  const S=nuc.length, silabas=[];
-  for(let s=0;s<S;s++){
-    let ini=Infinity,fim=-1;
-    tokens.forEach((t,idx)=>{if(syl[idx]===s){ini=Math.min(ini,t.ini);fim=Math.max(fim,t.fim);}});
-    silabas.push(orig.slice(ini,fim));
-  }
-  return silabas;
-}
+<script>
+// @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
+import { ALFABETO, CIFRAS, cifraPorId, montaFicha, opcoesDaVersao, textoChave, textoCifrado } from '../../utils/cifras.js';
+import { silabar } from '../../utils/silabas.js';
 
-/* ==========================================================================
-   2) EMOJIS  (MNEMONICO = chave fixa por inicial; POOL = aleatório)
-   ========================================================================== */
-const MNEMONICO = { // emoji escolhido pela inicial; a palavra NÃO é impressa
-  a:"🍍", b:"🍌", c:"🏠", d:"🎲", e:"🐘", f:"🔥", g:"🐱", h:"🦛", i:"🏝",
-  j:"🐊", k:"🥝", l:"🦁", m:"🍎", n:"☁️", o:"🥚", p:"🐧", q:"🧀", r:"🐭",
-  s:"☀️", t:"🐢", u:"🍇", v:"🐮", w:"🧇", x:"☕", y:"🪀", z:"🦓"
+const $ = (id) => document.getElementById(id);
+const PADRAO = {
+  texto: 'O SAPO PULA NA LAGOA', cifra: 'figuras', unidade: 'silaba', figuras: 'emoji', fixa: '0', acentos: 'manter', caixa: 'alta',
+  conta: 'soma', semente: 1, k: 3, a: 2, b: 3, palavra: 'SOL', colunas: 5,
+  sentido: 'decifrar', ajuda: 'toda', versoes: '1', tam: 'normal',
+  ident: true, linhas: true, reescrita: false, gab: false, disco: false,
+  titulo: null, instrucao: null,            // null = o texto padrão da cifra; '' = sem texto
 };
-const POOL = [
- "🐶","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🐷","🐸","🐵","🐔","🐤","🦉","🐺","🐴","🦄",
- "🐝","🐛","🦋","🐌","🐞","🐍","🐙","🦀","🐠","🐬","🐳","🦈","🦒","🐐","🐑","🐎","🦔","🦕","🦖",
- "🍐","🍊","🍋","🍉","🍒","🍑","🥭","🥕","🌽","🍄","🥐","🥨","🍕","🍩","🍪","🎂","🧁","🍫","🍬","🍭","🍿",
- "🌵","🌳","🌴","🌱","🍀","🍁","🌷","🌻","🌸","💐","⭐","🌈","🌙","❄️","⛄","💧","🌊",
- "⚽","🏀","🎾","🎯","🧩","🎈","🎁","🔔","🎺","🎸","🎻","🥁","🎹","🚗","🚌","🚲","🚂","✈️","🚀","🚁","⛵",
- "🏰","⛺","🎡","🎠","🧸","🎨","✏️","📚","🔑","⏰","🪁","🌂","🕯","🥇","💎","🎳"
-];
+const est = { ...PADRAO };
+const SEGS = ['unidade', 'figuras', 'fixa', 'acentos', 'caixa', 'sentido', 'ajuda', 'versoes', 'tam'];
+const CAIXAS = ['ident', 'linhas', 'reescrita', 'gab', 'disco'];
+const NUMEROS = { semente: [1, 99999], k: [1, 25], a: [2, 20], b: [-50, 50], colunas: [2, 12] };
 
-/* Conjunto monocromático (preto e branco): estrelas, formas, naipes, peças de
-   xadrez, notas, dados e alguns pictogramas. O seletor de variação de texto
-   (U+FE0E) força a apresentação em glifo, impedindo o navegador de trocar por
-   versões coloridas de emoji. Símbolos distintos das letras usuais. */
-const SIMBOLOS_BASE = [
- "★","☆","✦","✧","✩","✪","✫","✬","✭","✮","✯","✰","✶","✷","✸","✹","✺",
- "✿","❀","❁","❂","❃","❄","❅","❆","❇","❈","❉","❊","❋",
- "●","○","◆","◇","■","□","▲","△","▼","▽","◀","▶",
- "♠","♣","♥","♦","♩","♪","♫","♬",
- "♔","♕","♖","♗","♘","♙","♚","♛","♜","♝","♞","♟",
- "⚀","⚁","⚂","⚃","⚄","⚅",
- "☀","☁","☂","☃","☘","☯","☮","⚓","⌂","✈","✉","✂","✎"
-];
-const POOL_SIMBOLOS = SIMBOLOS_BASE.map(s=>s+"\uFE0E");
+const EXEMPLOS = {
+  'Palavras simples': 'SAPO\nBOLA\nMACACO\nJANELA\nTOMATE',
+  'Palavras com ão': 'LEÃO\nBALÃO\nMAMÃO\nCAMINHÃO\nCORAÇÃO',
+  'Palavras com lh, nh e ch': 'COELHO\nNINHO\nCHAVE\nABELHA\nGALINHA\nMOCHILA',
+  'Bichos': 'TATU\nCAPIVARA\nTARTARUGA\nBORBOLETA\nPINGUIM',
+  'Geometria': 'TRIÂNGULO\nQUADRADO\nCÍRCULO\nLOSANGO\nTRAPÉZIO',
+  'Recado: a soma dos ângulos': 'A SOMA DOS ÂNGULOS DO TRIÂNGULO É CENTO E OITENTA GRAUS',
+  'Recado: o número primo par': 'O ÚNICO NÚMERO PRIMO PAR É O DOIS',
+  'Recado: pista do tesouro': 'PROCURE A PRÓXIMA PISTA EMBAIXO DA MESA DO PROFESSOR',
+};
+$('exemplos').innerHTML = '<option value="">Usar um exemplo…</option>' + Object.keys(EXEMPLOS).map((n) => `<option>${n}</option>`).join('') + '<option value="meu" hidden>Voltar ao meu texto</option>';
 
-/* ==========================================================================
-   3) PRNG com semente (reprodutibilidade)
-   ========================================================================== */
-function xmur3(str){ let h=1779033703^str.length;
-  for(let i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=(h<<13)|(h>>>19); }
-  return function(){ h=Math.imul(h^(h>>>16),2246822507); h=Math.imul(h^(h>>>13),3266489909); return (h^=h>>>16)>>>0; };
+/* ---------- desenho das folhas ---------- */
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fig = (f) => `<span class="fig${f.t === 'emoji' ? ' emoji' : f.simbolo ? ' simbolo' : f.t === 'txt' ? ' num' : ''}">${f.t === 'svg' ? f.v : esc(f.v)}</span>`;
+
+function unidade(u, b, f, papel) {
+  if (u.p !== undefined) return `<span class="unit solto">${u.p && f.cifra.id === 'palavra' ? '<span class="k"></span>' : ''}<span class="fig">${esc(u.p)}</span></span>`;
+  const k = u.k ? `<span class="k">${u.k}</span>` : '', cifrar = f.sentido === 'cifrar';
+  const res = b.conta ? (v) => `<span class="res">${b.conta}${v ?? '<i></i>'}</span>` : () => '';
+  if (papel === 'gabarito') return `<span class="unit">${k}${cifrar ? `<span class="fig">${esc(u.c)}</span><span class="sol">${fig(u.f)}</span>` : `${fig(u.f)}${res(u.r)}<span class="sol">${esc(u.c)}</span>`}</span>`;
+  const branco = !est.linhas ? '' : cifrar && (u.f.t !== 'txt' || u.f.simbolo) ? '<span class="caixa"></span>' : '<span class="linha"></span>';
+  return `<span class="unit">${k}${cifrar ? `<span class="fig">${esc(u.c)}</span>` : fig(u.f) + (est.linhas ? res() : '')}${branco}</span>`;
 }
-function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a);
-  t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
-function embaralhar(arr,semente){ const rng=mulberry32(xmur3("shuffle:"+semente)()); const a=arr.slice();
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const matriz = (colunas, cls = '') => `<span class="mat ${cls}" style="grid-template-columns:repeat(${colunas.length},auto)">` +
+  [0, 1].map((r) => colunas.map((c) => (cls === 'branco' ? '<i></i>' : `<span>${String(c[r]).replace('-', '−')}</span>`)).join('')).join('') + '</span>';
+const dois = ([a, b, c, d]) => [[a, c], [b, d]];
+const fatias = (l, n) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
+const quadroHtml = (linhas, cls) => `<table class="quadro ${cls}">${linhas.map((r) => `<tr>${r.map((c) => `<td>${cls === 'vazio' ? '' : c}</td>`).join('')}</tr>`).join('')}</table>`;
 
-/* ==========================================================================
-   4) MOTOR DE CIFRAGEM
-   ========================================================================== */
-function ajustar(u,opts){
-  let s=u;
-  if(opts.semAcento) s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  return opts.maiusc? s.toUpperCase():s.toLowerCase();
+function blocoMatriz(b, f, papel) {
+  const cifrar = f.sentido === 'cifrar', gab = papel === 'gabarito';
+  // em faixas de 6 colunas, C e M cabem lado a lado mesmo com números de três algarismos
+  return (cifrar || gab ? `<p class="clara">${esc(b.claro)}</p>` : '') + fatias(b.c.map((c, i) => [c, b.m[i]]), 6).map((g) => {
+    const C = g.map((x) => x[0]), M = g.map((x) => x[1]);
+    const linhas = [];
+    if (gab) linhas.push(`<span class="par">M = ${matriz(M, 'sol')}</span>`, `<span class="par">C = ${matriz(C, cifrar ? 'sol' : '')}</span>`);
+    else if (cifrar) { if (est.linhas) linhas.push(`<span class="par">M = ${matriz(M, 'branco')}</span>`, `<span class="par">C = ${matriz(C, 'branco')}</span>`); }
+    else { linhas.push(`<span class="par">C = ${matriz(C)}</span>`); if (est.linhas) linhas.push(`<span class="par">M = ${matriz(M, 'branco')}</span>`); }
+    return `<div class="conta-matriz">${linhas.join('')}</div>`;
+  }).join('') + (!gab && !cifrar && est.linhas ? '<div class="pauta"></div>' : '');
 }
-/* Cada linha do texto vira uma linha da ficha; dentro dela, palavras separadas
-   por espaço. Devolve um array de linhas, cada uma com suas palavras. */
-function extrair(texto, est, opts){
-  const linhas=[];
-  for(const linha of texto.split(/\n/)){
-    const palavras=[];
-    for(const bruto of linha.split(/(\s+)/)){
-      if(/^\s+$/.test(bruto)) continue;
-      const limpo=bruto.replace(/[^A-Za-zÀ-ÿ|]/g,"");
-      if(!limpo) continue;
-      let pedacos;
-      if(est.modo==="silaba"){
-        pedacos = limpo.includes("|") ? limpo.split("|").filter(x=>x.length) : silabar(limpo.replace(/\|/g,""));
-      } else {
-        pedacos = limpo.replace(/\|/g,"").split("");
-      }
-      const unidades=pedacos.map(p=>ajustar(p,opts)).filter(x=>x.length);
-      if(unidades.length) palavras.push({unidades});
+function blocoColunas(b, f, papel) {
+  const cifrar = f.sentido === 'cifrar', gab = papel === 'gabarito', claro = b.quadro.flat().join('');
+  const cif = `<p class="cifradas">${f.ajuda === 'toda' || gab ? b.cifrado.map((c, i) => `<span><small>${i + 1}ª coluna</small>${c}</span>`).join('') : fatias([...b.cifrado.join('')], 5).map((g) => `<span>${g.join('')}</span>`).join('')}</p>`;
+  if (gab) return cif + quadroHtml(b.quadro, 'cheio');
+  const quadro = est.linhas && f.ajuda === 'toda' ? quadroHtml(b.quadro, 'vazio') : '';
+  const pauta = est.linhas ? '<div class="pauta"></div>'.repeat(Math.ceil(claro.length / 34)) : '';
+  return cifrar ? quadro + pauta : cif + quadro + pauta;
+}
+function blocosHtml(f, papel) {
+  if (!f.blocos.length || !f.blocos.some((b) => b.tipo !== 'linhas' || b.linhas.length)) return '<p class="vazio">Escreva uma frase ou uma lista de palavras.</p>';
+  return f.blocos.map((b) => (b.tipo === 'matriz' ? blocoMatriz(b, f, papel) : b.tipo === 'colunas' ? blocoColunas(b, f, papel)
+    : `<div class="puzzle${b.conta ? ' conta' : ''}">${b.linhas.map((l) => `<div class="plinha">${l.map((p) => `<span class="word">${p.map((u) => unidade(u, b, f, papel)).join('')}</span>`).join('')}</div>`).join('')}</div>`)).join('');
+}
+
+/* a tabela da palavra-chave: linha = letra da chave, coluna = letra da mensagem */
+function tabula() {
+  const L = 27, w = 10, h = 8.4, t = (x, y, s, forte) => `<text x="${x * w + w / 2}" y="${y * h + h / 2 + 1.9}"${forte ? ' font-weight="700"' : ''}>${s}</text>`;
+  let s = `<rect x="0" y="0" width="${L * w}" height="${h}" fill="#e8e8e8"/><rect x="0" y="0" width="${w}" height="${L * h}" fill="#e8e8e8"/>`;
+  for (let i = 0; i <= L; i++) s += `<path d="M${i * w} 0V${L * h}M0 ${i * h}H${L * w}" stroke="${(i - 1) % 5 === 0 ? '#555' : '#bbb'}" stroke-width=".35"/>`;
+  for (let i = 0; i < 26; i++) { s += t(i + 1, 0, ALFABETO[i], true) + t(0, i + 1, ALFABETO[i], true); for (let j = 0; j < 26; j++) s += t(j + 1, i + 1, ALFABETO[(i + j) % 26]); }
+  return `<p class="regra">Na linha da letra da palavra-chave, procure a letra cifrada. O topo da coluna é a letra da mensagem.</p>` +
+    `<svg class="tabula" viewBox="-.5 -.5 ${L * w + 1} ${L * h + 1}" role="img" aria-label="Tabela da cifra com palavra-chave" font-family="IBM Plex Sans,Arial,sans-serif" font-size="5.4" text-anchor="middle" fill="#1a1a1a">${s}</svg>`;
+}
+function casinhas() {
+  const q = (letras, ponto) => {
+    let s = '<path d="M40 6V114M80 6V114M6 40H114M6 80H114" stroke="#1a1a1a" stroke-width="2.4" fill="none"/>';
+    [...letras].forEach((l, i) => { const x = 20 + 40 * (i % 3), y = 20 + 40 * Math.floor(i / 3); s += `<text x="${x}" y="${y + (ponto ? 4 : 7)}">${l}</text>${ponto ? `<circle cx="${x}" cy="${y + 12}" r="3"/>` : ''}`; });
+    return s;
+  };
+  const x = (letras, ponto) => '<path d="M8 8L112 112M112 8L8 112" stroke="#1a1a1a" stroke-width="2.4" fill="none"/>' +
+    [[60, 26], [22, 67], [98, 67], [60, 104]].map(([a, b], i) => `<text x="${a}" y="${b}">${letras[i]}</text>${ponto ? `<circle cx="${[60, 41, 79, 60][i]}" cy="${[38, 60, 60, 80][i]}" r="3"/>` : ''}`).join('');
+  return `<div class="casinhas">${[q('ABCDEFGHI'), q('JKLMNOPQR', true), x('STUV'), x('WXYZ', true)].map((s) => `<svg viewBox="0 0 120 120" font-family="IBM Plex Sans,Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#1a1a1a">${s}</svg>`).join('')}</div>`;
+}
+function chaveHtml(k) {
+  if (k.tipo === 'tabula') return tabula();
+  if (k.tipo === 'casinha') return casinhas();
+  if (k.tipo === 'quadro') return `<table class="quadro"><tr><th></th>${Array.from({ length: k.lado }, (_, i) => `<th>${i + 1}</th>`).join('')}</tr>${fatias(k.casas, k.lado).map((r, i) => `<tr><th>${i + 1}</th>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  if (k.tipo === 'alfabeto') return fatias(k.pares, 13).map((g) => `<table class="alfa">${[0, 1].map((r) => `<tr><th>${k.rotulos[r]}</th>${g.map((p) => `<td>${esc(p[r])}</td>`).join('')}</tr>`).join('')}</table>`).join('') + (k.extra ? `<p class="nota">${k.extra[0]} = ${k.extra[1]}</p>` : '');
+  return `<div class="chave">${k.pares.map(([f, c]) => `<span class="card">${fig(f)}<span class="eq">=</span><span class="u${c === null ? ' falta' : ''}">${c === null ? '' : esc(c)}</span></span>`).join('')}</div>`;
+}
+/* os dois discos em tamanho real: 13,6 cm e 10 cm de diâmetro */
+function discos() {
+  const disco = (cx, cy, R, r, dentro) => {
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#1a1a1a" stroke-width=".5"/>`;
+    for (let i = 0; i < 26; i++) {
+      const a = ((i - 0.5) * 2 * Math.PI) / 26, m = (i * 2 * Math.PI) / 26, x = (q, z) => (cx + z * Math.sin(q)).toFixed(2), y = (q, z) => (cy - z * Math.cos(q)).toFixed(2);
+      s += `<path d="M${x(a, r)} ${y(a, r)}L${x(a, R)} ${y(a, R)}" stroke="#888" stroke-width=".25"/><text x="${x(m, (R + r) / 2)}" y="${y(m, (R + r) / 2)}" transform="rotate(${((i * 360) / 26).toFixed(2)} ${x(m, (R + r) / 2)} ${y(m, (R + r) / 2)})" dy="2.6">${ALFABETO[i]}</text>`;
     }
-    if(palavras.length) linhas.push(palavras);
-  }
-  return linhas;
-}
-function poolAtivo(est){ return est.figuras==="simbolo" ? POOL_SIMBOLOS : POOL; }
-function construirChave(unicas, est){
-  const usados=new Set(), chave=new Map(); let faltou=false;
-  const pool=embaralhar(poolAtivo(est), est.semente); let pi=0;
-  const doPool=()=>{ while(pi<pool.length&&usados.has(pool[pi]))pi++;
-    if(pi>=pool.length){faltou=true;return "❓";} const e=pool[pi++]; usados.add(e); return e; };
-  for(const u of unicas){
-    let emoji=null;
-    // A chave fixa é mnemônica (figura pela inicial), então só faz sentido com emojis.
-    if(est.modo==="letra"&&est.chaveTipo==="fixa"&&est.figuras==="emoji"){
-      const m=MNEMONICO[u.toLowerCase()];
-      if(m&&!usados.has(m)){ emoji=m; usados.add(m); }
-    }
-    if(!emoji) emoji=doPool();
-    chave.set(u,emoji);
-  }
-  return {chave,faltou};
+    return s + `<circle cx="${cx}" cy="${cy}" r="1" fill="none" stroke="#1a1a1a" stroke-width=".3"/><path d="M${cx - 3} ${cy}H${cx + 3}M${cx} ${cy - 3}V${cy + 3}" stroke="#1a1a1a" stroke-width=".2"/><text x="${cx}" y="${cy + 14}" font-size="4.4" font-weight="400">${dentro ? 'cifra' : 'mensagem'}</text>`;
+  };
+  return `<svg width="140mm" height="242mm" viewBox="0 0 140 242" role="img" aria-label="Dois discos com o alfabeto, para recortar" font-family="IBM Plex Sans,Arial,sans-serif" font-size="7.4" font-weight="600" text-anchor="middle" fill="#1a1a1a">${disco(70, 69, 68, 51, false)}${disco(70, 191, 50, 36, true)}</svg>`;
 }
 
-/* ==========================================================================
-   5) ESTADO + RENDER
-   ========================================================================== */
-const est={ modo:"silaba", chaveTipo:"aleatoria", acentos:"manter", caixa:"alta", figuras:"emoji", semente:1 };
-const $=id=>document.getElementById(id);
-
-function gerar(){
-  est.semente=Math.max(1,parseInt($("semente").value||"1",10));
-  const opts={ maiusc: est.caixa==="alta", semAcento: est.acentos==="normalizar" };
-  const linhas=extrair($("frase").value, est, opts);
-  const unidades=[]; linhas.forEach(l=>l.forEach(t=>t.unidades.forEach(u=>unidades.push(u))));
-  const unicas=[...new Set(unidades)].sort((a,b)=>a.localeCompare(b,"pt"));
-  const {chave,faltou}=construirChave(unicas, est);
-
-  // cabeçalho
-  $("fTitulo").textContent=$("titulo").value||" ";
-  $("fInstrucao").textContent=$("instrucao").value||"";
-  $("fIdent").hidden=!$("optIdent").checked;
-
-  // puzzle do aluno
-  renderUnidades($("fPuzzle"), linhas, chave, {linhas:$("optLinhas").checked, resolver:false});
-  // chave
-  renderChave($("fChave"), unicas, chave);
-  // gabarito
-  const g=$("fGabarito");
-  if($("optGabarito").checked){ g.hidden=false; renderUnidades($("fGabPuzzle"), linhas, chave, {linhas:false, resolver:true}); }
-  else g.hidden=true;
-
-  const av=$("aviso");
-  if(faltou){ av.hidden=false; av.textContent="O texto tem mais unidades distintas do que o conjunto comporta ("+poolAtivo(est).length+" figuras). Encurte o texto ou troque o conjunto."; }
-  else av.hidden=true;
-
-  const nPalavras=linhas.reduce((n,l)=>n+l.length,0);
-  $("resumo").textContent=linhas.length+" linha(s) · "+nPalavras+" palavra(s) · "+unidades.length+" unidade(s) · "+unicas.length+" símbolo(s) na chave · "+
-    (est.modo==="letra"&&est.chaveTipo==="fixa"?"chave fixa":"chave aleatória (semente "+est.semente+")");
-
-  window._ult={linhas,chave,unicas};
-}
-
-function renderUnidades(alvo, linhasTexto, chave, {linhas, resolver}){
-  alvo.innerHTML="";
-  if(!linhasTexto.length){ alvo.innerHTML='<span style="color:#999">Digite uma frase ou uma lista de palavras.</span>'; return; }
-  for(const palavras of linhasTexto){
-    const row=document.createElement("div"); row.className="plinha";
-    for(const t of palavras){
-      const w=document.createElement("span"); w.className="word";
-      for(const u of t.unidades){
-        const un=document.createElement("span"); un.className="unit";
-        const em=document.createElement("span"); em.className="emoji"; em.textContent=chave.get(u)||"❓";
-        un.appendChild(em);
-        if(resolver){ const s=document.createElement("span"); s.className="sol"; s.textContent=u; un.appendChild(s); }
-        else if(linhas){ const l=document.createElement("span"); l.className="linha"; un.appendChild(l); }
-        w.appendChild(un);
-      }
-      row.appendChild(w);
-    }
-    alvo.appendChild(row);
-  }
-}
-function renderChave(alvo, unicas, chave){
-  alvo.innerHTML="";
-  for(const u of unicas){
-    const c=document.createElement("span"); c.className="card";
-    const em=document.createElement("span"); em.className="emoji"; em.textContent=chave.get(u);
-    const eq=document.createElement("span"); eq.className="eq"; eq.textContent="=";
-    const un=document.createElement("span"); un.className="u"; un.textContent=u;
-    c.append(em,eq,un); alvo.appendChild(c);
-  }
-}
-
-/* --- cópia (com fallback) --- */
-async function copiar(texto, botao){
-  try{ await navigator.clipboard.writeText(texto); }
-  catch(e){ const ta=document.createElement("textarea"); ta.value=texto; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(_){} document.body.removeChild(ta); }
-  const orig=botao.textContent; botao.textContent="copiado!"; setTimeout(()=>botao.textContent=orig,1200);
-}
-function textoCifra(){ const {linhas,chave}=window._ult||{linhas:[]};
-  return linhas.map(l=>l.map(w=>w.unidades.map(u=>chave.get(u)||"❓").join("")).join("  ")).join("\n"); }
-function textoChave(){ const {unicas,chave}=window._ult||{unicas:[]};
-  return unicas.map(u=>chave.get(u)+" = "+u).join("\n"); }
-
-/* --- controles --- */
-function ligarSeg(id,chaveEstado,aoMudar){
-  document.querySelectorAll("#"+id+" button").forEach(b=>{
-    b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true")return;
-      document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-      est[chaveEstado]=b.dataset.v; if(aoMudar)aoMudar(); gerar(); });
+/* ---------- montagem ---------- */
+const opcoes = () => ({ ...est, fixa: est.fixa === '1' });
+let fichas = [];
+function render() {
+  const c = cifraPorId(est.cifra), n = c.versoes ? Number(est.versoes) : 1;
+  fichas = Array.from({ length: n }, (_, j) => montaFicha(opcoesDaVersao(opcoes(), j)));
+  sincroniza(c);
+  const titulo = est.titulo ?? tituloPadrao(), instrucao = est.instrucao ?? fichas[0].instrucaoPadrao, cls = `ficha${est.tam === 'grande' ? ' grande' : ''}`;
+  const selo = (j) => (n > 1 ? `<span class="versao">Ficha ${'ABCD'[j]}</span>` : '');
+  const reescrita = est.reescrita ? `<div class="secao"><p class="secao-titulo">Escreva a mensagem inteira</p>${'<div class="pauta"></div>'.repeat(Math.min(8, est.texto.split('\n').filter((l) => l.trim()).reduce((s, l) => s + Math.ceil(l.length / 42), 0) || 1))}</div>` : '';
+  const folhas = fichas.map((f, j) => {
+    const matrizes = f.A ? `<div class="conta-matriz"><span class="par">A = ${matriz(dois(f.A))}</span>${f.ajuda === 'toda' && f.sentido === 'decifrar' ? `<span class="par">A⁻¹ = ${matriz(dois(f.inv))}</span>` : ''}</div>` : '';
+    const mensagem = f.cifra.id === 'colunas' && f.sentido === 'cifrar' ? `<p class="clara">${esc(est.texto.trim())}</p>` : '';
+    const cabeca = f.ajuda === 'nada' ? 'Desafio' : f.ajuda === 'dica' ? 'Regra' : f.ajuda === 'parte' ? 'Chave (complete o que falta)' : 'Chave';
+    return `<section class="${cls}">${selo(j)}${titulo ? `<h2 class="titulo">${esc(titulo)}</h2>` : ''}${instrucao ? `<p class="instrucao">${esc(instrucao)}</p>` : ''}` +
+      (est.ident ? '<div class="ident"><span>Nome:<i></i></span><span>Data:<i></i></span><span>Turma:<i></i></span></div>' : '') +
+      mensagem + blocosHtml(f, 'aluno') + reescrita +
+      (f.chave || f.regra || matrizes ? `<div class="secao"><p class="secao-titulo">${cabeca}</p>${matrizes}${f.regra ? `<p class="regra">${esc(f.regra)}</p>` : ''}${f.chave ? chaveHtml(f.chave) : ''}</div>` : '') + '</section>';
   });
-}
-// A chave "fixa" só existe no modo letra + emojis (é mnemônica pela inicial).
-function atualizarFixa(){
-  const fixa=document.querySelector('#chaveTipo button[data-v="fixa"]');
-  if(est.modo==="letra"&&est.figuras==="emoji") fixa.setAttribute("aria-disabled","false");
-  else{ fixa.setAttribute("aria-disabled","true"); est.chaveTipo="aleatoria";
-    document.querySelectorAll("#chaveTipo button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="aleatoria")); }
-}
-ligarSeg("modo","modo",atualizarFixa);
-ligarSeg("figuras","figuras",atualizarFixa);
-ligarSeg("chaveTipo","chaveTipo"); ligarSeg("acentos","acentos"); ligarSeg("caixa","caixa");
-["frase","titulo","instrucao","semente"].forEach(id=>$(id).addEventListener("input",gerar));
-["optIdent","optLinhas","optGabarito"].forEach(id=>$(id).addEventListener("change",gerar));
-$("trocar").addEventListener("click",()=>{ $("semente").value=(parseInt($("semente").value||"1",10)+1); gerar(); });
-$("imprimir").addEventListener("click",()=>window.print());
-$("copiarCifra").addEventListener("click",e=>copiar(textoCifra(),e.target));
-$("copiarChave").addEventListener("click",e=>copiar(textoChave(),e.target));
+  if (est.disco && c.disco) folhas.push(`<section class="ficha discos"><p class="instrucao">Recorte os dois discos, ponha o menor sobre o maior e prenda os centros com um colchete. ${c.id === 'cesar' ? 'Gire o menor até uma letra da mensagem ficar junto da letra que a cifra; as outras se acertam sozinhas.' : 'Para cada letra, gire o menor até a letra da palavra-chave ficar junto do A do disco maior.'}</p>${discos()}</section>`);
+  if (est.gab) fichas.forEach((f, j) => folhas.push(`<section class="${cls} gab">${selo(j)}<span class="selo">Gabarito — folha do professor</span><p class="clara">${esc(est.texto.trim()).replace(/\n/g, '<br>')}</p>` +
+    (f.resposta || f.A ? `<p class="regra"><b>${esc(f.resposta || '')}</b></p>` : '') + (f.A ? `<div class="conta-matriz"><span class="par">A = ${matriz(dois(f.A))}</span><span class="par">A⁻¹ = ${matriz(dois(f.inv))}</span></div>` : '') +
+    blocosHtml(f, 'gabarito') + (f.chaveToda && ['figuras', 'contas'].includes(f.cifra.id) ? `<div class="secao"><p class="secao-titulo">Chave${c.versoes && f.cifra.livre ? ` (variação ${est.semente + j})` : ''}</p>${chaveHtml(f.chaveToda)}</div>` : '') + '</section>'));
+  $('folhas').innerHTML = folhas.join('');
 
-gerar();
+  $('aviso').textContent = fichas[0].avisos.join(' ');
+  $('aviso').hidden = !fichas[0].avisos.length;
+  const us = fichas[0].blocos.flatMap((b) => (b.tipo === 'linhas' ? b.linhas.flat(2).filter((u) => u.c !== undefined) : [])), q = (v, s, p) => `${v} ${v === 1 ? s : p}`;
+  $('resumo').textContent = [q(folhas.length, 'folha', 'folhas'), us.length ? q(us.length, est.unidade === 'silaba' && c.livre ? 'sílaba' : 'letra', est.unidade === 'silaba' && c.livre ? 'sílabas' : 'letras') : '', us.length ? q(new Set(us.map((u) => u.c)).size, 'diferente', 'diferentes') : ''].filter(Boolean).join(' · ');
+}
+const tituloPadrao = () => (est.sentido === 'cifrar' && !cifraPorId(est.cifra).umSentido ? 'Vamos cifrar!' : 'Vamos decifrar!');
+
+function sincroniza(c) {
+  document.querySelectorAll('.cif-root [data-so]').forEach((e) => { e.hidden = !e.dataset.so.split(' ').includes(c.id); });
+  $('campoFixa').hidden = !(c.id === 'figuras' && est.unidade === 'letra' && est.figuras === 'emoji');
+  $('campoSentido').hidden = !!c.umSentido;
+  $('campoVersoes').hidden = !c.versoes;
+  $('campoDisco').hidden = !c.disco;
+  $('cifras').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === c.id)));
+  $('resumoCifra').textContent = c.resumo;
+  for (const s of SEGS) $(s).querySelectorAll('button').forEach((b) => {
+    if (s === 'ajuda') b.hidden = !c.ajuda.includes(b.dataset.v);
+    b.setAttribute('aria-pressed', String(b.dataset.v === (s === 'ajuda' ? fichas[0].ajuda : est[s])));
+  });
+  for (const x of CAIXAS) $(x).checked = est[x];
+  const poe = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
+  for (const x of Object.keys(NUMEROS)) poe(x, est[x]);
+  poe('frase', est.texto); poe('palavra', est.palavra); poe('conta', est.conta);
+  poe('titulo', est.titulo ?? tituloPadrao()); poe('instrucao', est.instrucao ?? fichas[0].instrucaoPadrao);
+
+  const mostra = c.livre && est.unidade === 'silaba' && est.texto.trim();
+  $('divisao').hidden = !mostra;
+  if (mostra) {
+    const partes = est.texto.normalize('NFC').split(/\s+/).filter(Boolean).slice(0, 60).map((p) => p.replace(/[’']/g, '').split(/([^A-Za-zÀ-ÖØ-öø-ÿ|]+)/).map((s) => (/[A-Za-zÀ-ÿ]/.test(s) ? (s.includes('|') ? s.split('|').filter(Boolean) : silabar(s)).join('·') : s.replace(/\|/g, ''))).join('')).filter(Boolean);
+    $('divisao').innerHTML = `Sílabas: <b>${esc(partes.join('  '))}</b> — para mudar, corte com <code>|</code>`;
+  }
+}
+
+/* ---------- controles ---------- */
+$('cifras').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-v]');
+  if (b) { est.cifra = b.dataset.v; render(); }
+});
+for (const s of SEGS) $(s).addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-v]');
+  if (b) { est[s] = b.dataset.v; render(); }
+});
+for (const x of CAIXAS) $(x).addEventListener('change', (e) => { est[x] = e.target.checked; render(); });
+let meuTexto = null;
+$('frase').addEventListener('input', (e) => { est.texto = e.target.value; render(); });
+$('exemplos').addEventListener('change', (e) => {
+  const v = e.target.value, meu = e.target.querySelector('[value=meu]');
+  if (v === 'meu') est.texto = meuTexto;
+  else if (EXEMPLOS[v]) { if (!Object.values(EXEMPLOS).includes(est.texto) && est.texto !== PADRAO.texto) { meuTexto = est.texto; meu.hidden = false; } est.texto = EXEMPLOS[v]; }
+  e.target.value = '';
+  render();
+});
+for (const x of ['titulo', 'instrucao', 'palavra']) $(x).addEventListener('input', (e) => { est[x] = e.target.value; render(); });
+$('conta').addEventListener('change', (e) => { est.conta = e.target.value; render(); });
+const dentro = (id, v) => { const n = Math.trunc(Number(v)), [min, max] = NUMEROS[id]; return v !== '' && n >= min && n <= max ? n : null; };
+for (const x of Object.keys(NUMEROS)) {
+  $(x).addEventListener('input', (e) => { const v = dentro(x, e.target.value); if (v !== null) { est[x] = v; render(); } });
+  $(x).addEventListener('change', (e) => { e.target.value = est[x]; });          // fora da faixa, volta ao último valor
+}
+$('trocar').addEventListener('click', () => {
+  const outro = (id, min, max) => { let v = est[id]; while (v === est[id]) v = min + Math.floor(Math.random() * (max - min + 1)); est[id] = v; };
+  if (est.cifra === 'cesar') outro('k', 1, 25);
+  else if (est.cifra === 'funcao') { outro('a', 2, 9); outro('b', -9, 9); } else est.semente = est.semente >= NUMEROS.semente[1] ? 1 : est.semente + 1;
+  render();
+});
+$('imprimir').addEventListener('click', () => window.print());
+
+async function copia(txt, b) {
+  const antes = b.dataset.rotulo ??= b.textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado!'; }
+  catch { b.textContent = 'Não deu para copiar'; }
+  setTimeout(() => { b.textContent = antes; }, 1500);
+}
+$('copiarCifra').addEventListener('click', (e) => copia(textoCifrado(fichas[0]), e.currentTarget));
+$('copiarChave').addEventListener('click', (e) => copia(textoChave(fichas[0]), e.currentTarget));
+
+/* ---------- link: as escolhas vão depois do "#", que o navegador não envia ao servidor ---------- */
+function link() {
+  const q = new URLSearchParams();
+  for (const [ch, v] of Object.entries(est)) if (v !== PADRAO[ch] && v !== null) q.set(ch, typeof v === 'boolean' ? (v ? '1' : '0') : v);
+  return location.origin + location.pathname + (q.size ? '#' + q : '');
+}
+$('copiarLink').addEventListener('click', (e) => copia(link(), e.currentTarget));
+function leLink() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  Object.assign(est, PADRAO);
+  for (const [ch, v] of q) {
+    if (!(ch in PADRAO)) continue;
+    if (CAIXAS.includes(ch)) est[ch] = v === '1';
+    else if (ch in NUMEROS) est[ch] = dentro(ch, v) ?? est[ch];
+    else if (SEGS.includes(ch)) { if ($(ch).querySelector(`[data-v="${CSS.escape(v)}"]`)) est[ch] = v; }
+    else if (ch === 'cifra') { if (CIFRAS.some((c) => c.id === v)) est.cifra = v; }
+    else if (ch === 'conta') { if ([...$('conta').options].some((o) => o.value === v)) est.conta = v; }
+    else est[ch] = v.slice(0, 4000);
+  }
+}
+window.addEventListener('hashchange', () => { leLink(); render(); });
+leLink();
+render();
 </script>

@@ -94,10 +94,13 @@ import Layout from '../../layouts/Layout.astro';
         <details class="analysis" id="analysis">
           <summary>Revelar as casas vencedoras</summary>
           <div class="body">
-            <p id="an-intro"></p>
-            <div class="formula" id="an-formula"></div>
-            <p id="an-reasoning"></p>
-            <p id="an-general"></p>
+            {/* Texto da partida padrão (meta 20, avanço 1 ou 2), já no HTML para os
+                buscadores e para quem está sem JS. O script o reescreve a cada mudança
+                de configuração: ao mexer aqui, mexa também em renderAnalysis(). */}
+            <p id="an-intro">Com meta 20 e avanços de 1 a 2, as casas vencedoras são: 2, 5, 8, 11, 14, 17, 20.</p>
+            <div class="formula" id="an-formula">casa vencedora ⇔ resto 2 na divisão por 3 (pois 20 mod 3 = 2)</div>
+            <p id="an-reasoning">O raciocínio é regressivo: quem diz 17 garante o 20, porque o adversário avança no máximo 2 e qualquer resposta dele deixa a meta ao seu alcance — cada rodada completa soma exatamente 3. Repetindo o argumento, a cadeia de casas seguras desce de 3 em 3.</p>
+            <p id="an-general">Quem começa vence sempre: basta abrir dizendo 2 e, daí em diante, completar cada rodada para somar 3. Mude a meta e o avanço máximo e verifique que a regra geral se mantém: meta N com passos de 1 a k ⇒ casas de resto N mod (k+1).</p>
           </div>
         </details>
       </section>

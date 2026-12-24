@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Gerador de QR Code"
-  description="Gere QR codes personalizados a partir de um link ou texto: cores, formato dos módulos, margem e uma imagem no centro. Baixe em PNG ou SVG. Tudo acontece no seu navegador — nenhuma imagem é enviada para lugar nenhum."
+  description="Gere QR codes de link, Wi-Fi, WhatsApp, e-mail ou contato, com as suas cores e uma imagem no centro. A página testa a leitura na hora e monta a folha A4 com vários códigos. Baixe em PNG ou SVG — tudo no seu navegador, sem enviar nada."
 >
 
 
@@ -13,10 +13,11 @@ import Layout from '../../layouts/Layout.astro';
     <header class="masthead">
       <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Utilidades</p>
       <h1>Gerador de <em>QR Code</em></h1>
-      <p class="lede">Cole um <em>link</em> (ou qualquer texto), ajuste as cores e o formato, e
-      coloque a sua <em>imagem no centro</em> — o código continua legível porque todo QR carrega
-      uma <em>correção de erros</em> embutida. Baixe em PNG para a tela ou em SVG para impressão.
-      Tudo é gerado no seu navegador: a imagem que você escolher <em>não sai do seu computador</em>.</p>
+      <p class="lede">Um <em>link</em>, a senha do <em>Wi-Fi</em>, um WhatsApp, um contato: escolha o que
+      o celular vai abrir, ajuste as cores e coloque a sua <em>imagem no centro</em>. A página
+      <em>testa a leitura</em> na hora e diz o que corrigir. Baixe em PNG ou SVG, ou monte a
+      <em>folha A4 com vários códigos</em> para recortar. Tudo é gerado no seu navegador: nada do
+      que você escreve ou escolhe <em>sai do seu computador</em>.</p>
     </header>
 
     <div class="stage">
@@ -27,6 +28,12 @@ import Layout from '../../layouts/Layout.astro';
         <p class="erro" id="erro" hidden></p>
         <p class="caption" id="caption"></p>
 
+        <div class="leitura" id="leitura" hidden>
+          <div class="card-label">Teste de leitura</div>
+          <ul class="ensaios" id="ensaios"></ul>
+          <p class="conselho" id="conselho" role="status"></p>
+        </div>
+
         <div class="export">
           <button class="primary" id="dl-png" type="button">Baixar PNG</button>
           <label class="sr-only" for="png-tam">Tamanho do PNG em pixels</label>
@@ -36,8 +43,19 @@ import Layout from '../../layouts/Layout.astro';
             <option value="2048">2048 px</option>
           </select>
           <button class="ghost" id="dl-svg" type="button">Baixar SVG</button>
+          <button class="ghost" id="copiar" type="button" hidden>Copiar imagem</button>
         </div>
         <p class="export-nota">O SVG é vetorial — amplie à vontade para cartaz, adesivo ou camiseta.</p>
+        <p class="impresso" id="impresso">
+          <label for="distancia">Para ler</label>
+          <select id="distancia">
+            <option value="30">na mão (30 cm)</option>
+            <option value="100" selected>no mural (1 m)</option>
+            <option value="300">no quadro (3 m)</option>
+            <option value="700">do fundo da sala (7 m)</option>
+          </select>
+          imprima com pelo menos <b id="lado-min"></b>.
+        </p>
       </div>
 
       <!-- ---------- controles ---------- -->
@@ -46,14 +64,61 @@ import Layout from '../../layouts/Layout.astro';
         <div class="card">
           <h2>Conteúdo</h2>
           <p class="hint">O que o celular vai abrir ao ler o código.</p>
-          <label class="sr-only" for="qr-conteudo">Link ou texto do QR code</label>
-          <textarea id="qr-conteudo" rows="3" spellcheck="false"
-            placeholder="https://exemplo.com.br"></textarea>
-          <p class="dica" id="dica-url" hidden>
-            Isso parece um endereço sem <code>https://</code> — sem o prefixo, muitos leitores
-            tratam como texto puro e não abrem nada.
-            <button class="link-btn" id="btn-https" type="button">Adicionar https://</button>
-          </p>
+          <div class="chips tipos" id="grupo-tipo" role="group" aria-label="Tipo de conteúdo">
+            <button class="chip" type="button" data-val="link" aria-pressed="true">Link ou texto</button>
+            <button class="chip" type="button" data-val="wifi" aria-pressed="false">Wi-Fi</button>
+            <button class="chip" type="button" data-val="whatsapp" aria-pressed="false">WhatsApp</button>
+            <button class="chip" type="button" data-val="email" aria-pressed="false">E-mail</button>
+            <button class="chip" type="button" data-val="contato" aria-pressed="false">Contato</button>
+          </div>
+
+          <div id="campos">
+            <div data-tipo="link">
+              <label class="sr-only" for="qr-conteudo">Link ou texto do QR code</label>
+              <textarea id="qr-conteudo" rows="3" spellcheck="false"
+                placeholder="https://exemplo.com.br"></textarea>
+              <p class="dica" id="dica-url" hidden>
+                Isso parece um endereço sem <code>https://</code> — sem o prefixo, muitos leitores
+                tratam como texto puro e não abrem nada.
+                <button class="link-btn" id="btn-https" type="button">Adicionar https://</button>
+              </p>
+            </div>
+
+            <div data-tipo="wifi" hidden>
+              <label class="linha"><span>Nome da rede</span><input type="text" id="wifi-rede" autocomplete="off" spellcheck="false" /></label>
+              <label class="linha"><span>Senha <i>(vazia se a rede for aberta)</i></span><input type="text" id="wifi-senha" autocomplete="off" spellcheck="false" /></label>
+              <label class="marca-check"><input type="checkbox" id="wifi-oculta" /> A rede é oculta</label>
+              <p class="dica">Quem ler o código vê a senha. Use a rede de visitantes, não a da secretaria.</p>
+            </div>
+
+            <div data-tipo="whatsapp" hidden>
+              <label class="linha"><span>Número com DDD</span><input type="tel" id="zap-numero" autocomplete="off" placeholder="(35) 90000-0000" /></label>
+              <label class="linha"><span>Mensagem pronta <i>(opcional)</i></span><textarea id="zap-mensagem" rows="2"></textarea></label>
+              <p class="dica">Sem código de país, o número é tratado como do Brasil. Para outro país, comece com +.</p>
+            </div>
+
+            <div data-tipo="email" hidden>
+              <label class="linha"><span>Para</span><input type="email" id="mail-para" autocomplete="off" placeholder="nome@escola.br" /></label>
+              <label class="linha"><span>Assunto <i>(opcional)</i></span><input type="text" id="mail-assunto" autocomplete="off" /></label>
+              <label class="linha"><span>Mensagem <i>(opcional)</i></span><textarea id="mail-corpo" rows="2"></textarea></label>
+            </div>
+
+            <div data-tipo="contato" hidden>
+              <label class="linha"><span>Nome</span><input type="text" id="ct-nome" autocomplete="off" /></label>
+              <div class="duas">
+                <label class="linha"><span>Telefone</span><input type="tel" id="ct-fone" autocomplete="off" /></label>
+                <label class="linha"><span>E-mail</span><input type="email" id="ct-email" autocomplete="off" /></label>
+              </div>
+              <div class="duas">
+                <label class="linha"><span>Escola ou empresa</span><input type="text" id="ct-org" autocomplete="off" /></label>
+                <label class="linha"><span>Site</span><input type="text" id="ct-site" autocomplete="off" spellcheck="false" /></label>
+              </div>
+              <p class="dica">Só o nome é obrigatório. Cada campo a mais deixa o código mais denso.</p>
+            </div>
+          </div>
+
+          <label class="linha legenda"><span>Legenda abaixo do código <i>(opcional)</i></span>
+            <input type="text" id="legenda" maxlength="48" autocomplete="off" placeholder="Aponte a câmera e veja a lista" /></label>
         </div>
 
         <div class="card">
@@ -172,6 +237,43 @@ import Layout from '../../layouts/Layout.astro';
       </div>
     </div>
 
+    <!-- ---------- folha com vários códigos ---------- -->
+    <section class="folha-qr" aria-labelledby="folha-h">
+      <div class="folha-controles">
+        <h2 id="folha-h">Folha com vários códigos</h2>
+        <p class="hint">Para estações, caça ao tesouro, etiquetas ou o mesmo código repetido. Usa as cores, o
+        formato e a imagem escolhidos acima.</p>
+
+        <label class="linha"><span>Um código por linha: legenda | link ou texto</span>
+          <textarea id="lista" rows="7" spellcheck="false" placeholder="Estação 1 | https://exemplo.com.br/a&#10;Estação 2 | https://exemplo.com.br/b&#10;Pista 3 | Procure embaixo da escada"></textarea></label>
+        <p class="dica">Também dá para colar duas colunas de uma planilha. A legenda é opcional.</p>
+
+        <label class="linha"><span>Título da folha <i>(opcional)</i></span>
+          <input type="text" id="folha-titulo" maxlength="70" autocomplete="off" /></label>
+
+        <div class="campo">
+          <div class="card-label">Lado de cada código</div>
+          <div class="chips" id="grupo-lado" role="group" aria-label="Lado de cada código">
+            <button class="chip" type="button" data-val="3" aria-pressed="false">3 cm</button>
+            <button class="chip" type="button" data-val="4" aria-pressed="false">4 cm</button>
+            <button class="chip" type="button" data-val="5" aria-pressed="true">5 cm</button>
+            <button class="chip" type="button" data-val="8" aria-pressed="false">8 cm</button>
+            <button class="chip" type="button" data-val="12" aria-pressed="false">12 cm</button>
+          </div>
+        </div>
+
+        <label class="linha curta"><span>Cópias de cada</span>
+          <input type="number" id="copias" min="1" max="200" step="1" value="1" /></label>
+        <label class="marca-check"><input type="checkbox" id="corte" checked /> Linhas de corte</label>
+        <label class="marca-check"><input type="checkbox" id="numerar" /> Numerar os códigos</label>
+
+        <p class="alerta" id="aviso-folha" hidden></p>
+        <div class="export"><button class="primary" id="imprimir" type="button">Imprimir / Salvar PDF</button></div>
+        <p class="caption" id="folha-resumo"></p>
+      </div>
+      <div class="paginas" id="paginas"></div>
+    </section>
+
     <section class="theory">
       <h2>Como um QR code aguenta uma imagem no meio</h2>
 
@@ -193,16 +295,24 @@ import Layout from '../../layouts/Layout.astro';
         <li><b>H</b> — cerca de 30%</li>
       </ul>
 
-      <p>É essa reserva que a imagem no centro consome. Uma logo ocupando 20% do lado do código
-      cobre cerca de 4% dos módulos <span class="nowrap">(0,20 × 0,20)</span>; a 30% do lado, cobre
-      9%. No nível H, com 30% de tolerância, sobra folga confortável — e é por isso que esta
-      ferramenta trava o nível em H assim que você adiciona uma imagem.</p>
+      <p>É essa reserva que a imagem no centro consome. Uma imagem de 20% do lado, com o respiro em
+      volta, cobre uns 5% da malha; a 30%, uns 12%. Parece pouco perto dos 30% do nível H, mas a
+      reserva não é uma só: o conteúdo é cortado em <b>blocos</b>, e cada bloco conserta apenas os
+      próprios erros. Basta <b>um</b> bloco passar do limite para o código inteiro não abrir, por
+      mais folga que haja nos outros. Por isso o medidor daqui faz a conta bloco a bloco e mostra o
+      mais atingido. Quando ele fica apertado, a ferramenta sobe o código de versão: a malha cresce
+      um pouco e o estrago se reparte melhor.</p>
 
       <p>Só que folga gasta é folga que deixa de existir. A correção não foi inventada para
       acomodar logos: ela existe para o código sobreviver a papel dobrado, tinta borrada, reflexo,
-      arranhão e impressão ruim. Quanto maior a imagem, menos margem sobra para o mundo real. Por
-      isso o limite aqui é 30% do lado, e por isso vale a regra prática: <b>teste com o celular
-      antes de mandar imprimir</b> — de longe, de perto, e de preferência em mais de um aparelho.</p>
+      arranhão e impressão ruim. É isso que o <b>teste de leitura</b> simula: ele fotografa o código
+      de longe, torto, com pouca luz e riscado, e tenta abrir cada versão. Passar no teste é bom
+      sinal, não garantia: <b>confira com o celular antes de mandar imprimir</b>, de preferência em
+      mais de um aparelho.</p>
+
+      <p>O tamanho no papel segue uma regra prática: o lado do código deve ter cerca de <b>um décimo
+      da distância</b> de leitura. Código com mais conteúdo tem módulos menores e pede um lado maior,
+      na mesma proporção — mais um motivo para preferir links curtos.</p>
 
       <p>Dois outros detalhes decidem se o código funciona. O primeiro é a <b>margem clara</b> em
       volta: sem esse silêncio de 4 módulos, a câmera não consegue separar o código do que está
@@ -359,6 +469,74 @@ import Layout from '../../layouts/Layout.astro';
   }
   .qr-root .link-btn:hover{color:var(--destaque)}
 
+  .qr-root input[type="text"], .qr-root input[type="tel"],
+  .qr-root input[type="email"], .qr-root input[type="number"]{
+    width:100%;font-family:var(--font-body);font-size:14px;color:var(--ink);
+    border:1px solid var(--rule-c);border-radius:10px;padding:9px 12px;background:var(--bg)
+  }
+  .qr-root input[type="text"]:focus, .qr-root input[type="tel"]:focus,
+  .qr-root input[type="email"]:focus, .qr-root input[type="number"]:focus{
+    outline:2px solid var(--accent);outline-offset:1px;border-color:transparent
+  }
+  .qr-root .linha{display:block;margin-bottom:12px}
+  .qr-root .linha > span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .qr-root .linha i{font-style:normal;opacity:.8}
+  .qr-root .linha textarea{min-height:0}
+  .qr-root .linha.curta{max-width:130px}
+  .qr-root .linha.legenda{margin:16px 0 0;border-top:1px solid var(--rule-c);padding-top:14px}
+  .qr-root .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:480px){.qr-root .duas{grid-template-columns:1fr}}
+  .qr-root .tipos{margin-bottom:14px}
+  .qr-root [data-tipo][hidden]{display:none}
+  .qr-root .marca-check{
+    display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer;margin-bottom:9px
+  }
+  .qr-root .marca-check input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+
+  /* ----- teste de leitura ----- */
+  .qr-root .leitura{margin-top:14px;border-top:1px solid var(--rule-c);padding-top:14px;transition:opacity .16s}
+  .qr-root .leitura[hidden]{display:none}
+  .qr-root .leitura.esperando{opacity:.45}
+  .qr-root .ensaios{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .qr-root .ensaios:empty{min-height:28px}
+  .qr-root .ensaios li{
+    font-size:12.5px;border:1px solid var(--rule-c);border-radius:999px;padding:4px 11px;color:var(--ink)
+  }
+  .qr-root .ensaios .ok > span:first-child{color:var(--ok);font-weight:700}
+  .qr-root .ensaios .nao{border-color:var(--destaque);background:rgba(168,68,43,.07)}
+  .qr-root .ensaios .nao > span:first-child{color:var(--destaque);font-weight:700}
+  .qr-root .conselho{margin:9px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  .qr-root .impresso{
+    margin:12px 0 0;border-top:1px solid var(--rule-c);padding-top:12px;font-size:13px;
+    color:var(--muted);line-height:2.1
+  }
+  .qr-root .impresso[hidden]{display:none}
+  .qr-root .impresso b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .qr-root .impresso select{
+    font-family:var(--font-body);font-size:13px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--rule-c);border-radius:999px;padding:4px 10px;cursor:pointer
+  }
+
+  /* ----- folha com vários códigos ----- */
+  .qr-root .folha-qr{
+    display:grid;grid-template-columns:.95fr 1fr;gap:26px;align-items:start;margin-top:22px;
+    background:var(--paper);border:1px solid var(--rule-c);border-radius:var(--radius);padding:20px
+  }
+  @media (max-width:900px){.qr-root .folha-qr{grid-template-columns:1fr}}
+  .qr-root .folha-controles{min-width:0}
+  .qr-root .folha-qr h2{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 4px}
+  .qr-root .folha-qr .hint{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .qr-root .folha-qr .linha + .dica{margin:-4px 0 14px}
+  .qr-root .paginas{
+    max-height:720px;overflow:auto;background:var(--bg);border:1px solid var(--rule-c);
+    border-radius:10px;padding:14px;display:grid;gap:14px
+  }
+  .qr-root .paginas:empty{display:none}
+  .qr-root .pagina{background:#fff;padding:4.76%;box-shadow:0 1px 6px rgba(28,25,23,.18)}
+  .qr-root .pagina svg{display:block;width:100%;height:auto}
+  .qr-root .pagina svg svg{display:inline}
+
   /* ----- upload ----- */
   .qr-root .dropzone{
     border:1px dashed var(--rule-c);border-radius:12px;background:var(--bg);
@@ -448,7 +626,8 @@ import Layout from '../../layouts/Layout.astro';
   .qr-root .alerta[hidden]{display:none}
 
   /* ----- botões, chips e toggles ----- */
-  .qr-root .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .qr-root .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .qr-root .btn-row:last-of-type{margin-bottom:14px}
   .qr-root .btn-row[hidden]{display:none}
   .qr-root .ghost, .qr-root .primary, .qr-root .reset, .qr-root .chip{
     appearance:none;font-family:var(--font-body);font-size:13px;font-weight:500;
@@ -497,81 +676,58 @@ import Layout from '../../layouts/Layout.astro';
   .qr-root .theory .marca{display:block;margin-top:5px;font-size:12px;opacity:.75}
 
   @media (prefers-reduced-motion:reduce){.qr-root *{transition:none!important}}
+
+  /* No papel sai só a folha: cada página é um SVG em milímetros. */
+  @page{size:A4 portrait;margin:10mm}
+  @media print{
+    html, body{background:#fff !important}
+    body > nav, body > footer{display:none !important}
+    .qr-root{padding:0;max-width:none}
+    .qr-root .masthead, .qr-root .stage, .qr-root .theory, .qr-root .folha-controles{display:none !important}
+    .qr-root .folha-qr{display:block;margin:0;padding:0;border:0;border-radius:0}
+    .qr-root .paginas{display:block;max-height:none;overflow:visible;background:none;border:0;padding:0}
+    .qr-root .pagina{width:190mm;height:276mm;padding:0;box-shadow:none;break-after:page;overflow:hidden}
+    .qr-root .pagina:last-child{break-after:auto}
+    .qr-root .pagina > svg{width:190mm;height:276mm}
+  }
 </style>
 
 <script>
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
-import qrcode from 'qrcode-generator';
-
-// A biblioteca converte texto em bytes truncando cada caractere em 8 bits
-// (latin-1), o que quebraria acentos e emoji. No modo byte, o que os leitores
-// esperam é UTF-8 — então trocamos o conversor antes de qualquer codificação.
-qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
+import {
+  CONTEUDOS, pareceDominio, leLista, codifica, versaoDe, medidas, montaSvg,
+  montaFolhas, gradeDaFolha, ladoPara, alcanceDe, ENSAIOS,
+} from '../../utils/qr-arte.js';
 
 /* ---------- estado ---------- */
 const PADRAO = 'https://yuritobias.com/ferramentas';
 
 const estado = {
-  texto: PADRAO,
-  nivel: 'M',            // escolha do usuário; com logo, o efetivo vira 'H'
+  tipo: 'link',
+  nivel: 'M',            // escolha do usuário; com imagem, o efetivo vira 'H'
   margem: 4,
   modulos: 'quadrado',
   olhos: 'quadrado',
   frente: '#1C1917',
   fundo: '#FFFFFF',
   transparente: false,
+  legenda: '',
   logo: null,            // data URL (PNG) da imagem já redimensionada
   logoAspecto: 1,        // largura / altura
   logoTamanho: 0.20,     // fração do lado do código
   respiro: true,
 };
+const folha = { lado: 5 };
 
-// Reserva de correção de cada nível, em fração dos módulos (aproximada — a
-// norma define a reserva por codeword, não por módulo).
-const RESERVA = { L: 0.07, M: 0.15, Q: 0.25, H: 0.30 };
-
-/* ---------- elementos ---------- */
 const $ = (id) => document.getElementById(id);
+const virgula = (v, casas = 0) => v.toFixed(casas).replace('.', ',');
 
-const elPreview   = $('preview');
-const elErro      = $('erro');
-const elCaption   = $('caption');
-const elConteudo  = $('qr-conteudo');
-const elDicaUrl   = $('dica-url');
-const elBtnHttps  = $('btn-https');
-const elDropzone  = $('dropzone');
-const elLogoInput = $('logo-input');
-const elDzVazio   = $('dz-vazio');
-const elDzCheio   = $('dz-cheio');
-const elLogoThumb = $('logo-thumb');
-const elLogoNome  = $('logo-nome');
-const elBtnRemover= $('btn-remover-logo');
-const elLogoCtrl  = $('logo-controles');
-const elLogoTam   = $('logo-tam');
-const elLogoTamV  = $('logo-tam-val');
-const elRespiro   = $('respiro');
-const elLblResp   = $('lbl-respiro');
-const elMedFill   = $('medidor-fill');
-const elMedTxt    = $('medidor-txt');
-const elCorFrente = $('cor-frente');
-const elCorFundo  = $('cor-fundo');
-const elTransp    = $('transparente');
-const elLblTransp = $('lbl-transparente');
-const elAvisoCor  = $('aviso-contraste');
-const elNivelNota = $('nivel-nota');
-const elMargem    = $('margem');
-const elMargemV   = $('margem-val');
-const elDlPng     = $('dl-png');
-const elDlSvg     = $('dl-svg');
-const elPngTam    = $('png-tam');
+/* Largura do texto em corpo 1, com a mesma fonte do SVG. */
+const lapis = document.createElement('canvas').getContext('2d');
+lapis.font = '700 100px Helvetica, Arial, sans-serif';
+const mede = (t) => lapis.measureText(t).width / 100;
 
-/* ---------- utilidades ---------- */
-const f = (v) => Math.round(v * 1000) / 1000;
-
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
-));
-
+/* ---------- cores ---------- */
 function luminancia(hex) {
   const c = hex.replace('#', '');
   const canais = [0, 2, 4]
@@ -579,278 +735,252 @@ function luminancia(hex) {
     .map((x) => (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
   return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
 }
+const contraste = (a, b) => {
+  const [x, y] = [luminancia(a), luminancia(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+const invertido = () => luminancia(estado.frente) > luminancia(estado.fundo);
 
-function contraste(a, b) {
-  const la = luminancia(a);
-  const lb = luminancia(b);
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
-
-function nomeArquivo(ext) {
-  let base = 'qrcode';
-  try {
-    base = 'qrcode-' + new URL(estado.texto).hostname.replace(/^www\./, '');
-  } catch { /* não é URL: fica o nome genérico */ }
-  return base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.' + ext;
-}
-
-/* ---------- geometria da imagem central ---------- */
-// Caixa da imagem e do respiro, em módulos, já posicionadas na malha.
-function caixaLogo(n) {
-  const lado = estado.logoTamanho * n;
-  const a = estado.logoAspecto || 1;
-  const largura = a >= 1 ? lado : lado * a;
-  const altura  = a >= 1 ? lado / a : lado;
-  const folga   = estado.respiro ? Math.max(0.6, lado * 0.09) : 0;
-  const centro  = estado.margem + n / 2;
-  return {
-    imgX: centro - largura / 2,
-    imgY: centro - altura / 2,
-    imgL: largura,
-    imgA: altura,
-    padX: centro - largura / 2 - folga,
-    padY: centro - altura / 2 - folga,
-    padL: largura + 2 * folga,
-    padA: altura + 2 * folga,
-  };
-}
-
-// Quantos módulos ficam sob a imagem (contando pelo centro de cada módulo).
-function modulosCobertos(n, cx) {
-  let cobertos = 0;
-  for (let r = 0; r < n; r++) {
-    const y = estado.margem + r + 0.5;
-    if (y < cx.padY || y > cx.padY + cx.padA) continue;
-    for (let c = 0; c < n; c++) {
-      const x = estado.margem + c + 0.5;
-      if (x >= cx.padX && x <= cx.padX + cx.padL) cobertos++;
-    }
-  }
-  return cobertos;
-}
-
-/* ---------- montagem do SVG ---------- */
-// Devolve o SVG como string: é ela que vai para a tela, para o arquivo .svg
-// e para o rasterizador do PNG — assim os três resultados são idênticos.
-function montarSvg(qr, opcoes = {}) {
-  const n = qr.getModuleCount();
-  const m = estado.margem;
-  const total = n + 2 * m;
-  const ehOlho = (r, c) =>
-    (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
-
-  const partes = [];
-
-  if (!estado.transparente) {
-    partes.push(`<rect width="${total}" height="${total}" fill="${estado.fundo}"/>`);
-  }
-
-  /* módulos de dados */
-  if (estado.modulos === 'quadrado') {
-    // Um único path: quadrados vizinhos se fundem sem costura entre eles.
-    let d = '';
-    for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (!qr.isDark(r, c) || ehOlho(r, c)) continue;
-        d += `M${m + c} ${m + r}h1v1h-1z`;
-      }
-    }
-    if (d) partes.push(`<path d="${d}" fill="${estado.frente}"/>`);
-  } else {
-    const formas = [];
-    for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (!qr.isDark(r, c) || ehOlho(r, c)) continue;
-        formas.push(estado.modulos === 'ponto'
-          ? `<circle cx="${m + c + 0.5}" cy="${m + r + 0.5}" r="0.45"/>`
-          : `<rect x="${m + c}" y="${m + r}" width="1" height="1" rx="0.3"/>`);
-      }
-    }
-    if (formas.length) partes.push(`<g fill="${estado.frente}">${formas.join('')}</g>`);
-  }
-
-  /* cantos de referência */
-  const olhos = [[0, 0], [0, n - 7], [n - 7, 0]];
-  for (const [r, c] of olhos) {
-    const x = m + c;
-    const y = m + r;
-    if (estado.olhos === 'circular') {
-      partes.push(
-        `<circle cx="${x + 3.5}" cy="${y + 3.5}" r="3" fill="none" stroke="${estado.frente}" stroke-width="1"/>` +
-        `<circle cx="${x + 3.5}" cy="${y + 3.5}" r="1.5" fill="${estado.frente}"/>`
-      );
-    } else {
-      const rExt = estado.olhos === 'arredondado' ? 1.8 : 0;
-      const rInt = estado.olhos === 'arredondado' ? 0.75 : 0;
-      partes.push(
-        `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="${rExt}" fill="none" stroke="${estado.frente}" stroke-width="1"/>` +
-        `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="${rInt}" fill="${estado.frente}"/>`
-      );
-    }
-  }
-
-  /* imagem no centro */
-  if (estado.logo) {
-    const cx = caixaLogo(n);
-    if (estado.respiro) {
-      // Sobre fundo transparente o respiro precisa de uma cor própria, senão
-      // os módulos apareceriam atrás de uma imagem com transparência.
-      const corPad = estado.transparente ? '#FFFFFF' : estado.fundo;
-      partes.push(
-        `<rect x="${f(cx.padX)}" y="${f(cx.padY)}" width="${f(cx.padL)}" height="${f(cx.padA)}" ` +
-        `rx="${f(Math.min(cx.padL, cx.padA) * 0.16)}" fill="${corPad}"/>`
-      );
-    }
-    partes.push(
-      `<image href="${estado.logo}" xlink:href="${estado.logo}" ` +
-      `x="${f(cx.imgX)}" y="${f(cx.imgY)}" width="${f(cx.imgL)}" height="${f(cx.imgA)}" ` +
-      `preserveAspectRatio="xMidYMid meet"/>`
-    );
-  }
-
-  const dim = opcoes.px ? ` width="${opcoes.px}" height="${opcoes.px}"` : '';
-  const titulo = `<title>QR code: ${esc(estado.texto.slice(0, 120))}</title>`;
-  // Só quadrados: crispEdges alinha as bordas ao pixel e evita a franja cinza
-  // entre módulos vizinhos. Com curvas ele desliga o antisserrilhado e o
-  // resultado fica escadeado — nesse caso vale a renderização normal.
-  const nitidez = (estado.modulos === 'quadrado' && estado.olhos === 'quadrado')
-    ? ' shape-rendering="crispEdges"'
-    : '';
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
-    `viewBox="0 0 ${total} ${total}"${dim}${nitidez} role="img">` +
-    titulo + partes.join('') + `</svg>`;
-}
+/* ---------- conteúdo ---------- */
+const v = (id) => $(id).value;
+const CAMPOS = {
+  link:     () => ({ texto: v('qr-conteudo') }),
+  wifi:     () => ({ rede: v('wifi-rede'), senha: v('wifi-senha'), oculta: $('wifi-oculta').checked }),
+  whatsapp: () => ({ numero: v('zap-numero'), mensagem: v('zap-mensagem') }),
+  email:    () => ({ para: v('mail-para'), assunto: v('mail-assunto'), corpo: v('mail-corpo') }),
+  contato:  () => ({ nome: v('ct-nome'), fone: v('ct-fone'), email: v('ct-email'), org: v('ct-org'), site: v('ct-site') }),
+};
+const FALTA = {
+  link: 'Cole um link ou escreva um texto para ver o código.',
+  wifi: 'Escreva o nome da rede para ver o código.',
+  whatsapp: 'Escreva o número com DDD para ver o código.',
+  email: 'Escreva o endereço de e-mail para ver o código.',
+  contato: 'Escreva o nome do contato para ver o código.',
+};
+const conteudo = () => CONTEUDOS[estado.tipo](CAMPOS[estado.tipo]());
 
 /* ---------- render ---------- */
-let qrAtual = null;
+let atual = null;        // { qr, nivel, gasto, resumo, arquivo, texto } ou null
+
+function vazio(mensagem, erro = '') {
+  atual = null;
+  $('preview').className = 'preview vazio';
+  $('preview').textContent = mensagem;
+  $('caption').textContent = '';
+  $('erro').hidden = !erro;
+  $('erro').textContent = erro;
+}
 
 function render() {
-  const texto = estado.texto.trim();
+  const c = conteudo();
+  $('dica-url').hidden = estado.tipo !== 'link' || !pareceDominio(c.texto);
 
-  // dica do https:// — endereço sem esquema é lido como texto puro
-  const pareceDominio = /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/|$)/i.test(texto) && !/\s/.test(texto);
-  elDicaUrl.hidden = !pareceDominio;
-
-  if (!texto) {
-    qrAtual = null;
-    elPreview.className = 'preview vazio';
-    elPreview.textContent = 'Cole um link ou escreva um texto para ver o código.';
-    elCaption.textContent = '';
-    elErro.hidden = true;
-    elDlPng.disabled = true;
-    elDlSvg.disabled = true;
-    atualizarMedidor(null);
-    return;
+  if (!c.texto) {
+    vazio(FALTA[estado.tipo]);
+  } else {
+    try {
+      atual = { ...c, ...codifica(c.texto, estado) };
+    } catch {
+      vazio('Conteúdo longo demais.', 'Isso não cabe num QR code: o limite vai de cerca de 1.200 '
+        + 'caracteres, no nível H, a 2.900, no nível L, e cai com acentos. Use um link curto no lugar do texto inteiro.');
+    }
   }
 
-  const nivel = estado.logo ? 'H' : estado.nivel;
-  let qr;
-  try {
-    qr = qrcode(0, nivel);
-    qr.addData(texto, 'Byte');
-    qr.make();
-  } catch {
-    qrAtual = null;
-    elPreview.className = 'preview vazio';
-    elPreview.textContent = 'Conteúdo longo demais.';
-    elCaption.textContent = '';
-    elErro.hidden = false;
-    elErro.textContent =
-      'Esse texto não cabe num QR code (o limite é cerca de 1.200 caracteres no nível H, ' +
-      'e menos ainda com acentos). Use um link curto no lugar do texto inteiro.';
-    elDlPng.disabled = true;
-    elDlSvg.disabled = true;
-    atualizarMedidor(null);
-    return;
+  if (atual) {
+    $('erro').hidden = true;
+    $('preview').className = 'preview' + (estado.transparente ? ' xadrez' : '');
+    $('preview').innerHTML = montaSvg(atual.qr, estado, { resumo: atual.resumo, mede });
+    $('preview').querySelector('svg').setAttribute('aria-label', `QR code de: ${atual.resumo}`);
+    const n = atual.qr.getModuleCount();
+    const bytes = new TextEncoder().encode(atual.texto).length;
+    $('caption').textContent = `Versão ${versaoDe(atual.qr)} · ${n} × ${n} módulos · correção ${atual.nivel} · ${bytes} bytes`;
   }
+  ['dl-png', 'dl-svg', 'copiar'].forEach((id) => { $(id).disabled = !atual; });
+  $('impresso').hidden = !atual;
 
-  qrAtual = qr;
-  elErro.hidden = true;
-  elPreview.className = 'preview' + (estado.transparente ? ' xadrez' : '');
-  elPreview.innerHTML = montarSvg(qr);
-  // O texto do usuário fica fora do markup gerado; entra aqui, já como dado.
-  const svg = elPreview.querySelector('svg');
-  if (svg) svg.setAttribute('aria-label', 'QR code de: ' + texto);
-
-  const n = qr.getModuleCount();
-  const versao = (n - 17) / 4;
-  const bytes = new TextEncoder().encode(texto).length;
-  elCaption.textContent =
-    `Versão ${versao} · ${n} × ${n} módulos · correção ${nivel} · ${bytes} bytes`;
-
-  elDlPng.disabled = false;
-  elDlSvg.disabled = false;
-  atualizarMedidor(qr);
-  atualizarContraste();
+  mostraMedidor();
+  mostraContraste();
+  mostraTamanho();
+  agendaEnsaios();
+  montaFolha();
 }
 
-function atualizarMedidor(qr) {
-  if (!qr || !estado.logo) {
-    elMedTxt.textContent = '';
-    elMedFill.style.width = '0%';
-    return;
-  }
-  const n = qr.getModuleCount();
-  const cobertos = modulosCobertos(n, caixaLogo(n));
-  const fracao = cobertos / (n * n);
-  const reserva = RESERVA.H;
-  const usado = fracao / reserva;
-
-  elMedFill.style.width = Math.min(100, usado * 100).toFixed(1) + '%';
-  elMedFill.className = usado > 0.75 ? 'risco' : usado > 0.5 ? 'atencao' : '';
-
-  const pct = (fracao * 100).toFixed(1).replace('.', ',');
-  const situacao = usado > 0.75
-    ? 'Sobra pouca folga para dobra, sujeira ou impressão ruim — teste com o celular antes de usar.'
-    : usado > 0.5
-      ? 'Ainda dentro do limite, mas com menos reserva para imperfeições na impressão.'
-      : 'Folga confortável para desgaste, reflexo e impressão.';
-  elMedTxt.innerHTML =
-    `A imagem cobre <b>${pct}%</b> dos módulos, de uma reserva de cerca de 30% no nível H. ${situacao}`;
+function mostraMedidor() {
+  const g = atual && atual.gasto;
+  const barra = $('medidor-fill');
+  if (!g) { $('medidor-txt').textContent = ''; barra.style.width = '0%'; return; }
+  barra.style.width = `${Math.min(100, g.usado * 100).toFixed(1)}%`;
+  barra.className = g.usado > 0.85 ? 'risco' : g.usado > 0.65 ? 'atencao' : '';
+  const situacao = g.usado > 1
+    ? 'Passou do limite: o código pode não abrir. Diminua a imagem.'
+    : g.usado > 0.85
+      ? 'Quase não sobra folga para dobra, sujeira ou impressão ruim.'
+      : g.usado > 0.65
+        ? 'Dentro do limite, com menos folga para imperfeições na impressão.'
+        : 'Sobra folga para desgaste, reflexo e impressão.';
+  const cresceu = g.v > g.menor
+    ? ` O código subiu da versão ${g.menor} para a ${g.v}, para aguentar a imagem.` : '';
+  $('medidor-txt').innerHTML = `A imagem cobre ${virgula(g.cobertos * 100, 1)}% da malha e gasta `
+    + `<b>${virgula(g.usado * 100)}%</b> da correção no bloco mais atingido. ${situacao}${cresceu}`;
 }
 
-function atualizarContraste() {
+function mostraContraste() {
   const razao = contraste(estado.frente, estado.fundo);
-  const invertido = luminancia(estado.frente) > luminancia(estado.fundo);
+  const aviso = estado.transparente
+    ? 'Com fundo transparente, o código depende da superfície onde for aplicado — sobre cor escura ou foto, a leitura falha. Use só sobre fundo claro e liso.'
+    : invertido()
+      ? 'Código invertido (módulos claros sobre fundo escuro). Alguns leitores resolvem, muitos não. O esperado é escuro sobre claro.'
+      : razao < 4
+        ? `Contraste baixo (${virgula(razao, 1)}:1). Escureça os módulos ou clareie o fundo — abaixo de 4:1 a leitura começa a falhar com pouca luz.`
+        : '';
+  $('aviso-contraste').hidden = !aviso;
+  $('aviso-contraste').textContent = aviso;
+}
 
-  if (estado.transparente) {
-    elAvisoCor.hidden = false;
-    elAvisoCor.textContent =
-      'Com fundo transparente, o código depende da superfície onde for aplicado — ' +
-      'sobre cor escura ou foto, a leitura falha. Use só sobre fundo claro e liso.';
-    return;
+/* Arredonda para cima, no meio centímetro: 6,1 cm vira 6,5. */
+function mostraTamanho() {
+  if (!atual) return;
+  const total = atual.qr.getModuleCount() + 2 * estado.margem;
+  const lado = Math.ceil(ladoPara(Number(v('distancia')), total) * 2) / 2;
+  $('lado-min').textContent = `${virgula(lado, lado % 1 ? 1 : 0)} cm de lado`;
+}
+
+/* ---------- teste de leitura ----------
+   O leitor (jsQR, o mesmo da página de visto) só é baixado aqui, e a conta
+   espera a pessoa parar de mexer nos controles. */
+let leitor = null, vez = 0, relogio = 0;
+const MODULO = 6;                                   // px por módulo na imagem de teste
+const respira = () => new Promise((r) => setTimeout(r, 0));
+
+function imagemDe(svg) {
+  return new Promise((ok, falha) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = falha;
+    // Data URI (e não blob:) para o canvas não ficar marcado como contaminado.
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+
+const abre = (im, texto) => {
+  const r = leitor(im.data, im.w, im.h, { inversionAttempts: 'attemptBoth' });
+  return !!r && new TextDecoder().decode(new Uint8Array(r.binaryData)) === texto;
+};
+
+function agendaEnsaios() {
+  clearTimeout(relogio);
+  vez++;
+  $('leitura').hidden = !atual;
+  if (!atual) return;
+  $('leitura').classList.add('esperando');
+  relogio = setTimeout(() => ensaia(vez, atual), 350);
+}
+
+async function ensaia(minha, alvo) {
+  try {
+    leitor ??= (await import('jsqr')).default;
+    const { largura } = medidas(alvo.qr, estado, mede);
+    const px = largura * MODULO;
+    const est = { ...estado, legenda: '' };
+    const img = await imagemDe(montaSvg(alvo.qr, est, { px }));
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = px;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, px, px);
+    ctx.drawImage(img, 0, 0, px, px);
+    const im = { data: ctx.getImageData(0, 0, px, px).data, w: px, h: px };
+    const passou = {};
+    for (const e of ENSAIOS) {
+      passou[e.id] = false;
+      for (const tomada of e.tomadas(im, MODULO)) {
+        await respira();
+        if (minha !== vez) return;                  // mudaram algo: esta conta já não vale
+        if (abre(tomada(), alvo.texto)) { passou[e.id] = true; break; }
+      }
+    }
+    mostraEnsaios(passou);
+  } catch {
+    $('leitura').hidden = true;                     // sem o leitor (offline), a página segue sem o teste
   }
-  if (invertido) {
-    elAvisoCor.hidden = false;
-    elAvisoCor.textContent =
-      'Código invertido (módulos claros sobre fundo escuro). Alguns leitores resolvem, ' +
-      'muitos não. O esperado é escuro sobre claro.';
-    return;
+}
+
+function conselho(p) {
+  if (!p.perto) {
+    if (!estado.transparente && contraste(estado.frente, estado.fundo) < 4) return 'Não abriu nem de perto: falta contraste entre os módulos e o fundo.';
+    if (estado.logo) return 'Não abriu nem de perto: diminua a imagem do centro.';
+    return 'Não abriu nem de perto. Volte ao formato quadrado e à margem de 4 módulos.';
   }
-  if (razao < 4) {
-    elAvisoCor.hidden = false;
-    elAvisoCor.textContent =
-      `Contraste baixo (${razao.toFixed(1).replace('.', ',')}:1). Escureça os módulos ou clareie ` +
-      'o fundo — abaixo de 4:1 a leitura começa a falhar com pouca luz.';
-    return;
+  const c = [];
+  if (!p.torto) c.push(estado.margem < 4 ? 'aumente a margem, que sem ela o código só abre sobre fundo claro' : 'use módulos quadrados');
+  if (!p.escuro) c.push('aumente o contraste entre as cores');
+  if (!p.longe) c.push('encurte o conteúdo ou imprima maior');
+  if (!p.risco && !c.length) {
+    c.push(estado.logo ? 'diminua a imagem do centro'
+      : estado.nivel === 'H' ? 'imprima em papel firme ou plastifique' : 'suba a correção de erros');
   }
-  elAvisoCor.hidden = true;
+  return c.length ? `Para melhorar: ${c.join('; ')}.` : 'Abriu em todas as situações.';
+}
+
+function mostraEnsaios(p) {
+  $('ensaios').innerHTML = ENSAIOS.map((e) => `<li class="${p[e.id] ? 'ok' : 'nao'}">`
+    + `<span aria-hidden="true">${p[e.id] ? '✓' : '✗'}</span> ${e.nome}<span class="sr-only">: ${p[e.id] ? 'abriu' : 'não abriu'}</span></li>`).join('');
+  $('conselho').textContent = `${conselho(p)} É uma simulação: confira também com o celular.`;
+  $('leitura').classList.remove('esperando');
+}
+
+/* ---------- folha com vários ---------- */
+function montaFolha() {
+  const lista = leLista(v('lista'));
+  const itens = [];
+  const longos = [];
+  if (lista.length) {
+    lista.forEach((x, i) => {
+      try { itens.push({ qr: codifica(x.texto, estado).qr, legenda: x.legenda }); }
+      catch { longos.push(i + 1); }
+    });
+  } else if (atual) {
+    itens.push({ qr: atual.qr, legenda: estado.legenda.trim() });
+  }
+
+  if ($('numerar').checked) itens.forEach((x, i) => { x.legenda = `${i + 1}${x.legenda ? `. ${x.legenda}` : ''}`; });
+  const copias = Math.min(200, Math.max(1, Math.round(Number(v('copias'))) || 1));
+  const todos = itens.flatMap((x) => Array(copias).fill(x)).slice(0, 400);
+
+  const opcoes = { ladoCm: folha.lado, titulo: v('folha-titulo'), corte: $('corte').checked, mede };
+  // Na folha a imagem do centro se repete; o endereço blob: evita repetir os bytes.
+  const est = { ...estado, logo: estado.logo && (estado.logoUrl || estado.logo) };
+  const paginas = montaFolhas(todos, est, opcoes);
+  $('paginas').innerHTML = paginas.map((p) => `<div class="pagina">${p}</div>`).join('');
+
+  $('imprimir').disabled = !paginas.length;
+  const aviso = $('aviso-folha');
+  aviso.hidden = !longos.length;
+  aviso.textContent = longos.length
+    ? `${longos.length === 1 ? 'Ficou de fora a linha' : 'Ficaram de fora as linhas'} ${longos.join(', ')}: conteúdo longo demais para um QR code.` : '';
+
+  if (!todos.length) { $('folha-resumo').textContent = ''; return; }
+  const { porPagina } = gradeDaFolha(folha.lado, { titulo: opcoes.titulo, legendas: todos.some((x) => x.legenda) });
+  const alcance = Math.min(...todos.map((x) => alcanceDe(folha.lado, x.qr.getModuleCount() + 2 * estado.margem)));
+  $('folha-resumo').textContent = `${todos.length} ${todos.length === 1 ? 'código' : 'códigos'} em `
+    + `${paginas.length} ${paginas.length === 1 ? 'página' : 'páginas'} (cabem ${porPagina} por página). `
+    + `Neste tamanho, leem bem a até uns ${Math.max(5, Math.floor(alcance / 5) * 5)} cm.`
+    + (lista.length ? '' : ' Com a lista vazia, a folha usa o código de cima.');
 }
 
 /* ---------- imagem central ---------- */
 function carregarLogo(arquivo, opcoes = {}) {
   if (!arquivo) return;
   if (!arquivo.type.startsWith('image/')) {
-    alertaLogo('Escolha um arquivo de imagem (PNG, JPG, WebP ou SVG).');
+    alerta('Escolha um arquivo de imagem (PNG, JPG, WebP ou SVG).');
     return;
   }
 
-  const leitor = new FileReader();
-  leitor.onerror = () => alertaLogo('Não foi possível ler esse arquivo.');
-  leitor.onload = () => {
+  const lendo = new FileReader();
+  lendo.onerror = () => alerta('Não foi possível ler esse arquivo.');
+  lendo.onload = () => {
     const img = new Image();
-    img.onerror = () => alertaLogo('Não foi possível abrir essa imagem.');
+    img.onerror = () => alerta('Não foi possível abrir essa imagem.');
     img.onload = () => {
       // Tudo é redesenhado como PNG de no máximo 512px: uniformiza os formatos
       // (inclusive SVG), mantém os arquivos exportados leves e garante que o
@@ -877,19 +1007,31 @@ function carregarLogo(arquivo, opcoes = {}) {
 
       estado.logo = cv.toDataURL('image/png');
       estado.logoAspecto = w / h;
+      if (estado.logoUrl) URL.revokeObjectURL(estado.logoUrl);
+      estado.logoUrl = null;
+      cv.toBlob((b) => { if (b) { estado.logoUrl = URL.createObjectURL(b); montaFolha(); } }, 'image/png');
 
-      elLogoThumb.src = estado.logo;
-      elLogoNome.textContent = opcoes.nome || arquivo.name;
-      elDzVazio.hidden = true;
-      elDzCheio.hidden = false;
-      elBtnRemover.hidden = false;
-      elLogoCtrl.hidden = false;
-      travarNivel(true);
+      $('logo-thumb').src = estado.logo;
+      $('logo-nome').textContent = opcoes.nome || arquivo.name;
+      mostraLogo(true);
       render();
     };
-    img.src = leitor.result;
+    img.src = lendo.result;
   };
-  leitor.readAsDataURL(arquivo);
+  lendo.readAsDataURL(arquivo);
+}
+
+function mostraLogo(tem) {
+  $('dz-vazio').hidden = tem;
+  $('dz-cheio').hidden = !tem;
+  $('btn-remover-logo').hidden = !tem;
+  $('logo-controles').hidden = !tem;
+  // Com imagem no centro o nível vai para H e os outros ficam indisponíveis.
+  $('nivel-nota').hidden = !tem;
+  document.querySelectorAll('#grupo-nivel .chip').forEach((b) => {
+    b.disabled = tem;
+    b.setAttribute('aria-pressed', String(b.dataset.val === (tem ? 'H' : estado.nivel)));
+  });
 }
 
 // Atalho para o uso próprio: a marca do site, sem passar pelo seletor de arquivo.
@@ -899,92 +1041,99 @@ async function usarLogoDoSite() {
     if (!resp.ok) throw new Error(String(resp.status));
     const blob = await resp.blob();
     // Zera o seletor para que reescolher o mesmo arquivo depois ainda dispare o change.
-    elLogoInput.value = '';
+    $('logo-input').value = '';
     carregarLogo(
       new File([blob], 'logo-yuritobias.png', { type: blob.type || 'image/png' }),
       { arredondar: true, nome: 'Logo do site' }
     );
   } catch {
-    alertaLogo('Não foi possível carregar a logo do site. Sem conexão, envie o arquivo pelo seletor.');
+    alerta('Não foi possível carregar a logo do site. Sem conexão, envie o arquivo pelo seletor.');
   }
 }
 
-function alertaLogo(msg) {
-  elErro.hidden = false;
-  elErro.textContent = msg;
+function alerta(msg) {
+  $('erro').hidden = false;
+  $('erro').textContent = msg;
 }
 
 function removerLogo() {
-  estado.logo = null;
-  estado.logoAspecto = 1;
-  elLogoInput.value = '';
-  elLogoThumb.removeAttribute('src');
-  elDzVazio.hidden = false;
-  elDzCheio.hidden = true;
-  elBtnRemover.hidden = true;
-  elLogoCtrl.hidden = true;
-  travarNivel(false);
+  if (estado.logoUrl) URL.revokeObjectURL(estado.logoUrl);
+  Object.assign(estado, { logo: null, logoUrl: null, logoAspecto: 1 });
+  $('logo-input').value = '';
+  $('logo-thumb').removeAttribute('src');
+  mostraLogo(false);
   render();
 }
 
-// Com imagem no centro o nível vai para H e os outros ficam indisponíveis.
-function travarNivel(travado) {
-  elNivelNota.hidden = !travado;
-  document.querySelectorAll('#grupo-nivel .chip').forEach((b) => {
-    b.disabled = travado;
-    b.setAttribute('aria-pressed', String(
-      travado ? b.dataset.val === 'H' : b.dataset.val === estado.nivel
-    ));
-  });
+/* ---------- downloads ---------- */
+function conta(evento, titulo) {
+  window.goatcounter?.count?.({ path: evento, title: `Gerador de QR Code: ${titulo}`, event: true });
 }
 
-/* ---------- downloads ---------- */
-function baixar(blob, nome, formato) {
+function nomeArquivo(ext) {
+  const base = (atual.arquivo ? `qrcode-${atual.arquivo}` : 'qrcode')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  return `${base}.${ext}`;
+}
+
+function baixar(blob, formato) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = nome;
+  a.download = nomeArquivo(formato);
   // Âncora solta de propósito: o clique não sobe até o rastreador de PDFs do
   // Layout, que registraria o UUID do blob. O evento certo é contado abaixo.
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-  if (window.goatcounter && window.goatcounter.count) {
-    window.goatcounter.count({
-      path: 'qrcode-download-' + formato,
-      title: 'Gerador de QR Code: download ' + formato.toUpperCase(),
-      event: true,
-    });
-  }
+  conta(`qrcode-download-${formato}`, `download ${formato.toUpperCase()}`);
 }
 
-function baixarSvg() {
-  if (!qrAtual) return;
-  // O viewBox já garante a escala livre; a dimensão explícita só evita que o
-  // arquivo abra no tamanho padrão de 150px em editores como Inkscape.
-  const svg = montarSvg(qrAtual, { px: 1024 });
-  baixar(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), nomeArquivo('svg'), 'svg');
+/* PNG com um número inteiro de pixels por módulo: assim todos saem do mesmo
+   tamanho. O que sobra da divisão vira margem, na cor do fundo. */
+async function geraPng(px) {
+  const { largura, altura } = medidas(atual.qr, estado, mede);
+  const k = Math.max(1, Math.floor(px / largura));
+  const folga = Math.floor((px - k * largura) / 2);
+  const img = await imagemDe(montaSvg(atual.qr, estado, { px: k * largura, mede }));
+  const cv = document.createElement('canvas');
+  cv.width = px;
+  cv.height = Math.round(k * altura) + px - k * largura;
+  const ctx = cv.getContext('2d');
+  if (!estado.transparente) { ctx.fillStyle = estado.fundo; ctx.fillRect(0, 0, cv.width, cv.height); }
+  ctx.drawImage(img, folga, folga, k * largura, k * altura);
+  return new Promise((ok, falha) => cv.toBlob((b) => (b ? ok(b) : falha()), 'image/png'));
 }
 
-function baixarPng() {
-  if (!qrAtual) return;
-  const px = parseInt(elPngTam.value, 10);
-  const svg = montarSvg(qrAtual, { px });
+const tamanhoPng = () => parseInt(v('png-tam'), 10);
 
-  const img = new Image();
-  img.onerror = () => alertaLogo('Não foi possível gerar o PNG. Tente baixar o SVG.');
-  img.onload = () => {
-    const cv = document.createElement('canvas');
-    cv.width = px;
-    cv.height = px;
-    cv.getContext('2d').drawImage(img, 0, 0, px, px);
-    cv.toBlob((blob) => {
-      if (blob) baixar(blob, nomeArquivo('png'), 'png');
-    }, 'image/png');
-  };
-  // Data URI (e não blob:) para o canvas não ficar marcado como contaminado.
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+$('dl-png').addEventListener('click', async () => {
+  try { baixar(await geraPng(tamanhoPng()), 'png'); }
+  catch { alerta('Não foi possível gerar o PNG. Tente baixar o SVG.'); }
+});
+
+// O viewBox já garante a escala livre; a dimensão explícita só evita que o
+// arquivo abra no tamanho padrão de 150px em editores como Inkscape.
+$('dl-svg').addEventListener('click', () => {
+  const svg = montaSvg(atual.qr, estado, { px: 1024, resumo: atual.resumo, mede });
+  baixar(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+});
+
+if (window.ClipboardItem && navigator.clipboard?.write) {
+  $('copiar').hidden = false;
+  $('copiar').addEventListener('click', async () => {
+    const botao = $('copiar');
+    try {
+      // A promessa vai dentro do item: o Safari só aceita se a cópia começar no clique.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': geraPng(tamanhoPng()) })]);
+      botao.textContent = 'Copiada';
+      conta('qrcode-copiar', 'copiar imagem');
+    } catch { botao.textContent = 'Não deu para copiar'; }
+    setTimeout(() => { botao.textContent = 'Copiar imagem'; }, 1800);
+  });
 }
+
+$('imprimir').addEventListener('click', () => { conta('qrcode-folha', 'imprimir folha'); window.print(); });
 
 /* ---------- ligações ---------- */
 function grupoChips(idGrupo, aoEscolher) {
@@ -992,110 +1141,81 @@ function grupoChips(idGrupo, aoEscolher) {
   grupo.addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
     if (!btn || btn.disabled) return;
-    grupo.querySelectorAll('.chip').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b === btn));
-    });
+    grupo.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     aoEscolher(btn.dataset.val);
-    render();
   });
 }
 
-elConteudo.value = PADRAO;
-elConteudo.addEventListener('input', () => {
-  estado.texto = elConteudo.value;
+$('qr-conteudo').value = PADRAO;
+$('campos').addEventListener('input', render);
+
+$('btn-https').addEventListener('click', () => {
+  $('qr-conteudo').value = 'https://' + v('qr-conteudo').trim();
+  $('qr-conteudo').focus();
   render();
 });
 
-elBtnHttps.addEventListener('click', () => {
-  elConteudo.value = 'https://' + elConteudo.value.trim();
-  estado.texto = elConteudo.value;
-  elConteudo.focus();
-  render();
+const zona = $('dropzone');
+zona.addEventListener('click', () => $('logo-input').click());
+zona.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('logo-input').click(); }
 });
-
-elDropzone.addEventListener('click', () => elLogoInput.click());
-elDropzone.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    elLogoInput.click();
-  }
-});
-elLogoInput.addEventListener('change', (e) => carregarLogo(e.target.files[0]));
-
-['dragenter', 'dragover'].forEach((ev) =>
-  elDropzone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    elDropzone.classList.add('arrastando');
-  })
-);
-['dragleave', 'drop'].forEach((ev) =>
-  elDropzone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    elDropzone.classList.remove('arrastando');
-  })
-);
-elDropzone.addEventListener('drop', (e) => {
-  const arquivo = e.dataTransfer && e.dataTransfer.files[0];
-  if (arquivo) carregarLogo(arquivo);
-});
-
+$('logo-input').addEventListener('change', (e) => carregarLogo(e.target.files[0]));
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach((ev) => zona.addEventListener(ev, (e) => {
+  e.preventDefault();
+  zona.classList.toggle('arrastando', ev === 'dragenter' || ev === 'dragover');
+}));
+zona.addEventListener('drop', (e) => carregarLogo(e.dataTransfer?.files[0]));
 $('btn-logo-site').addEventListener('click', usarLogoDoSite);
-elBtnRemover.addEventListener('click', removerLogo);
+$('btn-remover-logo').addEventListener('click', removerLogo);
 
-elLogoTam.addEventListener('input', () => {
-  estado.logoTamanho = Number(elLogoTam.value) / 100;
-  elLogoTamV.textContent = elLogoTam.value + '%';
+$('logo-tam').addEventListener('input', () => {
+  estado.logoTamanho = Number(v('logo-tam')) / 100;
+  $('logo-tam-val').textContent = `${v('logo-tam')}%`;
   render();
 });
+$('legenda').addEventListener('input', () => { estado.legenda = v('legenda'); render(); });
 
-elRespiro.addEventListener('change', () => {
-  estado.respiro = elRespiro.checked;
-  elLblResp.classList.toggle('on', elRespiro.checked);
-  render();
+[['respiro', 'lbl-respiro'], ['transparente', 'lbl-transparente']].forEach(([id, rotulo]) => {
+  $(id).addEventListener('change', () => {
+    estado[id] = $(id).checked;
+    $(rotulo).classList.toggle('on', estado[id]);
+    render();
+  });
 });
 
-elCorFrente.addEventListener('input', () => {
-  estado.frente = elCorFrente.value.toUpperCase();
-  render();
+[['cor-frente', 'frente'], ['cor-fundo', 'fundo']].forEach(([id, chave]) => {
+  $(id).addEventListener('input', () => { estado[chave] = v(id).toUpperCase(); render(); });
 });
-elCorFundo.addEventListener('input', () => {
-  estado.fundo = elCorFundo.value.toUpperCase();
-  render();
-});
-
 $('presets').addEventListener('click', (e) => {
   const btn = e.target.closest('.swatch');
   if (!btn) return;
-  estado.frente = btn.dataset.frente;
-  estado.fundo = btn.dataset.fundo;
-  elCorFrente.value = estado.frente;
-  elCorFundo.value = estado.fundo;
-  if (estado.transparente) {
-    estado.transparente = false;
-    elTransp.checked = false;
-    elLblTransp.classList.remove('on');
-  }
+  Object.assign(estado, { frente: btn.dataset.frente, fundo: btn.dataset.fundo, transparente: false });
+  $('cor-frente').value = estado.frente;
+  $('cor-fundo').value = estado.fundo;
+  $('transparente').checked = false;
+  $('lbl-transparente').classList.remove('on');
   render();
 });
 
-elTransp.addEventListener('change', () => {
-  estado.transparente = elTransp.checked;
-  elLblTransp.classList.toggle('on', elTransp.checked);
+$('margem').addEventListener('input', () => {
+  estado.margem = Number(v('margem'));
+  $('margem-val').textContent = estado.margem === 1 ? '1 módulo' : `${estado.margem} módulos`;
   render();
 });
 
-elMargem.addEventListener('input', () => {
-  estado.margem = Number(elMargem.value);
-  elMargemV.textContent = estado.margem === 1 ? '1 módulo' : estado.margem + ' módulos';
+grupoChips('grupo-tipo', (t) => {
+  estado.tipo = t;
+  document.querySelectorAll('#campos [data-tipo]').forEach((d) => { d.hidden = d.dataset.tipo !== t; });
   render();
 });
+grupoChips('grupo-modulos', (x) => { estado.modulos = x; render(); });
+grupoChips('grupo-olhos', (x) => { estado.olhos = x; render(); });
+grupoChips('grupo-nivel', (x) => { estado.nivel = x; render(); });
+grupoChips('grupo-lado', (x) => { folha.lado = Number(x); montaFolha(); });
 
-grupoChips('grupo-modulos', (v) => { estado.modulos = v; });
-grupoChips('grupo-olhos',   (v) => { estado.olhos = v; });
-grupoChips('grupo-nivel',   (v) => { estado.nivel = v; });
-
-elDlPng.addEventListener('click', baixarPng);
-elDlSvg.addEventListener('click', baixarSvg);
+$('distancia').addEventListener('change', mostraTamanho);
+['lista', 'folha-titulo', 'copias', 'corte', 'numerar'].forEach((id) => $(id).addEventListener('input', montaFolha));
 
 render();
 </script>

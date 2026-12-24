@@ -318,7 +318,8 @@ import Layout from '../../layouts/Layout.astro';
   .pl-root .rede .face:hover,.pl-root .rede .face.acesa{filter:brightness(.88) saturate(1.3)}
   .pl-root .rede .corte{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .pl-root .rede .vinco{stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 4;fill:none;opacity:.75;vector-effect:non-scaling-stroke}
-  .pl-root .rede .aba{fill:#EEEAE2;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke}
+  .pl-root .rede .aba{fill:#EEEAE2;stroke:none}
+  .pl-root .rede .borda{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .pl-root .rede-card .dica{text-align:left;margin-top:8px}
   .pl-root .rede-card .dica a{color:var(--accent)}
 
@@ -339,7 +340,8 @@ import Layout from '../../layouts/Layout.astro';
     .pl-root .impressao svg{display:block;margin:0 auto}
     .pl-root .impressao .corte{stroke:#000;stroke-width:.35;fill:none;stroke-linejoin:round}
     .pl-root .impressao .vinco{stroke:#000;stroke-width:.25;stroke-dasharray:2 1.5;fill:none}
-    .pl-root .impressao .aba{fill:#eee;stroke:#000;stroke-width:.25}
+    .pl-root .impressao .aba{fill:#eee;stroke:none}
+    .pl-root .impressao .borda{fill:none;stroke:#000;stroke-width:.3;stroke-linejoin:round}
     .pl-root *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
@@ -867,9 +869,13 @@ function paraDeGirar() {
 const redeOrganizada = () => organizaRede(M);
 
 let redeAtual = null;
+const bordaDaAba = ([a, b, c, d]) => [b, c, d, a];      // os três lados que a tesoura corta
+// com abas, a aresta que leva uma delas é dobra: recortada, a aba se perde
+const linhasDeDobra = () => (est.abas ? [...redeAtual.vincos, ...redeAtual.vincosDeAba] : redeAtual.vincos);
 function desenhaRede() {
   redeAtual = redeOrganizada();
-  const { polys, vincos, cortes, abas } = redeAtual;
+  const { polys, abas } = redeAtual;
+  const vincos = linhasDeDobra(), cortes = est.abas ? redeAtual.cortesLivres : redeAtual.cortes;
   const svg = $('rede');
   const todas = [...polys, ...(est.abas ? abas : [])].flat();
   const xs = todas.map((p) => p[0]), ys = todas.map((p) => p[1]);
@@ -884,7 +890,7 @@ function desenhaRede() {
   const ptsStr = (p) => p.map((q) => xy(q).join(',')).join(' ');
   const linha = (seg, cls) => { const [a, b] = seg.map(xy); return `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
   let html = '';
-  if (est.abas) for (const a of abas) html += `<polygon class="aba" points="${ptsStr(a)}"/>`;
+  if (est.abas) for (const a of abas) html += `<polygon class="aba" points="${ptsStr(a)}"/><polyline class="borda" points="${ptsStr(bordaDaAba(a))}"/>`;
   polys.forEach((p, k) => { html += `<polygon class="face" data-face="${k}" fill="${corDe(M.solido.papel[k])}" fill-opacity=".55" points="${ptsStr(p)}"/>`; });
   for (const s of vincos) html += linha(s, 'vinco');
   for (const s of cortes) html += linha(s, 'corte');
@@ -901,7 +907,8 @@ $('rede').addEventListener('pointerover', (e) => {
 $('rede').addEventListener('pointerleave', () => { faces3D.forEach(({ mat }) => mat.emissive.setHex(0)); pede(); });
 
 function preparaImpressao() {
-  const { polys, vincos, cortes, abas } = redeAtual;
+  const { polys, abas } = redeAtual;
+  const vincos = linhasDeDobra(), cortes = est.abas ? redeAtual.cortesLivres : redeAtual.cortes;
   const todas = [...polys, ...(est.abas ? abas : [])].flat();
   let xs = todas.map((p) => p[0]), ys = todas.map((p) => p[1]);
   // folha em pé: se a rede é deitada, gira 90°
@@ -917,7 +924,7 @@ function preparaImpressao() {
   const pts = (p) => p.map((q) => mm(q).map((v) => v.toFixed(2)).join(',')).join(' ');
   const ln = (s, cls) => { const [a, b] = s.map(mm); return `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
   let svg = `<svg xmlns="${NS}" width="${(w * k).toFixed(1)}mm" height="${(h * k).toFixed(1)}mm" viewBox="0 0 ${(w * k).toFixed(2)} ${(h * k).toFixed(2)}">`;
-  if (est.abas) for (const a of A) svg += `<polygon class="aba" points="${pts(a)}"/>`;
+  if (est.abas) for (const a of A) svg += `<polygon class="aba" points="${pts(a)}"/><polyline class="borda" points="${pts(bordaDaAba(a))}"/>`;
   P.forEach((p, i) => { svg += `<polygon fill="${corDe(M.solido.papel[i])}" fill-opacity=".35" points="${pts(p)}"/>`; });
   for (const s of V) svg += ln(s, 'vinco');
   for (const s of C) svg += ln(s, 'corte');

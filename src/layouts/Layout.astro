@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { esquemaDaFerramenta } from '../utils/ferramentas';
+import { esquemaDaFerramenta, ferramentas } from '../utils/ferramentas';
 
 interface Props {
   title: string;
@@ -17,7 +17,7 @@ interface Props {
 
 const {
   title,
-  description = "Analista de dados educacionais e professor de matemática em Poços de Caldas.",
+  description: descriptionProp,
   ogImage: ogImageProp,
   ogType = 'website',
   schema: schemaProp,
@@ -32,6 +32,13 @@ const pathname = Astro.url.pathname;
    worker, que também se deduz da pasta real. */
 const slugFerramenta = pathname.match(/^\/ferramentas\/([^/]+)\/?$/)?.[1];
 const ogImage = ogImageProp ?? (slugFerramenta ? `/og/ferramentas/${slugFerramenta}.png` : '/og.png');
+
+/* Descrição para os buscadores e para o cartão de compartilhamento: a da própria
+   página; na falta dela, a do manifesto, se for uma ferramenta; por último, a
+   frase genérica do site. */
+const description = descriptionProp
+  ?? ferramentas.find((f) => f.slug === slugFerramenta)?.descricao
+  ?? 'Analista de dados educacionais e professor de matemática em Poços de Caldas.';
 
 /* Os dados estruturados da ferramenta saem do mesmo manifesto, pelo mesmo
    caminho: a página descreve a si mesma sem repetir nada. Página que passe o
