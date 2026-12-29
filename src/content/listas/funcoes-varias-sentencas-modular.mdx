@@ -1,15 +1,27 @@
 ---
 titulo: "Funções de Várias Sentenças e Função Modular"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio: calcular valores e esboçar gráficos de funções definidas por várias sentenças, ler o gráfico de um reservatório, resolver equações modulares, esboçar gráficos de funções modulares e escrever o módulo como função por sentenças."
+resumo: "Funções por várias sentenças e função modular: valores, gráficos e equações. Lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "27"
 instrucoes: "Resolva no caderno, com todo o desenvolvimento. Lembre-se: |x| = x, se x ⩾ 0, e |x| = −x, se x < 0. Em uma função de várias sentenças, primeiro descubra em qual sentença o valor de x se encaixa!"
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=modular&a=1&m=2&n=-3"
+    titulo: "Gráfico da função modular"
+    nota: "Mude os coeficientes e veja o vértice, a imagem e as duas sentenças da função sem o módulo."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eqmod&naturezas=inteira,vazio&nivel=basico"
+    titulo: "Lista de equações modulares"
+    nota: "Como as da questão 5. Algumas não têm solução."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Figuras from '../../components/mat/Figuras.astro';
 import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Plano from '../../components/mat/Plano.astro';
 import Sistema from '../../components/mat/Sistema.astro';
 
@@ -94,3 +106,36 @@ import Sistema from '../../components/mat/Sistema.astro';
    </Alt>
 
 1. **(Desafio)** Considere <i>f</i>(<i>x</i>) = |<i>x</i> − 2| + |<i>x</i> + 1|. Analisando o sinal de <i>x</i> − 2 e de <i>x</i> + 1 nos intervalos <i>x</i> < −1, −1 ⩽ <i>x</i> ⩽ 2 e <i>x</i> > 2, escreva <i>f</i> como uma função de três sentenças, sem usar o módulo. Depois, calcule <i>f</i>(−3), <i>f</i>(0) e <i>f</i>(4).
+
+<Gabarito>
+  **1.** Alternativa d), 11: <i>f</i>(−2) = 3 e <i>f</i>(3) = 8
+
+  **2.** a) 7 GB: R$ 40,00; 14 GB: R$ 60,00<br />
+  b) 17 GB
+
+  **3.** a) <i>h</i>(−5) = −1, <i>h</i>(0) = 2 e <i>h</i>(3) = −2; b) Gráfico abaixo; c) <i>x</i> = −4 ou <i>x</i> = 2; d) Im(<i>h</i>) = (−∞, 2]
+
+  <Figuras>
+    <Plano x={[-7, 7]} y={[-7, 7]} ux={15} uy={15} grade rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} curva={(x) => (x < -2 ? x + 4 : x <= 1 ? 2 : -2 * x + 4)} dominio={[-7, 5.5]} pontos={[[-4, 0], [-2, 2], [1, 2], [2, 0]]} rotulo="Questão 3" descricao="Gráfico de h: sobe em linha reta, cruza o eixo x em −4, fica constante em 2 de x = −2 a x = 1 e depois desce, cruzando o eixo x em 2" />
+  </Figuras>
+
+  **4.** a) <i>V</i>(<i>t</i>) = 200<i>t</i>, se 0 ⩽ <i>t</i> ⩽ 4; <i>V</i>(<i>t</i>) = 800, se 4 &lt; <i>t</i> ⩽ 6; <i>V</i>(<i>t</i>) = 2000 − 200<i>t</i>, se 6 &lt; <i>t</i> ⩽ 10<br />
+  b) 400 L e 400 L<br />
+  c) <i>t</i> = 3 h e <i>t</i> = 7 h
+
+  **5.** a) <i>S</i> = \{−8, 4\}; b) <i>S</i> = \{<Frac n="1" d="3" />, 3\}; c) <i>S</i> = ∅
+
+  **6.** a) Vértice (−3, 0), que é também o ponto em que corta o eixo <i>x</i>; corta o eixo <i>y</i> em (0, 3); Im(<i>f</i>) = [0, +∞)<br />
+  b) Vértice (0, −2), que é também o ponto em que corta o eixo <i>y</i>; corta o eixo <i>x</i> em (−2, 0) e (2, 0); Im(<i>g</i>) = [−2, +∞)<br />
+  c) <i>f</i>(<i>x</i>) = <i>x</i> + 3, se <i>x</i> ⩾ −3; <i>f</i>(<i>x</i>) = −<i>x</i> − 3, se <i>x</i> &lt; −3
+
+  <Figuras>
+    <Plano x={[-7, 7]} y={[-7, 7]} ux={13} uy={13} grade rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} curva={(x) => Math.abs(x + 3)} dominio={[-7, 4]} pontos={[[-3, 0], [0, 3]]} rotulo="Questão 6, a)" descricao="Gráfico de f(x) = |x + 3|: um V com vértice em (−3, 0), que corta o eixo y em 3" />
+    <Plano x={[-7, 7]} y={[-7, 7]} ux={13} uy={13} grade rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} curva={(x) => Math.abs(x) - 2} dominio={[-7, 7]} pontos={[[0, -2], [-2, 0], [2, 0]]} rotulo="Questão 6, b)" descricao="Gráfico de g(x) = |x| − 2: um V com vértice em (0, −2), que corta o eixo x em −2 e 2" />
+  </Figuras>
+
+  **7.** Alternativa d), 7,5 °C (a temperatura deve ficar entre 2 °C e 8 °C)
+
+  **8.** <i>f</i>(<i>x</i>) = −2<i>x</i> + 1, se <i>x</i> &lt; −1; <i>f</i>(<i>x</i>) = 3, se −1 ⩽ <i>x</i> ⩽ 2; <i>f</i>(<i>x</i>) = 2<i>x</i> − 1, se <i>x</i> > 2<br />
+  <i>f</i>(−3) = 7, <i>f</i>(0) = 3 e <i>f</i>(4) = 7
+</Gabarito>

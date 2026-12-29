@@ -1,13 +1,21 @@
 ---
 titulo: "Trigonometria: Seno, Cosseno e Tangente"
 descricao: "Lista de exercícios do 9º ano sobre razões trigonométricas no triângulo retângulo: calcular seno, cosseno e tangente, encontrar catetos a partir de um ângulo e resolver problemas com rampa, escada e altura de uma torre."
+resumo: "Seno, cosseno e tangente no triângulo retângulo, com problemas de rampa, escada e torre. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "19"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g30/1"
+    titulo: "Seno, cosseno e tangente para mover"
+    nota: "Arraste o ponto de 0° a 90° e veja os lados do triângulo mudarem com o ângulo."
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Geo from '../../components/mat/Geo.astro';
 
 1. Observe o triângulo retângulo abaixo e determine o seno, o cosseno e a tangente do ângulo α. Escreva os resultados na forma de fração e na forma decimal.
@@ -34,3 +42,17 @@ import Geo from '../../components/mat/Geo.astro';
    1. a distância do pé da escada até a parede.
 
 1. De um ponto do solo, situado a 40 m da base de uma torre, uma pessoa vê o topo dessa torre sob um ângulo de 30° com a horizontal. Qual é a altura da torre? (Use tg 30° = 0,58.)
+
+<Gabarito>
+  **1.** sen α = <Frac n="3" d="5" /> = 0,6; cos α = <Frac n="4" d="5" /> = 0,8; tg α = <Frac n="3" d="4" /> = 0,75
+
+  **2.** Outro cateto: 12 cm; sen β = <Frac n="5" d="13" />; cos β = <Frac n="12" d="13" />; tg β = <Frac n="5" d="12" />
+
+  **3.** Oposto: 10 cm; adjacente: 17,4 cm
+
+  **4.** 6 m
+
+  **5.** a) 5,22 m; b) 3 m
+
+  **6.** 23,2 m
+</Gabarito>

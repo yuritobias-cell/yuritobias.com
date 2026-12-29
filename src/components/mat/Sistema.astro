@@ -28,4 +28,5 @@ const { n, cols = 1 } = Astro.props;
   .eqs { display: flex; flex-direction: column; gap: 0.12em; }
   .eqs.sentencas { display: grid; grid-template-columns: auto auto; column-gap: 1.2em; text-align: left; }
   .eqs.sentencas > :global(span) { white-space: nowrap; }
+  @media (max-width: 360px) { .eqs.sentencas { font-size: 0.86em; column-gap: 0.8em; } }
 </style>

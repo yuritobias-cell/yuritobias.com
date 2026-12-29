@@ -1,0 +1,102 @@
+---
+titulo: "Leis dos Senos e dos Cossenos, Radianos e Circunferência"
+descricao: "Lista de exercícios do 2º ano do Ensino Médio que reúne a trigonometria da etapa: graus e radianos, seno e cosseno na circunferência trigonométrica, Lei dos Senos em um telhado e Lei dos Cossenos em uma área de estoque."
+resumo: "Radianos, circunferência trigonométrica, Lei dos Senos e Lei dos Cossenos em uma lista só. Do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "05"
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&u=r&a=g150/1"
+    titulo: "Seno e cosseno de 150°, 240° e outros ângulos"
+    nota: "Leve o ponto até cada ângulo da questão 2 e confira o quadrante e os sinais."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Engenheiros utilizam graus e radianos conforme a ferramenta de cálculo adotada. Converta os ângulos abaixo, usando a relação π rad = 180°.
+
+   <Alt cols={3}>
+     <li>60° para radianos</li>
+     <li>225° para radianos</li>
+     <li>315° para radianos</li>
+     <li><Frac n="π" d="4" /> rad para graus</li>
+     <li><Frac n="5π" d="6" /> rad para graus</li>
+     <li><Frac n="4π" d="3" /> rad para graus</li>
+   </Alt>
+
+1. A circunferência trigonométrica é uma circunferência de raio 1 centrada na origem do plano cartesiano. Nela, cada ângulo θ corresponde a um ponto (cos θ, sen θ).
+
+   <Figuras>
+     <Geo regioes={[{ d: [['O', [0, 0], 1]] }]}
+          setas={[[[-1.38, 0], [1.42, 0]], [[0, -1.38], [0, 1.42]]]}
+          marcas={[0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330].map((g) => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)])}
+          textos={[
+            ...[[30, 'π/6'], [45, 'π/4'], [60, 'π/3'], [120, '2π/3'], [135, '3π/4'], [150, '5π/6'], [210, '7π/6'], [225, '5π/4'], [240, '4π/3'], [300, '5π/3'], [315, '7π/4'], [330, '11π/6']]
+              .map(([g, texto]) => ({ em: [1.2 * Math.cos(g * Math.PI / 180), 1.17 * Math.sin(g * Math.PI / 180)], texto })),
+            { em: [1.1, 0.09], texto: '0' }, { em: [0.15, 1.12], texto: 'π/2' }, { em: [-1.1, 0.09], texto: 'π' }, { em: [0.18, -1.12], texto: '3π/2' },
+            { em: [0.9, -0.1], texto: '1' }, { em: [-0.88, -0.1], texto: '−1' }, { em: [-0.08, 0.88], texto: '1' }, { em: [-0.1, -0.88], texto: '−1' },
+            { em: [0.45, 0.42], texto: 'I ' }, { em: [-0.45, 0.42], texto: 'II' }, { em: [-0.45, -0.42], texto: 'III' }, { em: [0.45, -0.42], texto: 'IV' },
+            { em: [1.42, -0.12], texto: 'x' }, { em: [-0.1, 1.4], texto: 'y' },
+          ]}
+          tamanho={320}
+          descricao="Circunferência de raio 1 centrada na origem, com os quadrantes I, II, III e IV e dezesseis pontos marcados em radianos: 0, π/6, π/4, π/3, π/2, 2π/3, 3π/4, 5π/6, π, 7π/6, 5π/4, 4π/3, 3π/2, 5π/3, 7π/4 e 11π/6" />
+   </Figuras>
+
+   Usando a circunferência trigonométrica acima como referência, determine o seno e o cosseno dos ângulos:
+
+   <Alt cols={4}>
+     <li>150°</li>
+     <li>240°</li>
+     <li><Frac n="7π" d="4" /> rad</li>
+     <li><Frac n="5π" d="3" /> rad</li>
+   </Alt>
+
+   Em seguida, indique em qual quadrante cada ângulo se encontra e o sinal de seno e cosseno nesse quadrante.
+
+1. Em um projeto de reforma de um telhado apresentado no programa *Tô Ligado na Indústria*, os estudantes modelaram a estrutura como um triângulo <i>ABC</i> em que os ângulos <i>A</i> = 45°, <i>B</i> = 60° e o lado <i>a</i> = <i>BC</i> = 6 m (oposto ao ângulo <i>A</i>) são conhecidos. Para encontrar as demais medidas, aplique a **Lei dos Senos**:
+
+   <Formula centro>
+     <Frac n="<i>a</i>" d="sen <i>A</i>" /> = <Frac n="<i>b</i>" d="sen <i>B</i>" /> = <Frac n="<i>c</i>" d="sen <i>C</i>" />
+   </Formula>
+
+   1. Determine o ângulo <i>C</i>.
+   1. Calcule o comprimento do lado <i>b</i> = <i>AC</i> (oposto ao ângulo <i>B</i>). Deixe a resposta em forma exata.
+   1. Calcule o comprimento do lado <i>c</i> = <i>AB</i> (oposto ao ângulo <i>C</i>). Deixe a resposta em forma exata.
+
+1. Em uma visita técnica a uma fábrica, alunos mediram dois lados de uma área triangular de estoque e o ângulo entre eles: <i>b</i> = 8 m, <i>c</i> = 5 m e <i>A</i> = 60°. Para calcular o terceiro lado, aplique a **Lei dos Cossenos**:
+
+   <Formula centro>
+     <i>a</i><sup>2</sup> = <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> − 2<i>bc</i> cos <i>A</i>
+   </Formula>
+
+   1. Calcule o valor exato de <i>a</i><sup>2</sup>.
+   1. Determine o valor de <i>a</i> (em metros), simplificando ao máximo.
+   1. Com os três lados conhecidos, use a Lei dos Cossenos novamente para encontrar o ângulo <i>B</i>.
+
+1. Resolva os itens abaixo, que combinam os tópicos estudados nesta lista.
+
+   1. Um radar industrial gira <Frac n="3π" d="2" /> radianos por segundo. Quantos graus ele percorre em 4 segundos?
+   1. Em um triângulo <i>PQR</i>, sabe-se que <i>p</i> = 7, <i>q</i> = 7 e <i>R</i> = 120°. Usando a Lei dos Cossenos, calcule o valor de <i>r</i>.
+   1. Um ângulo θ está no 3º quadrante e cos θ = −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>. Determine θ em graus e em radianos, e calcule sen θ.
+
+<Gabarito>
+  **1.** a) <Frac n="π" d="3" /> rad; b) <Frac n="5π" d="4" /> rad; c) <Frac n="7π" d="4" /> rad; d) 45°; e) 150°; f) 240°
+
+  **2.** a) seno <Frac n="1" d="2" /> e cosseno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 2º quadrante: seno positivo e cosseno negativo<br />
+  b) seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno −<Frac n="1" d="2" />; 3º quadrante: seno e cosseno negativos<br />
+  c) seno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno <Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 4º quadrante: seno negativo e cosseno positivo<br />
+  d) seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno <Frac n="1" d="2" />; 4º quadrante: seno negativo e cosseno positivo
+
+  **3.** a) 75°; b) 3<Raiz>6</Raiz> m; c) 3(<Raiz>3</Raiz> + 1) m, usando sen 75° = <Frac><Fragment slot="n"><Raiz>6</Raiz> + <Raiz>2</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac>
+
+  **4.** a) 49; b) 7 m; c) cos <i>B</i> = <Frac n="1" d="7" />, então <i>B</i> ≈ 81,8°
+
+  **5.** a) 1080°, ou 3 voltas; b) 7<Raiz>3</Raiz>; c) θ = 210° = <Frac n="7π" d="6" /> rad e sen θ = −<Frac n="1" d="2" />
+</Gabarito>

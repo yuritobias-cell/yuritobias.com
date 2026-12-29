@@ -1,0 +1,181 @@
+---
+titulo: "Avalia SESI: Potências, Fatoração e Proporção"
+descricao: "Lista de revisão do 9º ano para o Avalia SESI 2026: potências, notação científica, produtos notáveis, fatoração, Teorema de Tales, porcentagem e regra de três."
+resumo: "Potências, notação científica, fatoração, Tales, porcentagem e regra de três. Revisão do 9º ano para o Avalia SESI, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "11"
+instrucoes: "Resolva todas as questões no caderno, apresentando o desenvolvimento completo."
+treino:
+  - ferramenta: "gerador-fatoracao"
+    ajuste: "?direcoes=fatorar,desenvolver,fracao&casos=comum,difq,tqp"
+    titulo: "Lista de fatoração e produtos notáveis"
+    nota: "Fatorar, desenvolver e simplificar frações algébricas, como nas questões 8 a 12."
+  - ferramenta: "gerador-regra-de-tres-e-porcentagem"
+    ajuste: "?tipos=direta,inversa,calc,seguidas&nivel=basico"
+    titulo: "Lista de regra de três e porcentagem"
+    nota: "Para as questões 14 a 19: antes da conta, veja se a proporção é direta ou inversa."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Calcule o valor de cada expressão com expoente negativo:
+
+   <Alt cols={4}>
+     <li>2<sup>−3</sup></li>
+     <li>5<sup>−2</sup></li>
+     <li><span class="par">(</span><Frac n="1" d="3" /><span class="par">)</span><sup>−2</sup></li>
+     <li>(−2)<sup>−4</sup></li>
+   </Alt>
+
+1. Escreva na forma de radical e calcule o valor das potências de expoente fracionário:
+
+   <Alt cols={4}>
+     <li>8<sup>1/3</sup></li>
+     <li>16<sup>3/4</sup></li>
+     <li>27<sup>2/3</sup></li>
+     <li>4<sup>−1/2</sup></li>
+   </Alt>
+
+1. Simplifique as expressões abaixo, escrevendo o resultado sem expoentes negativos:
+
+   <Alt cols={3}>
+     <li><Frac n="<i>a</i><sup>5</sup> · <i>a</i><sup>−2</sup>" d="<i>a</i><sup>3</sup>" /></li>
+     <li>(2<sup>3</sup>)<sup>−2</sup> · 2<sup>5</sup></li>
+     <li><Frac n="3<sup>−2</sup>" d="3<sup>−5</sup>" /></li>
+   </Alt>
+
+1. A espessura média de uma célula humana é de 10<sup>−5</sup>&nbsp;m, enquanto a de uma molécula de proteína é de 10<sup>−8</sup>&nbsp;m. Quantas vezes a célula é maior do que a molécula de proteína? Apresente o cálculo utilizando propriedades das potências.
+
+1. Escreva os números abaixo em notação científica:
+
+   <Alt cols={4}>
+     <li>0,000047</li>
+     <li>38&nbsp;500&nbsp;000</li>
+     <li>0,000000312</li>
+     <li>127&nbsp;400</li>
+   </Alt>
+
+1. Converta os números em notação científica para a forma decimal:
+
+   <Alt cols={4}>
+     <li>4,3 × 10<sup>5</sup></li>
+     <li>7,2 × 10<sup>−4</sup></li>
+     <li>1,05 × 10<sup>7</sup></li>
+     <li>9,9 × 10<sup>−3</sup></li>
+   </Alt>
+
+1. Realize as operações abaixo e expresse o resultado em notação científica:
+
+   <Alt cols={2}>
+     <li>(3,0 × 10<sup>4</sup>) · (2,0 × 10<sup>3</sup>)</li>
+     <li><Frac n="8,4 × 10<sup>6</sup>" d="4,2 × 10<sup>2</sup>" /></li>
+     <li>(5,0 × 10<sup>3</sup>) + (2,0 × 10<sup>3</sup>)</li>
+   </Alt>
+
+1. Fatore as expressões usando fator comum em evidência:
+
+   <Alt cols={3}>
+     <li>6<i>x</i><sup>2</sup> + 9<i>x</i></li>
+     <li>4<i>a</i><sup>3</sup> − 8<i>a</i><sup>2</sup> + 12<i>a</i></li>
+     <li>15<i>m</i><sup>2</sup><i>n</i> − 10<i>mn</i><sup>2</sup> + 5<i>mn</i></li>
+   </Alt>
+
+1. Fatore as expressões utilizando diferença de dois quadrados:
+
+   <Alt cols={3}>
+     <li><i>x</i><sup>2</sup> − 49</li>
+     <li>4<i>a</i><sup>2</sup> − 25<i>b</i><sup>2</sup></li>
+     <li>100 − 9<i>y</i><sup>2</sup></li>
+   </Alt>
+
+1. Reconheça e fatore os trinômios quadrados perfeitos abaixo:
+
+   <Alt cols={3}>
+     <li><i>x</i><sup>2</sup> + 6<i>x</i> + 9</li>
+     <li>4<i>a</i><sup>2</sup> − 12<i>a</i> + 9</li>
+     <li>25<i>x</i><sup>2</sup> + 10<i>x</i> + 1</li>
+   </Alt>
+
+1. Desenvolva os produtos notáveis abaixo, identificando o caso utilizado:
+
+   <Alt cols={3}>
+     <li>(3<i>x</i> + 5)<sup>2</sup></li>
+     <li>(2<i>a</i> − 7<i>b</i>)<sup>2</sup></li>
+     <li>(4<i>x</i> + 3)(4<i>x</i> − 3)</li>
+   </Alt>
+
+1. Utilize a fatoração para simplificar a fração algébrica abaixo. Indique o valor de <i>x</i> para o qual ela não está definida:
+
+   <Formula centro><Frac n="<i>x</i><sup>2</sup> − 9" d="<i>x</i><sup>2</sup> + 6<i>x</i> + 9" /></Formula>
+
+1. Na figura abaixo, as retas <i>r</i>, <i>s</i> e <i>t</i> são paralelas e são cortadas pelas transversais <i>m</i> e <i>n</i>. Sabendo que <i>AB</i> = 4&nbsp;cm, <i>BC</i> = 6&nbsp;cm e <i>DE</i> = 5&nbsp;cm, determine o valor de <i>EF</i> aplicando o Teorema de Tales.
+
+   <Figuras>
+     <Geo pontos={{ A: [3, 10], B: [3, 6], C: [3, 0], D: [8, 10], E: [11, 6], F: [15.5, 0] }} segmentos={[[[3, 11.2], [3, -1.2]], [[7.1, 11.2], [16.4, -1.2]]]} tracejados={[[[0, 10], [18.5, 10]], [[0, 6], [18.5, 6]], [[0, 0], [18.5, 0]]]} marcas={['A', 'B', 'C', 'D', 'E', 'F']} textos={[{ em: [3.9, 10.9], texto: 'A' }, { em: [3.9, 6.9], texto: 'B' }, { em: [3.9, 0.9], texto: 'C' }, { em: [9, 10.9], texto: 'D' }, { em: [12, 6.9], texto: 'E' }, { em: [16.5, 0.9], texto: 'F' }, { em: [18.1, 10.8], texto: 'r' }, { em: [18.1, 6.8], texto: 's' }, { em: [18.1, 0.8], texto: 't' }, { em: [3, -2], texto: 'm' }, { em: [17, -2], texto: 'n' }]} medidas={[{ de: 'A', para: 'B', texto: '4', lado: 1 }, { de: 'B', para: 'C', texto: '6', lado: 1 }, { de: 'D', para: 'E', texto: '5', lado: -1 }, { de: 'E', para: 'F', texto: '?', lado: -1 }]} tamanho={260} descricao="Três retas paralelas r, s e t, tracejadas, cortadas pelas transversais m e n. Em m, AB mede 4 e BC mede 6; em n, DE mede 5 e EF é a medida procurada" />
+   </Figuras>
+
+1. Uma árvore de 8&nbsp;m de altura projeta uma sombra de 12&nbsp;m de comprimento no chão. No mesmo instante, um poste projeta uma sombra de 9&nbsp;m. Usando semelhança de triângulos (Teorema de Tales), determine a altura do poste.
+
+1. Calcule:
+
+   1. 30% de R$&nbsp;450,00.
+   1. Qual porcentagem 45 representa em relação a 180?
+   1. Um produto custa R$&nbsp;80,00 e sofre um aumento de 25%. Qual é o novo preço?
+   1. Em uma turma de 40 alunos, 35% foram aprovados sem recuperação. Quantos alunos foram aprovados?
+
+1. Um produto estava à venda por R$&nbsp;350,00. Primeiro, sofreu um desconto de 20%. Em seguida, o novo preço sofreu um aumento de 20%. Qual é o preço final do produto? O valor final é igual ao preço original? Justifique sua resposta.
+
+1. Lendo 20 páginas por dia, Carla terminará um livro em 15 dias. Em quantos dias ela terminaria o mesmo livro se lesse 25 páginas por dia?
+
+1. Para encher uma piscina infantil, Laís precisa transportar 104 baldes com 2,5 litros de capacidade. Se usasse um balde de 4 litros, quantas vezes ela teria que transportar água da torneira à piscina?
+
+1. Uma aplicação financeira rende 8,5% ao ano. Investindo R$&nbsp;700,00 nessa aplicação, que montante uma pessoa terá após um ano?
+
+<Gabarito>
+  **1.** a) <Frac n="1" d="8" />; b) <Frac n="1" d="25" />; c) 3<sup>2</sup> = 9; d) <Frac n="1" d="16" />
+
+  **2.** a) <Raiz i="3">8</Raiz> = 2; b) <Raiz i="4">16<sup>3</sup></Raiz> = 2<sup>3</sup> = 8; c) <Raiz i="3">27<sup>2</sup></Raiz> = 3<sup>2</sup> = 9; d) <Frac><Fragment slot="n">1</Fragment><Fragment slot="d"><Raiz>4</Raiz></Fragment></Frac> = <Frac n="1" d="2" />
+
+  **3.** a) <i>a</i><sup>0</sup> = 1, com <i>a</i> ≠ 0; b) 2<sup>−1</sup> = <Frac n="1" d="2" />; c) 3<sup>3</sup> = 27
+
+  **4.** 1&nbsp;000 vezes: 10<sup>−5</sup> ÷ 10<sup>−8</sup> = 10<sup>−5 + 8</sup> = 10<sup>3</sup>
+
+  **5.** a) 4,7 × 10<sup>−5</sup>; b) 3,85 × 10<sup>7</sup>; c) 3,12 × 10<sup>−7</sup>; d) 1,274 × 10<sup>5</sup>
+
+  **6.** a) 430&nbsp;000; b) 0,00072; c) 10&nbsp;500&nbsp;000; d) 0,0099
+
+  **7.** a) 6,0 × 10<sup>7</sup>; b) 2,0 × 10<sup>4</sup>; c) 7,0 × 10<sup>3</sup>
+
+  **8.** a) 3<i>x</i>(2<i>x</i> + 3); b) 4<i>a</i>(<i>a</i><sup>2</sup> − 2<i>a</i> + 3); c) 5<i>mn</i>(3<i>m</i> − 2<i>n</i> + 1)
+
+  **9.** a) (<i>x</i> + 7)(<i>x</i> − 7); b) (2<i>a</i> + 5<i>b</i>)(2<i>a</i> − 5<i>b</i>); c) (10 + 3<i>y</i>)(10 − 3<i>y</i>)
+
+  **10.** a) (<i>x</i> + 3)<sup>2</sup>; b) (2<i>a</i> − 3)<sup>2</sup>; c) (5<i>x</i> + 1)<sup>2</sup>
+
+  **11.** a) 9<i>x</i><sup>2</sup> + 30<i>x</i> + 25 (quadrado da soma); b) 4<i>a</i><sup>2</sup> − 28<i>ab</i> + 49<i>b</i><sup>2</sup> (quadrado da diferença)<br />
+  c) 16<i>x</i><sup>2</sup> − 9 (produto da soma pela diferença)
+
+  **12.** <Frac n="(<i>x</i> + 3)(<i>x</i> − 3)" d="(<i>x</i> + 3)<sup>2</sup>" /> = <Frac n="<i>x</i> − 3" d="<i>x</i> + 3" />; não está definida para <i>x</i> = −3
+
+  **13.** <i>EF</i> = 7,5&nbsp;cm: <Frac n="4" d="6" /> = <Frac n="5" d="<i>EF</i>" />, logo 4 · <i>EF</i> = 30
+
+  **14.** 6&nbsp;m: <Frac n="8" d="12" /> = <Frac n="<i>h</i>" d="9" />, logo 12<i>h</i> = 72
+
+  **15.** a) R$&nbsp;135,00, pois 0,3 · 450 = 135; b) 25%, pois <Frac n="45" d="180" /> = 0,25<br />
+  c) R$&nbsp;100,00, pois 1,25 · 80 = 100; d) 14 alunos, pois 0,35 · 40 = 14
+
+  **16.** R$&nbsp;336,00: com o desconto, 0,8 · 350 = R$&nbsp;280,00; com o aumento, 1,2 · 280 = R$&nbsp;336,00. Não é igual ao original: o aumento de 20% foi calculado sobre um preço menor. No total, 0,8 · 1,2 = 0,96, uma queda de 4%
+
+  **17.** 12 dias: o livro tem 20 · 15 = 300 páginas, e 300 ÷ 25 = 12
+
+  **18.** 65 vezes: são 104 · 2,5 = 260 litros, e 260 ÷ 4 = 65
+
+  **19.** R$&nbsp;759,50: 1,085 · 700
+</Gabarito>

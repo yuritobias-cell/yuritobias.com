@@ -1,0 +1,139 @@
+---
+titulo: "Revisão: Teorema de Tales, Bissetriz e Porcentagem"
+descricao: "Lista de revisão da 2ª etapa do 9º ano: Teorema de Tales em retas paralelas e em triângulos, teorema da bissetriz interna, sombras, porcentagens e descontos seguidos."
+resumo: "Teorema de Tales, bissetriz interna, sombras e porcentagem. Lista de revisão do 9º ano, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "R3"
+instrucoes: "Resolva cada questão no caderno, com desenvolvimento completo e legível."
+treino:
+  - ferramenta: "gerador-regra-de-tres-e-porcentagem"
+    ajuste: "?tipos=prop&nivel=basico"
+    titulo: "Lista de proporções"
+    nota: "A conta que fecha as questões de Tales e de bissetriz: achar o termo que falta na proporção."
+  - ferramenta: "gerador-regra-de-tres-e-porcentagem"
+    ajuste: "?tipos=calc,seguidas&nivel=basico"
+    titulo: "Lista de porcentagens e descontos seguidos"
+    nota: "Para as questões 10 a 12, com valores novos a cada sorteio."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+
+export const feixe = {
+  A: [1, 2], B: [0.7, 1], C: [0.4, 0], Ap: [2.2, 2], Bp: [2.5, 1], Cp: [2.8, 0],
+};
+export const linhasFeixe = [
+  [[-0.3, 2], [3.5, 2]], [[-0.3, 1], [3.5, 1]], [[-0.3, 0], [3.5, 0]],
+  [[1.09, 2.3], [0.31, -0.3]], [[2.11, 2.3], [2.89, -0.3]],
+];
+export const nomesFeixe = [
+  { em: [1.12, 2.48], texto: '*t*₁' }, { em: [2.08, 2.48], texto: '*t*₂' },
+  { em: [3.7, 2], texto: 'r' }, { em: [3.7, 1], texto: 's' }, { em: [3.7, 0], texto: 't' },
+];
+
+1. Na figura, as retas <i>r</i>, <i>s</i> e <i>t</i> são paralelas cortadas pelas transversais <i>t</i><sub>1</sub> e <i>t</i><sub>2</sub>. Assinale a alternativa que apresenta o valor correto de <i>x</i>.
+
+   <Figuras>
+     <Geo pontos={feixe} segmentos={linhasFeixe} textos={nomesFeixe} medidas={[{ de: 'A', para: 'B', texto: '4' }, { de: 'B', para: 'C', texto: '6' }, { de: 'Ap', para: 'Bp', texto: '6' }, { de: 'Bp', para: 'Cp', texto: 'x' }]} tamanho={190} descricao="Três retas paralelas r, s e t cortadas pelas transversais t1 e t2. Na primeira, os segmentos medem 4 e 6; na segunda, 6 e x" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li><i>x</i> = 7</li>
+     <li><i>x</i> = 8</li>
+     <li><i>x</i> = 9</li>
+     <li><i>x</i> = 10</li>
+   </Alt>
+
+1. Na figura, as retas <i>r</i>, <i>s</i> e <i>t</i> são paralelas cortadas pelas transversais <i>t</i><sub>1</sub> e <i>t</i><sub>2</sub>. Utilizando o Teorema de Tales, determine o valor de <i>x</i>.
+
+   <Figuras>
+     <Geo pontos={feixe} segmentos={linhasFeixe} textos={nomesFeixe} medidas={[{ de: 'A', para: 'B', texto: '4' }, { de: 'B', para: 'C', texto: '*x* + 2' }, { de: 'Ap', para: 'Bp', texto: '6' }, { de: 'Bp', para: 'Cp', texto: '9' }]} tamanho={190} descricao="Três retas paralelas r, s e t cortadas pelas transversais t1 e t2. Na primeira, os segmentos medem 4 e x + 2; na segunda, 6 e 9" />
+   </Figuras>
+
+1. Na figura, as retas <i>r</i>, <i>s</i> e <i>t</i> são paralelas cortadas pelas transversais <i>t</i><sub>1</sub> e <i>t</i><sub>2</sub>. Dois dos segmentos têm o mesmo comprimento <i>x</i>. Aplique o Teorema de Tales e determine o valor de <i>x</i>.
+
+   <Figuras>
+     <Geo pontos={feixe} segmentos={linhasFeixe} textos={nomesFeixe} medidas={[{ de: 'A', para: 'B', texto: '3' }, { de: 'B', para: 'C', texto: 'x' }, { de: 'Ap', para: 'Bp', texto: 'x' }, { de: 'Bp', para: 'Cp', texto: '12' }]} tamanho={190} descricao="Três retas paralelas r, s e t cortadas pelas transversais t1 e t2. Na primeira, os segmentos medem 3 e x; na segunda, x e 12" />
+   </Figuras>
+
+1. No triângulo <i>ABC</i> da figura, <i>DE</i> // <i>BC</i>. Com base nos segmentos indicados, assinale o valor correto de <i>y</i>.
+
+   <Figuras>
+     <Geo pontos={{ A: [1.9, 3.15], B: [0, 0], C: [4, 0], D: [1.1875, 1.969], E: [2.6875, 1.969] }} poligonos={[['A', 'B', 'C']]} tracejados={[['D', 'E']]} nomes={['A', 'B', 'C', 'D', 'E']} medidas={[{ de: 'A', para: 'D', texto: '3' }, { de: 'D', para: 'B', texto: '5' }, { de: 'A', para: 'E', texto: 'y' }, { de: 'E', para: 'C', texto: '10' }]} tamanho={180} descricao="Triângulo ABC com DE tracejado, paralelo à base BC; AD mede 3, DB mede 5, AE mede y e EC mede 10" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li><i>y</i> = 4</li>
+     <li><i>y</i> = 5</li>
+     <li><i>y</i> = 6</li>
+     <li><i>y</i> = 7</li>
+   </Alt>
+
+1. No triângulo <i>ABC</i> da figura, <i>DE</i> // <i>BC</i>. Sabe-se que <i>AD</i> = <i>x</i>&nbsp;cm, <i>DB</i> = 4&nbsp;cm, <i>AE</i> = 6&nbsp;cm e <i>EC</i> = (<i>x</i> + 2)&nbsp;cm. Aplique o Teorema de Tales, determine o valor de <i>x</i> e verifique a validade geométrica da solução encontrada.
+
+   <Figuras>
+     <Geo pontos={{ A: [1.9, 3.15], B: [0, 0], C: [4, 0], D: [0.95, 1.575], E: [2.95, 1.575] }} poligonos={[['A', 'B', 'C']]} tracejados={[['D', 'E']]} nomes={['A', 'B', 'C', 'D', 'E']} medidas={[{ de: 'A', para: 'D', texto: 'x' }, { de: 'D', para: 'B', texto: '4' }, { de: 'A', para: 'E', texto: '6' }, { de: 'E', para: 'C', texto: '*x* + 2' }]} tamanho={180} descricao="Triângulo ABC com DE tracejado, paralelo à base BC; AD mede x, DB mede 4, AE mede 6 e EC mede x + 2" />
+   </Figuras>
+
+1. No triângulo <i>ABC</i> da figura, <i>DE</i> // <i>BC</i>. Sabe-se que <i>AD</i> = (<i>x</i> − 1)&nbsp;cm, <i>DB</i> = 4&nbsp;cm, <i>AE</i> = <i>x</i>&nbsp;cm e <i>AC</i> = 10&nbsp;cm. Determine **todos os valores possíveis** de <i>x</i> e verifique a validade geométrica de cada solução.
+
+   <Figuras>
+     <Geo pontos={{ A: [1.9, 3.15], B: [0, 0], C: [4, 0], D: [1.14, 1.89], E: [2.74, 1.89] }} poligonos={[['A', 'B', 'C']]} tracejados={[['D', 'E']]} nomes={['A', 'B', 'C', 'D', 'E']} medidas={[{ de: 'A', para: 'D', texto: '*x* − 1' }, { de: 'D', para: 'B', texto: '4' }, { de: 'A', para: 'E', texto: 'x' }, { de: 'E', para: 'C', texto: '10 − *x*' }]} tamanho={180} descricao="Triângulo ABC com DE tracejado, paralelo à base BC; AD mede x − 1, DB mede 4, AE mede x e EC mede 10 − x" />
+   </Figuras>
+
+1. Durante uma aula prática do programa *Conexão Ciência* do SESI, alunos mediram sombras no pátio da escola. Uma estaca de 1,5&nbsp;m de altura projeta uma sombra de 2&nbsp;m. No mesmo instante, uma árvore projeta uma sombra de 8&nbsp;m. Utilizando o Teorema de Tales, calcule a altura da árvore.
+
+1. Na figura, <i>AD</i> é a bissetriz interna do ângulo <i>Â</i> do triângulo <i>ABC</i>, com <i>D</i> ∈ <i>BC</i>. Dados <i>AB</i> = 10&nbsp;cm, <i>AC</i> = 8&nbsp;cm e <i>BC</i> = 9&nbsp;cm, qual é a medida de <i>DC</i>?
+
+   <Figuras>
+     <Geo pontos={{ A: [6.5, 7.599], B: [0, 0], C: [9, 0], D: [5, 0] }} poligonos={[['A', 'B', 'C']]} tracejados={[['A', 'D']]} nomes={['A', 'B', 'C', 'D']} angulos={[{ v: 'A', de: 'B', para: 'D', raio: 20 }, { v: 'A', de: 'D', para: 'C', raio: 23 }]} medidas={[{ de: 'A', para: 'B', texto: '10' }, { de: 'A', para: 'C', texto: '8' }]} cotas={[{ de: 'B', para: 'C', texto: '9', dist: 30 }]} tamanho={190} descricao="Triângulo ABC com a bissetriz AD tracejada, D no lado BC; AB mede 10, AC mede 8 e BC mede 9" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li><i>DC</i> = 3&nbsp;cm</li>
+     <li><i>DC</i> = 4&nbsp;cm</li>
+     <li><i>DC</i> = 5&nbsp;cm</li>
+     <li><i>DC</i> = 6&nbsp;cm</li>
+   </Alt>
+
+1. No triângulo <i>ABC</i> da figura, <i>AD</i> é a bissetriz interna do ângulo <i>Â</i>, com <i>D</i> ∈ <i>BC</i>. Sabe-se que <i>AB</i> = 12&nbsp;cm, <i>AC</i> = 9&nbsp;cm e <i>BC</i> = 14&nbsp;cm. Determine as medidas de <i>BD</i> e de <i>DC</i>.
+
+   <Figuras>
+     <Geo pontos={{ A: [9.25, 7.644], B: [0, 0], C: [14, 0], D: [8, 0] }} poligonos={[['A', 'B', 'C']]} tracejados={[['A', 'D']]} nomes={['A', 'B', 'C', 'D']} angulos={[{ v: 'A', de: 'B', para: 'D', raio: 20 }, { v: 'A', de: 'D', para: 'C', raio: 23 }]} medidas={[{ de: 'A', para: 'B', texto: '12' }, { de: 'A', para: 'C', texto: '9' }]} cotas={[{ de: 'B', para: 'C', texto: '14', dist: 30 }]} tamanho={190} descricao="Triângulo ABC com a bissetriz AD tracejada, D no lado BC; AB mede 12, AC mede 9 e BC mede 14" />
+   </Figuras>
+
+1. Uma fábrica parceira do SESI produziu 350 peças em um turno de trabalho. O controle de qualidade identificou que 24% das peças apresentaram defeito. Quantas peças tiveram defeito?
+
+1. Em uma turma do programa *Conexão Ciência* do SESI, 480 alunos realizaram um experimento. Destes, 60 obtiveram resultado excelente. Que porcentagem de alunos obteve resultado excelente?
+
+1. Uma camiseta está à venda por R$&nbsp;80,00. A loja oferece um desconto de 10% sobre o preço original. Em seguida, aplica mais 5% de desconto sobre o *novo* preço. Calcule o preço final da camiseta, apresentando cada etapa separadamente.
+
+<Gabarito>
+  **1.** Alternativa c), <i>x</i> = 9: <Frac n="4" d="6" /> = <Frac n="6" d="<i>x</i>" />, logo 4<i>x</i> = 36
+
+  **2.** <i>x</i> = 4: <Frac n="4" d="<i>x</i> + 2" /> = <Frac n="6" d="9" />, logo 6(<i>x</i> + 2) = 36
+
+  **3.** <i>x</i> = 6: <Frac n="3" d="<i>x</i>" /> = <Frac n="<i>x</i>" d="12" />, logo <i>x</i><sup>2</sup> = 36, e a medida é positiva
+
+  **4.** Alternativa c), <i>y</i> = 6: <Frac n="3" d="5" /> = <Frac n="<i>y</i>" d="10" />, logo 5<i>y</i> = 30
+
+  **5.** <i>x</i> = 4: <Frac n="<i>x</i>" d="4" /> = <Frac n="6" d="<i>x</i> + 2" /> dá <i>x</i><sup>2</sup> + 2<i>x</i> − 24 = 0, com raízes 4 e −6. Só 4 serve, porque <i>AD</i> não pode ser negativo; com ele, <i>AD</i> = 4 e <i>EC</i> = 6
+
+  **6.** <i>x</i> = 2 ou <i>x</i> = 5: <Frac n="<i>x</i> − 1" d="4" /> = <Frac n="<i>x</i>" d="10 − <i>x</i>" /> dá <i>x</i><sup>2</sup> − 7<i>x</i> + 10 = 0. As duas servem, pois todas as medidas são positivas: com <i>x</i> = 2, <i>AD</i> = 1, <i>AE</i> = 2 e <i>EC</i> = 8; com <i>x</i> = 5, <i>AD</i> = 4, <i>AE</i> = 5 e <i>EC</i> = 5
+
+  **7.** 6&nbsp;m: <Frac n="1,5" d="2" /> = <Frac n="6" d="8" />
+
+  **8.** Alternativa b), <i>DC</i> = 4&nbsp;cm: <Frac n="10" d="9 − <i>DC</i>" /> = <Frac n="8" d="<i>DC</i>" />, logo 18 · <i>DC</i> = 72
+
+  **9.** <i>BD</i> = 8&nbsp;cm e <i>DC</i> = 6&nbsp;cm: <Frac n="12" d="<i>BD</i>" /> = <Frac n="9" d="14 − <i>BD</i>" />, logo 21 · <i>BD</i> = 168
+
+  **10.** 84 peças: 0,24 · 350
+
+  **11.** 12,5%: <Frac n="60" d="480" /> = 0,125
+
+  **12.** R$&nbsp;68,40: com 10% de desconto, 0,9 · 80 = R$&nbsp;72,00; com mais 5%, 0,95 · 72 = R$&nbsp;68,40
+</Gabarito>

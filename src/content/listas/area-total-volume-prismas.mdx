@@ -1,15 +1,26 @@
 ---
 titulo: "Área Total e Volume de Prismas"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre prismas: área total e volume do paralelepípedo, do cubo e dos prismas triangular e hexagonal regulares, capacidade em litros de aquário e piscina e o efeito de dobrar a aresta do cubo."
+resumo: "Área total e volume de prismas, cubo e paralelepípedo, com capacidade em litros: lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "25"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento."
+treino:
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=prisma&n=6"
+    titulo: "Prisma hexagonal para girar e abrir"
+    nota: "Abra a planificação e veja as peças da área total: seis retângulos e duas bases."
+  - ferramenta: "principio-de-cavalieri"
+    ajuste: "?par=prismas"
+    titulo: "Por que o volume é área da base vezes altura"
+    nota: "Incline o prisma: cada fatia mantém a área, e o volume não muda."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Figuras from '../../components/mat/Figuras.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Lembrete from '../../components/mat/Lembrete.astro';
 import Raiz from '../../components/mat/Raiz.astro';
 import Solido from '../../components/mat/Solido.astro';
@@ -64,3 +75,21 @@ import Solido from '../../components/mat/Solido.astro';
      <li>8</li>
      <li>16</li>
    </Alt>
+
+<Gabarito>
+  **1.** Área total: 94 cm<sup>2</sup>; volume: 60 cm<sup>3</sup>
+
+  **2.** Aresta: 5 cm; volume: 125 cm<sup>3</sup>
+
+  **3.** a) 4<Raiz>3</Raiz> cm<sup>2</sup>; b) 120 cm<sup>2</sup>; c) (120 + 8<Raiz>3</Raiz>) cm<sup>2</sup>; d) 40<Raiz>3</Raiz> cm<sup>3</sup>
+
+  **4.** a) 6<Raiz>3</Raiz> cm<sup>2</sup>; b) 60 cm<sup>2</sup>; c) (60 + 12<Raiz>3</Raiz>) cm<sup>2</sup>; d) 30<Raiz>3</Raiz> cm<sup>3</sup>
+
+  **5.** a) 72 L; b) 54 L
+
+  **6.** a) 48 000 L; b) 68 m<sup>2</sup>
+
+  **7.** Aresta da base: 4 cm; altura: 8 cm; volume: 128 cm<sup>3</sup>
+
+  **8.** Alternativa d), 8
+</Gabarito>

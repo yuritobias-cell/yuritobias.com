@@ -1,0 +1,352 @@
+---
+titulo: "Revisão: Função por Sentenças e Função Modular"
+descricao: "Lista de revisão da 3ª etapa do 1º ano do Ensino Médio: função definida por mais de uma sentença, módulo de um número, equações modulares e gráfico da função modular, com quadros de resumo e autoavaliação."
+resumo: "Função por várias sentenças, módulo, equações modulares e gráficos. Revisão do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "R6"
+instrucoes: "Resolva as questões no caderno, registrando todo o desenvolvimento. Os quadros Relembrando trazem as ideias principais de cada parte."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=modular&a=1&m=1&n=-4"
+    titulo: "Gráfico da função modular"
+    nota: "É a função h da questão 17. Mude os coeficientes e veja o V se deslocar."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eqmod&naturezas=inteira,vazio&nivel=basico"
+    titulo: "Lista de equações modulares"
+    nota: "Como as da questão 12. Algumas não têm solução."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+import Plano from '../../components/mat/Plano.astro';
+import Sistema from '../../components/mat/Sistema.astro';
+
+## Parte 1 – Função definida por mais de uma sentença
+
+<Lembrete titulo="Relembrando">
+  <Plano x={[-3, 4]} y={[-1, 4]} ux={21} uy={21} grade rotulosX={[1]} rotulosY={[1, 3]} curvas={[{ f: (x) => -x / 2 + 1.5, dominio: [-3, 1] }, { f: () => 3, dominio: [1, 4] }]} pontos={[[1, 3]]} abertos={[[1, 1]]} descricao="Gráfico em dois trechos: uma reta que desce até a bolinha aberta em (1, 1) e uma reta horizontal na altura 3, que começa na bolinha fechada em (1, 3)" />
+
+  <div class="formulas">
+    <i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>−<Frac n="1" d="2" /><i>x</i> + <Frac n="3" d="2" />,</span><span>se <i>x</i> &lt; 1</span><span>3,</span><span>se <i>x</i> ⩾ 1</span></Sistema><br />
+    **Para calcular** <i>f</i>(<i>a</i>): veja qual condição o número <i>a</i> satisfaz e use **só** aquela sentença.<br />
+    **Para esboçar**: desenhe cada sentença **apenas** no seu intervalo.<br />
+    Bolinha **fechada** (⩽ ou ⩾): o ponto pertence ao trecho. Bolinha **aberta** (&lt; ou >): não pertence.
+  </div>
+</Lembrete>
+
+1. Dada a função
+
+   <Formula centro>
+     <i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span><i>x</i><sup>2</sup> − 1,</span><span>se <i>x</i> ⩽ 0</span><span>3<i>x</i> − 2,</span><span>se <i>x</i> > 0</span></Sistema>
+   </Formula>
+
+   calcule:
+
+   <Alt cols={4}>
+     <li><i>f</i>(−2)</li>
+     <li><i>f</i>(0)</li>
+     <li><i>f</i>(1)</li>
+     <li><i>f</i>(4)</li>
+   </Alt>
+
+1. Considere a função
+
+   <Formula centro>
+     <i>f</i>(<i>x</i>) = <Sistema n={3} cols={2}><span>−<i>x</i> + 1,</span><span>se <i>x</i> &lt; −2</span><span>3,</span><span>se −2 ⩽ <i>x</i> ⩽ 1</span><span>2<i>x</i> + 1,</span><span>se <i>x</i> > 1</span></Sistema>
+   </Formula>
+
+   1. Calcule <i>f</i>(−5), <i>f</i>(−2), <i>f</i>(1) e <i>f</i>(3).
+   1. Calcule <i>f</i>(<i>f</i>(0)).
+
+1. Sendo
+
+   <Formula centro>
+     <i>g</i>(<i>x</i>) = <Sistema n={2} cols={2}><span><i>x</i> + 5,</span><span>se <i>x</i> &lt; 1</span><span><i>x</i><sup>2</sup>,</span><span>se <i>x</i> ⩾ 1</span></Sistema>
+   </Formula>
+
+   o valor de <i>g</i>(−3) + <i>g</i>(2) é:
+
+   <Alt cols={5}>
+     <li>4</li>
+     <li>6</li>
+     <li>8</li>
+     <li>10</li>
+     <li>13</li>
+   </Alt>
+
+1. Em uma cidade, a conta de água é calculada assim: consumo de até 10&nbsp;m<sup>3</sup> paga o valor fixo de R$&nbsp;30,00; acima disso, paga R$&nbsp;30,00 mais R$&nbsp;6,00 por m<sup>3</sup> que exceder os 10&nbsp;m<sup>3</sup>.
+
+   1. Escreva a função <i>C</i>(<i>x</i>) que dá o valor da conta para um consumo de <i>x</i> m<sup>3</sup>.
+   1. Quanto paga quem consome 8&nbsp;m<sup>3</sup>? E 15&nbsp;m<sup>3</sup>?
+   1. Uma família pagou R$&nbsp;84,00. Qual foi o seu consumo?
+
+1. Uma loja virtual cobra frete de R$&nbsp;15,00 em compras abaixo de R$&nbsp;200,00; a partir de R$&nbsp;200,00, o frete é grátis. O total pago por uma compra de <i>x</i> reais é
+
+   <Formula centro>
+     <i>T</i>(<i>x</i>) = <Sistema n={2} cols={2}><span><i>x</i> + 15,</span><span>se <i>x</i> &lt; 200</span><span><i>x</i>,</span><span>se <i>x</i> ⩾ 200</span></Sistema>
+   </Formula>
+
+   1. Calcule <i>T</i>(150) e <i>T</i>(200).
+   1. Ana tem R$&nbsp;190,00 em produtos no carrinho. Vale a pena acrescentar um produto de R$&nbsp;12,00? Justifique.
+
+1. Esboce o gráfico da função abaixo e determine o seu conjunto imagem.
+
+   <Formula centro>
+     <i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>−1,</span><span>se <i>x</i> &lt; 1</span><span><i>x</i>,</span><span>se <i>x</i> ⩾ 1</span></Sistema>
+   </Formula>
+
+1. Esboce o gráfico da função
+
+   <Formula centro>
+     <i>h</i>(<i>x</i>) = <Sistema n={3} cols={2}><span><i>x</i> + 4,</span><span>se <i>x</i> &lt; −2</span><span><i>x</i><sup>2</sup>,</span><span>se −2 ⩽ <i>x</i> ⩽ 2</span><span>4,</span><span>se <i>x</i> > 2</span></Sistema>
+   </Formula>
+
+1. O gráfico representa uma função <i>f</i> : ℝ → ℝ.
+
+   <Figuras>
+     <Plano x={[-2, 5]} y={[-1, 4]} ux={24} uy={24} grade rotulosX={[1, 2, 3, 4]} rotulosY={[1, 2, 3]} curvas={[{ f: (x) => -x + 2, dominio: [-1, 2] }, { f: () => 3, dominio: [2, 5] }]} pontos={[[2, 0]]} abertos={[[2, 3]]} descricao="Gráfico em dois trechos: uma reta que desce, corta o eixo y em 2 e termina na bolinha fechada em (2, 0), e uma reta horizontal na altura 3, que começa na bolinha aberta em (2, 3)" />
+   </Figuras>
+
+   A lei dessa função é:
+
+   <Alt cols={2}>
+     <li><i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>−<i>x</i> + 2,</span><span><i>x</i> &lt; 2</span><span>3,</span><span><i>x</i> ⩾ 2</span></Sistema></li>
+     <li><i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span><i>x</i> + 2,</span><span><i>x</i> ⩽ 2</span><span>3,</span><span><i>x</i> > 2</span></Sistema></li>
+     <li><i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>3,</span><span><i>x</i> ⩽ 2</span><span>−<i>x</i> + 2,</span><span><i>x</i> > 2</span></Sistema></li>
+     <li><i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>−<i>x</i> + 2,</span><span><i>x</i> ⩽ 2</span><span>3,</span><span><i>x</i> > 2</span></Sistema></li>
+     <li><i>f</i>(<i>x</i>) = <Sistema n={2} cols={2}><span>−<i>x</i> + 2,</span><span><i>x</i> ⩽ 2</span><span>2,</span><span><i>x</i> > 2</span></Sistema></li>
+   </Alt>
+
+1. Um plano de celular cobra R$&nbsp;40,00 por mês para até 100 minutos de ligação e R$&nbsp;0,50 por minuto que exceder os 100 minutos. Quem usar 130 minutos em um mês pagará:
+
+   <Alt cols={5}>
+     <li>R$&nbsp;15,00</li>
+     <li>R$&nbsp;40,00</li>
+     <li>R$&nbsp;55,00</li>
+     <li>R$&nbsp;65,00</li>
+     <li>R$&nbsp;105,00</li>
+   </Alt>
+
+## Parte 2 – Módulo de um número e equações modulares
+
+<Lembrete titulo="Relembrando">
+  <Geo setas={[[[-4.7, 0], [4.8, 0]]]} segmentos={[[[-4, -0.12], [-4, 0.12]], [[-3, -0.12], [-3, 0.12]], [[-2, -0.12], [-2, 0.12]], [[-1, -0.12], [-1, 0.12]], [[0, -0.12], [0, 0.12]], [[1, -0.12], [1, 0.12]], [[2, -0.12], [2, 0.12]], [[3, -0.12], [3, 0.12]], [[4, -0.12], [4, 0.12]], [[-3, 0.45], [-3, 0.95]], [[0, 0.45], [0, 0.95]], [[3, 0.45], [3, 0.95]]]} regioes={[{ d: [['M', [-3, 0.7]], ['L', [3, 0.7]]], contorno: 'realce' }]} textos={[{ em: [-1.5, 1.15], texto: '3' }, { em: [1.5, 1.15], texto: '3' }, { em: [-4, -0.5], texto: '−4' }, { em: [-3, -0.5], texto: '−3' }, { em: [-2, -0.5], texto: '−2' }, { em: [-1, -0.5], texto: '−1' }, { em: [0, -0.5], texto: '0' }, { em: [1, -0.5], texto: '1' }, { em: [2, -0.5], texto: '2' }, { em: [3, -0.5], texto: '3' }, { em: [4, -0.5], texto: '4' }]} tamanho={250} rotulo="|−3| = |3| = 3" descricao="Reta numérica de −4 a 4: a distância de −3 até o zero e a distância de 3 até o zero são iguais a 3" />
+
+  <div class="formulas">
+    **Módulo** é a distância até o zero:<br />
+    |<i>x</i>| = <Sistema n={2} cols={2}><span><i>x</i>,</span><span>se <i>x</i> ⩾ 0</span><span>−<i>x</i>,</span><span>se <i>x</i> &lt; 0</span></Sistema><br />
+    Por isso, |<i>x</i>| ⩾ 0 para todo <i>x</i> real.<br />
+    **Equação** |<i>A</i>| = <i>k</i>: se <i>k</i> > 0, <i>A</i> = <i>k</i> ou <i>A</i> = −<i>k</i>; se <i>k</i> = 0, <i>A</i> = 0; se <i>k</i> &lt; 0, **não há solução**.<br />
+    |<i>A</i>| = |<i>B</i>| ⇒ <i>A</i> = <i>B</i> ou <i>A</i> = −<i>B</i>.
+  </div>
+</Lembrete>
+
+1. Calcule:
+
+   <Alt cols={4}>
+     <li>|−12|</li>
+     <li>|5 − 9|</li>
+     <li>|3| − |−8|</li>
+     <li>−|−4|</li>
+   </Alt>
+
+1. Assinale a afirmação **verdadeira**:
+
+   <Alt cols={1}>
+     <li>|−5| = −5</li>
+     <li>|<i>x</i>| é positivo para todo número real <i>x</i>.</li>
+     <li>|<i>a</i>&nbsp;+&nbsp;<i>b</i>| = |<i>a</i>| + |<i>b</i>| para quaisquer <i>a</i> e <i>b</i>.</li>
+     <li>|−3| = |3|</li>
+     <li>−|2| = 2</li>
+   </Alt>
+
+1. Resolva, em ℝ:
+
+   <Alt cols={3}>
+     <li>|<i>x</i>| = 9</li>
+     <li>|<i>x</i>&nbsp;+&nbsp;2| = 6</li>
+     <li>|3<i>x</i>&nbsp;−&nbsp;6| = 9</li>
+     <li>|<i>x</i>&nbsp;−&nbsp;1| = 0</li>
+     <li>|2<i>x</i>&nbsp;+&nbsp;5| = −3</li>
+   </Alt>
+
+1. Os números reais cuja distância até 2, na reta numérica, é igual a 5 são as soluções de |<i>x</i>&nbsp;−&nbsp;2| = 5. Esse conjunto é:
+
+   <Alt cols={5}>
+     <li>\{3, 7\}</li>
+     <li>\{−3, 7\}</li>
+     <li>\{−7, 3\}</li>
+     <li>\{7\}</li>
+     <li>∅</li>
+   </Alt>
+
+1. Resolva a equação |<i>x</i>&nbsp;−&nbsp;4| = |2<i>x</i>&nbsp;+&nbsp;1|.
+
+1. **(Desafio)** Resolva a equação |<i>x</i>|<sup>2</sup> − 5|<i>x</i>| + 6 = 0. *Dica: chame |<i>x</i>| de <i>y</i>.*
+
+1. A temperatura ideal de um laboratório é 22&nbsp;°C, e são aceitas variações de até 3&nbsp;°C. Assim, a temperatura <i>T</i> é adequada quando |<i>T</i>&nbsp;−&nbsp;22| ⩽ 3.
+
+   1. Determine o intervalo de temperaturas adequadas.
+   1. Um termômetro marcou 26&nbsp;°C. A temperatura está adequada?
+
+## Parte 3 – Função modular: gráficos e imagem
+
+<Lembrete titulo="Relembrando">
+  <Plano x={[-4, 6]} y={[-2, 4]} ux={19} uy={19} grade rotulosX={[-2, 3]} rotulosY={[-2, 3]} curvas={[{ f: (x) => Math.abs(x), dominio: [-4, 4], estilo: 'cinza' }, { f: (x) => Math.abs(x) - 2, dominio: [-4, 4], estilo: 'tracejado' }, { f: (x) => Math.abs(x - 3), dominio: [-1, 6] }]} descricao="Três gráficos em forma de V: o de |x|, em cinza, com vértice na origem; o de |x − 3|, em verde, com vértice em (3, 0); e o de |x| − 2, tracejado, com vértice em (0, −2)" />
+
+  <div class="formulas">
+    O gráfico de <i>f</i>(<i>x</i>) = |<i>x</i>| tem forma de **V**, com vértice em (0, 0).<br />
+    Na figura: em cinza, |<i>x</i>|; em verde, |<i>x</i>&nbsp;−&nbsp;3|; tracejado, |<i>x</i>| − 2.<br />
+    <i>f</i>(<i>x</i>) = |<i>x</i>&nbsp;−&nbsp;<i>k</i>|: o V **se desloca** <i>k</i> unidades na horizontal (para a direita se <i>k</i> > 0). Vértice (<i>k</i>, 0).<br />
+    <i>f</i>(<i>x</i>) = |<i>x</i>| + <i>k</i>: o V se desloca <i>k</i> unidades na vertical. Vértice (0, <i>k</i>).<br />
+    Para <i>f</i>(<i>x</i>) = |<i>x</i>&nbsp;−&nbsp;<i>a</i>| + <i>b</i>: vértice (<i>a</i>, <i>b</i>) e imagem [<i>b</i>, +∞[.
+  </div>
+</Lembrete>
+
+1. Esboce o gráfico de cada função, indicando o vértice e o conjunto imagem:
+
+   <Alt cols={3}>
+     <li><i>f</i>(<i>x</i>) = |<i>x</i>&nbsp;+&nbsp;3|</li>
+     <li><i>g</i>(<i>x</i>) = |<i>x</i>| + 2</li>
+     <li><i>h</i>(<i>x</i>) = |<i>x</i>&nbsp;−&nbsp;1| − 4</li>
+   </Alt>
+
+1. O vértice do gráfico de <i>f</i>(<i>x</i>) = |<i>x</i>&nbsp;−&nbsp;5| + 1 é o ponto:
+
+   <Alt cols={5}>
+     <li>(1, 5)</li>
+     <li>(−5, 1)</li>
+     <li>(5, −1)</li>
+     <li>(−5, −1)</li>
+     <li>(5, 1)</li>
+   </Alt>
+
+1. O gráfico abaixo é de uma função modular.
+
+   <Figuras>
+     <Plano x={[-2, 6]} y={[-2, 3]} ux={24} uy={24} grade rotulosX={[1, 2, 3, 4, 5]} rotulosY={[-1, 1, 2]} curva={(x) => Math.abs(x - 2) - 1} dominio={[-1, 5]} pontos={[[2, -1]]} descricao="Gráfico em forma de V com vértice em (2, −1), que corta o eixo x em 1 e 3 e o eixo y em 1" />
+   </Figuras>
+
+   A lei dessa função é:
+
+   <Alt cols={5}>
+     <li>|<i>x</i>&nbsp;+&nbsp;2| − 1</li>
+     <li>|<i>x</i>&nbsp;−&nbsp;2| − 1</li>
+     <li>|<i>x</i>&nbsp;−&nbsp;2| + 1</li>
+     <li>|<i>x</i>&nbsp;+&nbsp;2| + 1</li>
+     <li>|<i>x</i>| − 3</li>
+   </Alt>
+
+1. Considere <i>f</i>(<i>x</i>) = |2<i>x</i>&nbsp;−&nbsp;4|.
+
+   1. Para qual valor de <i>x</i> temos <i>f</i>(<i>x</i>) = 0?
+   1. Calcule <i>f</i>(0) e <i>f</i>(5).
+   1. Esboce o gráfico de <i>f</i> e dê o seu conjunto imagem.
+
+1. Um carro está a 60&nbsp;km de uma cidade e segue em direção a ela, passando por ela e continuando na mesma estrada, a 20&nbsp;km/h. A distância <i>d</i> (em km) entre o carro e a cidade após <i>t</i> horas é dada por <i>d</i>(<i>t</i>) = |60&nbsp;−&nbsp;20<i>t</i>|.
+
+   1. Calcule <i>d</i>(1), <i>d</i>(3) e <i>d</i>(5).
+   1. Em que instantes o carro está a 20&nbsp;km da cidade?
+
+1. O conjunto imagem da função <i>f</i>(<i>x</i>) = |<i>x</i>| − 3 é:
+
+   <Alt cols={5}>
+     <li>ℝ</li>
+     <li>[0, +∞[</li>
+     <li>[3, +∞[</li>
+     <li>[−3, +∞[</li>
+     <li>]−∞, −3]</li>
+   </Alt>
+
+## Autoavaliação
+
+Marque como você se sente em cada conteúdo.
+
+<table class="tabela larga">
+  <caption>Autoavaliação por conteúdo</caption>
+  <thead>
+    <tr><th scope="col">Eu consigo…</th><th scope="col">Sim</th><th scope="col">Mais ou menos</th><th scope="col">Ainda não</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">calcular valores de uma função definida por mais de uma sentença.</th><td><input type="radio" name="auto1" aria-label="Sim" /></td><td><input type="radio" name="auto1" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto1" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">escrever a lei de uma função por partes a partir de uma situação ou de um gráfico.</th><td><input type="radio" name="auto2" aria-label="Sim" /></td><td><input type="radio" name="auto2" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto2" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">esboçar o gráfico de uma função por partes (bolinha aberta e fechada).</th><td><input type="radio" name="auto3" aria-label="Sim" /></td><td><input type="radio" name="auto3" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto3" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">calcular módulos e resolver equações modulares.</th><td><input type="radio" name="auto4" aria-label="Sim" /></td><td><input type="radio" name="auto4" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto4" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">esboçar o gráfico de uma função modular e encontrar o vértice e a imagem.</th><td><input type="radio" name="auto5" aria-label="Sim" /></td><td><input type="radio" name="auto5" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto5" aria-label="Ainda não" /></td></tr>
+  </tbody>
+</table>
+
+Tente resolver sozinho primeiro e use a <a class="fora" href="/video/2026/1em/r6">correção da lista</a> para conferir e tirar dúvidas.
+
+<Gabarito>
+  **1.** a) 3; b) −1; c) 1; d) 10
+
+  **2.** a) <i>f</i>(−5) = 6, <i>f</i>(−2) = 3, <i>f</i>(1) = 3 e <i>f</i>(3) = 7; b) <i>f</i>(<i>f</i>(0)) = <i>f</i>(3) = 7
+
+  **3.** Alternativa b), 6: <i>g</i>(−3) = 2 e <i>g</i>(2) = 4
+
+  **4.** a) <i>C</i>(<i>x</i>) = 30, se 0 ⩽ <i>x</i> ⩽ 10; <i>C</i>(<i>x</i>) = 30 + 6(<i>x</i> − 10), se <i>x</i> > 10<br />
+  b) 8&nbsp;m<sup>3</sup>: R$&nbsp;30,00; 15&nbsp;m<sup>3</sup>: R$&nbsp;60,00<br />
+  c) 19&nbsp;m<sup>3</sup>, pois os R$&nbsp;54,00 a mais pagam 9&nbsp;m<sup>3</sup> além dos 10
+
+  **5.** a) <i>T</i>(150) = 165 e <i>T</i>(200) = 200<br />
+  b) Sim: só com os R$&nbsp;190,00 em produtos, ela paga <i>T</i>(190) = 205 reais; com mais o produto de R$&nbsp;12,00, paga <i>T</i>(202) = 202 reais, ou seja, R$&nbsp;3,00 a menos
+
+  **6.** Gráfico abaixo; Im(<i>f</i>) = \{−1\} ∪ [1, +∞[
+
+  **7.** Gráfico abaixo; em <i>x</i> = −2, o trecho da reta termina na bolinha aberta (−2, 2), e a parábola começa na bolinha fechada (−2, 4)
+
+  <Figuras>
+    <Plano x={[-4, 5]} y={[-3, 5]} ux={20} uy={20} grade rotulosX={[-2, 1, 3]} rotulosY={[-2, 1, 3]} curvas={[{ f: () => -1, dominio: [-4, 1] }, { f: (x) => x, dominio: [1, 5] }]} pontos={[[1, 1]]} abertos={[[1, -1]]} rotulo="Questão 6" descricao="Reta horizontal na altura −1 até a bolinha aberta em (1, −1) e, a partir da bolinha fechada em (1, 1), a reta y = x, que sobe" />
+    <Plano x={[-6, 5]} y={[-2, 6]} ux={20} uy={20} grade rotulosX={[-4, -2, 2, 4]} rotulosY={[2, 4]} curvas={[{ f: (x) => x + 4, dominio: [-6, -2] }, { f: (x) => x * x, dominio: [-2, 2] }, { f: () => 4, dominio: [2, 5] }]} pontos={[[-2, 4], [0, 0], [2, 4]]} abertos={[[-2, 2]]} rotulo="Questão 7" descricao="Reta que sobe até a bolinha aberta em (−2, 2); parábola de (−2, 4), com bolinha fechada, até (2, 4), passando pela origem; e reta horizontal na altura 4 a partir daí" />
+  </Figuras>
+
+  **8.** Alternativa d): em <i>x</i> = 2, a bolinha fechada está no trecho −<i>x</i> + 2
+
+  **9.** Alternativa c), R$&nbsp;55,00: 40 + 30 · 0,50 = 55
+
+  **10.** a) 12; b) 4; c) 3 − 8 = −5; d) −4
+
+  **11.** Alternativa d): |−3| = |3| = 3
+
+  **12.** a) <i>S</i> = \{−9, 9\}; b) <i>S</i> = \{−8, 4\}; c) <i>S</i> = \{−1, 5\}; d) <i>S</i> = \{1\}; e) <i>S</i> = ∅, pois um módulo nunca é negativo
+
+  **13.** Alternativa b), \{−3, 7\}: <i>x</i> − 2 = 5 ou <i>x</i> − 2 = −5
+
+  **14.** <i>S</i> = \{−5, 1\}: <i>x</i> − 4 = 2<i>x</i> + 1 dá <i>x</i> = −5, e <i>x</i> − 4 = −2<i>x</i> − 1 dá <i>x</i> = 1
+
+  **15.** <i>S</i> = \{−3, −2, 2, 3\}: <i>y</i><sup>2</sup> − 5<i>y</i> + 6 = 0 dá <i>y</i> = 2 ou <i>y</i> = 3, então |<i>x</i>| = 2 ou |<i>x</i>| = 3
+
+  **16.** a) 19 ⩽ <i>T</i> ⩽ 25, ou seja, de 19&nbsp;°C a 25&nbsp;°C; b) Não: 26 − 22 = 4, e a variação aceita é de até 3&nbsp;°C
+
+  **17.** a) Vértice (−3, 0) e Im(<i>f</i>) = [0, +∞[<br />
+  b) Vértice (0, 2) e Im(<i>g</i>) = [2, +∞[<br />
+  c) Vértice (1, −4) e Im(<i>h</i>) = [−4, +∞[; o gráfico corta o eixo <i>x</i> em −3 e 5
+
+  <Figuras>
+    <Plano x={[-7, 3]} y={[-2, 5]} ux={18} uy={18} grade rotulosX={[-6, -3]} rotulosY={[3]} curva={(x) => Math.abs(x + 3)} pontos={[[-3, 0], [0, 3]]} rotulo="Questão 17, a)" descricao="Gráfico de |x + 3|: um V com vértice em (−3, 0), que corta o eixo y em 3" />
+    <Plano x={[-4, 4]} y={[-1, 6]} ux={18} uy={18} grade rotulosX={[-2, 2]} rotulosY={[2, 4]} curva={(x) => Math.abs(x) + 2} pontos={[[0, 2]]} rotulo="Questão 17, b)" descricao="Gráfico de |x| + 2: um V com vértice em (0, 2), que não toca o eixo x" />
+    <Plano x={[-5, 7]} y={[-5, 3]} ux={18} uy={18} grade rotulosX={[-3, 1, 5]} rotulosY={[-4, 2]} curva={(x) => Math.abs(x - 1) - 4} pontos={[[1, -4], [-3, 0], [5, 0], [0, -3]]} rotulo="Questão 17, c)" descricao="Gráfico de |x − 1| − 4: um V com vértice em (1, −4), que corta o eixo x em −3 e 5 e o eixo y em −3" />
+  </Figuras>
+
+  **18.** Alternativa e), (5, 1)
+
+  **19.** Alternativa b), |<i>x</i>&nbsp;−&nbsp;2| − 1: o vértice é (2, −1)
+
+  **20.** a) <i>x</i> = 2; b) <i>f</i>(0) = 4 e <i>f</i>(5) = 6; c) Vértice (2, 0) e Im(<i>f</i>) = [0, +∞[, com o gráfico abaixo
+
+  <Figuras>
+    <Plano x={[-2, 6]} y={[-1, 7]} ux={18} uy={18} grade rotulosX={[2, 5]} rotulosY={[4, 6]} curva={(x) => Math.abs(2 * x - 4)} pontos={[[2, 0], [0, 4], [5, 6]]} rotulo="Questão 20, c)" descricao="Gráfico de |2x − 4|: um V com vértice em (2, 0), que passa por (0, 4) e (5, 6)" />
+  </Figuras>
+
+  **21.** a) <i>d</i>(1) = 40&nbsp;km, <i>d</i>(3) = 0&nbsp;km e <i>d</i>(5) = 40&nbsp;km<br />
+  b) <i>t</i> = 2&nbsp;h, antes de chegar à cidade, e <i>t</i> = 4&nbsp;h, depois de passar por ela
+
+  **22.** Alternativa d), [−3, +∞[
+</Gabarito>

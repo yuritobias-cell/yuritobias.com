@@ -12,7 +12,7 @@ const grupos = ['Figuras', 'Números', 'Letras'].map((g) => ({ nome: g, cifras: 
 
 <Layout
   title="Cifrador de Mensagens"
-  description="Fichas imprimíveis com mensagens cifradas: figuras por sílaba ou letra para a alfabetização, contas, função, matriz, binário, cifra de César, palavra-chave e outras — com chave, dica ou desafio e gabarito."
+  description="Fichas para imprimir com mensagens cifradas: figuras por sílaba para a alfabetização, contas, função, matriz, binário e cifra de César. Com gabarito."
 >
   <div class="cif-root" role="main">
     <div class="wrap">
@@ -258,7 +258,7 @@ const grupos = ['Figuras', 'Números', 'Letras'].map((g) => ({ nome: g, cifras: 
   .cif-root .card .fig{ min-height:0; font-size:calc(1.05rem * var(--esc)); }
   .cif-root .card .fig.emoji, .cif-root .card .fig.simbolo{ font-size:calc(1.5rem * var(--esc)); }
   .cif-root .card .fig svg{ width:calc(1.6rem * var(--esc)); height:calc(1.6rem * var(--esc)); }
-  .cif-root .card .eq{ color:#777; }
+  .cif-root .card .eq{ color:var(--muted); }
   .cif-root .card .u{ font-weight:700; font-size:calc(1.1rem * var(--esc)); min-width:1.2rem; min-height:1.5em; }
   .cif-root .card .u.falta{ min-width:2.2rem; border-bottom:1.4px solid #333; }
 
@@ -294,7 +294,7 @@ const grupos = ['Figuras', 'Números', 'Letras'].map((g) => ({ nome: g, cifras: 
   .cif-root .gab .regra{ margin-bottom:.8rem; }
   .cif-root .discos{ text-align:center; }
   .cif-root .discos svg{ display:block; margin:0 auto; max-width:100%; height:auto; }
-  .cif-root .vazio{ color:#777; margin:0; }
+  .cif-root .vazio{ color:var(--muted); margin:0; }
   .cif-root .rodape{ margin-top:1.4rem; font-size:.82rem; color:var(--neutro); }
   .cif-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem 1.8rem; margin-top:2.4rem; padding-top:1.6rem; border-top:1px solid var(--traco); }
   .cif-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; margin:0 0 .3rem; }

@@ -24,14 +24,14 @@ const posts = (await getCollection('blog'))
 
 <Layout title={`Tag: ${nome}`} description={`Postagens do blog com a tag "${nome}".`}>
   <main class="max-w-2xl mx-auto px-6 py-16">
-    <a href="/blog" class="text-sm text-stone-400 hover:text-[var(--color-accent)] transition-colors mb-8 block">
+    <a href="/blog" class="text-sm text-muted hover:text-[var(--color-accent)] transition-colors mb-8 block">
       ← Blog
     </a>
 
     <h1 class="text-4xl font-display mb-2">
-      <span class="text-stone-400">Tag:</span> {nome}
+      <span class="text-muted">Tag:</span> {nome}
     </h1>
-    <p class="text-stone-500 mb-12">
+    <p class="text-muted mb-12">
       {posts.length} {posts.length === 1 ? 'postagem' : 'postagens'} com esta tag.
     </p>
 

@@ -1,14 +1,22 @@
 ---
 titulo: "Trigonometria Aplicada"
 descricao: "Lista de exercícios do 9º ano com seno, cosseno e tangente em situações reais — rampa de skate, poste estaiado e sombra de um prédio — e uma análise de erro conferida pelo Teorema de Pitágoras."
+resumo: "Seno, cosseno e tangente em situações reais: rampa de skate, poste estaiado e sombra de prédio. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "20"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g30/1"
+    titulo: "Seno, cosseno e tangente de 30°, 45° e 60°"
+    nota: "Leve o ponto até cada ângulo e veja de onde vêm os valores usados nas questões."
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
 
 1. A rampa de uma pista de skate tem 8 m de comprimento e forma um ângulo de 30° com o solo. (Use sen 30° = 0,5 e cos 30° = 0,87.)
 
@@ -58,3 +66,15 @@ import Geo from '../../components/mat/Geo.astro';
    1. Mais tarde, os raios solares passam a formar 45° com o solo. Qual passa a ser o comprimento da sombra?
 
 1. Um aluno afirmou que, em um triângulo retângulo de hipotenusa 20 cm, um dos ângulos agudos α satisfaz sen α = 0,8 e cos α = 0,5. Obtenha as medidas dos catetos, verifique com o Teorema de Pitágoras se esse triângulo pode existir e escreva sua justificativa. Se houver erro, corrija o valor incorreto.
+
+<Gabarito>
+  **1.** a) <i>x</i> = 4 m; b) <i>y</i> = 6,96 m
+
+  **2.** a) 9 : 0,87 ≈ 10,34 m<br />
+  b) 9 : 1,73 ≈ 5,20 m<br />
+  c) <Raiz>5,20<sup>2</sup> + 9<sup>2</sup></Raiz> ≈ 10,39 m, bem próximo de 10,34 m; a diferença vem dos arredondamentos de sen 60° e tg 60°
+
+  **3.** a) <i>h</i> = 14,5 m; b) 14,5 m
+
+  **4.** Os catetos seriam 16 cm e 10 cm, mas 16<sup>2</sup> + 10<sup>2</sup> = 356 e 20<sup>2</sup> = 400: esse triângulo não existe. Mantendo sen α = 0,8, o outro cateto mede 12 cm e o valor correto é cos α = 0,6.
+</Gabarito>

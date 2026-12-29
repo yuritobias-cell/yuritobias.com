@@ -1,6 +1,7 @@
 ---
 titulo: "Notação Científica, Potências e Racionalização"
 descricao: "Lista de exercícios do 9º ano sobre notação científica: converter entre decimal e notação científica, operar com potências de dez, expoentes racionais e racionalizar denominadores."
+resumo: "Notação científica: conversão, potências de dez, expoentes racionais e racionalização. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "05"
@@ -9,6 +10,7 @@ material: "05"
 import Alt from '../../components/mat/Alt.astro';
 import Formula from '../../components/mat/Formula.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Raiz from '../../components/mat/Raiz.astro';
 
 1. O programa *Conexão Ciência* do SESI apresentou dados sobre a indústria e o meio ambiente. Analise as grandezas abaixo e escreva cada uma em **notação científica** (na forma <i>a</i> × 10<sup><i>n</i></sup>, com 1 ≤ <i>a</i> &lt; 10) ou na forma **decimal**, conforme o caso.
@@ -81,3 +83,16 @@ import Raiz from '../../components/mat/Raiz.astro';
        </Frac>
      </li>
    </Alt>
+
+<Gabarito>
+  **1.** a) 4,5 × 10<sup>−8</sup> kg; b) 3 760 000 kWh; c) 1,2 × 10<sup>−7</sup> m; d) 0,0002034 tonelada por hora
+
+  **2.** a) 8 × 10<sup>8</sup>; b) 3 × 10<sup>5</sup>; c) 6 × 10<sup>−6</sup>; d) 6 × 10<sup>8</sup>
+
+  **3.** a) <Raiz i="3">8</Raiz> = 2; b) <Raiz i="3">27<sup>2</sup></Raiz> = 9; c) <Raiz i="4">16<sup>3</sup></Raiz> = 8; d) 32<sup>1/5</sup> = 2; e) 81<sup>3/4</sup> = 27; f) 4<sup>1/2</sup> = <Raiz>4</Raiz> = 2
+
+  **4.** a) <Frac n="<i>P</i><sup>1/2</sup>" d="<i>ρ</i><sup>1/2</sup>" /> = (<Frac n="<i>P</i>" d="<i>ρ</i>" />)<sup>1/2</sup> = <Raiz><Frac n="<i>P</i>" d="<i>ρ</i>" /></Raiz><br />
+  b) <i>v</i> = <Raiz><Frac n="12" d="3" /></Raiz> = <Raiz>4</Raiz> = 2 (não sobra radical no denominador)
+
+  **5.** a) <Frac><Fragment slot="n">4<Raiz>6</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac>; b) <Frac><Fragment slot="n"><Raiz>15</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac>; c) −15<Raiz>3</Raiz> − 30; d) <Raiz>7</Raiz> − 1; e) 3 + 2<Raiz>2</Raiz>
+</Gabarito>

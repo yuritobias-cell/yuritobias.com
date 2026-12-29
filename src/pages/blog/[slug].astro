@@ -60,11 +60,11 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
 <Layout title={post.data.title} description={post.data.description} ogImage={ogImage} ogType="article" schema={schema}>
   <main class="max-w-2xl mx-auto px-6 py-16">
 
-    <a href="/blog" class="text-sm text-stone-400 hover:text-[var(--color-accent)] transition-colors mb-8 block">
+    <a href="/blog" class="text-sm text-muted hover:text-[var(--color-accent)] transition-colors mb-8 block">
       ← Blog
     </a>
 
-    <p class="text-sm text-stone-400">
+    <p class="text-sm text-muted">
       <time>
         {post.data.date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}
       </time>
@@ -72,7 +72,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
     </p>
 
     <h1 class="text-4xl font-display mt-2 mb-4">{post.data.title}</h1>
-    <p class="text-stone-500 mb-4 text-base">{post.data.description}</p>
+    <p class="text-muted mb-4 text-base">{post.data.description}</p>
 
     <div class="mb-10">
       <Tags tags={post.data.tags} />
@@ -82,7 +82,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
 
     {post.data.series && (
       <aside aria-label="Série" class="mb-10 rounded-lg border border-stone-200 p-5">
-        <p class="text-sm text-stone-500 mb-2">
+        <p class="text-sm text-muted mb-2">
           {partesDaSerie.length > 1
             ? <>Parte {post.data.part} da série <strong class="text-[var(--color-ink)]">{post.data.series}</strong></>
             : <>Esta postagem abre a série <strong class="text-[var(--color-ink)]">{post.data.series}</strong> — as próximas partes aparecerão aqui.</>}
@@ -91,7 +91,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
           <ol class="text-sm space-y-1 list-none">
             {partesDaSerie.map(p => (
               <li>
-                <span class="text-stone-400">{p.data.part}.</span>{' '}
+                <span class="text-muted">{p.data.part}.</span>{' '}
                 {p.id === post.id
                   ? <span class="font-semibold">{p.data.title}</span>
                   : <a href={`/blog/${p.id}`} class="text-[var(--color-accent)] underline hover:no-underline">{p.data.title}</a>}
@@ -112,7 +112,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
       [&_a]:text-[var(--color-accent)] [&_a]:underline
       [&_strong]:font-semibold
       [&_code]:bg-stone-100 [&_code]:px-1 [&_code]:rounded [&_code]:text-sm
-      [&_blockquote]:border-l-4 [&_blockquote]:border-stone-300 [&_blockquote]:pl-4 [&_blockquote]:text-stone-500
+      [&_blockquote]:border-l-4 [&_blockquote]:border-stone-300 [&_blockquote]:pl-4 [&_blockquote]:text-muted
     ">
       <Content />
     </article>
@@ -122,7 +122,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
         <div>
           {postAnterior && (
             <a href={`/blog/${postAnterior.id}`} class="group block">
-              <span class="block text-stone-400 mb-1">← Anterior</span>
+              <span class="block text-muted mb-1">← Anterior</span>
               <span class="text-[var(--color-accent)] group-hover:underline">{postAnterior.data.title}</span>
             </a>
           )}
@@ -130,7 +130,7 @@ const postSeguinte = indiceCrono >= 0 && indiceCrono < cronologia.length - 1
         <div class="text-right">
           {postSeguinte && (
             <a href={`/blog/${postSeguinte.id}`} class="group block">
-              <span class="block text-stone-400 mb-1">Próxima →</span>
+              <span class="block text-muted mb-1">Próxima →</span>
               <span class="text-[var(--color-accent)] group-hover:underline">{postSeguinte.data.title}</span>
             </a>
           )}

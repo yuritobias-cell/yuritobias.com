@@ -78,8 +78,9 @@ const bate = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && 
     curvas: [{ f, quebras, especiais, cor, larg, op, traco }] (a primeira é a principal)
     retas:  [{ x | y, cor, traco }]  assíntotas e eixo de simetria
     pi: true marca o eixo x em múltiplos de π; 'graus' faz o mesmo e escreve em graus
-    pontos: [{ x, y, cor, rot }]  guias: [{ x0, y0, x1, y1, cor, cheia, larg }] */
-export function desenha({ W, H, jan, pi = false, curvas = [], retas = [], pontos = [], guias = [], titulo = '' }) {
+    pontos: [{ x, y, cor, rot }]  guias: [{ x0, y0, x1, y1, cor, cheia, larg }]
+    formas: [{ circ: [x, y, raio] | pol: [[x, y], …], fecha, cor, larg, traco, fundo }]  o que não é gráfico de função */
+export function desenha({ W, H, jan, pi = false, curvas = [], retas = [], pontos = [], guias = [], formas = [], titulo = '' }) {
   const { sx, sy } = escala(jan, W, H), x0 = jan.cx - jan.rx, x1 = jan.cx + jan.rx, y0 = jan.cy - jan.ry, y1 = jan.cy + jan.ry;
   const ux = (2 * jan.rx) / W, uy = (2 * jan.ry) / H, px = pi ? passoPi(40 * ux) : passoRedondo(28 * ux), py = passoRedondo(24 * uy), o = [], ocupado = [];
   const linha = (a, b, c, d, cor, l, extra = '') => o.push(`<line x1="${n1(a)}" y1="${n1(b)}" x2="${n1(c)}" y2="${n1(d)}" stroke="${cor}" stroke-width="${l}"${extra}/>`);
@@ -118,6 +119,19 @@ export function desenha({ W, H, jan, pi = false, curvas = [], retas = [], pontos
     c.desenho = `<path d="${d}" fill="none" stroke="${c.cor}" stroke-width="${c.larg ?? 3}" stroke-linejoin="round" stroke-linecap="round"${c.op ? ` opacity="${c.op}"` : ''}${c.traco ? ` stroke-dasharray="${c.traco}"` : ''}/>`;
   });
   o.push(...curvas.map((c) => c.desenho).reverse());
+  formas.forEach((f, i) => {
+    const cor = `fill="${f.fundo ?? 'none'}" stroke="${f.cor ?? 'none'}" stroke-width="${f.larg ?? 2.5}" stroke-linejoin="round"${f.traco ? ` stroke-dasharray="${f.traco}"` : ''}`, pts = [];
+    if (f.circ) {
+      const [x, y, raio] = f.circ, rx = (raio / (2 * jan.rx)) * W, ry = (raio / (2 * jan.ry)) * H, n = Math.min(400, Math.ceil(rx));
+      o.push(`<ellipse cx="${sx(x).toFixed(2)}" cy="${sy(y).toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" ${cor}/>`);
+      for (let k = 0; k <= n; k++) pts.push([sx(x) + rx * Math.cos((2 * PI * k) / n), sy(y) + ry * Math.sin((2 * PI * k) / n)]);
+    } else {
+      const l = f.pol.map(([x, y]) => [sx(x), sy(y)]);
+      o.push(`<path d="M${l.map((q) => q.map((v) => v.toFixed(2)).join(' ')).join('L')}${f.fecha ? 'Z' : ''}" ${cor}/>`);
+      for (let j = 1; j < l.length; j++) { const [a, b] = [l[j - 1], l[j]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6) || 1; for (let k = 0; k <= n; k++) pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); }
+    }
+    if (f.cor) principal = [...principal, ...pts.map(([px, py]) => ({ px, py, t: `f${i}` }))];      // os rótulos desviam das formas
+  });
   for (const [x, y, t] of rotX) texto(x, y, t);
   for (const [x, y, t] of rotY) texto(x, y, t, { anc: ancY });
   if (y0 <= 0 && y1 >= 0) texto(W - 9, ex - 8, 'x', { corpo: 14, est: ' font-style="italic"' });
@@ -125,7 +139,7 @@ export function desenha({ W, H, jan, pi = false, curvas = [], retas = [], pontos
   for (const g of guias) linha(sx(g.x0), sy(g.y0), sx(g.x1), sy(g.y1), g.cor, g.larg ?? 1.6, g.cheia ? '' : ' stroke-dasharray="3 3"');
   // pontos, e os rótulos na posição que menos atrapalha
   const vis = pontos.filter((p) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1);
-  for (const p of vis) { o.push(`<circle cx="${n1(sx(p.x))}" cy="${n1(sy(p.y))}" r="${p.raio ?? 5}" fill="${p.cor}" stroke="#fff" stroke-width="1.5"/>`); ocupado.push({ x: sx(p.x) - 6, y: sy(p.y) - 6, w: 12, h: 12 }); }
+  for (const p of vis) { if (p.raio !== 0) o.push(`<circle cx="${n1(sx(p.x))}" cy="${n1(sy(p.y))}" r="${p.raio ?? 5}" fill="${p.cor}" stroke="#fff" stroke-width="1.5"/>`); ocupado.push({ x: sx(p.x) - 6, y: sy(p.y) - 6, w: 12, h: 12 }); }
   for (const p of vis) {
     if (!p.rot) continue;
     const w = p.rot.length * LARG + 4, cx = sx(p.x), cy = sy(p.y);

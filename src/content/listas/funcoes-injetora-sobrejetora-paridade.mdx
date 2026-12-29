@@ -1,15 +1,27 @@
 ---
 titulo: "Funções Injetora, Sobrejetora, Bijetora e Paridade"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio: classificar funções em injetora, sobrejetora ou bijetora por diagramas de flechas e pela lei, restringir domínio, e estudar funções pares e ímpares algebricamente e pela simetria do gráfico, com questões adaptadas do ENEM e da Fuvest."
+resumo: "Função injetora, sobrejetora, bijetora, par e ímpar, por diagrama, lei e gráfico: lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "10"
 instrucoes: "Resolva os exercícios diretamente no seu caderno."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=1&b=0&c=-1"
+    titulo: "Uma função par no gráfico"
+    nota: "O gráfico é simétrico ao eixo y. Uma reta horizontal acima do vértice o corta em dois pontos: em ℝ, a função não é injetora."
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=cubica&a=1/2&r=-2&s=0&t=2"
+    titulo: "Uma função ímpar no gráfico"
+    nota: "Meia volta em torno da origem leva o gráfico nele mesmo."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Figuras from '../../components/mat/Figuras.astro';
 import Flechas from '../../components/mat/Flechas.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
 
 1. Os diagramas a seguir representam funções <i>f</i> : <i>A</i> → <i>B</i>. Classifique cada uma como **injetora**, **sobrejetora**, **bijetora** ou **nenhuma das anteriores**, justificando sua resposta.
 
@@ -83,3 +95,37 @@ import Flechas from '../../components/mat/Flechas.astro';
    1. Mostre algebricamente que <i>f</i> é uma função **ímpar**.
    1. Determine os valores de <i>x</i> para os quais <i>f</i>(<i>x</i>) = 0.
    1. <i>f</i> é injetora? Analise se <i>f</i>(1) = <i>f</i>(−1) implica que não é injetora, ou verifique pelo critério algébrico.
+
+<Gabarito>
+  **1.** (a) Bijetora: cada elemento de <i>B</i> é imagem de exatamente um elemento de <i>A</i><br />
+  (b) Sobrejetora: todo elemento de <i>B</i> é imagem, mas 2 e 4 têm a mesma imagem, <i>b</i><br />
+  (c) Injetora: as imagens são todas diferentes, mas <i>b</i> não é imagem de ninguém
+
+  **2.** Alternativa a)
+
+  **3.** a) <i>f</i>(2) = <i>f</i>(−2) = 4, então <i>f</i> não é injetora<br />
+  b) Não: não existe <i>x</i> real com <i>x</i><sup>2</sup> = −4<br />
+  c) Sim: em [0, +∞), números diferentes têm quadrados diferentes, e todo <i>y</i> ≥ 0 é imagem de <Raiz><i>y</i></Raiz>
+
+  **4.** a) (1, 2), (2, 4), (3, 6) e (4, 8)<br />
+  b) É injetora: se 2<i>x</i><sub>1</sub> = 2<i>x</i><sub>2</sub>, então <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub><br />
+  c) É sobrejetora: a imagem, \{2, 4, 6, 8\}, é igual a <i>B</i><br />
+  d) É bijetora
+
+  **5.** Alternativa b)
+
+  **6.** a) Par: <i>f</i>(−<i>x</i>) = <i>x</i><sup>4</sup> − 3<i>x</i><sup>2</sup> + 1 = <i>f</i>(<i>x</i>)<br />
+  b) Ímpar: <i>g</i>(−<i>x</i>) = −5<i>x</i><sup>3</sup> + <i>x</i> = −<i>g</i>(<i>x</i>)<br />
+  c) Nem par nem ímpar: <i>h</i>(−<i>x</i>) = <i>x</i><sup>2</sup> − 2<i>x</i>, diferente de <i>h</i>(<i>x</i>) e de −<i>h</i>(<i>x</i>)<br />
+  d) Par: <i>p</i>(−<i>x</i>) = |−<i>x</i>| + 3 = |<i>x</i>| + 3 = <i>p</i>(<i>x</i>)
+
+  **7.** a) Simetria em relação ao eixo <i>y</i><br />
+  b) Simetria em relação à origem<br />
+  c) Par: <i>f</i>(−<i>x</i>) = (−<i>x</i>)<sup>2</sup> − 4 = <i>x</i><sup>2</sup> − 4 = <i>f</i>(<i>x</i>); o gráfico é simétrico em relação ao eixo <i>y</i>
+
+  **8.** Alternativa b), 0: com <i>x</i> = 0, <i>f</i>(0) = −<i>f</i>(0), então 2<i>f</i>(0) = 0
+
+  **9.** a) <i>f</i>(−<i>x</i>) = (−<i>x</i>)<sup>3</sup> − (−<i>x</i>) = −<i>x</i><sup>3</sup> + <i>x</i> = −<i>f</i>(<i>x</i>)<br />
+  b) −1, 0 e 1<br />
+  c) Não é injetora: <i>f</i>(−1) = <i>f</i>(0) = <i>f</i>(1) = 0
+</Gabarito>

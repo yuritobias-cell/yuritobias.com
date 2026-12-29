@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Desenhos no Plano Cartesiano"
-  description="Atividade de desenho secreto no plano cartesiano: o aluno marca os pares ordenados, liga os pontos na ordem e descobre a figura. Mais de 60 desenhos do fácil ao desafio — bichos, objetos, games e personagens —, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 pronta com gabarito, para imprimir ou baixar em PDF."
+  description="Desenho secreto no plano cartesiano: o aluno marca os pares ordenados, liga os pontos e descobre a figura. Mais de 60 desenhos em A4, com gabarito."
 >
   <div class="dc-root" role="main">
     <header class="masthead">
@@ -43,6 +43,8 @@ import Layout from '../../layouts/Layout.astro';
             </div>
           </div>
           <p class="hint">Cada desenho marcado vira uma folha do aluno. <b id="contagem"></b></p>
+          <p class="dica marcas">Personagens e símbolos de marcas são de seus donos e ficam
+          <a href="#marcas">fora da licença do site</a>.</p>
           <div class="chips temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
           <div class="grupos" id="grupos"></div>
         </div>
@@ -96,9 +98,16 @@ import Layout from '../../layouts/Layout.astro';
       América, os pontos do contorno estão <b>todos à mesma distância do centro</b>. Peça que a
       turma ache o centro e confira com Pitágoras: na Pokébola, cada ponto do círculo maior está
       a √65 de (9, 9), no 1º quadrante com coordenadas inteiras.</p>
-      <p class="nota-final">Os pontos ficam sempre nos cruzamentos da malha. Nada é enviado para
-      servidor nenhum. Personagens e marcas são de seus respectivos donos e aparecem aqui em
-      versão simplificada, para uso em sala de aula.</p>
+      <h2 id="marcas">Personagens e marcas</h2>
+      <p>Os personagens e símbolos de jogos, filmes, séries, quadrinhos e animes, como Pikachu,
+      Mickey e Homem-Aranha, <b>pertencem aos seus donos</b> e aparecem aqui em versão
+      simplificada, para uso em sala de aula. Eles ficam <b>fora da licença</b>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+      do site, que não autoriza ninguém a publicá-los ou adaptá-los em outro lugar. Os outros
+      desenhos e os textos seguem a licença normalmente.</p>
+      <p class="nota-final">Os pontos ficam sempre nos cruzamentos da malha. As folhas são
+      montadas no seu navegador. O site conta só que foram impressas ou baixadas, nunca quais
+      desenhos você escolheu.</p>
     </section>
   </div>
 </Layout>
@@ -111,7 +120,7 @@ import Layout from '../../layouts/Layout.astro';
      mesmo desenho (src/utils/folha-cartesiana.js + src/utils/pdf.js).
      ============================================================ */
   .dc-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule-c:#E2DDD6;
+    --bg:#F8F6F1; --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule-c:#E2DDD6;
     --paper:#FFFFFF; --destaque:#A8442B;
     --font-display:'Playfair Display',Georgia,serif;
     --font-body:'IBM Plex Sans',system-ui,sans-serif;
@@ -188,7 +197,7 @@ import Layout from '../../layouts/Layout.astro';
     align-items:center;gap:4px;transition:.16s}
   .dc-root .mini svg{width:46px;height:46px;display:block}
   .dc-root .mini span{font-size:11.5px;line-height:1.2;text-align:center}
-  .dc-root .mini small{font-family:var(--font-mono);font-size:10px;opacity:.75}
+  .dc-root .mini small{font-family:var(--font-mono);font-size:10px}
   .dc-root .mini:hover{border-color:var(--muted);color:var(--ink)}
   .dc-root .mini[aria-pressed="true"]{border-color:var(--accent);background:#EEF4F3;color:var(--accent);
     box-shadow:inset 0 0 0 1px var(--accent)}
@@ -216,6 +225,9 @@ import Layout from '../../layouts/Layout.astro';
   .dc-root .theory h2{font-family:var(--font-display);font-size:22px;margin:22px 0 8px}
   .dc-root .theory p{color:var(--muted);font-size:14.5px;margin:0 0 10px}
   .dc-root .theory b{color:var(--ink)}
+  .dc-root #marcas{scroll-margin-top:16px}
+  .dc-root .marcas{margin:2px 0 12px}
+  .dc-root .marcas a,.dc-root .theory a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
   .dc-root .nota-final{font-size:13px!important}
 
   /* ----- impressão: só as folhas, cada uma numa página, em tamanho real ----- */
@@ -245,6 +257,7 @@ import Layout from '../../layouts/Layout.astro';
 import { DESENHOS, NIVEIS, TEMAS, nivelDe, totalPontos, desenho } from '../../utils/desenhos-cartesianos.js';
 import { folhaDoDesenho, miniatura } from '../../utils/folha-cartesiana.js';
 import { pdfDePaginas, svgDaPagina } from '../../utils/pdf.js';
+import { baixa } from '../../utils/baixa.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -341,16 +354,6 @@ function render() {
 /* ---------- impressão e downloads ---------- */
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nomeArquivo = (d, tipo) => `plano-cartesiano-${slug(d.nome)}${tipo === 'gabarito' ? '-gabarito' : ''}`;
-function baixa(blob, nome) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nome;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
 $('btnImprimir').addEventListener('click', () => window.print());
 $('btnPdf').addEventListener('click', () => {
   if (!folhas.length) return;

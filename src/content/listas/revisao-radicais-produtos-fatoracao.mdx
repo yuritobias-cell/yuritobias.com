@@ -1,0 +1,127 @@
+---
+titulo: "Revisão: Radicais, Produtos Notáveis e Fatoração"
+descricao: "Lista de revisão da 1ª etapa do 9º ano: simplificação e operações com radicais, racionalização de denominadores, produtos notáveis e fatoração."
+resumo: "Radicais, racionalização, produtos notáveis e fatoração. Lista de revisão do 9º ano, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "R1"
+instrucoes: "Resolva os exercícios diretamente no seu caderno."
+treino:
+  - ferramenta: "gerador-fatoracao"
+    ajuste: "?direcoes=desenvolver&casos=difq,tqp"
+    titulo: "Lista de produtos notáveis"
+    nota: "Quadrado da soma, quadrado da diferença e produto da soma pela diferença, como na questão 6."
+  - ferramenta: "gerador-fatoracao"
+    ajuste: "?direcoes=fatorar&casos=comum,difq,tqp"
+    titulo: "Lista de fatoração"
+    nota: "Para as questões 7 e 8: primeiro descubra o caso, depois fatore até o fim."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Simplifique cada radical na forma <i>a</i><Raiz><i>b</i></Raiz>, com <i>b</i> sem fatores quadrados perfeitos. Apresente a decomposição em fatores primos de cada radicando.
+
+   <Alt cols={4}>
+     <li><Raiz>72</Raiz></li>
+     <li><Raiz>98</Raiz></li>
+     <li><Raiz>180</Raiz></li>
+     <li><Raiz>300</Raiz></li>
+   </Alt>
+
+1. Para cada radical, determine entre quais dois inteiros consecutivos ele se encontra e estime seu valor com uma casa decimal.
+
+   <Alt cols={3}>
+     <li><Raiz>30</Raiz></li>
+     <li><Raiz>85</Raiz></li>
+     <li><Raiz>150</Raiz></li>
+   </Alt>
+
+1. Simplifique cada radical e realize a operação indicada. Apresente o desenvolvimento completo.
+
+   <Alt cols={2}>
+     <li><Raiz>32</Raiz> + <Raiz>8</Raiz></li>
+     <li><Raiz>75</Raiz> − <Raiz>48</Raiz> + <Raiz>27</Raiz></li>
+     <li>2<Raiz>12</Raiz> + 3<Raiz>27</Raiz> − <Raiz>75</Raiz></li>
+     <li><Raiz>20</Raiz> · <Raiz>5</Raiz></li>
+   </Alt>
+
+1. Racionalize os denominadores e simplifique os resultados. Apresente o desenvolvimento completo.
+
+   <Alt cols={4}>
+     <li><Frac><Fragment slot="n">8</Fragment><Fragment slot="d"><Raiz>2</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">15</Fragment><Fragment slot="d"><Raiz>5</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">6</Fragment><Fragment slot="d">3<Raiz>3</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d"><Raiz>7</Raiz></Fragment></Frac></li>
+   </Alt>
+
+1. Racionalize os denominadores utilizando o binômio conjugado. Apresente o desenvolvimento completo e o resultado simplificado.
+
+   <Alt cols={3}>
+     <li><Frac><Fragment slot="n">3</Fragment><Fragment slot="d"><Raiz>5</Raiz> + <Raiz>2</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">10</Fragment><Fragment slot="d"><Raiz>7</Raiz> − <Raiz>3</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n"><Raiz>6</Raiz></Fragment><Fragment slot="d"><Raiz>6</Raiz> + <Raiz>2</Raiz></Fragment></Frac></li>
+   </Alt>
+
+1. Desenvolva cada produto notável, identificando o caso utilizado em cada item.
+
+   <Alt cols={2}>
+     <li>(<i>x</i> + 5)<sup>2</sup></li>
+     <li>(3<i>a</i> − 2<i>b</i>)<sup>2</sup></li>
+     <li>(4<i>x</i> + 1)(4<i>x</i> − 1)</li>
+     <li>(2<i>x</i> − 3<i>y</i>)<sup>2</sup></li>
+     <li>(5<i>a</i> + 2<i>b</i>)(5<i>a</i> − 2<i>b</i>)</li>
+   </Alt>
+
+1. Fatore completamente cada expressão, indicando o método utilizado.
+
+   1. 10<i>x</i><sup>2</sup> + 15<i>x</i> *(fator comum)*
+   1. <i>ax</i> − <i>ay</i> + <i>bx</i> − <i>by</i> *(agrupamento)*
+   1. 9<i>x</i><sup>2</sup> − 1 *(diferença de quadrados)*
+
+1. Identifique o tipo de fatoração adequado e fatore completamente cada expressão.
+
+   <Alt cols={2}>
+     <li>25<i>x</i><sup>2</sup> − 49</li>
+     <li><i>x</i><sup>2</sup> − 8<i>x</i> + 16</li>
+     <li>3<i>x</i><sup>3</sup> − 12<i>x</i></li>
+     <li><i>a</i><sup>2</sup> + 6<i>ab</i> + 9<i>b</i><sup>2</sup></li>
+   </Alt>
+
+1. Desenvolva os produtos notáveis abaixo envolvendo radicais e simplifique ao máximo.
+
+   <Alt cols={3}>
+     <li>(<Raiz>3</Raiz> + <Raiz>2</Raiz>)<sup>2</sup></li>
+     <li>(<Raiz>5</Raiz> − <Raiz>2</Raiz>)(<Raiz>5</Raiz> + <Raiz>2</Raiz>)</li>
+     <li>(2<Raiz>3</Raiz> − 1)<sup>2</sup></li>
+   </Alt>
+
+<Gabarito>
+  **1.** a) 72 = 2<sup>3</sup> · 3<sup>2</sup>, logo <Raiz>72</Raiz> = 6<Raiz>2</Raiz>; b) 98 = 2 · 7<sup>2</sup>, logo <Raiz>98</Raiz> = 7<Raiz>2</Raiz><br />
+  c) 180 = 2<sup>2</sup> · 3<sup>2</sup> · 5, logo <Raiz>180</Raiz> = 6<Raiz>5</Raiz>; d) 300 = 2<sup>2</sup> · 3 · 5<sup>2</sup>, logo <Raiz>300</Raiz> = 10<Raiz>3</Raiz>
+
+  **2.** a) Entre 5 e 6, cerca de 5,5; b) Entre 9 e 10, cerca de 9,2; c) Entre 12 e 13, cerca de 12,2
+
+  **3.** a) 4<Raiz>2</Raiz> + 2<Raiz>2</Raiz> = 6<Raiz>2</Raiz>; b) 5<Raiz>3</Raiz> − 4<Raiz>3</Raiz> + 3<Raiz>3</Raiz> = 4<Raiz>3</Raiz><br />
+  c) 4<Raiz>3</Raiz> + 9<Raiz>3</Raiz> − 5<Raiz>3</Raiz> = 8<Raiz>3</Raiz>; d) <Raiz>100</Raiz> = 10
+
+  **4.** a) <Frac><Fragment slot="n">8<Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> = 4<Raiz>2</Raiz>; b) <Frac><Fragment slot="n">15<Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac> = 3<Raiz>5</Raiz>; c) <Frac><Fragment slot="n">6<Raiz>3</Raiz></Fragment><Fragment slot="d">9</Fragment></Frac> = <Frac><Fragment slot="n">2<Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac>; d) <Frac><Fragment slot="n"><Raiz>14</Raiz></Fragment><Fragment slot="d">7</Fragment></Frac>
+
+  **5.** a) <Frac><Fragment slot="n">3(<Raiz>5</Raiz> − <Raiz>2</Raiz>)</Fragment><Fragment slot="d">5 − 2</Fragment></Frac> = <Raiz>5</Raiz> − <Raiz>2</Raiz><br />
+  b) <Frac><Fragment slot="n">10(<Raiz>7</Raiz> + <Raiz>3</Raiz>)</Fragment><Fragment slot="d">7 − 3</Fragment></Frac> = <Frac><Fragment slot="n">5(<Raiz>7</Raiz> + <Raiz>3</Raiz>)</Fragment><Fragment slot="d">2</Fragment></Frac><br />
+  c) <Frac><Fragment slot="n"><Raiz>6</Raiz>(<Raiz>6</Raiz> − <Raiz>2</Raiz>)</Fragment><Fragment slot="d">6 − 2</Fragment></Frac> = <Frac><Fragment slot="n">6 − 2<Raiz>3</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac> = <Frac><Fragment slot="n">3 − <Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+
+  **6.** a) <i>x</i><sup>2</sup> + 10<i>x</i> + 25 (quadrado da soma); b) 9<i>a</i><sup>2</sup> − 12<i>ab</i> + 4<i>b</i><sup>2</sup> (quadrado da diferença)<br />
+  c) 16<i>x</i><sup>2</sup> − 1 (produto da soma pela diferença); d) 4<i>x</i><sup>2</sup> − 12<i>xy</i> + 9<i>y</i><sup>2</sup> (quadrado da diferença)<br />
+  e) 25<i>a</i><sup>2</sup> − 4<i>b</i><sup>2</sup> (produto da soma pela diferença)
+
+  **7.** a) 5<i>x</i>(2<i>x</i> + 3); b) <i>a</i>(<i>x</i> − <i>y</i>) + <i>b</i>(<i>x</i> − <i>y</i>) = (<i>x</i> − <i>y</i>)(<i>a</i> + <i>b</i>); c) (3<i>x</i> + 1)(3<i>x</i> − 1)
+
+  **8.** a) (5<i>x</i> + 7)(5<i>x</i> − 7) (diferença de quadrados); b) (<i>x</i> − 4)<sup>2</sup> (trinômio quadrado perfeito)<br />
+  c) 3<i>x</i>(<i>x</i><sup>2</sup> − 4) = 3<i>x</i>(<i>x</i> + 2)(<i>x</i> − 2) (fator comum e diferença de quadrados)<br />
+  d) (<i>a</i> + 3<i>b</i>)<sup>2</sup> (trinômio quadrado perfeito)
+
+  **9.** a) 3 + 2<Raiz>6</Raiz> + 2 = 5 + 2<Raiz>6</Raiz>; b) 5 − 2 = 3; c) 12 − 4<Raiz>3</Raiz> + 1 = 13 − 4<Raiz>3</Raiz>
+</Gabarito>

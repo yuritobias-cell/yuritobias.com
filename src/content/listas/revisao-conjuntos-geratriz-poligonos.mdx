@@ -1,0 +1,139 @@
+---
+titulo: "Revisão: Conjuntos, Fração Geratriz e Polígonos"
+descricao: "Lista de revisão da 1ª etapa do 1º ano do Ensino Médio: relações entre conjuntos, diagrama de Venn, fração geratriz de dízimas simples e compostas, soma dos ângulos internos e diagonais de polígonos."
+resumo: "Conjuntos, diagrama de Venn, fração geratriz, ângulos e diagonais de polígonos. Revisão do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "R1"
+instrucoes: "Apresente todo o desenvolvimento. Respostas sem justificativa não serão consideradas."
+treino:
+  - ferramenta: "gerador-inteiros-e-fracoes"
+    ajuste: "?tipos=conv&conjuntos=frac"
+    titulo: "Lista de decimais e frações"
+    nota: "Passar decimal exato para fração e simplificar, como no fim das questões 5 e 6."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Periodo from '../../components/mat/Periodo.astro';
+import Venn from '../../components/mat/Venn.astro';
+
+1. Dados os conjuntos <i>A</i> = \{2, 4, 6, 8, 10\}, <i>B</i> = \{1, 2, 3, 4, 5\} e <i>C</i> = \{4, 8\}, classifique cada afirmação abaixo como **verdadeira** ou **falsa** e justifique:
+
+   <Alt cols={3}>
+     <li>6 ∈ <i>B</i></li>
+     <li>4 ∈ <i>A</i> ∩ <i>B</i></li>
+     <li><i>C</i> ⊂ <i>A</i></li>
+     <li><i>C</i> ⊂ <i>B</i></li>
+     <li>\{2, 4\} ⊂ <i>A</i> ∩ <i>B</i></li>
+   </Alt>
+
+1. Dados os conjuntos <i>P</i> = \{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>\} e <i>Q</i> = \{<i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>\}, determine:
+
+   1. <i>P</i> ∪ <i>Q</i>
+   1. <i>P</i> ∩ <i>Q</i>
+   1. O número de elementos de <i>P</i> ∪ <i>Q</i>.
+   1. Verifique se <i>P</i> ∩ <i>Q</i> ⊂ <i>P</i>. Justifique.
+
+1. Em uma pesquisa com 50 estudantes, 30 praticam futebol, 20 praticam natação e 8 praticam os dois esportes.
+
+   1. Represente a situação em um Diagrama de Venn, indicando a quantidade de estudantes em cada região.
+   1. Quantos estudantes não praticam nenhum dos dois esportes?
+
+1. Em uma escola, 60 alunos foram questionados sobre o uso de dois aplicativos, <i>X</i> e <i>Y</i>. Sabe-se que 35 usam o aplicativo <i>X</i>, 28 usam o aplicativo <i>Y</i> e 10 usam os dois.
+
+   1. Quantos alunos usam apenas o aplicativo <i>X</i>?
+   1. Quantos alunos usam apenas o aplicativo <i>Y</i>?
+   1. Quantos alunos não usam nenhum dos dois aplicativos?
+   1. Represente a situação em um Diagrama de Venn.
+
+1. Determine a fração geratriz de cada dízima periódica **simples** abaixo. Apresente o desenvolvimento algébrico completo, utilizando a técnica da equação.
+
+   <Alt cols={2}>
+     <li>0,<Periodo>3</Periodo></li>
+     <li>0,<Periodo>9</Periodo> *(interprete o resultado)*</li>
+     <li>0,<Periodo>27</Periodo></li>
+     <li>0,<Periodo>123</Periodo></li>
+   </Alt>
+
+1. Determine a fração geratriz de cada dízima periódica **composta** abaixo. Apresente o desenvolvimento algébrico completo de cada item.
+
+   <Alt cols={3}>
+     <li>0,1<Periodo>3</Periodo></li>
+     <li>0,2<Periodo>4</Periodo></li>
+     <li>0,12<Periodo>5</Periodo></li>
+   </Alt>
+
+1. Para cada polígono abaixo, calcule a soma dos ângulos internos utilizando a fórmula <i>S</i> = (<i>n</i> − 2) · 180°. Apresente o desenvolvimento completo.
+
+   <Alt cols={2}>
+     <li>Pentágono</li>
+     <li>Heptágono</li>
+     <li>Decágono</li>
+     <li>Polígono de 15 lados</li>
+   </Alt>
+
+1. Um polígono regular possui 9 lados.
+
+   1. Calcule a soma dos ângulos internos.
+   1. Determine a medida de cada ângulo interno.
+   1. Calcule o número de diagonais utilizando a fórmula <i>D</i> = <Frac n="<i>n</i>(<i>n</i> − 3)" d="2" />.
+
+1. Determine o número de lados de um polígono convexo cuja soma dos ângulos internos é:
+
+   <Alt cols={3}>
+     <li>540°</li>
+     <li>900°</li>
+     <li>2&nbsp;160°</li>
+   </Alt>
+
+   Apresente a equação montada em cada item e o desenvolvimento algébrico.
+
+1. Um polígono convexo regular possui 20 diagonais.
+
+   1. Utilizando a fórmula <i>D</i> = <Frac n="<i>n</i>(<i>n</i> − 3)" d="2" />, determine o número de lados desse polígono. Apresente o desenvolvimento algébrico completo, incluindo a equação formada e suas possíveis soluções.
+   1. Com base no resultado do item a), calcule a soma dos ângulos internos e a medida de cada ângulo interno desse polígono regular.
+   1. Se esse polígono fosse utilizado como planta baixa de um ambiente, quantas paredes teria esse cômodo? Justifique sua resposta com base nos resultados anteriores.
+
+<Gabarito>
+  **1.** a) Falsa: 6 não é elemento de <i>B</i><br />
+  b) Verdadeira: <i>A</i> ∩ <i>B</i> = \{2, 4\}<br />
+  c) Verdadeira: 4 e 8 são elementos de <i>A</i><br />
+  d) Falsa: 8 não é elemento de <i>B</i><br />
+  e) Verdadeira: \{2, 4\} é o próprio <i>A</i> ∩ <i>B</i>, e todo conjunto está contido em si mesmo
+
+  **2.** a) \{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>\}; b) \{<i>c</i>, <i>d</i>, <i>e</i>\}; c) 7 elementos; d) Sim: os três elementos de <i>P</i> ∩ <i>Q</i> também são elementos de <i>P</i>
+
+  **3.** a) Diagrama abaixo: 30 − 8 = 22 só futebol, 8 os dois esportes, 20 − 8 = 12 só natação<br />
+  b) 50 − (22 + 8 + 12) = 8 estudantes
+
+  **4.** a) 35 − 10 = 25 alunos; b) 28 − 10 = 18 alunos; c) 60 − (25 + 10 + 18) = 7 alunos; d) Diagrama abaixo
+
+  <Figuras>
+    <Venn conjuntos={['F', 'N']} valores={[22, 8, 12, 8]} rotulo="Questão 3, a): futebol (F) e natação (N)" />
+    <Venn conjuntos={['X', 'Y']} valores={[25, 10, 18, 7]} rotulo="Questão 4, d)" />
+  </Figuras>
+
+  **5.** a) 10<i>x</i> − <i>x</i> = 3, logo <i>x</i> = <Frac n="3" d="9" /> = <Frac n="1" d="3" /><br />
+  b) 10<i>x</i> − <i>x</i> = 9, logo <i>x</i> = <Frac n="9" d="9" /> = 1: 0,999… e 1 são dois modos de escrever o mesmo número<br />
+  c) 100<i>x</i> − <i>x</i> = 27, logo <i>x</i> = <Frac n="27" d="99" /> = <Frac n="3" d="11" /><br />
+  d) 1&nbsp;000<i>x</i> − <i>x</i> = 123, logo <i>x</i> = <Frac n="123" d="999" /> = <Frac n="41" d="333" />
+
+  **6.** a) 100<i>x</i> − 10<i>x</i> = 13 − 1, logo <i>x</i> = <Frac n="12" d="90" /> = <Frac n="2" d="15" /><br />
+  b) 100<i>x</i> − 10<i>x</i> = 24 − 2, logo <i>x</i> = <Frac n="22" d="90" /> = <Frac n="11" d="45" /><br />
+  c) 1&nbsp;000<i>x</i> − 100<i>x</i> = 125 − 12, logo <i>x</i> = <Frac n="113" d="900" />
+
+  **7.** a) 3 · 180° = 540°; b) 5 · 180° = 900°; c) 8 · 180° = 1&nbsp;440°; d) 13 · 180° = 2&nbsp;340°
+
+  **8.** a) 7 · 180° = 1&nbsp;260°; b) 1&nbsp;260° ÷ 9 = 140°; c) <i>D</i> = <Frac n="9 · 6" d="2" /> = 27 diagonais
+
+  **9.** a) (<i>n</i> − 2) · 180° = 540°, logo <i>n</i> − 2 = 3 e <i>n</i> = 5 lados<br />
+  b) (<i>n</i> − 2) · 180° = 900°, logo <i>n</i> − 2 = 5 e <i>n</i> = 7 lados<br />
+  c) (<i>n</i> − 2) · 180° = 2&nbsp;160°, logo <i>n</i> − 2 = 12 e <i>n</i> = 14 lados
+
+  **10.** a) <i>n</i><sup>2</sup> − 3<i>n</i> − 40 = 0, com soluções <i>n</i> = 8 e <i>n</i> = −5; como o número de lados é positivo, são 8 lados<br />
+  b) soma de 6 · 180° = 1&nbsp;080° e cada ângulo de 1&nbsp;080° ÷ 8 = 135°<br />
+  c) 8 paredes, uma para cada lado do polígono
+</Gabarito>

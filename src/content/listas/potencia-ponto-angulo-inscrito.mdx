@@ -1,13 +1,20 @@
 ---
 titulo: "Potência de Ponto e Ângulo Inscrito"
 descricao: "Lista de exercícios do 9º ano sobre potência de ponto (cordas que se cruzam, secantes e tangente), ângulo inscrito e ângulo central, quadrilátero inscrito na circunferência e aplicações: o arco de uma ponte e o horizonte do Pequeno Príncipe."
+resumo: "Potência de ponto, ângulo inscrito e central e quadrilátero inscrito, com problemas: lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "23"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento. As figuras não estão em escala."
+treino:
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=inscrito"
+    titulo: "Ângulo inscrito, com pontos que se movem"
+    nota: "Para as questões de ângulo inscrito: ele mede metade do arco que enxerga. Mova o vértice e confira."
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Geo from '../../components/mat/Geo.astro';
 
 1. Em cada figura, determine o valor de <i>x</i>. *(No item **a**, o ponto <i>P</i> é interno à circunferência; nos itens **b** e **c**, <i>P</i> é externo e, no item **c**, <i>PT</i> é tangente.)*
@@ -97,3 +104,22 @@ import Geo from '../../components/mat/Geo.astro';
    </Figuras>
 
 1. O Pequeno Príncipe mora em um asteroide esférico de raio 12 m. De pé, seus olhos ficam a 1 m do solo. Olhando para o horizonte, sua linha de visão é **tangente** ao asteroide. A que distância de seus olhos está o ponto do horizonte que ele avista? *(Dica: a reta que liga os olhos do Príncipe ao centro do asteroide é uma secante.)*
+
+<Gabarito>
+  **1.** a) <i>x</i> = 8; b) <i>x</i> = 9; c) <i>x</i> = 8
+
+  **2.** <i>x</i> = 3 cm; <i>AB</i> = 11 cm
+
+  **3.** 5 cm
+
+  **4.** a) <i>x</i> = 50°; b) <i>x</i> = 70°; c) <i>x</i> = 30° (o ângulo em <i>C</i> é reto, pois <i>AB</i> é diâmetro); d) <i>x</i> = 20°
+
+  **5.** <i>x</i> = 30°; ângulo inscrito de 65° e ângulo central de 130°
+
+  **6.** a) Â = 85°, B̂ = 90°, Ĉ = 95° e D̂ = 90°<br />
+  b) As duas somas dão 180°: em um quadrilátero inscrito, os ângulos opostos são suplementares
+
+  **7.** 10 m
+
+  **8.** 5 m
+</Gabarito>

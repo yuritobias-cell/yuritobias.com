@@ -2,7 +2,7 @@
   {
     "slug": "numeros",
     "nome": "Números reais",
-    "descricao": "Radiciação, racionalização, notação científica, dízimas e fração geratriz — as operações que sustentam todo o resto."
+    "descricao": "Inteiros e frações, radiciação, racionalização, notação científica, dízimas e fração geratriz — as operações que sustentam todo o resto."
   },
   {
     "slug": "conjuntos",
@@ -37,7 +37,7 @@
   {
     "slug": "geometria-analitica",
     "nome": "Geometria analítica",
-    "descricao": "Plano cartesiano, distância e ponto médio, vetores e transformações geométricas."
+    "descricao": "Plano cartesiano, distância e ponto médio, equações da reta e da circunferência, vetores e transformações geométricas."
   },
   {
     "slug": "trigonometria",
@@ -57,7 +57,7 @@
   {
     "slug": "dados",
     "nome": "Dados e estatística",
-    "descricao": "Leitura de gráficos e séries históricas, e os painéis de dados educacionais — IDEB, SIMAVE, Censo Escolar e microdados do ENEM."
+    "descricao": "Média, mediana e desvio-padrão, leitura de gráficos e séries históricas, e os painéis de dados educacionais — IDEB, SIMAVE, Censo Escolar e microdados do ENEM."
   },
   {
     "slug": "sala-de-aula",

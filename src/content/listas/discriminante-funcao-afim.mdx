@@ -1,11 +1,24 @@
 ---
 titulo: "Discriminante com Parâmetro e Função do 1º Grau"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio: estudar o discriminante de equações do 2º grau com parâmetro, determinar a lei de uma função afim a partir de dois pontos e modelar uma conta de energia."
+resumo: "Discriminante com parâmetro, lei da função afim por dois pontos e conta de energia: lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "16"
 instrucoes: "Resolva as questões no caderno, apresentando todos os cálculos."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=1&b=-4&c=4"
+    titulo: "O discriminante no gráfico"
+    nota: "Mude só o c: a parábola corta o eixo x em dois pontos, encosta nele ou não o toca."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq2&naturezas=inteira,vazio"
+    titulo: "Lista de equações do 2º grau"
+    nota: "Com e sem raiz real: o Δ decide antes de você resolver."
 ---
+
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 
 1. Para que valores reais de <i>k</i> a equação 2<i>x</i><sup>2</sup> − 5<i>x</i> + (<i>k</i> − 1) = 0 **não** apresenta solução real?
 
@@ -29,3 +42,15 @@ instrucoes: "Resolva as questões no caderno, apresentando todos os cálculos."
 
    1. Determine o preço do kWh e o valor da taxa fixa.
    1. Qual será a conta em um mês com consumo de 350 kWh?
+
+<Gabarito>
+  **1.** <i>k</i> > <Frac n="33" d="8" />
+
+  **2.** Δ = 48 − 4<i>m</i>. a) <i>m</i> = 12; b) <i>m</i> &lt; 12, com <i>m</i> ≠ 3
+
+  **3.** a) <i>k</i> &lt; 9; b) <i>k</i> = 9; c) <i>k</i> > 9
+
+  **4.** a) <i>a</i> = 4 e <i>b</i> = −8; b) <i>x</i> = 2
+
+  **5.** a) R$ 1,10 por kWh e taxa fixa de R$ 24,00; b) R$ 409,00
+</Gabarito>

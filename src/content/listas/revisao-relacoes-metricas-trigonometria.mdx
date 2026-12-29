@@ -1,0 +1,131 @@
+---
+titulo: "Revisão: Relações Métricas e Trigonometria"
+descricao: "Lista de revisão da 3ª etapa do 9º ano: relações métricas no triângulo retângulo e seno, cosseno e tangente em problemas de rampa, escada, avião e caixa-d’água."
+resumo: "Relações métricas no triângulo retângulo, seno, cosseno e tangente. Lista de revisão do 9º ano, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "R5"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Nas questões com ângulos, use os valores indicados no enunciado. Ao terminar, confira suas respostas pelo gabarito ao final da lista."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g30/1"
+    titulo: "Seno, cosseno e tangente de 30°, 45° e 60°"
+    nota: "Leve o ponto até cada ângulo e veja de onde vêm os valores usados a partir da questão 4."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+
+1. Em um triângulo retângulo, a altura relativa à hipotenusa determina projeções de 3&nbsp;cm e 12&nbsp;cm. A medida dessa altura é:
+
+   <Alt cols={4}>
+     <li>6&nbsp;cm</li>
+     <li>9&nbsp;cm</li>
+     <li>15&nbsp;cm</li>
+     <li>36&nbsp;cm</li>
+   </Alt>
+
+1. Em um triângulo retângulo, a hipotenusa mede 20&nbsp;cm e a projeção de um dos catetos sobre ela mede 5&nbsp;cm. A medida desse cateto é:
+
+   <Alt cols={4}>
+     <li>5&nbsp;cm</li>
+     <li>25&nbsp;cm</li>
+     <li>10&nbsp;cm</li>
+     <li>100&nbsp;cm</li>
+   </Alt>
+
+1. No triângulo retângulo abaixo, o valor de cos&nbsp;α é:
+
+   <Figuras>
+     <Geo pontos={{ P: [0, 0], Q: [12, 0], R: [12, 9] }} poligonos={[['P', 'Q', 'R']]} retos={[['P', 'Q', 'R']]} angulos={[{ v: 'P', de: 'Q', para: 'R', texto: 'α', raio: 34 }]} medidas={[{ de: 'P', para: 'R', texto: '15 cm' }, { de: 'Q', para: 'R', texto: '9 cm' }, { de: 'P', para: 'Q', texto: '12 cm' }]} tamanho={200} descricao="Triângulo retângulo com cateto horizontal de 12 cm, cateto vertical de 9 cm e hipotenusa de 15 cm; o ângulo α fica entre o cateto de 12 cm e a hipotenusa" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li>0,6</li>
+     <li>0,75</li>
+     <li>1,25</li>
+     <li>0,8</li>
+   </Alt>
+
+1. Uma rampa de acesso a uma plataforma de carga mede 10&nbsp;m de comprimento e forma um ângulo de 30° com o chão. *(Use sen&nbsp;30° = 0,5, cos&nbsp;30° = 0,87 e tg&nbsp;30° = 0,58.)* A altura da plataforma é:
+
+   <Alt cols={4}>
+     <li>8,7&nbsp;m</li>
+     <li>5&nbsp;m</li>
+     <li>10&nbsp;m</li>
+     <li>20&nbsp;m</li>
+   </Alt>
+
+1. Em um triângulo <i>ABC</i>, retângulo em <i>A</i>, a altura <i>AH</i> determina sobre a hipotenusa as projeções <i>m</i> = 18&nbsp;cm e <i>n</i> = 32&nbsp;cm.
+
+   <Figuras>
+     <Geo pontos={{ A: [18, 24], B: [0, 0], C: [50, 0], H: [18, 0] }} poligonos={[['A', 'B', 'C']]} tracejados={[['A', 'H']]} nomes={['A', 'B', 'C', 'H']} retos={[['B', 'A', 'C']]} medidas={[{ de: 'A', para: 'H', texto: 'h', lado: -1 }, { de: 'B', para: 'H', texto: '*m* = 18' }, { de: 'H', para: 'C', texto: '*n* = 32' }]} tamanho={250} descricao="Triângulo ABC retângulo em A, com a altura AH, de medida h, tracejada; H divide a hipotenusa BC em BH, de medida m = 18, e HC, de medida n = 32" />
+   </Figuras>
+
+   1. Determine a hipotenusa <i>a</i>.
+   1. Determine os catetos <i>b</i> e <i>c</i>.
+   1. Determine a altura <i>h</i>.
+   1. Verifique os resultados pelo Teorema de Pitágoras.
+
+1. O suporte de uma prateleira industrial tem a forma de um triângulo retângulo com catetos de 9&nbsp;dm e 12&nbsp;dm. Um reforço será colocado do vértice do ângulo reto até a hipotenusa, perpendicular a ela.
+
+   1. Determine a medida da hipotenusa.
+   1. Determine o comprimento do reforço (altura relativa à hipotenusa).
+   1. Determine as medidas das duas partes em que o reforço divide a hipotenusa.
+
+1. Um triângulo é retângulo em <i>B</i>, com catetos <i>AB</i> = 15&nbsp;cm e <i>BC</i> = 8&nbsp;cm. Seja α o ângulo de vértice <i>A</i>.
+
+   1. Determine a medida da hipotenusa <i>AC</i>.
+   1. Calcule sen&nbsp;α, cos&nbsp;α e tg&nbsp;α.
+
+1. Um observador, a 20&nbsp;m da base de uma caixa-d’água, vê o seu topo sob um ângulo de 45° com a horizontal. Desconsidere a altura do observador. *(Use sen&nbsp;45° = 0,71, cos&nbsp;45° = 0,71 e tg&nbsp;45° = 1.)*
+
+   1. Determine a altura da caixa-d’água.
+   1. Determine a distância entre o observador e o topo da caixa-d’água.
+
+1. Uma escada de 5&nbsp;m está apoiada em uma parede e forma um ângulo de 60° com o chão. *(Use sen&nbsp;60° = 0,87, cos&nbsp;60° = 0,5 e tg&nbsp;60° = 1,73.)*
+
+   1. A que altura da parede a escada toca?
+   1. A que distância da parede está o pé da escada?
+
+1. Um avião decola e sobe em linha reta, formando um ângulo de 30° com a pista. Após percorrer 2&nbsp;000&nbsp;m nessa trajetória: *(Use sen&nbsp;30° = 0,5 e cos&nbsp;30° = 0,87.)*
+
+   1. a que altura ele se encontra?
+   1. qual foi o seu deslocamento horizontal?
+
+1. Uma rampa tem 6&nbsp;m de comprimento e atinge uma altura de 3&nbsp;m. Calcule o seno do ângulo α que a rampa forma com o chão e, comparando com os valores abaixo, descubra a medida de α.
+
+   <Formula centro>sen&nbsp;30° = 0,5 &emsp; sen&nbsp;45° = 0,71 &emsp; sen&nbsp;60° = 0,87</Formula>
+
+<Gabarito>
+  **1.** Alternativa a), 6&nbsp;cm: <i>h</i><sup>2</sup> = 3 · 12 = 36
+
+  **2.** Alternativa c), 10&nbsp;cm: o quadrado do cateto é 20 · 5 = 100
+
+  **3.** Alternativa d), 0,8: cos&nbsp;α = <Frac n="12" d="15" />
+
+  **4.** Alternativa b), 5&nbsp;m: 10 · sen&nbsp;30° = 10 · 0,5
+
+  **5.** a) <i>a</i> = 18 + 32 = 50&nbsp;cm<br />
+  b) <i>b</i><sup>2</sup> = 50 · 32 = 1&nbsp;600, logo <i>b</i> = 40&nbsp;cm; <i>c</i><sup>2</sup> = 50 · 18 = 900, logo <i>c</i> = 30&nbsp;cm<br />
+  c) <i>h</i><sup>2</sup> = 18 · 32 = 576, logo <i>h</i> = 24&nbsp;cm<br />
+  d) 40<sup>2</sup> + 30<sup>2</sup> = 1&nbsp;600 + 900 = 2&nbsp;500 = 50<sup>2</sup>
+
+  **6.** a) 15&nbsp;dm, pois 9<sup>2</sup> + 12<sup>2</sup> = 225; b) 7,2&nbsp;dm, pois 15 · <i>h</i> = 9 · 12 = 108<br />
+  c) 5,4&nbsp;dm e 9,6&nbsp;dm: 9<sup>2</sup> = 15 · 5,4 e 12<sup>2</sup> = 15 · 9,6
+
+  **7.** a) 17&nbsp;cm, pois 15<sup>2</sup> + 8<sup>2</sup> = 289<br />
+  b) sen&nbsp;α = <Frac n="8" d="17" />, cos&nbsp;α = <Frac n="15" d="17" /> e tg&nbsp;α = <Frac n="8" d="15" />
+
+  **8.** a) 20&nbsp;m, pois 20 · tg&nbsp;45° = 20 · 1; b) Cerca de 28,2&nbsp;m, pois <Frac n="20" d="0,71" /> ≈ 28,17
+
+  **9.** a) 4,35&nbsp;m, pois 5 · 0,87 = 4,35; b) 2,5&nbsp;m, pois 5 · 0,5 = 2,5
+
+  **10.** a) 1&nbsp;000&nbsp;m, pois 2&nbsp;000 · 0,5 = 1&nbsp;000; b) 1&nbsp;740&nbsp;m, pois 2&nbsp;000 · 0,87 = 1&nbsp;740
+
+  **11.** sen&nbsp;α = <Frac n="3" d="6" /> = 0,5, logo α = 30°
+</Gabarito>

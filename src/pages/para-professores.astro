@@ -1,21 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { porTipo } from '../utils/ferramentas';
-import { seriesAtivas, series, ultimoAnoLetivo } from '../utils/materiais';
+import { series, type Serie } from '../utils/materiais';
 import { analisesPublicadas } from '../utils/analises';
 
 /* Os números vêm dos manifestos: a página não envelhece sozinha quando entra
    material novo. */
 const nGeradores = porTipo('suporte').length;
 const nSimuladores = porTipo('simulacoes').length;
-const nPdfs = series.reduce(
-  (t, s) => t + [...s.materiais, ...s.provas, ...s.formativas].filter((m) => m.arquivo).length, 0);
+const pdfsDe = (s: Serie) => [...s.materiais, ...s.provas, ...s.formativas].filter((m) => m.arquivo).length;
+const nPdfs = series.reduce((t, s) => t + pdfsDe(s), 0);
+/* As turmas citadas são as que têm PDF publicado, estejam ou não no arquivo: uma
+   turma cadastrada e ainda sem material não pode aparecer como dona dos outros. */
+const turmas = new Intl.ListFormat('pt-BR').format(
+  [...new Set(series.filter((s) => pdfsDe(s) > 0).map((s) => s.titulo))]);
 /* Quantos dos geradores de suporte são geradores de lista — os que compartilham
    o motor de sorteio e saem em folha A4. */
-/* As turmas citadas: as ativas; entre um ano letivo e outro, as do último ano. */
-const turmas = seriesAtivas.length > 0
-  ? seriesAtivas.map((s) => s.titulo).join(', ')
-  : `${series.filter((s) => s.ano === ultimoAnoLetivo).map((s) => s.titulo).join(', ')} em ${ultimoAnoLetivo}`;
 const nListas = porTipo('suporte').filter((f) => f.slug.startsWith('gerador-')
   && f.slug !== 'gerador-qrcode').length;
 
@@ -58,9 +58,9 @@ const schema = {
         <a class="card" href="/ferramentas?tipo=suporte">
           <span class="n">{nGeradores}</span>
           <span class="titulo">ferramentas de apoio</span>
-          <p>{nListas} geradores de lista — equações, sistemas, progressões e fatoração: você
-          escolhe os tipos de questão e a quantidade, e sai folha A4 com gabarito, em até oito
-          versões da mesma prova. Mais malhas para imprimir, QR code, sorteador de grupos e
+          <p>{nListas} geradores de lista — inteiros e frações, regra de três e porcentagem, equações,
+          sistemas, progressões e fatoração: você escolhe os tipos de questão e a quantidade, e sai folha A4 com gabarito,
+          em até oito versões da mesma prova. Mais malhas para imprimir, QR code, sorteador de grupos e
           cifrador de mensagens.</p>
           <span class="cta">Ver geradores →</span>
         </a>
@@ -74,7 +74,7 @@ const schema = {
         <a class="card" href="/materiais">
           <span class="n">{nPdfs}</span>
           <span class="titulo">materiais em PDF</span>
-          <p>Listas, revisões e avaliações aplicadas nas turmas de {turmas} — com as provas e formativas de anos anteriores.</p>
+          <p>Listas, revisões, provas e atividades formativas aplicadas em sala, nas turmas de {turmas}.</p>
           <span class="cta">Ver materiais →</span>
         </a>
         <a class="card" href="/analises">

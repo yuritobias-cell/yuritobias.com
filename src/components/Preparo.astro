@@ -1,0 +1,60 @@
+---
+/* A página de uma série que ainda não tem material: o que já dá para estudar.
+   Os temas vêm de src/data/preparo.json (ver src/utils/preparo.ts). */
+import type { Serie } from '../utils/materiais';
+import { ultimoAnoArquivado } from '../utils/materiais';
+import { preparoDaSerie } from '../utils/preparo';
+
+interface Props {
+  serie: Serie;
+}
+
+const { serie } = Astro.props;
+const temas = await preparoDaSerie(serie);
+---
+
+<p class="aviso">
+  As listas de {serie.ano} entram aqui ao longo do ano letivo.
+  {temas.length > 0
+    ? <Fragment>Enquanto isso, já dá para estudar os temas da série com as ferramentas do site e com listas de outras turmas.</Fragment>
+    : <Fragment>Enquanto isso, procure <a href="/assuntos">por assunto</a> ou veja o <a href="/materiais#arquivo">arquivo de {ultimoAnoArquivado}</a>.</Fragment>}
+</p>
+
+{temas.map((t) => (
+  <section class="secao">
+    <h2>{t.tema}</h2>
+    <ul>
+      {t.itens.map((i) => (
+        <li>
+          <div>
+            <p class="titulo">{i.titulo}</p>
+            <p class="nota">{i.nota}</p>
+            <p class="origem">{i.origem}</p>
+          </div>
+          <a href={i.url} class="btn" download={i.pdf} aria-label={`${i.acao}: ${i.titulo}`}>{i.acao}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+{temas.length > 0 && (
+  <p class="fim">Procurando outro tema? Veja o <a href="/assuntos">índice por assunto</a> ou
+    o <a href="/materiais#arquivo">arquivo de {ultimoAnoArquivado}</a>.</p>
+)}
+
+<style>
+  .aviso { font-size: 0.95rem; line-height: 1.6; color: var(--ink); background: white; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 2.75rem; }
+  .aviso a, .fim a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .secao { margin-bottom: 2.75rem; }
+  h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  li:first-child { border-top: 1px solid var(--rule); }
+  .titulo { font-size: 0.95rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .nota { font-size: 0.85rem; color: var(--ink); line-height: 1.5; }
+  .origem { font-size: 0.75rem; color: var(--ink); margin-top: 0.3rem; }
+  .btn { flex-shrink: 0; text-decoration: none; font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.03em; text-transform: uppercase; border: 1px solid var(--accent); padding: 0.55rem 0.9rem; border-radius: 3px; transition: background 0.2s ease, color 0.2s ease; }
+  .btn:hover { background: var(--accent); color: white; }
+  .fim { font-size: 0.9rem; line-height: 1.6; }
+</style>

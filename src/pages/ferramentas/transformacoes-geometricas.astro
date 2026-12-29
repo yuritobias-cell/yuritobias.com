@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Transformações Geométricas"
-  description="Simulador de transformações no plano cartesiano: translação por um vetor, rotação de 90° em torno da origem pela regra (x, y) ⟼ (−y, x), simetria axial (reflexão num eixo) e simetria central. Arraste os vértices e acompanhe as coordenadas da imagem."
+  description="Simulador de translação, rotação de 90°, simetria axial e simetria central no plano cartesiano: arraste os vértices e acompanhe as coordenadas."
 >
 
 
@@ -20,18 +20,19 @@ import Layout from '../../layouts/Layout.astro';
       90°. As quatro são <em>isometrias</em>: não mudam tamanho nem forma.</p>
     </header>
 
-    <div class="tabs" role="tablist" id="tabs">
+    <div class="tabs" role="tablist" aria-label="Transformação" id="tabs">
       <button class="tab" role="tab" data-mode="translacao"><span class="n">01</span>Translação</button>
       <button class="tab" role="tab" data-mode="rotacao"><span class="n">02</span>Rotação de 90°</button>
       <button class="tab" role="tab" data-mode="axial"><span class="n">03</span>Simetria axial</button>
       <button class="tab" role="tab" data-mode="central"><span class="n">04</span>Simetria central</button>
     </div>
 
-    <div class="stage">
+    <div class="stage" role="tabpanel" id="palco">
 
       <div class="canvas-card">
-        <svg class="board" id="board" viewBox="0 0 640 640" aria-label="Plano cartesiano interativo com a figura e sua imagem"></svg>
-        <p class="caption" id="caption"></p>
+        <!-- os pontos de pegar são botões por cima do desenho: ele se refaz a cada movimento, e eles não podem sumir -->
+        <div class="plano" id="plano"><svg class="board" id="board" viewBox="0 0 640 640" role="img"></svg></div>
+        <p class="caption"><span id="caption"></span> <span class="teclas">No teclado, Tab escolhe o ponto e as setas movem (com Shift, de 5 em 5).</span></p>
       </div>
 
       <div class="panel">
@@ -50,10 +51,10 @@ import Layout from '../../layouts/Layout.astro';
           <div class="vec-fields">
             <span class="vec-open">v = (</span>
             <label class="sr-only" for="vec-a">Componente horizontal do vetor</label>
-            <input type="number" id="vec-a" step="1" inputmode="numeric" value="6" />
+            <input type="number" id="vec-a" step="1" min="-30" max="30" inputmode="numeric" value="6" />
             <span class="vec-sep">,</span>
             <label class="sr-only" for="vec-b">Componente vertical do vetor</label>
-            <input type="number" id="vec-b" step="1" inputmode="numeric" value="-3" />
+            <input type="number" id="vec-b" step="1" min="-30" max="30" inputmode="numeric" value="-3" />
             <span class="vec-open">)</span>
           </div>
           <div class="btn-row">
@@ -88,7 +89,7 @@ import Layout from '../../layouts/Layout.astro';
           <div class="vec-fields" id="campo-k" hidden>
             <span class="vec-open">k =</span>
             <label class="sr-only" for="in-k">Valor de k na equação do eixo</label>
-            <input type="number" id="in-k" step="1" inputmode="numeric" value="3" />
+            <input type="number" id="in-k" step="1" min="-30" max="30" inputmode="numeric" value="3" />
           </div>
           <div class="btn-row">
             <button class="ghost" id="btn-anim-r" type="button">Animar a reflexão</button>
@@ -98,19 +99,19 @@ import Layout from '../../layouts/Layout.astro';
         <!-- ---------- controles da simetria central ---------- -->
         <div class="card" id="ctrl-central" hidden>
           <h2>Centro de simetria</h2>
-          <p class="hint">O ponto C é o espelho — arraste-o no plano ou digite as coordenadas.</p>
+          <p class="hint">O ponto M é o espelho — arraste-o no plano ou digite as coordenadas.</p>
           <div class="vec-fields">
-            <span class="vec-open">C = (</span>
+            <span class="vec-open">M = (</span>
             <label class="sr-only" for="c-a">Abscissa do centro de simetria</label>
-            <input type="number" id="c-a" step="1" inputmode="numeric" value="0" />
+            <input type="number" id="c-a" step="1" min="-30" max="30" inputmode="numeric" value="0" />
             <span class="vec-sep">,</span>
             <label class="sr-only" for="c-b">Ordenada do centro de simetria</label>
-            <input type="number" id="c-b" step="1" inputmode="numeric" value="0" />
+            <input type="number" id="c-b" step="1" min="-30" max="30" inputmode="numeric" value="0" />
             <span class="vec-open">)</span>
           </div>
           <div class="btn-row">
             <button class="ghost" id="btn-anim-c" type="button">Animar (giro de 180°)</button>
-            <button class="ghost" id="btn-c-origem" type="button">Levar C à origem</button>
+            <button class="ghost" id="btn-c-origem" type="button">Levar M à origem</button>
           </div>
         </div>
 
@@ -129,6 +130,7 @@ import Layout from '../../layouts/Layout.astro';
             <button class="ghost" id="btn-del" type="button">− vértice</button>
             <button class="ghost" id="btn-fix" type="button">Fixar imagem como objeto</button>
           </div>
+          <p class="hint aviso" id="aviso-fix" hidden>Para fixar a imagem, as coordenadas dela precisam ficar entre −30 e 30.</p>
         </div>
 
         <!-- ---------- figura + opções ---------- -->
@@ -146,6 +148,10 @@ import Layout from '../../layouts/Layout.astro';
             <label class="toggle on"><input type="checkbox" id="tTrace" checked> Trajetos</label>
             <button class="reset" id="reset" type="button">Reiniciar</button>
           </div>
+          <div class="btn-row">
+            <button class="ghost" id="link" type="button">Copiar link</button>
+          </div>
+          <p class="hint aviso">O link guarda a figura, a transformação e as opções marcadas.</p>
         </div>
 
       </div>
@@ -172,7 +178,7 @@ import Layout from '../../layouts/Layout.astro';
     /* tokens (escopados nesta ferramenta) */
     --bg:#F8F6F1;
     --ink:#1C1917;
-    --muted:#78716C;
+    --muted:var(--color-muted);
     --accent:#1B4F4F;
     --rule-c:#E2DDD6;
     --paper:#FFFFFF;
@@ -230,7 +236,7 @@ import Layout from '../../layouts/Layout.astro';
     padding:9px 15px;border-radius:999px;cursor:pointer;transition:.18s;
     display:flex;align-items:center;gap:8px
   }
-  .tg-root .tab .n{font-family:var(--font-mono);font-size:11px;opacity:.65;letter-spacing:0}
+  .tg-root .tab .n{font-family:var(--font-mono);font-size:11px;letter-spacing:0}
   .tg-root .tab:hover{color:var(--ink);border-color:var(--muted)}
   .tg-root .tab[aria-selected="true"]{
     background:var(--accent);border-color:var(--accent);color:#fff;
@@ -248,7 +254,7 @@ import Layout from '../../layouts/Layout.astro';
     position:sticky;top:16px
   }
   @media (max-width:900px){.tg-root .canvas-card{position:static}}
-  .tg-root svg.board{display:block;width:100%;height:auto;border-radius:8px;touch-action:none}
+  .tg-root svg.board{display:block;width:100%;height:auto;border-radius:8px}
   .tg-root .caption{
     font-family:var(--font-mono);font-size:11.5px;color:var(--muted);
     margin:6px 4px 8px;line-height:1.5
@@ -262,6 +268,8 @@ import Layout from '../../layouts/Layout.astro';
   .tg-root .card[hidden]{display:none}
   .tg-root .card h2{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 4px}
   .tg-root .card .hint{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .tg-root .card .hint.aviso{margin:10px 0 0;font-size:12.5px}
+  .tg-root .card .hint[hidden]{display:none}
 
   /* regra ao vivo — elemento-assinatura */
   .tg-root .rule-card{border-left:3px solid var(--img)}
@@ -283,6 +291,7 @@ import Layout from '../../layouts/Layout.astro';
     margin:14px 0 0;font-family:var(--font-mono);font-size:12px;color:var(--muted);
     line-height:1.65;border-top:1px solid var(--rule-c);padding-top:11px
   }
+  .tg-root .junto{white-space:nowrap}
 
   /* vetor */
   .tg-root .vec-fields{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);
@@ -377,7 +386,7 @@ import Layout from '../../layouts/Layout.astro';
   .tg-root .axis{stroke:var(--axis);stroke-width:1.6}
   .tg-root .tick{stroke:var(--axis);stroke-width:1.2}
   .tg-root .ticklbl{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
-  .tg-root .axislbl{font-family:var(--font-mono);font-size:13px;font-weight:600;fill:var(--axis)}
+  .tg-root .axislbl{font-family:var(--font-mono);font-size:13px;font-weight:600;fill:var(--muted)}
   .tg-root .poly-obj{fill:var(--obj-fill);stroke:var(--obj);stroke-width:2;
     stroke-linejoin:round;stroke-dasharray:6 5}
   .tg-root .poly-img{fill:var(--img-fill);stroke:var(--img);stroke-width:2.4;stroke-linejoin:round}
@@ -393,789 +402,293 @@ import Layout from '../../layouts/Layout.astro';
   .tg-root .lbl-obj{font-family:var(--font-mono);font-size:13px;font-weight:600;fill:var(--obj)}
   .tg-root .lbl-img{font-family:var(--font-mono);font-size:13px;font-weight:600;fill:var(--img)}
   .tg-root .coord{font-family:var(--font-mono);font-size:10.5px}
-  .tg-root .handle{cursor:grab;fill:transparent;stroke:transparent;stroke-width:0}
-  .tg-root .handle:hover{fill:rgba(87,83,78,.12)}
-  .tg-root .handle:active{cursor:grabbing}
-  .tg-root .handle.vec:hover{fill:rgba(27,79,79,.14)}
+  .tg-root .halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 
+  /* pontos de pegar */
+  .tg-root .plano{position:relative;overflow:hidden;border-radius:8px;user-select:none;-webkit-user-select:none}
+  .tg-root .plano.puxa, .tg-root .plano.puxa .alca{cursor:grabbing}
+  .tg-root .alca{
+    --cor:var(--obj);appearance:none;position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;
+    border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none
+  }
+  .tg-root .alca.verde{--cor:var(--vec)}
+  .tg-root .alca::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid transparent}
+  .tg-root .alca:hover::before{border-color:var(--cor);opacity:.6}
+  .tg-root .alca:focus{outline:none}
+  .tg-root .alca:focus-visible::before{border-color:var(--cor);box-shadow:0 0 0 4px color-mix(in srgb,var(--cor) 24%,transparent)}
+  @media (pointer:coarse){
+    .tg-root .alca{width:44px;height:44px;margin:-22px 0 0 -22px}
+    .tg-root .alca::before{inset:11px}
+    .tg-root .teclas{display:none}
+  }
+
+  @media (max-width:350px){
+    .tg-root{padding-left:12px;padding-right:12px}
+    .tg-root .card{padding:16px 13px}
+    .tg-root table.vtx input{width:46px;padding:4px 2px}
+  }
   @media (prefers-reduced-motion:reduce){.tg-root *{transition:none!important}}
 </style>
 
-<script is:inline>
-"use strict";
-(function () {
-  const SVGNS = "http://www.w3.org/2000/svg";
-  const board = document.getElementById("board");
-  const SIZE = 640, CX = 320, CY = 320, PAD = 26;
+<script>
+// @ts-nocheck — vanilla JS de navegador; as contas, os textos, o desenho e o link ficam em utils/transformacoes.js.
+import { MODOS, MIN_V, MAX_V, LADO, novo, lim, imagem, par, rotulo, regra, regraGeral, figuraDe, trocaFigura, insere, tira, fixa, podeFixar, alcas, leva, anda, temK, vista, afasta, PX, PY, desenho, paraLink, doLink } from '../../utils/transformacoes.js';
 
-  const ruleEl    = document.getElementById("rule");
-  const noteEl    = document.getElementById("note");
-  const capEl     = document.getElementById("caption");
-  const turnsEl   = document.getElementById("turns");
-  const tbodyEl   = document.getElementById("vtx-body");
-  const thImgEl   = document.getElementById("th-img");
-  const titleEl   = document.getElementById("theoryTitle");
-  const textEl    = document.getElementById("theoryText");
-  const inA       = document.getElementById("vec-a");
-  const inB       = document.getElementById("vec-b");
-  const inK       = document.getElementById("in-k");
-  const inCa      = document.getElementById("c-a");
-  const inCb      = document.getElementById("c-b");
+const $ = (id) => document.getElementById(id);
+const cria = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
+const todos = (sel, f) => document.querySelectorAll('.tg-root ' + sel).forEach(f);
+const parado = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let e = doLink(location.hash.slice(1));
+let v = vista(e);
+let anim = null;                             // { t, de, ate, aoFim }
 
-  /* ---------- figuras iniciais ---------- */
-  const PRESETS = {
-    triangulo: [[1,1],[5,1],[2,4]],
-    quadrado:  [[1,1],[4,1],[4,4],[1,4]],
-    ele:       [[1,1],[4,1],[4,2],[2,2],[2,5],[1,5]],
-    seta:      [[1,2],[4,2],[4,1],[6,3],[4,5],[4,4],[1,4]]
-  };
-  const PRESET_PADRAO = "triangulo";
+const LEGENDAS = {
+  translacao: 'Arraste os vértices do objeto (tracejado) ou a ponta do vetor. A imagem é a figura cheia.',
+  rotacao: 'Arraste os vértices do objeto (tracejado). Cada giro leva cada ponto um quadrante adiante.',
+  axial: 'A reta tracejada em verde é o espelho: cada ponto e a sua imagem ficam à mesma distância dela.',
+  central: 'Arraste os vértices do objeto (tracejado) ou o ponto M. Todo segmento PP′ passa por M.',
+};
 
-  /* ---------- estado ---------- */
-  let mode = "translacao";
-  let preset = PRESET_PADRAO;
-  let obj = PRESETS[PRESET_PADRAO].map(([x, y]) => ({ x, y }));
-  let vec = { a: 6, b: -3 };
-  let k = 0;                       // quantos giros de 90° já foram aplicados (0..3)
-  let eixo = "ox";                 // eixo de reflexão da simetria axial
-  let kEixo = 3;                   // o k de "x = k" / "y = k"
-  let centro = { x: 0, y: 0 };     // centro da simetria central
-  let anim = null;                 // {kind:"t"|"r", p, fromDeg, toDeg}
-  const show = { grid: true, coords: true, trace: true };
+const TEORIA = {
+  translacao: ["Translação por um vetor", `
+    <p>Transladar é <b>arrastar a figura inteira</b> segundo um vetor
+    <code>v = (a, b)</code>: cada ponto anda <b>a</b> unidades na horizontal e <b>b</b> na
+    vertical. Em coordenadas, <code>(x, y) ⟼ (x + a, y + b)</code>.</p>
+    <ul>
+      <li>Os segmentos que ligam cada ponto à sua imagem são <b>paralelos entre si</b> e têm
+      todos o mesmo comprimento — são cópias do vetor. Experimente conferir isso nas setas.</li>
+      <li>Comprimentos, ângulos, área e <b>orientação</b> se mantêm: a figura não gira nem
+      espelha. Por isso a translação é uma <b>isometria</b>.</li>
+      <li>Transladar por <code>v</code> e depois por <code>−v</code> devolve a figura ao lugar:
+      uma desfaz a outra.</li>
+    </ul>`],
+  rotacao: ["Rotação de 90° em torno da origem", `
+    <p>Girar 90° no sentido anti-horário em torno da origem leva cada ponto
+    <code>(x, y)</code> em <code>(−y, x)</code>: as coordenadas <b>trocam de lugar</b> e a
+    primeira <b>troca de sinal</b>.</p>
+    <ul>
+      <li>Cada ponto percorre um arco de 90° sobre a circunferência de centro na origem que
+      passa por ele — a <b>distância à origem não muda</b>, e é por isso que a figura não
+      deforma.</li>
+      <li>Um ponto do 1º quadrante vai para o 2º, o do 2º vai para o 3º, e assim por diante:
+      a cada giro, cada ponto avança um quadrante.</li>
+      <li>Aplicando a regra <b>quatro vezes</b> a figura volta ao lugar
+      (4 × 90° = 360°): <code>(x, y) ⟼ (−y, x) ⟼ (−x, −y) ⟼ (y, −x) ⟼ (x, y)</code>.</li>
+      <li>Três giros anti-horários equivalem a um giro de 90° no sentido horário.</li>
+    </ul>`],
+  axial: ["Simetria axial — reflexão num eixo", `
+    <p>Refletir é <b>espelhar</b>: cada ponto P vai para o ponto P′ do outro lado da reta e à
+    mesma distância dela. Dito de outro modo, o eixo é a <b>mediatriz</b> do segmento PP′ —
+    passa pelo meio dele e forma ângulo reto.</p>
+    <ul>
+      <li>Nos eixos e nas bissetrizes a regra fica curta: <code>eixo x: (x, y) ⟼ (x, −y)</code>,
+      <code>eixo y: (x, y) ⟼ (−x, y)</code>, <code>y = x: (x, y) ⟼ (y, x)</code> e
+      <code>y = −x: (x, y) ⟼ (−y, −x)</code>.</li>
+      <li>Numa reta vertical <code>x = k</code> vale <code>(x, y) ⟼ (2k − x, y)</code>; numa
+      horizontal <code>y = k</code>, <code>(x, y) ⟼ (x, 2k − y)</code>. Os eixos coordenados
+      são os casos com <code>k = 0</code>.</li>
+      <li>Os pontos <b>sobre o eixo não saem do lugar</b> — arraste um vértice até a reta
+      para ver.</li>
+      <li>É a única das quatro transformações desta ferramenta que <b>inverte a
+      orientação</b>: percorrendo A, B, C, o sentido (horário ou anti-horário) se troca. Por
+      isso a figura sai espelhada, e não apenas mudada de lugar.</li>
+      <li>Refletir duas vezes no mesmo eixo devolve a figura ao lugar.</li>
+    </ul>`],
+  central: ["Simetria central — reflexão num ponto", `
+    <p>Na simetria central de centro M, cada ponto P vai para o ponto P′ tal que
+    <b>M é o ponto médio</b> de PP′. Com o centro na origem a regra é
+    <code>(x, y) ⟼ (−x, −y)</code>; com centro <code>M = (a, b)</code>, ela vira
+    <code>(x, y) ⟼ (2a − x, 2b − y)</code>.</p>
+    <ul>
+      <li>É exatamente uma <b>rotação de 180°</b> em torno de M — compare com a aba da rotação
+      aplicada duas vezes, com M na origem.</li>
+      <li>Ao contrário da simetria axial, ela <b>preserva a orientação</b>: a figura não fica
+      espelhada, fica de cabeça para baixo.</li>
+      <li>Todo segmento PP′ passa por M, e o <b>único ponto fixo é o próprio M</b>.</li>
+      <li>Aplicar duas vezes devolve a figura ao lugar.</li>
+    </ul>`]
+};
 
-  /* ---------- números e coordenadas ---------- */
-  const LIM = 30;                                        // limite das coordenadas
-  const clampC = v => Math.max(-LIM, Math.min(LIM, v));
-  const round2 = v => Math.round(v * 100) / 100;
-  const fmt = v => {
-    const n = round2(v) === 0 ? 0 : round2(v);           // evita "-0"
-    return String(n).replace(".", ",").replace("-", "\u2212");   // menos tipográfico
-  };
-  const par = p => "(" + fmt(p.x) + ", " + fmt(p.y) + ")";
-  const rotulo = i => {
-    // A, B, C ... Z, A1, B1, ... (figuras têm poucos vértices, mas não trava)
-    const letra = String.fromCharCode(65 + (i % 26));
-    return i < 26 ? letra : letra + Math.floor(i / 26);
-  };
-
-  /* ---------- transformações ---------- */
-  const transladar = p => ({ x: p.x + vec.a, y: p.y + vec.b });
-  const girar90 = p => ({ x: -p.y, y: p.x });            // a regra (x, y) ⟼ (−y, x)
-  function girarK(p, n) {
-    let q = p;
-    for (let i = 0; i < ((n % 4) + 4) % 4; i++) q = girar90(q);
-    return q;
-  }
-  // rotação por um ângulo qualquer (só para animar o giro)
-  function girarAng(p, th) {
-    const c = Math.cos(th), s = Math.sin(th);
-    return { x: p.x * c - p.y * s, y: p.x * s + p.y * c };
-  }
-
-  // giro em torno de um centro qualquer (usado na animação da simetria central)
-  function girarAngC(p, th, C) {
-    const q = girarAng({ x: p.x - C.x, y: p.y - C.y }, th);
-    return { x: q.x + C.x, y: q.y + C.y };
-  }
-
-  /* Eixos de reflexão. Cada um traz a regra exata em coordenadas (nada de
-     arredondamento vindo de seno e cosseno), um ponto Q por onde a reta passa
-     e a direção u — esses dois só para desenhar a reta e animar o tombo. */
-  const R2 = Math.SQRT1_2;
-  const EIXOS = {
-    ox:  { nome: "eixo x", regra: "(x, −y)",     f: p => ({ x: p.x, y: -p.y }),
-           Q: () => ({ x: 0, y: 0 }),     u: { x: 1, y: 0 } },
-    oy:  { nome: "eixo y", regra: "(−x, y)",     f: p => ({ x: -p.x, y: p.y }),
-           Q: () => ({ x: 0, y: 0 }),     u: { x: 0, y: 1 } },
-    yx:  { nome: "y = x",  regra: "(y, x)",      f: p => ({ x: p.y, y: p.x }),
-           Q: () => ({ x: 0, y: 0 }),     u: { x: R2, y: R2 } },
-    ymx: { nome: "y = −x", regra: "(−y, −x)",    f: p => ({ x: -p.y, y: -p.x }),
-           Q: () => ({ x: 0, y: 0 }),     u: { x: R2, y: -R2 } },
-    xk:  { nome: "x = k",  regra: "(2k − x, y)", f: p => ({ x: 2 * kEixo - p.x, y: p.y }),
-           Q: () => ({ x: kEixo, y: 0 }), u: { x: 0, y: 1 } },
-    yk:  { nome: "y = k",  regra: "(x, 2k − y)", f: p => ({ x: p.x, y: 2 * kEixo - p.y }),
-           Q: () => ({ x: 0, y: kEixo }), u: { x: 1, y: 0 } }
-  };
-  const eixoAtual = () => EIXOS[eixo];
-  const normalDe = e => ({ x: -e.u.y, y: e.u.x });        // normal unitária à reta
-  const nomeEixo = () => eixo === "xk" ? "x = " + fmt(kEixo)
-                       : eixo === "yk" ? "y = " + fmt(kEixo)
-                       : eixoAtual().nome;
-  // "no eixo x" / "na reta y = x" — para as frases da regra e das notas
-  const ondeEixo = () => (eixo === "ox" || eixo === "oy" ? "no " : "na reta ") + nomeEixo();
-  const refletir = p => eixoAtual().f(p);
-  // distância (com sinal) de um ponto ao eixo, medida na direção da normal
-  function alturaNoEixo(p) {
-    const e = eixoAtual(), n = normalDe(e), Q = e.Q();
-    return (p.x - Q.x) * n.x + (p.y - Q.y) * n.y;
-  }
-  // simetria central: C é o ponto médio de PP′
-  const simCentral = p => ({ x: 2 * centro.x - p.x, y: 2 * centro.y - p.y });
-
-  function imagem() {
-    if (mode === "translacao") return obj.map(transladar);
-    if (mode === "rotacao")    return obj.map(p => girarK(p, k));
-    if (mode === "axial")      return obj.map(refletir);
-    return obj.map(simCentral);
-  }
-
-  // pontos desenhados como imagem (durante a animação, a posição intermediária)
-  function imagemDesenho() {
-    if (!anim) return imagem();
-    if (anim.kind === "t")
-      return obj.map(p => ({ x: p.x + vec.a * anim.p, y: p.y + vec.b * anim.p }));
-    if (anim.kind === "r") {
-      const th = (anim.fromDeg + (anim.toDeg - anim.fromDeg) * anim.p) * Math.PI / 180;
-      return obj.map(p => girarAng(p, th));
-    }
-    if (anim.kind === "x") {
-      // a figura tomba sobre o eixo e levanta do outro lado, como num espelho
-      const n = normalDe(eixoAtual()), c = Math.cos(Math.PI * anim.p);
-      return obj.map(p => {
-        const d = alturaNoEixo(p) * (c - 1);
-        return { x: p.x + d * n.x, y: p.y + d * n.y };
-      });
-    }
-    // simetria central: meia-volta em torno de C
-    return obj.map(p => girarAngC(p, Math.PI * anim.p, centro));
-  }
-
-  /* ---------- escala do plano (auto-ajuste) ----------
-     A vista envolve o objeto, a imagem, o vetor e a origem — que fica sempre à
-     mostra, porque é o centro da rotação. Como as coordenadas são inteiras, a
-     caixa só muda em saltos: o desenho não treme durante o arraste. */
-  let U = 32, OX = CX, OY = CY, passo = 1;
-  let xMin = -9, xMax = 9, yMin = -9, yMax = 9;
-  let wx0 = -10, wx1 = 10, wy0 = -10, wy1 = 10;          // caixa visível em coordenadas
-  function ajustarVista() {
-    const pts = obj.concat(imagem());
-    if (mode === "translacao") pts.push({ x: vec.a, y: vec.b });
-    if (mode === "axial") pts.push(eixoAtual().Q());
-    if (mode === "central") pts.push(centro);
-    pts.push({ x: 0, y: 0 });
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    pts.forEach(p => {
-      x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x);
-      y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
-    });
-    const FOLGA = 1.6;
-    x0 -= FOLGA; x1 += FOLGA; y0 -= FOLGA; y1 += FOLGA;
-    const larg = Math.max(5, x1 - x0), alt = Math.max(5, y1 - y0);
-    U = Math.min(46, (SIZE - 2 * PAD) / larg, (SIZE - 2 * PAD) / alt);
-    OX = CX - (x0 + x1) / 2 * U;
-    OY = CY + (y0 + y1) / 2 * U;
-    wx0 = (0 - OX) / U; wx1 = (SIZE - OX) / U;
-    wy0 = (OY - SIZE) / U; wy1 = OY / U;
-    xMin = Math.ceil((0 - OX) / U); xMax = Math.floor((SIZE - OX) / U);
-    yMin = Math.ceil((OY - SIZE) / U); yMax = Math.floor(OY / U);
-    const vao = Math.max(xMax - xMin, yMax - yMin);
-    passo = vao <= 26 ? 1 : vao <= 55 ? 2 : vao <= 130 ? 5 : 10;
-  }
-  const PX = x => OX + x * U;
-  const PY = y => OY - y * U;
-  const inv = (px, py) => ({ x: (px - OX) / U, y: (OY - py) / U });
-
-  /* ---------- utilidades SVG ---------- */
-  function el(name, attrs, txt) {
-    const e = document.createElementNS(SVGNS, name);
-    for (const key in attrs) e.setAttribute(key, attrs[key]);
-    if (txt !== undefined) e.textContent = txt;
-    board.appendChild(e);
-    return e;
-  }
-  function limpar() { while (board.firstChild) board.removeChild(board.firstChild); }
-  const dPoly = pts => pts.map((p, i) => (i ? "L" : "M") + PX(p.x).toFixed(1) + " " + PY(p.y).toFixed(1)).join(" ") + " Z";
-
-  function seta(p1, p2, cls, clsHead, tam) {
-    const x1 = PX(p1.x), y1 = PY(p1.y), x2 = PX(p2.x), y2 = PY(p2.y);
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    const h = tam || 10;
-    if (Math.hypot(x2 - x1, y2 - y1) < 3) return;
-    const bx = x2 - h * Math.cos(ang), by = y2 - h * Math.sin(ang);
-    el("line", { x1: x1, y1: y1, x2: bx, y2: by, class: cls });
-    el("path", {
-      class: clsHead,
-      d: "M" + x2 + " " + y2 +
-         " L" + (bx - h * .42 * Math.sin(-ang)) + " " + (by - h * .42 * Math.cos(-ang)) +
-         " L" + (bx + h * .42 * Math.sin(-ang)) + " " + (by + h * .42 * Math.cos(-ang)) + " Z"
-    });
-  }
-
-  // parte da reta Q + t·u que cabe na área visível (null se ela não aparece)
-  function recortarReta(Q, u) {
-    let t0 = -Infinity, t1 = Infinity;
-    const faixas = [[u.x, wx0 - Q.x, wx1 - Q.x], [u.y, wy0 - Q.y, wy1 - Q.y]];
-    for (let i = 0; i < 2; i++) {
-      const d = faixas[i][0];
-      if (Math.abs(d) < 1e-9) { if (faixas[i][1] > 0 || faixas[i][2] < 0) return null; continue; }
-      let ta = faixas[i][1] / d, tb = faixas[i][2] / d;
-      if (ta > tb) { const tmp = ta; ta = tb; tb = tmp; }
-      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
-    }
-    if (t0 > t1) return null;
-    return [{ x: Q.x + t0 * u.x, y: Q.y + t0 * u.y }, { x: Q.x + t1 * u.x, y: Q.y + t1 * u.y }];
-  }
-
-  // arco de |graus| em torno da origem, do ponto p até a sua imagem
-  function arcoOrigem(p, graus) {
-    const r = Math.hypot(p.x, p.y);
-    if (r < .2 || graus === 0) return;
-    const th0 = Math.atan2(p.y, p.x), dth = graus * Math.PI / 180;
-    const N = Math.max(8, Math.round(Math.abs(graus) / 4));
-    let d = "";
-    for (let i = 0; i <= N; i++) {
-      const th = th0 + dth * i / N;
-      d += (i ? " L" : "M") + PX(r * Math.cos(th)).toFixed(1) + " " + PY(r * Math.sin(th)).toFixed(1);
-    }
-    el("path", { d: d, class: "trace" });
-  }
-
-  /* ---------- desenho ---------- */
-  function desenharPlano() {
-    const primeiro = v => Math.ceil(v / passo) * passo;
-    if (show.grid) {
-      for (let i = primeiro(xMin); i <= xMax; i += passo)
-        if (i !== 0) el("line", { x1: PX(i), y1: 0, x2: PX(i), y2: SIZE, class: "g-line" });
-      for (let j = primeiro(yMin); j <= yMax; j += passo)
-        if (j !== 0) el("line", { x1: 0, y1: PY(j), x2: SIZE, y2: PY(j), class: "g-line" });
-    }
-    // eixos
-    el("line", { x1: 0, y1: PY(0), x2: SIZE, y2: PY(0), class: "axis" });
-    el("line", { x1: PX(0), y1: 0, x2: PX(0), y2: SIZE, class: "axis" });
-    el("text", { x: SIZE - 6, y: PY(0) + 18, class: "axislbl", "text-anchor": "end" }, "x");
-    el("text", { x: PX(0) + 8, y: 14, class: "axislbl" }, "y");
-    // marcas e números (rareiam quando o plano fica apertado)
-    const salto = U >= 20 ? passo : passo * 2;
-    for (let i = Math.ceil(xMin / salto) * salto; i <= xMax; i += salto) {
-      if (i === 0) continue;
-      el("line", { x1: PX(i), y1: PY(0) - 3, x2: PX(i), y2: PY(0) + 3, class: "tick" });
-      el("text", { x: PX(i), y: PY(0) + 16, class: "ticklbl", "text-anchor": "middle" }, fmt(i));
-    }
-    for (let j = Math.ceil(yMin / salto) * salto; j <= yMax; j += salto) {
-      if (j === 0) continue;
-      el("line", { x1: PX(0) - 3, y1: PY(j), x2: PX(0) + 3, y2: PY(j), class: "tick" });
-      el("text", { x: PX(0) - 7, y: PY(j) + 4, class: "ticklbl", "text-anchor": "end" }, fmt(j));
-    }
-    el("text", { x: PX(0) - 7, y: PY(0) + 16, class: "ticklbl", "text-anchor": "end" }, "O");
-  }
-
-  function desenharEixo() {
-    const e = eixoAtual(), seg = recortarReta(e.Q(), e.u);
-    if (!seg) return;
-    el("line", { x1: PX(seg[0].x), y1: PY(seg[0].y), x2: PX(seg[1].x), y2: PY(seg[1].y), class: "eixo" });
-    // rótulo perto de uma das pontas, afastado da reta na direção da normal
-    const t = .9, n = normalDe(e);
-    const r = { x: seg[0].x + (seg[1].x - seg[0].x) * t, y: seg[0].y + (seg[1].y - seg[0].y) * t };
-    el("text", {
-      x: PX(r.x) + n.x * 18, y: PY(r.y) - n.y * 18 + 4,
-      class: "eixolbl", "text-anchor": "middle"
-    }, nomeEixo());
-  }
-
-  function desenharFiguras() {
-    const img = imagemDesenho();
-    const congelado = !!anim;   // durante a animação, sem rótulos de coordenada
-
-    // o espelho fica por baixo da figura
-    if (mode === "axial") desenharEixo();
-
-    // trajetos: setas (translação), arcos (rotação) ou os segmentos PP′ (reflexões)
-    if (show.trace && !congelado) {
-      if (mode === "translacao") {
-        if (vec.a || vec.b) obj.forEach((p, i) => seta(p, img[i], "trace", "vechead", 9));
-      } else if (mode === "rotacao") {
-        if (k) obj.forEach(p => arcoOrigem(p, 90 * k));
-      } else {
-        obj.forEach((p, i) => {
-          const q = img[i];
-          if (Math.abs(p.x - q.x) < 1e-9 && Math.abs(p.y - q.y) < 1e-9) return;   // ponto fixo
-          el("line", { x1: PX(p.x), y1: PY(p.y), x2: PX(q.x), y2: PY(q.y), class: "trace" });
-          if (mode === "axial")   // o eixo corta PP′ ao meio: marca o ponto médio
-            el("circle", { cx: PX((p.x + q.x) / 2), cy: PY((p.y + q.y) / 2), r: 2.6, class: "pt-ref" });
-        });
-      }
-    }
-
-    // objeto e imagem
-    el("path", { d: dPoly(obj), class: "poly-obj" });
-    el("path", { d: dPoly(img), class: "poly-img" });
-
-    // vetor da translação, da origem até (a, b)
-    if (mode === "translacao" && (vec.a || vec.b)) {
-      seta({ x: 0, y: 0 }, { x: vec.a, y: vec.b }, "vecline", "vechead", 13);
-      el("text", {
-        x: PX(vec.a / 2) + 12, y: PY(vec.b / 2) - 8, class: "veclbl"
-      }, "v = (" + fmt(vec.a) + ", " + fmt(vec.b) + ")");
-    }
-
-    // vértices da imagem
-    img.forEach((p, i) => {
-      el("circle", { cx: PX(p.x), cy: PY(p.y), r: 4.5, class: "pt-img" });
-      if (!congelado) {
-        el("text", { x: PX(p.x) + 9, y: PY(p.y) - 8, class: "lbl-img" }, rotulo(i) + "′");
-        if (show.coords)
-          el("text", { x: PX(p.x) + 9, y: PY(p.y) + 6, class: "lbl-img coord" }, par(p));
-      }
-    });
-
-    // vértices do objeto (por cima, com as alças de arraste)
-    obj.forEach((p, i) => {
-      el("circle", { cx: PX(p.x), cy: PY(p.y), r: 4.5, class: "pt-obj" });
-      el("text", { x: PX(p.x) + 9, y: PY(p.y) - 8, class: "lbl-obj" }, rotulo(i));
-      if (show.coords)
-        el("text", { x: PX(p.x) + 9, y: PY(p.y) + 6, class: "lbl-obj coord" }, par(p));
-      const h = el("circle", { cx: PX(p.x), cy: PY(p.y), r: 15, class: "handle" });
-      h.addEventListener("pointerdown", ev => iniciarArraste(ev, h, { tipo: "vertice", i: i }));
-    });
-
-    // alça da ponta do vetor
-    if (mode === "translacao") {
-      const h = el("circle", { cx: PX(vec.a), cy: PY(vec.b), r: 15, class: "handle vec" });
-      h.addEventListener("pointerdown", ev => iniciarArraste(ev, h, { tipo: "vetor" }));
-    }
-
-    // alça da reta x = k / y = k
-    if (mode === "axial" && (eixo === "xk" || eixo === "yk")) {
-      const Q = eixoAtual().Q();
-      el("circle", { cx: PX(Q.x), cy: PY(Q.y), r: 5, class: "pt-ref" });
-      const h = el("circle", { cx: PX(Q.x), cy: PY(Q.y), r: 15, class: "handle vec" });
-      h.addEventListener("pointerdown", ev => iniciarArraste(ev, h, { tipo: "eixo" }));
-    }
-
-    // centro da simetria central
-    if (mode === "central") {
-      el("circle", { cx: PX(centro.x), cy: PY(centro.y), r: 5, class: "pt-ref" });
-      el("text", { x: PX(centro.x) + 10, y: PY(centro.y) - 9, class: "eixolbl" }, "C");
-      if (show.coords)
-        el("text", { x: PX(centro.x) + 10, y: PY(centro.y) + 6, class: "eixolbl coord" }, par(centro));
-      const h = el("circle", { cx: PX(centro.x), cy: PY(centro.y), r: 15, class: "handle vec" });
-      h.addEventListener("pointerdown", ev => iniciarArraste(ev, h, { tipo: "centro" }));
-    }
-  }
-
-  /* ---------- arraste ---------- */
-  let arrastando = null;
-  function pontoSVG(ev) {
-    const r = board.getBoundingClientRect();
-    return inv((ev.clientX - r.left) / r.width * SIZE, (ev.clientY - r.top) / r.height * SIZE);
-  }
-  function iniciarArraste(ev, alvo, info) {
-    ev.preventDefault();
-    arrastando = info;
-    alvo.setPointerCapture(ev.pointerId);
-  }
-  window.addEventListener("pointermove", ev => {
-    if (!arrastando) return;
-    const p = pontoSVG(ev);
-    const x = clampC(Math.round(p.x)), y = clampC(Math.round(p.y));   // encaixa na grade
-    if (arrastando.tipo === "vertice") {
-      const v = obj[arrastando.i];
-      if (v.x === x && v.y === y) return;
-      v.x = x; v.y = y;
-    } else if (arrastando.tipo === "eixo") {
-      const novo = eixo === "xk" ? x : y;
-      if (kEixo === novo) return;
-      kEixo = novo; inK.value = novo;
-    } else if (arrastando.tipo === "centro") {
-      if (centro.x === x && centro.y === y) return;
-      centro.x = x; centro.y = y;
-      inCa.value = x; inCb.value = y;
-    } else {
-      if (vec.a === x && vec.b === y) return;
-      vec.a = x; vec.b = y;
-      inA.value = x; inB.value = y;
-    }
-    render();
+/* ---------- os campos ----------
+   Cada campo sabe ler e escrever o seu número. Fora do limite, o próprio campo se
+   corrige na hora: o que ele mostra é sempre o que a conta usa. */
+const CAMPOS = {
+  'vec-a': [() => e.v.x, (n) => { e.v.x = n; }], 'vec-b': [() => e.v.y, (n) => { e.v.y = n; }],
+  'in-k': [() => e.k, (n) => { e.k = n; }],
+  'c-a': [() => e.m.x, (n) => { e.m.x = n; }], 'c-b': [() => e.m.y, (n) => { e.m.y = n; }],
+};
+function ligaCampo(inp, le, poe) {
+  inp.addEventListener('input', () => {
+    const n = parseFloat(inp.value);
+    if (Number.isNaN(n)) return;
+    if (lim(n) !== n) inp.value = lim(n);
+    encerra(); poe(lim(n)); render();
   });
-  window.addEventListener("pointerup", () => { arrastando = null; });
-  window.addEventListener("pointercancel", () => { arrastando = null; });
+  inp.addEventListener('blur', () => { inp.value = le(); });         // campo vazio volta ao número em uso
+}
+const mostra = (inp, n) => { if (inp !== document.activeElement || parseFloat(inp.value) !== n) inp.value = n; };
 
-  /* ---------- painéis de texto ---------- */
-  function tok(t, c) { return '<span class="' + (c || "op") + '">' + t + "</span>"; }
-  const sinal = v => (v < 0 ? " − " : " + ") + fmt(Math.abs(v));
-
-  const REGRA_GIRO = ["(x, y)", "(−y, x)", "(−x, −y)", "(y, −x)"];
-  const NOME_GIRO  = ["0°", "90° no sentido anti-horário", "180° (meia-volta)", "270° no sentido anti-horário"];
-
-  // índice do vértice que está mais longe do espelho — a nota fica com um número útil
-  function maisLonge(medida) {
-    let melhor = 0, maior = -1;
-    obj.forEach((p, i) => { const d = medida(p); if (d > maior) { maior = d; melhor = i; } });
-    return melhor;
-  }
-
-  function atualizarRegra() {
-    if (mode === "translacao") {
-      ruleEl.innerHTML =
-        tok("(x, y)", "src") + tok("⟼") +
-        tok("(x" + sinal(vec.a) + ", y" + sinal(vec.b) + ")", "dst");
-      const c = Math.hypot(vec.a, vec.b);
-      noteEl.innerHTML = (vec.a || vec.b)
-        ? "Cada seta é uma cópia do vetor: mesmo comprimento e mesma direção.<br>|v| = √(" +
-          fmt(Math.abs(vec.a)) + "² + " + fmt(Math.abs(vec.b)) + "²) = " + fmt(c) + " unidades."
-        : "Com o vetor nulo nada se move — a imagem coincide com o objeto.";
-    } else if (mode === "rotacao") {
-      ruleEl.innerHTML =
-        tok("(x, y)", "src") + tok("⟼") + tok("(−y, x)", "dst") +
-        (k > 1 ? tok("aplicada " + k + "×", "par") : "");
-      if (k === 0) {
-        noteEl.innerHTML = "Nenhum giro aplicado ainda — clique em <b>Girar 90°</b>.";
-      } else {
-        const p = obj[0], q = girarK(p, k);
-        noteEl.innerHTML =
-          "Giro acumulado: " + NOME_GIRO[k] + " — " + tok("(x, y)", "src") + " ⟼ " +
-          tok(REGRA_GIRO[k], "dst") + ".<br>" +
-          "A distância à origem não muda: O" + rotulo(0) + " = O" + rotulo(0) + "′ = " +
-          fmt(Math.hypot(q.x, q.y)) + ".";
-      }
-    } else if (mode === "axial") {
-      const e = eixoAtual();
-      const dst = eixo === "xk" ? "(" + fmt(2 * kEixo) + " − x, y)"
-                : eixo === "yk" ? "(x, " + fmt(2 * kEixo) + " − y)"
-                : e.regra;
-      ruleEl.innerHTML =
-        tok("(x, y)", "src") + tok("⟼") + tok(dst, "dst") + tok("reflexão " + ondeEixo(), "par");
-      const i = maisLonge(p => Math.abs(alturaNoEixo(p)));
-      const d = Math.abs(alturaNoEixo(obj[i]));
-      noteEl.innerHTML =
-        "O espelho é a <b>mediatriz</b> de cada segmento PP′: corta ao meio e forma ângulo reto.<br>" +
-        "dist(" + rotulo(i) + ", eixo) = dist(" + rotulo(i) + "′, eixo) = " + fmt(d) + "." +
-        ((eixo === "xk" || eixo === "yk")
-          ? "<br>Com k = " + fmt(kEixo) + ", a regra " + e.regra + " fica " + dst + "."
-          : "");
-    } else {
-      const naOrigem = centro.x === 0 && centro.y === 0;
-      const dst = naOrigem
-        ? "(−x, −y)"
-        : "(" + fmt(2 * centro.x) + " − x, " + fmt(2 * centro.y) + " − y)";
-      ruleEl.innerHTML =
-        tok("(x, y)", "src") + tok("⟼") + tok(dst, "dst") + tok("centro " + par(centro), "par");
-      const i = maisLonge(p => Math.hypot(p.x - centro.x, p.y - centro.y));
-      const d = Math.hypot(obj[i].x - centro.x, obj[i].y - centro.y);
-      noteEl.innerHTML =
-        "C é o <b>ponto médio</b> de cada segmento PP′ — o mesmo que girar 180° em torno de C.<br>" +
-        "C" + rotulo(i) + " = C" + rotulo(i) + "′ = " + fmt(d) + "." +
-        (naOrigem ? "" : "<br>Regra geral: (x, y) ⟼ (2a − x, 2b − y), com C = (a, b).");
-    }
-  }
-
-  function atualizarGiros() {
-    turnsEl.innerHTML = "";
-    for (let i = 0; i <= 3; i++) {
-      const s = document.createElement("span");
-      s.textContent = (i * 90) + "°";
-      if (i === k) s.className = "on";
-      turnsEl.appendChild(s);
-    }
-  }
-
-  const MODOS = ["translacao", "rotacao", "axial", "central"];
-  const LEGENDAS = {
-    translacao: "Arraste os vértices do objeto (tracejado) ou a ponta do vetor. A imagem é a figura cheia.",
-    rotacao:    "Arraste os vértices do objeto (tracejado). Cada giro leva a imagem um quadrante adiante.",
-    axial:      "A reta tracejada em verde é o espelho: cada ponto e a sua imagem ficam à mesma distância dela.",
-    central:    "Arraste os vértices do objeto (tracejado) ou o ponto C. Todo segmento PP′ passa por C."
-  };
-
-  const TEORIA = {
-    translacao: ["Translação por um vetor", `
-      <p>Transladar é <b>arrastar a figura inteira</b> segundo um vetor
-      <code>v = (a, b)</code>: cada ponto anda <b>a</b> unidades na horizontal e <b>b</b> na
-      vertical. Em coordenadas, <code>(x, y) ⟼ (x + a, y + b)</code>.</p>
-      <ul>
-        <li>Os segmentos que ligam cada ponto à sua imagem são <b>paralelos entre si</b> e têm
-        todos o mesmo comprimento — são cópias do vetor. Experimente conferir isso nas setas.</li>
-        <li>Comprimentos, ângulos, área e <b>orientação</b> se mantêm: a figura não gira nem
-        espelha. Por isso a translação é uma <b>isometria</b>.</li>
-        <li>Transladar por <code>v</code> e depois por <code>−v</code> devolve a figura ao lugar:
-        uma desfaz a outra.</li>
-      </ul>`],
-    rotacao: ["Rotação de 90° em torno da origem", `
-      <p>Girar 90° no sentido anti-horário em torno da origem leva cada ponto
-      <code>(x, y)</code> em <code>(−y, x)</code>: as coordenadas <b>trocam de lugar</b> e a
-      primeira <b>troca de sinal</b>.</p>
-      <ul>
-        <li>Cada ponto percorre um arco de 90° sobre a circunferência de centro na origem que
-        passa por ele — a <b>distância à origem não muda</b>, e é por isso que a figura não
-        deforma.</li>
-        <li>Um ponto do 1º quadrante vai para o 2º, o do 2º vai para o 3º, e assim por diante:
-        a cada giro a figura avança um quadrante.</li>
-        <li>Aplicando a regra <b>quatro vezes</b> a figura volta ao lugar
-        (4 × 90° = 360°): <code>(x, y) ⟼ (−y, x) ⟼ (−x, −y) ⟼ (y, −x) ⟼ (x, y)</code>.</li>
-        <li>Três giros anti-horários equivalem a um giro de 90° no sentido horário.</li>
-      </ul>`],
-    axial: ["Simetria axial — reflexão num eixo", `
-      <p>Refletir é <b>espelhar</b>: cada ponto P vai para o ponto P′ do outro lado da reta e à
-      mesma distância dela. Dito de outro modo, o eixo é a <b>mediatriz</b> do segmento PP′ —
-      passa pelo meio dele e forma ângulo reto.</p>
-      <ul>
-        <li>Nos eixos e nas bissetrizes a regra fica curta: <code>eixo x: (x, y) ⟼ (x, −y)</code>,
-        <code>eixo y: (x, y) ⟼ (−x, y)</code>, <code>y = x: (x, y) ⟼ (y, x)</code> e
-        <code>y = −x: (x, y) ⟼ (−y, −x)</code>.</li>
-        <li>Numa reta vertical <code>x = k</code> vale <code>(x, y) ⟼ (2k − x, y)</code>; numa
-        horizontal <code>y = k</code>, <code>(x, y) ⟼ (x, 2k − y)</code>. Os eixos coordenados
-        são os casos com <code>k = 0</code>.</li>
-        <li>Os pontos <b>sobre o eixo não saem do lugar</b> — arraste um vértice até a reta
-        para ver.</li>
-        <li>É a única das quatro transformações desta ferramenta que <b>inverte a
-        orientação</b>: percorrendo A, B, C, o sentido (horário ou anti-horário) se troca. Por
-        isso a figura sai espelhada, e não apenas mudada de lugar.</li>
-        <li>Refletir duas vezes no mesmo eixo devolve a figura ao lugar.</li>
-      </ul>`],
-    central: ["Simetria central — reflexão num ponto", `
-      <p>Na simetria central de centro C, cada ponto P vai para o ponto P′ tal que
-      <b>C é o ponto médio</b> de PP′. Com o centro na origem a regra é
-      <code>(x, y) ⟼ (−x, −y)</code>; com centro <code>C = (a, b)</code>, ela vira
-      <code>(x, y) ⟼ (2a − x, 2b − y)</code>.</p>
-      <ul>
-        <li>É exatamente uma <b>rotação de 180°</b> em torno de C — compare com a aba da rotação
-        aplicada duas vezes, com C na origem.</li>
-        <li>Ao contrário da simetria axial, ela <b>preserva a orientação</b>: a figura não fica
-        espelhada, fica de cabeça para baixo.</li>
-        <li>Todo segmento PP′ passa por C, e o <b>único ponto fixo é o próprio C</b>.</li>
-        <li>Aplicar duas vezes devolve a figura ao lugar.</li>
-      </ul>`]
-  };
-
-  /* ---------- tabela ---------- */
-  function montarTabela() {
-    tbodyEl.innerHTML = "";
-    obj.forEach((p, i) => {
-      const tr = document.createElement("tr");
-
-      const th = document.createElement("th");
-      th.scope = "row"; th.textContent = rotulo(i);
-      tr.appendChild(th);
-
-      const td = document.createElement("td");
-      td.className = "in";
-      ["x", "y"].forEach((c, j) => {
-        if (j) { const v = document.createElement("span"); v.textContent = ","; td.appendChild(v); }
-        const inp = document.createElement("input");
-        inp.type = "number"; inp.step = "1"; inp.value = p[c];
-        inp.setAttribute("aria-label", "Coordenada " + c + " do vértice " + rotulo(i));
-        inp.addEventListener("input", () => {
-          const v = parseFloat(inp.value);
-          if (Number.isNaN(v)) return;
-          obj[i][c] = clampC(v);
-          render();
-        });
-        td.appendChild(inp);
-      });
-      tr.appendChild(td);
-
-      const ts = document.createElement("td");
-      ts.className = "seta"; ts.textContent = "⟼";
-      tr.appendChild(ts);
-
-      const ti = document.createElement("td");
-      ti.className = "img";
-      tr.appendChild(ti);
-
-      tbodyEl.appendChild(tr);
-    });
-    sincronizarTabela();
-  }
-
-  function sincronizarTabela() {
-    const img = imagem();
-    const linhas = tbodyEl.querySelectorAll("tr");
-    linhas.forEach((tr, i) => {
-      const ins = tr.querySelectorAll("input");
-      ["x", "y"].forEach((c, j) => {
-        if (ins[j] !== document.activeElement) ins[j].value = round2(obj[i][c]);
-      });
-      tr.querySelector("td.img").textContent = par(img[i]);
-    });
-    thImgEl.textContent = "Imagem " + (
-      mode === "translacao" ? "(x + a, y + b)" :
-      mode === "rotacao"    ? REGRA_GIRO[k] :
-      mode === "axial"      ? (eixo === "xk" ? "(2k − x, y)" :
-                               eixo === "yk" ? "(x, 2k − y)" : eixoAtual().regra) :
-      (centro.x || centro.y) ? "(2a − x, 2b − y)" : "(−x, −y)");
-    document.getElementById("btn-del").disabled = obj.length <= 3;
-    document.getElementById("btn-add").disabled = obj.length >= 12;
-  }
-
-  /* ---------- render ---------- */
-  function render() {
-    ajustarVista();
-    limpar();
-    desenharPlano();
-    desenharFiguras();
-    atualizarRegra();
-    if (mode === "rotacao") atualizarGiros();
-    sincronizarTabela();
-  }
-
-  function trocarModo(novo) {
-    mode = novo;
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === novo)));
-    MODOS.forEach(m => { document.getElementById("ctrl-" + m).hidden = m !== novo; });
-    titleEl.textContent = TEORIA[novo][0];
-    textEl.innerHTML = TEORIA[novo][1];
-    capEl.textContent = LEGENDAS[novo];
-    anim = null;
-    render();
-  }
-
-  /* ---------- animações ---------- */
-  const suave = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  function encerrar(estado) {
-    if (anim !== estado) return;
-    anim = null;
-    if (estado.aoFim) estado.aoFim();
-    render();
-  }
-  function animar(estado, dur, aoFim) {
-    if (reduceMotion || document.hidden) { anim = null; if (aoFim) aoFim(); render(); return; }
-    estado.p = 0; estado.aoFim = aoFim; anim = estado;
-    const t0 = performance.now();
-    (function quadro(now) {
-      if (anim !== estado) return;                       // já encerrada
-      const t = Math.min(1, (now - t0) / dur);
-      estado.p = suave(t);
-      render();
-      if (t < 1) requestAnimationFrame(quadro); else encerrar(estado);
-    })(t0);
-  }
-  // em aba escondida o requestAnimationFrame pausa: encerra na hora para não travar os botões
-  document.addEventListener("visibilitychange", () => { if (document.hidden && anim) encerrar(anim); });
-
-  /* ---------- ligações ---------- */
-  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => trocarModo(b.dataset.mode)));
-
-  function lerVetor() {
-    const a = parseFloat(inA.value), b = parseFloat(inB.value);
-    if (!Number.isNaN(a)) vec.a = clampC(a);
-    if (!Number.isNaN(b)) vec.b = clampC(b);
-    render();
-  }
-  inA.addEventListener("input", lerVetor);
-  inB.addEventListener("input", lerVetor);
-
-  document.getElementById("btn-inv-t").addEventListener("click", () => {
-    vec.a = -vec.a; vec.b = -vec.b;
-    inA.value = vec.a; inB.value = vec.b;
-    render();
-  });
-  document.getElementById("btn-anim-t").addEventListener("click", () => {
-    if (!vec.a && !vec.b) return;
-    animar({ kind: "t" }, 900);
-  });
-
-  document.getElementById("btn-rot").addEventListener("click", () => {
-    if (anim) return;
-    const de = k * 90;
-    animar({ kind: "r", fromDeg: de, toDeg: de + 90 }, 620, () => { k = (k + 1) % 4; });
-  });
-  document.getElementById("btn-unrot").addEventListener("click", () => {
-    if (anim) return;
-    const de = k * 90;
-    animar({ kind: "r", fromDeg: de, toDeg: de - 90 }, 620, () => { k = (k + 3) % 4; });
-  });
-
-  // eixo da simetria axial
-  function marcarEixo() {
-    document.querySelectorAll("#eixos .chip").forEach(c =>
-      c.setAttribute("aria-pressed", String(c.dataset.eixo === eixo)));
-    document.getElementById("campo-k").hidden = eixo !== "xk" && eixo !== "yk";
-  }
-  document.querySelectorAll("#eixos .chip").forEach(c => c.addEventListener("click", () => {
-    eixo = c.dataset.eixo; anim = null;
-    marcarEixo(); render();
+function montaTabela() {
+  $('vtx-body').replaceChildren(...e.obj.map((_, i) => {
+    const campo = (c) => {
+      const inp = cria('input', { type: 'number', step: '1', min: '-30', max: '30', inputMode: 'numeric' });
+      inp.setAttribute('aria-label', `Coordenada ${c} do vértice ${rotulo(i)}`);
+      ligaCampo(inp, () => e.obj[i]?.[c], (n) => { e.obj[i][c] = n; });
+      return inp;
+    };
+    return cria('tr', {},
+      cria('th', { scope: 'row', textContent: rotulo(i) }),
+      cria('td', { className: 'in' }, campo('x'), cria('span', { textContent: ',' }), campo('y')),
+      cria('td', { className: 'seta', textContent: '⟼' }),
+      cria('td', { className: 'img' }));
   }));
-  inK.addEventListener("input", () => {
-    const v = parseFloat(inK.value);
-    if (Number.isNaN(v)) return;
-    kEixo = clampC(v); render();
-  });
-  document.getElementById("btn-anim-r").addEventListener("click", () => {
-    if (!anim) animar({ kind: "x" }, 900);
-  });
+}
 
-  // centro da simetria central
-  function lerCentro() {
-    const a = parseFloat(inCa.value), b = parseFloat(inCb.value);
-    if (!Number.isNaN(a)) centro.x = clampC(a);
-    if (!Number.isNaN(b)) centro.y = clampC(b);
-    render();
+/* ---------- desenhar ---------- */
+const plano = $('plano'), botoes = new Map();
+let gesto = null;                            // o arraste em curso
+function poeAlcas() {
+  const l = alcas(e);
+  if ([...botoes.keys()].join() !== l.map((a) => a.id).join()) {
+    const antes = new Map(botoes); botoes.clear();
+    for (const a of l) { const b = antes.get(a.id) ?? cria('button', { type: 'button', className: `alca${a.verde ? ' verde' : ''}` }); b.dataset.id = a.id; botoes.set(a.id, b); }
+    for (const [id, b] of antes) if (!botoes.has(id)) b.remove();
+    let ult = $('board'); for (const b of botoes.values()) { if (ult.nextElementSibling !== b) ult.after(b); ult = b; }
   }
-  inCa.addEventListener("input", lerCentro);
-  inCb.addEventListener("input", lerCentro);
-  document.getElementById("btn-anim-c").addEventListener("click", () => {
-    if (!anim) animar({ kind: "c" }, 900);
-  });
-  document.getElementById("btn-c-origem").addEventListener("click", () => {
-    centro.x = 0; centro.y = 0; inCa.value = 0; inCb.value = 0; render();
-  });
-
-  document.getElementById("btn-add").addEventListener("click", () => {
-    // insere um vértice no meio da aresta mais longa
-    let melhor = 0, maior = -1;
-    for (let i = 0; i < obj.length; i++) {
-      const a = obj[i], b = obj[(i + 1) % obj.length];
-      const d = Math.hypot(b.x - a.x, b.y - a.y);
-      if (d > maior) { maior = d; melhor = i; }
-    }
-    const a = obj[melhor], b = obj[(melhor + 1) % obj.length];
-    obj.splice(melhor + 1, 0, { x: round2((a.x + b.x) / 2), y: round2((a.y + b.y) / 2) });
-    montarTabela(); render();
-  });
-  document.getElementById("btn-del").addEventListener("click", () => {
-    if (obj.length <= 3) return;
-    obj.pop(); montarTabela(); render();
-  });
-  document.getElementById("btn-fix").addEventListener("click", () => {
-    obj = imagem();
-    if (mode === "rotacao") k = 0;
-    anim = null;
-    montarTabela(); render();
-  });
-
-  document.querySelectorAll("#presets .chip").forEach(c => c.addEventListener("click", () => {
-    preset = c.dataset.preset;
-    carregarPreset();
-  }));
-  function marcarPresets() {
-    document.querySelectorAll("#presets .chip").forEach(c =>
-      c.setAttribute("aria-pressed", String(c.dataset.preset === preset)));
+  for (const a of l) {
+    const b = botoes.get(a.id);
+    b.style.left = `${(PX(v, a.x) / LADO) * 100}%`; b.style.top = `${(PY(v, a.y) / LADO) * 100}%`;
+    b.setAttribute('aria-label', `${a.nome}. Use as setas para mover.`);
   }
-  function carregarPreset() {
-    obj = PRESETS[preset].map(([x, y]) => ({ x: x, y: y }));
-    marcarPresets();
-    k = 0; anim = null;
-    montarTabela(); render();
-  }
+}
+function render() {
+  if (!gesto) v = vista(e);
+  const r = regra(e), img = imagem(e);
+  $('board').innerHTML = desenho(e, v, anim);
+  $('board').setAttribute('aria-label', `Plano cartesiano com a figura e a imagem dela. Regra: (x, y) vai para ${r.dst}${r.extra ? `, ${r.extra}` : ''}.`);
+  poeAlcas();
+  $('rule').innerHTML = `<span class="src">(x, y)</span><span class="op">⟼</span><span class="dst">${r.dst}</span>${r.extra ? `<span class="par">${r.extra}</span>` : ''}`;
+  $('note').innerHTML = r.nota;
+  if (!anim) $('turns').replaceChildren(...[0, 1, 2, 3].map((i) => cria('span', { textContent: `${i * 90}°`, className: i === e.giros ? 'on' : '' })));
 
-  function ligarToggle(id, chave) {
-    const cb = document.getElementById(id);
-    cb.addEventListener("change", () => {
-      show[chave] = cb.checked;
-      cb.closest(".toggle").classList.toggle("on", cb.checked);
-      render();
-    });
-  }
-  ligarToggle("tGrid", "grid");
-  ligarToggle("tCoords", "coords");
-  ligarToggle("tTrace", "trace");
-
-  document.getElementById("reset").addEventListener("click", () => {
-    preset = PRESET_PADRAO;
-    vec = { a: 6, b: -3 };
-    inA.value = vec.a; inB.value = vec.b;
-    eixo = "ox"; kEixo = 3; inK.value = kEixo;
-    centro = { x: 0, y: 0 }; inCa.value = 0; inCb.value = 0;
-    marcarEixo();
-    carregarPreset();
+  for (const id in CAMPOS) mostra($(id), CAMPOS[id][0]());
+  if ($('vtx-body').children.length !== e.obj.length) montaTabela();
+  [...$('vtx-body').children].forEach((tr, i) => {
+    const [x, y] = tr.querySelectorAll('input');
+    mostra(x, e.obj[i].x); mostra(y, e.obj[i].y);
+    tr.querySelector('.img').textContent = par(img[i]);
   });
+  $('th-img').textContent = `Imagem ${regraGeral(e)}`;
+  $('btn-del').disabled = e.obj.length <= MIN_V; $('btn-add').disabled = e.obj.length >= MAX_V;
+  $('btn-fix').disabled = !podeFixar(e); $('aviso-fix').hidden = podeFixar(e);
 
-  /* ---------- início ---------- */
-  marcarPresets();
-  marcarEixo();
-  montarTabela();
-  trocarModo("translacao");
-})();
+  const fig = figuraDe(e.obj);
+  todos('[data-preset]', (b) => b.setAttribute('aria-pressed', String(b.dataset.preset === fig)));
+  todos('[data-eixo]', (b) => b.setAttribute('aria-pressed', String(b.dataset.eixo === e.eixo)));
+  $('campo-k').hidden = !temK(e);
+  for (const [id, k] of [['tGrid', 'grade'], ['tCoords', 'coords'], ['tTrace', 'trajetos']]) { $(id).checked = e.ver[k]; $(id).closest('.toggle').classList.toggle('on', e.ver[k]); }
+  if (!anim) guardaLink();
+}
+function mostraModo() {
+  todos('.tab', (b) => { const sim = b.dataset.mode === e.modo; b.setAttribute('aria-selected', String(sim)); b.tabIndex = sim ? 0 : -1; b.id = `tab-${b.dataset.mode}`; });
+  $('palco').setAttribute('aria-labelledby', `tab-${e.modo}`);
+  for (const m of MODOS) $(`ctrl-${m}`).hidden = m !== e.modo;
+  [$('theoryTitle').textContent, $('theoryText').innerHTML] = TEORIA[e.modo];
+  $('caption').textContent = LEGENDAS[e.modo];
+  render();
+}
+
+/* ---------- link ---------- */
+let espera = 0, noLink = paraLink(e);
+function guardaLink() {
+  clearTimeout(espera);
+  espera = setTimeout(() => { const l = paraLink(e); if (l !== noLink) { noLink = l; history.replaceState(null, '', `#${l}`); } }, 300);
+}
+addEventListener('hashchange', () => { anim = null; gesto = null; e = doLink(location.hash.slice(1)); noLink = paraLink(e); mostraModo(); });
+$('link').addEventListener('click', async () => {
+  const b = $('link'), url = `${location.origin}${location.pathname}#${paraLink(e)}`;
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado'; } catch { prompt('Link desta figura:', url); }
+  setTimeout(() => { b.textContent = 'Copiar link'; }, 1800);
+});
+
+/* ---------- arrastar ---------- */
+const noQuadro = (ev) => { const r = plano.getBoundingClientRect(); return [((ev.clientX - r.left) / r.width) * LADO, ((ev.clientY - r.top) / r.height) * LADO]; };
+const preso = (n) => Math.max(4, Math.min(LADO - 4, n));
+plano.addEventListener('pointerdown', (ev) => {
+  if (ev.button || gesto || !ev.target.closest('.alca')) return;
+  encerra();
+  // com dois pontos vizinhos sob o dedo, vale o mais perto
+  const [x, y] = noQuadro(ev), d = (a) => Math.hypot(PX(v, a.x) - x, PY(v, a.y) - y);
+  const a = alcas(e).reduce((m, q) => (d(q) <= d(m) ? q : m));
+  gesto = { p: ev.pointerId, id: a.id, dx: PX(v, a.x) - x, dy: PY(v, a.y) - y, minimo: v.U / 2 };
+  plano.setPointerCapture(ev.pointerId); plano.classList.add('puxa');
+  ev.preventDefault(); botoes.get(a.id).focus({ preventScroll: true });
+});
+plano.addEventListener('pointermove', (ev) => {
+  if (gesto?.p !== ev.pointerId) return;
+  const [x, y] = noQuadro(ev), px = preso(x + gesto.dx), py = preso(y + gesto.dy);
+  if (!leva(e, gesto.id, Math.round((px - v.OX) / v.U), Math.round((v.OY - py) / v.U))) return;
+  v = afasta(v, e, px, py, gesto.minimo);
+  render();
+});
+for (const t of ['pointerup', 'pointercancel']) plano.addEventListener(t, (ev) => {
+  if (gesto?.p !== ev.pointerId) return;
+  gesto = null; plano.classList.remove('puxa'); render();
+});
+plano.addEventListener('keydown', (ev) => {
+  const id = ev.target.closest('.alca')?.dataset.id, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key];
+  if (!id || !d || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  ev.preventDefault();
+  if (gesto) return;
+  encerra();
+  const n = ev.shiftKey ? 5 : 1;
+  if (anda(e, id, d[0] * n, d[1] * n)) render();
+});
+
+/* ---------- animações ---------- */
+const suave = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+function encerra() { if (!anim) return; const { aoFim } = anim; anim = null; aoFim?.(); render(); }
+function anima(ms, extra = {}) {
+  if (anim) return;
+  anim = { t: 0, ...extra };
+  if (parado.matches || document.hidden) return encerra();
+  const minha = anim, t0 = performance.now();
+  (function quadro(agora) {
+    if (anim !== minha) return;
+    const t = Math.min(1, Math.max(0, agora - t0) / ms);
+    if (t >= 1) return encerra();
+    minha.t = suave(t); render(); requestAnimationFrame(quadro);
+  })(t0);
+}
+// em aba escondida os quadros param: encerra na hora para não travar os botões
+document.addEventListener('visibilitychange', () => { if (document.hidden) encerra(); });
+
+/* ---------- ligações ---------- */
+const clica = (id, f) => $(id).addEventListener('click', () => { encerra(); f(); render(); });
+const troca = (m) => { encerra(); e.modo = m; mostraModo(); };
+$('tabs').addEventListener('click', (ev) => { const m = ev.target.closest('.tab')?.dataset.mode; if (m) troca(m); });
+$('tabs').addEventListener('keydown', (ev) => {
+  const i = MODOS.indexOf(e.modo), j = { ArrowRight: i + 1, ArrowLeft: i + 3, Home: 0, End: 3 }[ev.key];
+  if (j === undefined) return;
+  ev.preventDefault(); troca(MODOS[j % 4]); $(`tab-${e.modo}`).focus();
+});
+for (const id in CAMPOS) ligaCampo($(id), ...CAMPOS[id]);
+
+$('btn-anim-t').addEventListener('click', () => { if (e.v.x || e.v.y) anima(900); });
+$('btn-anim-r').addEventListener('click', () => anima(900));
+$('btn-anim-c').addEventListener('click', () => anima(900));
+for (const [id, s] of [['btn-rot', 1], ['btn-unrot', -1]])
+  $(id).addEventListener('click', () => anima(620, { de: e.giros * 90, ate: (e.giros + s) * 90, aoFim: () => { e.giros = (e.giros + s + 4) % 4; } }));
+clica('btn-inv-t', () => { e.v = { x: lim(-e.v.x), y: lim(-e.v.y) }; });
+clica('btn-c-origem', () => { e.m = { x: 0, y: 0 }; });
+clica('btn-add', () => insere(e));
+clica('btn-del', () => tira(e));
+clica('btn-fix', () => fixa(e));
+clica('reset', () => { const { modo, ver } = e; e = { ...novo(), modo, ver }; });
+todos('[data-eixo]', (b) => b.addEventListener('click', () => { encerra(); e.eixo = b.dataset.eixo; render(); }));
+todos('[data-preset]', (b) => b.addEventListener('click', () => { encerra(); trocaFigura(e, b.dataset.preset); render(); }));
+for (const [id, k] of [['tGrid', 'grade'], ['tCoords', 'coords'], ['tTrace', 'trajetos']]) $(id).addEventListener('change', (ev) => { e.ver[k] = ev.target.checked; render(); });
+
+mostraModo();
 </script>

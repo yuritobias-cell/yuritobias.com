@@ -1,0 +1,194 @@
+---
+titulo: "Recuperação Final: Função Quadrática"
+descricao: "Trabalho de recuperação final do 1º ano do Ensino Médio sobre função quadrática: concavidade, termo independente e raízes, vértice e esboço do gráfico, discriminante com parâmetro, valor máximo e problemas, com um quadro de resumo antes de cada parte."
+resumo: "Concavidade, raízes, vértice, gráfico, discriminante e valor máximo. Recuperação final do 1º ano do Ensino Médio, com resumo, gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "RF"
+instrucoes: "Resolva as questões no caderno, com cálculos ou justificativa em todas, inclusive nas de múltipla escolha. Os quadros Relembrando trazem as ideias principais de cada parte."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=1&b=-4&c=3"
+    titulo: "Gráfico da função do 2º grau"
+    nota: "Abre na função da questão 5: raízes, vértice e concavidade aparecem junto do gráfico. Troque a, b e c para conferir as outras."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq2&naturezas=inteira,vazio&nivel=basico"
+    titulo: "Lista de equações do 2º grau"
+    nota: "Para treinar as raízes: questões novas a cada sorteio, com gabarito, inclusive com Δ negativo."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+import Plano from '../../components/mat/Plano.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+## Parte 1 – Concavidade, termo independente e raízes
+
+<Lembrete titulo="Relembrando">
+  <Plano x={[-0.8, 4.4]} y={[-1, 4.6]} ux={24} uy={24} passoX={20} passoY={20} rotulosX={[[1, 'x_1'], [3, 'x_2']]} rotulosY={[[1.8, 'c']]} curva={(x) => 0.6 * (x - 1) * (x - 3)} pontos={[[1, 0], [3, 0], [0, 1.8]]} textos={[{ em: [3.4, 3.6], texto: 'a > 0' }]} descricao="Parábola com a concavidade para cima, a maior que 0, que corta o eixo x em x₁ e x₂ e o eixo y em c" />
+
+  <div class="formulas">
+    <i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>, com <i>a</i> ≠ 0.<br />
+    **Concavidade:** <i>a</i> > 0 ⇒ para cima (∪); <i>a</i> &lt; 0 ⇒ para baixo (∩).<br />
+    **Termo independente:** o gráfico corta o eixo <i>y</i> no ponto (0, <i>c</i>).<br />
+    **Raízes** (onde corta o eixo <i>x</i>): Δ = <i>b</i><sup>2</sup> − 4<i>ac</i> e <i>x</i> = <Frac><Fragment slot="n">−<i>b</i> ± <Raiz>Δ</Raiz></Fragment><Fragment slot="d">2<i>a</i></Fragment></Frac><br />
+    Δ&nbsp;>&nbsp;0: duas raízes reais diferentes; Δ&nbsp;=&nbsp;0: uma raiz real (dupla); Δ&nbsp;&lt;&nbsp;0: nenhuma raiz real.
+  </div>
+</Lembrete>
+
+1. Considere a função quadrática <i>f</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + 4<i>x</i> + 5. A concavidade da parábola e o ponto em que ela corta o eixo <i>y</i> são, respectivamente:
+
+   <Alt cols={3}>
+     <li>para cima e (0, 5)</li>
+     <li>para baixo e (0, 5)</li>
+     <li>para baixo e (0, −5)</li>
+     <li>para cima e (0, 4)</li>
+     <li>para baixo e (0, 4)</li>
+   </Alt>
+
+1. Considere a função <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 5<i>x</i> + 6.
+
+   1. Identifique os coeficientes <i>a</i>, <i>b</i> e <i>c</i>.
+   1. Calcule o discriminante Δ = <i>b</i><sup>2</sup> − 4<i>ac</i>.
+   1. Usando a fórmula de Bhaskara, determine as raízes de <i>f</i>.
+
+1. Sobre as raízes da função <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4<i>x</i> + 4, é correto afirmar que <i>f</i> possui:
+
+   <Alt cols={2}>
+     <li>duas raízes reais diferentes.</li>
+     <li>nenhuma raiz real.</li>
+     <li>uma única raiz real (dupla), igual a 2.</li>
+     <li>uma única raiz real (dupla), igual a −2.</li>
+     <li>duas raízes reais: 2 e −2.</li>
+   </Alt>
+
+## Parte 2 – Vértice e esboço do gráfico
+
+<Lembrete titulo="Relembrando">
+  <Plano x={[-0.8, 4.6]} y={[-2, 3.6]} ux={24} uy={24} passoX={20} passoY={20} rotulosX={[]} rotulosY={[[-1.6, 'y_V']]} curva={(x) => 0.9 * (x - 2) ** 2 - 1.6} pontos={[[2, -1.6]]} guias={[[2, -1.6]]} textos={[{ em: [2, 0.4], texto: 'x_V' }, { em: [2.5, -1.8], texto: 'V' }]} descricao="Parábola com a concavidade para cima e o vértice V marcado; linhas tracejadas levam o vértice às suas coordenadas, x do vértice e y do vértice, nos eixos" />
+
+  <div class="formulas">
+    **Vértice:** <i>x</i><sub><i>V</i></sub> = <Frac n="−<i>b</i>" d="2<i>a</i>" /> e <i>y</i><sub><i>V</i></sub> = <Frac n="−Δ" d="4<i>a</i>" /> (ou <i>y</i><sub><i>V</i></sub> = <i>f</i>(<i>x</i><sub><i>V</i></sub>)).<br />
+    **Para esboçar o gráfico:**<br />
+    1\) veja a concavidade (sinal de <i>a</i>);<br />
+    2\) marque as raízes (se existirem);<br />
+    3\) marque o ponto (0, <i>c</i>) no eixo <i>y</i>;<br />
+    4\) marque o vértice e ligue os pontos com uma curva.
+  </div>
+</Lembrete>
+
+1. O vértice da parábola que representa a função <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 6<i>x</i> + 5 é o ponto:
+
+   <Alt cols={5}>
+     <li>(−3, −4)</li>
+     <li>(3, 4)</li>
+     <li>(−3, 32)</li>
+     <li>(3, −4)</li>
+     <li>(6, 5)</li>
+   </Alt>
+
+1. Considere a função <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4<i>x</i> + 3.
+
+   1. Qual é a concavidade da parábola?
+   1. Determine as raízes de <i>f</i>.
+   1. Em que ponto o gráfico corta o eixo <i>y</i>?
+   1. Determine as coordenadas do vértice.
+   1. Esboce o gráfico de <i>f</i> no plano abaixo.
+
+   <Figuras>
+     <Plano x={[-6, 6]} y={[-6, 6]} ux={19} uy={19} grade rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} descricao="Plano cartesiano quadriculado em branco, com x e y de −6 a 6, para esboçar o gráfico de f" />
+   </Figuras>
+
+1. Considere a função <i>g</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + 2<i>x</i> + 3.
+
+   1. Qual é a concavidade da parábola?
+   1. Determine as raízes de <i>g</i>.
+   1. Em que ponto o gráfico corta o eixo <i>y</i>?
+   1. Determine as coordenadas do vértice.
+   1. Esboce o gráfico de <i>g</i> no plano abaixo.
+
+   <Figuras>
+     <Plano x={[-6, 6]} y={[-6, 6]} ux={19} uy={19} grade rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} descricao="Plano cartesiano quadriculado em branco, com x e y de −6 a 6, para esboçar o gráfico de g" />
+   </Figuras>
+
+## Parte 3 – Discriminante, valor máximo e problemas
+
+<Lembrete titulo="Relembrando">
+  <Plano x={[-0.5, 4.8]} y={[-0.6, 4.4]} ux={24} uy={24} passoX={20} passoY={20} rotulosX={[[2, 't_V']]} rotulosY={[[3.6, 'h_máx']]} nomeX="t" nomeY="h" curva={(t) => 0.9 * t * (4 - t)} dominio={[0, 4]} pontos={[[2, 3.6]]} guias={[[2, 3.6]]} textos={[{ em: [3.2, 4.1], texto: 'máximo' }]} descricao="Gráfico da altura h em função do tempo t: a parábola sobe até o ponto máximo, no tempo do vértice, e desce até o chão" />
+
+  <div class="formulas">
+    Se <i>a</i> &lt; 0, o vértice é o ponto **mais alto**: <i>y</i><sub><i>V</i></sub> é o **valor máximo**, atingido em <i>x</i><sub><i>V</i></sub>. Se <i>a</i> > 0, <i>y</i><sub><i>V</i></sub> é o **valor mínimo**.<br />
+    **Lançamento** <i>h</i>(<i>t</i>) = <i>at</i><sup>2</sup> + <i>bt</i>: o tempo até a altura máxima é <i>t</i><sub><i>V</i></sub>&nbsp;=&nbsp;<Frac n="−<i>b</i>" d="2<i>a</i>" /> e a altura máxima é <i>h</i>(<i>t</i><sub><i>V</i></sub>).<br />
+    Para descobrir **quando** <i>f</i>(<i>x</i>) vale um número <i>k</i>, resolva a equação <i>f</i>(<i>x</i>) = <i>k</i> (passe tudo para um lado e use Bhaskara).
+  </div>
+</Lembrete>
+
+1. Na aula de Física, os alunos lançaram um foguete de garrafa PET verticalmente para cima. A altura <i>h</i> do foguete, em metros, após <i>t</i> segundos é dada por <i>h</i>(<i>t</i>) = 20<i>t</i> − 5<i>t</i><sup>2</sup>. O tempo até o foguete atingir a altura máxima e a altura máxima atingida são, respectivamente:
+
+   <Alt cols={3}>
+     <li>2&nbsp;s e 20&nbsp;m</li>
+     <li>2&nbsp;s e 40&nbsp;m</li>
+     <li>4&nbsp;s e 20&nbsp;m</li>
+     <li>4&nbsp;s e 0&nbsp;m</li>
+     <li>1&nbsp;s e 15&nbsp;m</li>
+   </Alt>
+
+1. Considere a função <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4<i>x</i> + <i>k</i>, em que <i>k</i> é um número real.
+
+   1. Escreva o discriminante Δ de <i>f</i> em função de <i>k</i>.
+   1. Para qual valor de <i>k</i> a função tem **uma única raiz real** (Δ = 0)? Qual é essa raiz?
+   1. Para quais valores de <i>k</i> a função **não tem raízes reais** (Δ &lt; 0)?
+
+1. Durante os 20 dias da Feira de Ciências, o número de visitantes por dia foi dado por <i>f</i>(<i>t</i>)&nbsp;=&nbsp;−<i>t</i><sup>2</sup>&nbsp;+&nbsp;20<i>t</i>, em que <i>t</i> é o dia da feira. A organização decidiu abrir uma segunda entrada no dia em que o número de visitantes chegasse a 75 pela primeira vez. A segunda entrada foi aberta no:
+
+   <Alt cols={5}>
+     <li>3º dia.</li>
+     <li>5º dia.</li>
+     <li>10º dia.</li>
+     <li>15º dia.</li>
+     <li>20º dia.</li>
+   </Alt>
+
+1. A área de uma horta retangular da escola, em m<sup>2</sup>, é dada por <i>A</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + 20<i>x</i>, em que <i>x</i> é a medida de um dos lados, em metros.
+
+   1. Identifique os coeficientes <i>a</i> e <i>b</i> de <i>A</i>(<i>x</i>).
+   1. Calcule <i>x</i><sub><i>V</i></sub> = <Frac n="−<i>b</i>" d="2<i>a</i>" />. Esse é o valor de <i>x</i> que deixa a área **máxima**.
+   1. Substitua o valor encontrado no item b) em <i>A</i>(<i>x</i>) e calcule a área máxima da horta.
+
+   <Figuras>
+     <Geo pontos={{ P: [0, 0], Q: [5, 0], R: [5, 3], S: [0, 3] }} regioes={[{ d: [['M', 'P'], ['L', 'Q'], ['L', 'R'], ['L', 'S'], ['Z']], pintado: true, contorno: 'tracejado' }]} medidas={[{ de: 'S', para: 'P', texto: 'x' }, { de: 'P', para: 'Q', texto: '20 − *x*', dist: 14 }]} tamanho={130} descricao="Horta retangular de lados x e 20 − x" />
+   </Figuras>
+
+<Gabarito>
+  **1.** Alternativa b), para baixo e (0, 5): <i>a</i> = −1 é negativo e <i>c</i> = 5
+
+  **2.** a) <i>a</i> = 1, <i>b</i> = −5 e <i>c</i> = 6; b) Δ = 25 − 24 = 1; c) 2 e 3
+
+  **3.** Alternativa c), uma única raiz real (dupla), igual a 2: Δ = 16 − 16 = 0
+
+  **4.** Alternativa d), (3, −4): <i>x</i><sub><i>V</i></sub> = <Frac n="6" d="2" /> = 3 e <i>f</i>(3) = 9 − 18 + 5 = −4
+
+  **5.** a) Para cima; b) 1 e 3; c) (0, 3); d) (2, −1); e) Gráfico abaixo
+
+  <Figuras>
+    <Plano x={[-6, 6]} y={[-6, 6]} ux={15} uy={15} grade numerosNaFrente rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} curva={(x) => x * x - 4 * x + 3} dominio={[-0.6, 4.6]} pontos={[[1, 0], [3, 0], [0, 3], [2, -1]]} rotulo="Questão 5" descricao="Gráfico de f: parábola com a concavidade para cima, que corta o eixo x em 1 e 3 e o eixo y em 3, com vértice em (2, −1)" />
+  </Figuras>
+
+  **6.** a) Para baixo; b) −1 e 3; c) (0, 3); d) (1, 4); e) Gráfico abaixo
+
+  <Figuras>
+    <Plano x={[-6, 6]} y={[-6, 6]} ux={15} uy={15} grade numerosNaFrente rotulosX={[-6, -4, -2, 2, 4, 6]} rotulosY={[-6, -4, -2, 2, 4, 6]} curva={(x) => -x * x + 2 * x + 3} dominio={[-2.1, 4.1]} pontos={[[-1, 0], [3, 0], [0, 3], [1, 4]]} rotulo="Questão 6" descricao="Gráfico de g: parábola com a concavidade para baixo, que corta o eixo x em −1 e 3 e o eixo y em 3, com vértice em (1, 4)" />
+  </Figuras>
+
+  **7.** Alternativa a), 2&nbsp;s e 20&nbsp;m: <i>t</i><sub><i>V</i></sub> = <Frac n="−20" d="−10" /> = 2 e <i>h</i>(2) = 40 − 20 = 20
+
+  **8.** a) Δ = 16 − 4<i>k</i>; b) <i>k</i> = 4, e a raiz é 2; c) <i>k</i> > 4
+
+  **9.** Alternativa b), 5º dia: −<i>t</i><sup>2</sup> + 20<i>t</i> = 75 tem raízes 5 e 15, e a primeira vez é no dia 5
+
+  **10.** a) <i>a</i> = −1 e <i>b</i> = 20; b) <i>x</i><sub><i>V</i></sub> = <Frac n="−20" d="−2" /> = 10; c) <i>A</i>(10) = −100 + 200 = 100&nbsp;m<sup>2</sup>
+</Gabarito>

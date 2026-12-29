@@ -1,0 +1,133 @@
+---
+titulo: "Revisão: Equações do 2º Grau"
+descricao: "Lista de revisão da 1ª etapa do 9º ano sobre equações do 2º grau: reconhecimento, discriminante, teste de raiz, equações incompletas, fórmula de Bhaskara e problemas."
+resumo: "Equações do 2º grau: discriminante, incompletas, Bhaskara e problemas. Lista de revisão do 9º ano, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "R2"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento completo."
+treino:
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq2i,eq2&naturezas=inteira,racional,vazio&nivel=basico"
+    titulo: "Lista de equações do 2º grau"
+    nota: "Incompletas e completas, como nas questões 7 a 10. Algumas não têm raiz real: calcule o Δ antes de continuar."
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=1&b=2&c=5"
+    titulo: "O que o Δ negativo quer dizer no gráfico"
+    nota: "São os coeficientes da questão 4: sem raiz real, a curva não toca o eixo x. Diminua o c e veja as raízes aparecerem."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+
+## Tópico 1: Reconhecimento da Equação do 2º Grau
+
+1. Assinale a alternativa que apresenta **uma equação do 2º grau**:
+
+   <Alt cols={2}>
+     <li>5<i>x</i> − 7 = 0</li>
+     <li>(<i>x</i> − 4)<sup>2</sup> = <i>x</i><sup>2</sup> − 8<i>x</i></li>
+     <li><i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> − 1 = 0</li>
+     <li>(<i>x</i> + 1)(<i>x</i> − 5) = 0</li>
+   </Alt>
+
+1. Dentre as equações abaixo, assinale aquela que **NÃO é** uma equação do 2º grau:
+
+   <Alt cols={2}>
+     <li>3<i>x</i><sup>2</sup> + <i>x</i> − 5 = 0</li>
+     <li>−<i>x</i><sup>2</sup> + 4 = 0</li>
+     <li><i>x</i><sup>2</sup> = <i>x</i> + 12</li>
+     <li><Frac n="<i>x</i><sup>2</sup>" d="2" /> = <Frac n="<i>x</i><sup>2</sup>" d="2" /> + 3<i>x</i></li>
+   </Alt>
+
+## Tópico 2: Discriminante (Δ)
+
+1. Qual é o valor do discriminante (Δ) da equação 2<i>x</i><sup>2</sup> − 4<i>x</i> + 2 = 0?
+
+   <Alt cols={4}>
+     <li>8</li>
+     <li>−8</li>
+     <li>0</li>
+     <li>4</li>
+   </Alt>
+
+1. Calcule o discriminante (Δ) da equação <i>x</i><sup>2</sup> + 2<i>x</i> + 5 = 0 e determine a natureza de suas raízes:
+
+   <Alt cols={2}>
+     <li>Δ = 24; duas raízes reais distintas</li>
+     <li>Δ = 0; duas raízes reais iguais</li>
+     <li>Δ = −16; sem raízes reais</li>
+     <li>Δ = 16; duas raízes reais distintas</li>
+   </Alt>
+
+## Tópico 3: Teste de Raiz
+
+1. Para a equação 2<i>x</i><sup>2</sup> − 5<i>x</i> + 2 = 0, verifique se os valores abaixo são raízes:
+
+   1. <i>x</i> = 2
+   1. <i>x</i> = −1
+
+1. Para a equação <i>x</i><sup>2</sup> − 3<i>x</i> − 4 = 0, verifique se os valores abaixo são raízes:
+
+   1. <i>x</i> = 4
+   1. <i>x</i> = 2
+
+## Tópico 4: Equações Incompletas do 2º Grau
+
+1. Resolva as equações do 2º grau incompletas:
+
+   1. 9<i>x</i><sup>2</sup> − 49 = 0
+   1. 5<i>x</i><sup>2</sup> − 15<i>x</i> = 0
+
+1. Resolva as equações do 2º grau incompletas:
+
+   1. −2<i>x</i><sup>2</sup> + 8 = 0
+   1. 4<i>x</i><sup>2</sup> + 16<i>x</i> = 0
+
+## Tópico 5: Fórmula de Bhaskara
+
+1. Utilize a fórmula de Bhaskara. Apresente o cálculo do Δ e de cada raiz:
+
+   1. <i>x</i><sup>2</sup> − 9<i>x</i> + 20 = 0
+   1. 3<i>x</i><sup>2</sup> − 7<i>x</i> + 2 = 0
+
+1. Utilize a fórmula de Bhaskara. Apresente o cálculo do Δ e de cada raiz:
+
+   1. 2<i>x</i><sup>2</sup> + <i>x</i> − 6 = 0
+   1. <i>x</i><sup>2</sup> − 6<i>x</i> + 8 = 0
+
+## Tópico 6: Problemas Contextualizados
+
+1. A área de um retângulo é 45&nbsp;cm<sup>2</sup> e o comprimento é 4&nbsp;cm maior que a largura. Montando e resolvendo uma equação do 2º grau, determine as dimensões do retângulo.
+
+1. O produto de dois números inteiros consecutivos é igual a 72. Montando e resolvendo uma equação do 2º grau, determine os dois números.
+
+<Gabarito>
+  **1.** Alternativa d): (<i>x</i> + 1)(<i>x</i> − 5) = 0 é <i>x</i><sup>2</sup> − 4<i>x</i> − 5 = 0. A primeira é do 1º grau, a segunda se reduz a 16 = 0 e a terceira é do 3º grau
+
+  **2.** Alternativa d): os termos com <i>x</i><sup>2</sup> se cancelam e sobra 3<i>x</i> = 0, do 1º grau
+
+  **3.** Alternativa c), 0: Δ = (−4)<sup>2</sup> − 4 · 2 · 2 = 16 − 16
+
+  **4.** Alternativa c), Δ = −16; sem raízes reais: Δ = 2<sup>2</sup> − 4 · 1 · 5 = 4 − 20
+
+  **5.** a) É raiz: 2 · 4 − 5 · 2 + 2 = 8 − 10 + 2 = 0; b) Não é raiz: 2 · 1 + 5 + 2 = 9, diferente de 0
+
+  **6.** a) É raiz: 16 − 12 − 4 = 0; b) Não é raiz: 4 − 6 − 4 = −6, diferente de 0
+
+  **7.** a) <i>x</i> = <Frac n="7" d="3" /> ou <i>x</i> = −<Frac n="7" d="3" />, pois <i>x</i><sup>2</sup> = <Frac n="49" d="9" /><br />
+  b) <i>x</i> = 0 ou <i>x</i> = 3, pois 5<i>x</i>(<i>x</i> − 3) = 0
+
+  **8.** a) <i>x</i> = 2 ou <i>x</i> = −2, pois <i>x</i><sup>2</sup> = 4; b) <i>x</i> = 0 ou <i>x</i> = −4, pois 4<i>x</i>(<i>x</i> + 4) = 0
+
+  **9.** a) Δ = 81 − 80 = 1; <i>x</i> = <Frac n="9 + 1" d="2" /> = 5 ou <i>x</i> = <Frac n="9 − 1" d="2" /> = 4<br />
+  b) Δ = 49 − 24 = 25; <i>x</i> = <Frac n="7 + 5" d="6" /> = 2 ou <i>x</i> = <Frac n="7 − 5" d="6" /> = <Frac n="1" d="3" />
+
+  **10.** a) Δ = 1 + 48 = 49; <i>x</i> = <Frac n="−1 + 7" d="4" /> = <Frac n="3" d="2" /> ou <i>x</i> = <Frac n="−1 − 7" d="4" /> = −2<br />
+  b) Δ = 36 − 32 = 4; <i>x</i> = <Frac n="6 + 2" d="2" /> = 4 ou <i>x</i> = <Frac n="6 − 2" d="2" /> = 2
+
+  **11.** Largura 5&nbsp;cm e comprimento 9&nbsp;cm: <i>x</i>(<i>x</i> + 4) = 45, ou <i>x</i><sup>2</sup> + 4<i>x</i> − 45 = 0, tem raízes 5 e −9, e a medida é positiva
+
+  **12.** 8 e 9, ou −9 e −8: <i>x</i>(<i>x</i> + 1) = 72, ou <i>x</i><sup>2</sup> + <i>x</i> − 72 = 0, tem raízes 8 e −9
+</Gabarito>

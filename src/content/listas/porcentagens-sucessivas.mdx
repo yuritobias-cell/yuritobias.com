@@ -1,11 +1,19 @@
 ---
 titulo: "Porcentagens Sucessivas"
 descricao: "Lista de exercícios de porcentagens sucessivas para o 9º ano: fator de multiplicação, aumentos e descontos encadeados, variação percentual líquida e inflação acumulada."
+resumo: "Porcentagens sucessivas: fator de multiplicação, aumentos, descontos e inflação acumulada. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "10"
 instrucoes: "Resolva os exercícios diretamente no seu caderno."
+treino:
+  - ferramenta: "gerador-regra-de-tres-e-porcentagem"
+    ajuste: "?tipos=final,antes,seguidas"
+    titulo: "Lista de aumentos e descontos"
+    nota: "Preço final, valor de antes do reajuste e variações seguidas, com questões novas a cada sorteio."
 ---
+
+import Gabarito from '../../components/mat/Gabarito.astro';
 
 1. Uma loja aumentou o preço de um tênis em 20% e, alguns dias depois, concedeu um desconto de 10% sobre o novo preço. O preço inicial era R$ 200,00.
 
@@ -30,3 +38,18 @@ instrucoes: "Resolva os exercícios diretamente no seu caderno."
 
    1. Qual é o preço do produto ao final dos três meses?
    1. Qual é a inflação total acumulada no período (em percentual)?
+
+<Gabarito>
+  **1.** a) R$ 216,00; b) Acima do original: aumento líquido de 8%
+
+  **2.** Aumento total de 26,5%, pois 1,15 · 1,10 = 1,265. Não é 25%, porque o segundo reajuste incide sobre um preço que já tinha aumentado.
+
+  **3.** a) R$ 455,00<br />
+  b) Menor. O desconto de 30% incide sobre R$ 650,00, um valor maior do que os R$ 500,00 em que incidiu o aumento. O fator total é 1,30 · 0,70 = 0,91, uma queda de 9%.
+
+  **4.** Não. O fator é 0,50 · 0,90 = 0,45: o desconto real é de 55%, porque os 10% incidem sobre o preço que já caiu pela metade.
+
+  **5.** a) 1,25 · 0,80 = 1; b) Igual: o fator 1 devolve o salário de antes do aumento
+
+  **6.** a) R$ 1.113,84; b) 11,384%, aproximadamente 11,4%
+</Gabarito>

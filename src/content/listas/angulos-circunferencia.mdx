@@ -1,13 +1,20 @@
 ---
 titulo: "Ângulos na Circunferência"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio sobre ângulos na circunferência: ângulo inscrito, central e de segmento, ângulos excêntricos interior e exterior, arcos determinados por cordas, secantes e tangentes, e quadriláteros inscritos."
+resumo: "Ângulo inscrito, central, de segmento e excêntricos, arcos, secantes e tangentes: lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "14"
 instrucoes: "Resolva as questões diretamente no seu caderno, registrando todos os cálculos e justificativas."
+treino:
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=inscrito"
+    titulo: "Ângulos na circunferência, com pontos que se movem"
+    nota: "Arraste os pontos e confira a conta em cada caso: vértice sobre a circunferência, dentro ou fora dela."
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Geo from '../../components/mat/Geo.astro';
 
 export const circ = { d: [['O', [0, 0], 1]] };
@@ -156,3 +163,17 @@ export const circ = { d: [['O', [0, 0], 1]] };
           tamanho={140} rotulo="c)"
           descricao="Duas secantes saem do ponto externo P: a de cima corta a circunferência em A e B, a de baixo em D e C. O arco BC, distante, mede 136° e o arco AD, próximo, mede 32°; x é o ângulo em P" />
    </Figuras>
+
+<Gabarito>
+  **1.** a) 35°; b) 100°; c) 60°; d) 25°; e) 35°; f) 20°
+
+  **2.** a) 80°; b) 30°; c) 60°
+
+  **3.** a) <i>x</i> = 35°; b) <i>x</i> = 10°
+
+  **4.** a) 130°; b) 245°
+
+  **5.** a) 70°; b) 98°; c) 75°, considerando iguais os arcos <i>DA</i> e <i>DC</i>, como na figura
+
+  **6.** a) 100°; b) 90°; c) 52°
+</Gabarito>

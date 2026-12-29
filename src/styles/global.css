@@ -56,7 +56,7 @@
 @theme {
   --color-bg:     #F8F6F1;
   --color-ink:    #1C1917;
-  --color-muted:  #78716C;
+  --color-muted:  #6B645D;
   --color-accent: #1B4F4F;
   --color-rule:   #E2DDD6;
   --font-display: 'Playfair Display', Georgia, serif;
@@ -70,6 +70,12 @@
   --muted:  var(--color-muted);
   --accent: var(--color-accent);
   --rule:   var(--color-rule);
+}
+
+/* O exemplo dentro dos campos. O padrão é a cor do campo pela metade, clara demais. */
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 /* Foco visível em todo o site.

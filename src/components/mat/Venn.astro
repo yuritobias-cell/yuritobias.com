@@ -4,15 +4,24 @@
    que se cruzam. Os rótulos vão em itálico, como conjuntos no texto.
 
    <Venn conjuntos={['A', 'B', 'C']} />   — três conjuntos
-   <Venn conjuntos={['A', 'B']} universo="U" />  — dois */
+   <Venn conjuntos={['A', 'B']} universo="U" />  — dois
+   <Venn conjuntos={['A', 'B']} valores={[22, 8, 12, 8]} />  — preenchido, no gabarito
+   <Venn conjuntos={['A', 'B']} valores={['?', 8, '?', '?']} />  — para completar */
+type Valor = number | '?';
 interface Props {
   /** Nomes dos conjuntos: 2 ou 3. */
   conjuntos: string[];
   /** Rótulo do conjunto universo; vazio para omitir o retângulo. */
   universo?: string;
+  /** Só com dois conjuntos: [só o primeiro, os dois, só o segundo, nenhum];
+      '?' na região que o aluno vai completar. */
+  valores?: [Valor, Valor, Valor, Valor];
+  /** Legenda curta sob a figura. */
+  rotulo?: string;
 }
-const { conjuntos, universo = 'U' } = Astro.props;
+const { conjuntos, universo = 'U', valores, rotulo } = Astro.props;
 const tres = conjuntos.length >= 3;
+if (valores && tres) throw new Error('[Venn] `valores` só vale para dois conjuntos');
 
 // Mesma proporção da figura TikZ: raio ~ 1,1 da distância entre os centros.
 const r = 44;
@@ -27,8 +36,12 @@ const circulos = tres
       { cx: 126, cy: 85, lx: 166, ly: 38, anchor: 'start' },
     ];
 const altura = tres ? 186 : 160;
+const fala = (v: Valor) => (v === '?' ? 'um valor a descobrir' : v);
 const descricao = `Diagrama de Venn com os conjuntos ${conjuntos.join(', ')}`
-  + (universo ? ` dentro do universo ${universo}` : '');
+  + (universo ? ` dentro do universo ${universo}` : '')
+  + (valores ? `: ${fala(valores[0])} só em ${conjuntos[0]}, ${fala(valores[1])} nos dois, ${fala(valores[2])} só em ${conjuntos[1]} e ${fala(valores[3])} fora dos dois` : '');
+// Centro de cada região: só o primeiro, os dois, só o segundo, fora.
+const lugares = [[59, 90], [103, 90], [147, 90], [22, 147]];
 ---
 <figure class="venn">
   <svg viewBox={`0 0 206 ${altura}`} role="img" aria-label={descricao}>
@@ -45,11 +58,15 @@ const descricao = `Diagrama de Venn com os conjuntos ${conjuntos.join(', ')}`
         <text x={c.lx} y={c.ly} text-anchor={c.anchor}>{conjuntos[i]}</text>
       </>
     ))}
+    {valores?.map((v, i) => <text class="valor" x={lugares[i][0]} y={lugares[i][1]} text-anchor="middle">{v}</text>)}
   </svg>
+  {rotulo && <figcaption>{rotulo}</figcaption>}
 </figure>
 
 <style>
   .venn { margin: 0.9rem auto 0.6rem; text-align: center; }
   .venn svg { width: 220px; max-width: 100%; height: auto; color: var(--ink); }
   .venn text { font-family: var(--mat); font-style: italic; font-size: 14px; fill: currentColor; }
+  .venn .valor { font-style: normal; }
+  figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
 </style>

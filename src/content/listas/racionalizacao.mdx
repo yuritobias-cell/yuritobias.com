@@ -9,6 +9,7 @@ instrucoes: "Resolva as questões diretamente no seu caderno."
 
 import Alt from '../../components/mat/Alt.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Raiz from '../../components/mat/Raiz.astro';
 
 1. Simplifique os radicais:
@@ -90,3 +91,13 @@ import Raiz from '../../components/mat/Raiz.astro';
      <li>10</li>
      <li>14</li>
    </Alt>
+
+<Gabarito>
+  **1.** a) 6<Raiz>2</Raiz>; b) 8<Raiz>2</Raiz>; c) 10<Raiz>2</Raiz>; d) 6<Raiz>5</Raiz>; e) 3<Raiz i="3">2</Raiz>; f) 4<Raiz i="3">2</Raiz>; g) 5<Raiz i="3">3</Raiz>; h) 6
+
+  **2.** a) <Raiz i="3">16</Raiz>; b) <Raiz>245</Raiz>; c) <Raiz i="4">162</Raiz>; d) <Raiz>700</Raiz>; e) <Raiz>32</Raiz>; f) <Raiz i="3">10 000</Raiz>
+
+  **3.** a) <Frac><Fragment slot="n">3<Raiz>10</Raiz></Fragment><Fragment slot="d">10</Fragment></Frac>; b) <Frac><Fragment slot="n"><Raiz i="3">20</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; c) <Frac><Fragment slot="n">4<Raiz i="5">49</Raiz></Fragment><Fragment slot="d">7</Fragment></Frac>; d) <Frac><Fragment slot="n"><Raiz>22</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; e) <Frac><Fragment slot="n"><Raiz>7</Raiz></Fragment><Fragment slot="d">7</Fragment></Frac>; f) <Frac><Fragment slot="n"><Raiz>10</Raiz></Fragment><Fragment slot="d">6</Fragment></Frac>
+
+  **4.** O resultado é (4<Raiz>2</Raiz> + 3<Raiz>2</Raiz>) · 2 = 14<Raiz>2</Raiz>, que não está entre as alternativas. Para dar 14, alternativa d), o fator teria de ser <Raiz>2</Raiz>, e não 2.
+</Gabarito>

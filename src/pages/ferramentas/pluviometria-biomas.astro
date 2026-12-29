@@ -1,10 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { BIOMAS, FONTE, MESES, OUTRA, abertura, amostra, descreve, falado, n, novo, ordem } from '../../utils/chuva.js';
+
+// Cartões, textos e tabelas saem prontos daqui; o script lá embaixo só cuida dos gráficos e das escolhas.
+const maior = ordem()[0].total;
+const fala = falado(novo());
 ---
 
 <Layout
   title="Pluviometria dos Biomas Brasileiros"
-  description="Precipitação média histórica dos seis biomas brasileiros: distribuição mês a mês em gráfico interativo e comparativo dos totais anuais, com a sazonalidade de cada bioma."
+  description="Chuva média dos seis biomas brasileiros, mês a mês, em gráfico interativo, com a comparação dos totais anuais e a sazonalidade de cada bioma."
 >
 
 
@@ -15,46 +20,107 @@ import Layout from '../../layouts/Layout.astro';
       <h1>Pluviometria dos <em>biomas</em></h1>
       <p class="lede">Quanta chuva cai, mês a mês, em cada um dos seis biomas brasileiros. O que
       separa um bioma do outro muitas vezes não é o <em>total</em> de chuva, e sim como ela se
-      distribui ao longo do ano: compare o Cerrado — que passa de 240 mm em janeiro a 8 mm em
-      julho — com o Pampa, o único sem estação seca definida. Valores em milímetros (mm),
-      médias históricas.</p>
+      distribui ao longo do ano. {abertura()} Valores em milímetros (mm), médias de {FONTE.periodo}.</p>
     </header>
 
     <!-- ================= TOTAIS POR BIOMA ================= -->
-    <div class="cards" id="cards"></div>
+    <div class="cards">
+      {ordem().map((b) => (
+        <div class="card" data-bioma={b.id} style={`--c:${b.cor}`}>
+          <div class="c-label">{b.nome}</div>
+          <div class="c-val">{n(b.total)} <span class="c-unit">mm/ano</span></div>
+          <div class="bar-bg"><div class="bar-fill" style={`width:${Math.round((b.total / maior) * 100)}%`}></div></div>
+        </div>
+      ))}
+    </div>
 
     <!-- ================= PAINEL DE GRÁFICOS ================= -->
     <div class="panel">
       <div class="tabs" role="tablist" aria-label="Visualizações">
-        <button class="tab-btn active" data-tab="mensal" role="tab" aria-selected="true" type="button">Distribuição mensal</button>
-        <button class="tab-btn"        data-tab="anual"  role="tab" aria-selected="false" type="button">Total anual</button>
+        <button class="tab-btn active" id="aba-mensal" data-tab="mensal" role="tab" aria-selected="true" aria-controls="view-mensal" type="button">Distribuição mensal</button>
+        <button class="tab-btn" id="aba-anual" data-tab="anual" role="tab" aria-selected="false" aria-controls="view-anual" tabindex="-1" type="button">Total anual</button>
       </div>
 
       <div class="inner">
-
-        <div id="view-mensal">
-          <div class="toggle-row">
-            <span class="toggle-label">Exibir</span>
-            <button class="tog-all on" id="btn-all" type="button">Todos ✓</button>
-            <div class="togs" id="bios-btns"></div>
+        <div class="toggle-row" role="group" aria-label="Biomas à mostra">
+          <span class="toggle-label" aria-hidden="true">Exibir</span>
+          <button class="tog-all on" id="btn-all" type="button" aria-pressed="true">Todos</button>
+          <div class="togs">
+            {BIOMAS.map((b) => (
+              <button class="tog on" data-bioma={b.id} type="button" aria-pressed="true" style={`--c:${b.cor}`}><Fragment set:html={amostra(b)} />{b.nome}</button>
+            ))}
           </div>
+        </div>
+
+        <div id="view-mensal" role="tabpanel" aria-labelledby="aba-mensal">
           <div class="chart-wrap">
-            <canvas id="chartMensal"></canvas>
+            <canvas id="chartMensal" role="img" aria-label={fala.mensal}></canvas>
           </div>
-          <p class="dica">Clique nos botões acima para isolar um bioma e enxergar a curva dele sozinha.</p>
         </div>
 
-        <div id="view-anual" hidden>
+        <div id="view-anual" role="tabpanel" aria-labelledby="aba-anual" hidden>
           <div class="chart-wrap anual">
-            <canvas id="chartAnual"></canvas>
+            <canvas id="chartAnual" role="img" aria-label={fala.anual}></canvas>
           </div>
-          <div class="desc-grid" id="desc-grid"></div>
+          <div class="desc-grid">
+            {ordem().map((b) => (
+              <div class="desc-card" data-bioma={b.id} style={`--c:${b.cor}`}>
+                <div class="desc-dot"></div>
+                <div>
+                  <div class="desc-name">{b.nome}</div>
+                  <div class="desc-text">{descreve(b)}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
+        <p class="dica">Clique em um bioma para ver só ele; depois, nos outros, para comparar.</p>
+        <p class="acoes"><button class="tog-all" id="btn-link" type="button">Copiar link</button></p>
       </div>
+
+      <details class="valores">
+        <summary>Valores em tabela</summary>
+        <div class="rola" tabindex="0" role="region" aria-label="Tabela de chuva por mês e bioma">
+          <table>
+            <caption>Chuva média por mês, em milímetros ({FONTE.periodo})</caption>
+            <thead><tr><th scope="col">Mês</th>{BIOMAS.map((b) => <th scope="col">{b.nome}</th>)}</tr></thead>
+            <tbody>{MESES.map((m, i) => <tr><th scope="row">{m}</th>{BIOMAS.map((b) => <td>{n(b.meses[i])}</td>)}</tr>)}</tbody>
+            <tfoot><tr><th scope="row">Ano</th>{BIOMAS.map((b) => <td>{n(b.total)}</td>)}</tr></tfoot>
+          </table>
+        </div>
+        <p>A soma dos meses pode dar 1 mm a mais ou a menos que o ano, porque cada mês foi lido no gráfico e arredondado.</p>
+      </details>
     </div>
 
-    <p class="fonte">Fontes: INMET · IBGE · ANA — médias históricas representativas por bioma, elaboradas para uso didático.</p>
+    <!-- ================= FONTE ================= -->
+    <section class="fonte" aria-labelledby="fonte-t">
+      <h2 id="fonte-t">De onde vêm os números</h2>
+      <p>Do <a href={FONTE.url}>{FONTE.nome}</a>, no documento “{FONTE.titulo}”. É a média de 40 anos da chuva
+      em toda a área de cada bioma, estimada a partir de pluviômetros e, de 1998 em diante, também de satélites, em
+      quadrados de cerca de 10 km de lado. O <a href={FONTE.metodo}>documento do método</a>, em inglês, explica as contas.</p>
+      <ul>
+        <li><strong>Total do ano:</strong> está escrito no documento.</li>
+        <li><strong>Valor de cada mês:</strong> o documento traz só o gráfico, sem os números. Eles foram lidos na
+        altura das barras, com erro de cerca de 1 mm.</li>
+        <li><strong>O que a média esconde:</strong> a chuva muda de um lugar para outro do mesmo bioma e de um ano para
+        outro. Na Caatinga, em 2023, a média foi de 547 mm, e parte do interior ficou abaixo de 300 mm.</li>
+      </ul>
+      <details>
+        <summary>E em outra base de dados?</summary>
+        <p>A chuva de um bioma inteiro é uma estimativa, e cada base faz a sua. A {OUTRA.nome} usa só pluviômetros e estações no solo, em
+        outro período; os totais vêm da Tabela 13 deste <a href={OUTRA.url}>artigo ainda em avaliação</a>.</p>
+        <div class="rola" tabindex="0" role="region" aria-label="Tabela dos totais em duas bases">
+          <table>
+            <caption>Chuva média do ano, em milímetros</caption>
+            <thead><tr><th scope="col">Bioma</th><th scope="col">MapBiomas<br />{FONTE.periodo}</th><th scope="col">{OUTRA.nome}<br />{OUTRA.periodo}</th></tr></thead>
+            <tbody>{ordem().map((b) => <tr><th scope="row">{b.nome}</th><td>{n(b.total)}</td><td>{n(b.outra)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+      <p class="citar">Dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY</a>. Como citar:
+      MapBiomas Atmosfera - Versão 1, acessado em {FONTE.acesso} a partir do link: <span class="url">{FONTE.url}</span></p>
+    </section>
 
     <div class="tooltip" id="tooltip" hidden></div>
   </div>
@@ -64,15 +130,15 @@ import Layout from '../../layouts/Layout.astro';
   /* ============================================================
      Ferramenta: Pluviometria dos Biomas
      CSS escopado sob .plv-root para não vazar para o resto do site.
-     is:global (e não scoped) porque cards, toggles e legendas são
-     criados por JavaScript e não carregam o atributo data-astro-cid.
+     is:global (e não scoped) porque o quadro que segue o mouse é criado
+     por JavaScript e não carrega o atributo data-astro-cid.
      ============================================================ */
 
   .plv-root {
     --bg:     #F8F6F1;
     --ink:    #1C1917;
     --accent: #1B4F4F;
-    --muted:  #78716C;
+    --muted:  var(--color-muted);
     --rule:   #E2DDD6;
     --paper:  #FFFFFF;
 
@@ -83,6 +149,7 @@ import Layout from '../../layouts/Layout.astro';
     color: var(--ink);
     font-family: var(--font-body);
     line-height: 1.55;
+    width: 100%;              /* sem isto a moldura cresce até caber o gráfico e a tabela, e passa da tela no celular */
     max-width: 880px;
     margin: 0 auto;
     padding: 2.5rem 1.25rem 4rem;
@@ -226,7 +293,7 @@ import Layout from '../../layouts/Layout.astro';
   .plv-root .tog-all:hover { color: var(--ink); border-color: var(--muted); }
   .plv-root .tog-all.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .plv-root .tog { border: 1px solid var(--c); color: var(--c); }
+  .plv-root .tog { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--c); color: var(--c); }
   .plv-root .tog.on { background: var(--c); color: #fff; }
 
   .plv-root .chart-wrap { position: relative; width: 100%; height: 340px; }
@@ -246,7 +313,9 @@ import Layout from '../../layouts/Layout.astro';
     gap: 10px;
     margin-top: 18px;
   }
+  .plv-root .desc-card.apagado { opacity: 0.4; }
   .plv-root .desc-card {
+    transition: opacity 0.2s;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -271,12 +340,33 @@ import Layout from '../../layouts/Layout.astro';
   }
   .plv-root .desc-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  .plv-root .fonte {
-    font-size: 11.5px;
-    color: var(--muted);
-    text-align: center;
-    margin: 0;
-  }
+  .plv-root .acoes { text-align: center; margin: 12px 0 0; }
+
+  /* ---------- tabelas ---------- */
+  .plv-root .valores { border-top: 1px solid var(--rule); padding: 12px 24px; font-size: 13px; }
+  .plv-root .valores p { color: var(--muted); font-size: 12px; margin: 8px 0 4px; }
+  .plv-root summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+  .plv-root .rola { overflow-x: auto; margin-top: 10px; }
+  .plv-root table { border-collapse: collapse; width: 100%; font-size: 12.5px; background: var(--paper); }
+  .plv-root caption { text-align: left; color: var(--muted); font-size: 12px; padding-bottom: 6px; }
+  .plv-root th, .plv-root td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: right; }
+  .plv-root td { font-family: var(--font-mono); }
+  .plv-root thead th { font-weight: 500; vertical-align: bottom; line-height: 1.3; }
+  .plv-root tr > th:first-child { text-align: left; font-weight: 500; }
+  .plv-root tfoot th, .plv-root tfoot td { font-weight: 600; border-bottom: 0; }
+
+  /* ---------- fonte dos dados ---------- */
+  .plv-root .fonte { margin-top: 2rem; font-size: 14px; }
+  .plv-root .fonte h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.5rem; }
+  .plv-root .fonte p, .plv-root .fonte ul { margin: 0 0 0.75rem; max-width: 70ch; }
+  .plv-root .fonte ul { padding-left: 1.2rem; list-style: disc; }
+  .plv-root .fonte li { margin-bottom: 0.35rem; }
+  .plv-root .fonte a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .plv-root .fonte details { margin: 0 0 0.9rem; }
+  .plv-root .fonte details p { margin-top: 0.5rem; }
+  .plv-root .fonte table { max-width: 440px; }
+  .plv-root .citar { color: var(--muted); font-size: 12.5px; }
+  .plv-root .citar .url { overflow-wrap: anywhere; }
 
   /* ---------- tooltip do gráfico ---------- */
   .plv-root .tooltip {
@@ -313,235 +403,142 @@ import Layout from '../../layouts/Layout.astro';
     .plv-root .cards { grid-template-columns: 1fr 1fr; }
     .plv-root .desc-grid { grid-template-columns: 1fr; }
     .plv-root .inner { padding: 18px 16px 16px; }
+    .plv-root .valores { padding: 12px 16px; }
     .plv-root .tab-btn { padding: 12px 16px; font-size: 12.5px; }
   }
 </style>
 
 <script>
-// @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
+// @ts-nocheck — vanilla JS de navegador; os dados, os textos, as escolhas e o link ficam em utils/chuva.js.
 import Chart from 'chart.js/auto';
+import { ABAS, BIOMAS, MESES, clica, doLink, falado, n, novo, ordem, paraLink, todos } from '../../utils/chuva.js';
+
+const $ = (id) => document.getElementById(id);
+const cada = (sel, f) => document.querySelectorAll('.plv-root ' + sel).forEach(f);
 
 // Tokens do tema repetidos aqui porque o Chart.js pinta no canvas e não
 // enxerga as custom properties do CSS.
-const INK = '#1C1917';
-const MUTED = '#78716C';
-const GRID = 'rgba(28, 25, 23, 0.06)';
-const PAPER = '#FFFFFF';
-const RULE = '#E2DDD6';
+const INK = '#1C1917', MUTED = '#6B645D', GRID = 'rgba(28, 25, 23, 0.06)', PAPER = '#FFFFFF', RULE = '#E2DDD6';
+const FORMA = { circulo: 'circle', triangulo: 'triangle', invertido: 'triangle', quadrado: 'rect', losango: 'rectRot' };
 
 Chart.defaults.font.family = "'IBM Plex Sans', system-ui, sans-serif";
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) Chart.defaults.animation = false;
 
-// Uma cor por bioma, na paleta terrosa do site. Amazônia e Pampa são os dois
-// verdes: o traço tracejado do Pampa (borderDash) separa os dois no gráfico.
-const BIOMAS = [
-  { name:'Amazônia',       color:'#1B6B4A',
-    desc:'Maior bioma — chuvas abundantes o ano todo, com leve redução no inverno.',
-    data:[250,260,280,260,220,165,135,120,150,195,215,205] },
-  { name:'Mata Atlântica', color:'#2C5474',
-    desc:'Chuvas bem distribuídas com pico no verão, influenciadas pelo oceano.',
-    data:[185,165,155,105,80,65,60,65,95,130,160,225] },
-  { name:'Cerrado',        color:'#936614',
-    desc:'Forte sazonalidade: verão chuvoso (out–mar) e inverno muito seco (mai–set).',
-    data:[240,210,175,85,30,10,8,15,45,140,210,235] },
-  { name:'Pantanal',       color:'#4C4470',
-    desc:'Verão chuvoso; relevo plano acumula a água gerando as grandes cheias.',
-    data:[195,175,155,85,55,25,18,25,58,115,145,185] },
-  { name:'Pampa',          color:'#6E8B3D',
-    desc:'Único bioma sem estação seca definida — chuvas regulares o ano todo.',
-    data:[130,120,115,100,105,115,115,100,110,120,120,130] },
-  { name:'Caatinga',       color:'#A8442B',
-    desc:'Semiárido — chuvas escassas e irregulares, concentradas em jan–abr.',
-    data:[85,95,100,65,25,12,8,8,12,18,22,50] },
-];
+let e = doLink(location.hash.slice(1));
 
-const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const totals   = BIOMAS.map(b => b.data.reduce((a,v)=>a+v,0));
-const maxTotal = Math.max(...totals);
-const visible  = BIOMAS.map(()=>true);
-
-const $ = (id) => document.getElementById(id);
-
-// ---------- cards de total, do mais chuvoso ao mais seco ----------
-const sortedIdx = [...BIOMAS.keys()].sort((a,b)=>totals[b]-totals[a]);
-const cardsEl = $('cards');
-sortedIdx.forEach(i => {
-  const b = BIOMAS[i];
-  const pct = Math.round(totals[i]/maxTotal*100);
-  const div = document.createElement('div');
-  div.className = 'card';
-  div.id = 'card-'+i;
-  div.style.setProperty('--c', b.color);
-  div.innerHTML = `
-    <div class="c-label">${b.name}</div>
-    <div class="c-val">${totals[i].toLocaleString('pt-BR')} <span class="c-unit">mm/ano</span></div>
-    <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>`;
-  cardsEl.appendChild(div);
-});
-
-// ---------- botões de toggle ----------
-const btnsEl = $('bios-btns');
-BIOMAS.forEach((b,i) => {
-  const btn = document.createElement('button');
-  btn.className = 'tog on';
-  btn.id = 'tog-'+i;
-  btn.type = 'button';
-  btn.textContent = b.name;
-  btn.style.setProperty('--c', b.color);
-  btn.setAttribute('aria-pressed', 'true');
-  btn.addEventListener('click', ()=>toggleBio(i));
-  btnsEl.appendChild(btn);
-});
-
-function pintar(i) {
-  $('tog-'+i).classList.toggle('on', visible[i]);
-  $('tog-'+i).setAttribute('aria-pressed', String(visible[i]));
-  $('card-'+i).classList.toggle('apagado', !visible[i]);
-}
-
-function sincronizarTodos() {
-  const allOn = visible.every(Boolean);
-  const allBtn = $('btn-all');
-  allBtn.textContent = allOn ? 'Todos ✓' : 'Todos';
-  allBtn.classList.toggle('on', allOn);
-}
-
-function toggleBio(i) {
-  // Nunca deixa o gráfico vazio: o último bioma visível não pode ser desligado.
-  const anyOtherOn = visible.some((v,j)=>v && j!==i);
-  if (visible[i] && !anyOtherOn) return;
-  visible[i] = !visible[i];
-  pintar(i);
-  sincronizarTodos();
-  updateMensal();
-}
-
-function toggleAll() {
-  const allOn = visible.every(Boolean);
-  BIOMAS.forEach((_,i) => {
-    // Ao desligar tudo, o primeiro bioma permanece para o gráfico não zerar.
-    visible[i] = allOn ? i === 0 : true;
-    pintar(i);
-  });
-  sincronizarTodos();
-  updateMensal();
-}
-
-// ---------- gráfico mensal ----------
-const chartM = new Chart($('chartMensal').getContext('2d'), {
-  type:'line',
-  data:{
-    labels:MESES,
-    datasets:BIOMAS.map((b,i)=>({
-      label:b.name, data:b.data,
-      borderColor:b.color, backgroundColor:b.color+'22',
-      borderWidth:2.5, pointRadius:3, pointHoverRadius:6,
-      tension:0.35, fill:false,
-      borderDash:i===4?[6,3]:i===5?[2,2]:[],
-    }))
+/* ---------- gráfico mensal ---------- */
+const chartM = new Chart($('chartMensal'), {
+  type: 'line',
+  data: {
+    labels: MESES,
+    datasets: BIOMAS.map((b) => ({
+      label: b.nome, data: b.meses, borderColor: b.cor, backgroundColor: b.cor, borderWidth: 2.5, borderDash: b.traco, clip: 10,
+      pointStyle: FORMA[b.ponto], pointRotation: b.ponto === 'invertido' ? 180 : 0, pointRadius: 4.5, pointHoverRadius: 7,
+      pointBackgroundColor: b.cheio ? b.cor : PAPER, pointBorderWidth: b.cheio ? 1 : 2,
+      cubicInterpolationMode: 'monotone',                       // a curva não passa do valor de nenhum mês
+    })),
   },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    interaction:{ mode:'index', intersect:false },
-    plugins:{
-      legend:{ display:false },
-      tooltip:{ enabled:false, external: externalTooltip }
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { display: false }, tooltip: { enabled: false, external: quadro } },
+    scales: {
+      x: { grid: { color: GRID }, ticks: { font: { size: 12 }, color: MUTED } },
+      y: { beginAtZero: true, suggestedMax: 300, grid: { color: GRID }, ticks: { font: { size: 11 }, color: MUTED, callback: (v) => v + ' mm' },
+           title: { display: true, text: 'Precipitação (mm)', font: { size: 11 }, color: MUTED } },
     },
-    scales:{
-      x:{ grid:{color:GRID}, ticks:{font:{size:12},color:MUTED} },
-      y:{ grid:{color:GRID}, ticks:{font:{size:11},color:MUTED,callback:v=>v+' mm'},
-          title:{display:true,text:'Precipitação (mm)',font:{size:11},color:MUTED} }
-    }
-  }
+  },
 });
 
-function updateMensal(){
-  BIOMAS.forEach((_,i)=>{ chartM.data.datasets[i].hidden = !visible[i]; });
-  chartM.update();
-}
-
-function externalTooltip(ctx){
+/* ---------- quadro com os valores do mês, junto do mouse ou do dedo ---------- */
+function quadro({ chart, tooltip }) {
   const tip = $('tooltip');
-  if (ctx.tooltip.opacity === 0) { tip.hidden = true; return; }
-  const items = [...ctx.tooltip.dataPoints].sort((a,b)=>b.parsed.y-a.parsed.y);
-  const label = ctx.tooltip.dataPoints[0]?.label || '';
-  tip.innerHTML = `<div class="ct-title">${label}</div>` +
-    items.map(it=>`<div class="ct-row" style="--c:${it.dataset.borderColor}">
-      <span class="ct-name"><span class="ct-dot"></span>${it.dataset.label}</span>
-      <span class="ct-val">${it.parsed.y} mm</span>
-    </div>`).join('');
-  const { x, y } = ctx.tooltip;
-  const rect = ctx.chart.canvas.getBoundingClientRect();
-  let left = rect.left + x + 14;
-  const top = rect.top + y - 10;
-  if (left + 200 > window.innerWidth) left = rect.left + x - 210;
-  tip.style.left = left + 'px';
-  tip.style.top = top + 'px';
+  if (!tooltip.opacity) { tip.hidden = true; return; }
+  const itens = [...tooltip.dataPoints].sort((a, b) => b.parsed.y - a.parsed.y);
+  tip.innerHTML = `<div class="ct-title">${itens[0].label}</div>` + itens.map((it) => `<div class="ct-row" style="--c:${it.dataset.borderColor}">
+      <span class="ct-name"><span class="ct-dot"></span>${it.dataset.label}</span><span class="ct-val">${n(it.parsed.y)} mm</span></div>`).join('');
   tip.hidden = false;
+  const r = chart.canvas.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const x = r.left + tooltip.caretX, dir = x + 14 + w <= innerWidth - 8;
+  tip.style.left = Math.max(8, dir ? x + 14 : x - 14 - w) + 'px';
+  tip.style.top = Math.max(8, Math.min(r.top + tooltip.caretY - 10, innerHeight - h - 8)) + 'px';
 }
-document.addEventListener('mouseleave', ()=>{ $('tooltip').hidden = true; }, true);
+const some = () => { $('tooltip').hidden = true; };
+$('chartMensal').addEventListener('mouseleave', some);
+addEventListener('scroll', some, { passive: true });
 
-// ---------- gráfico anual ----------
-const annualSorted = BIOMAS.map((b,i)=>({...b, total:totals[i]})).sort((a,z)=>a.total-z.total);
-const chartA = new Chart($('chartAnual').getContext('2d'), {
-  type:'bar',
-  data:{
-    labels:annualSorted.map(b=>b.name),
-    datasets:[{
-      data:annualSorted.map(b=>b.total),
-      backgroundColor:annualSorted.map(b=>b.color+'cc'),
-      borderColor:annualSorted.map(b=>b.color),
-      borderWidth:1.5, borderRadius:5,
-    }]
-  },
-  options:{
-    indexAxis:'y', responsive:true, maintainAspectRatio:false,
-    plugins:{
-      legend:{display:false},
-      tooltip:{
-        callbacks:{ label:ctx=>`  ${ctx.parsed.x.toLocaleString('pt-BR')} mm/ano` },
-        backgroundColor:PAPER, titleColor:INK, bodyColor:MUTED,
-        borderColor:RULE, borderWidth:1, padding:10, cornerRadius:8,
-        titleFont:{weight:'600'}, bodyFont:{size:12},
-        displayColors:false,
-      }
+/* ---------- gráfico anual ---------- */
+const anual = ordem();
+const chartA = new Chart($('chartAnual'), {
+  type: 'bar',
+  data: { labels: anual.map((b) => b.nome), datasets: [{ data: anual.map((b) => b.total), borderWidth: 1.5, borderRadius: 5 }] },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: { label: (c) => `  ${n(c.parsed.x)} mm/ano` },
+        backgroundColor: PAPER, titleColor: INK, bodyColor: MUTED, borderColor: RULE, borderWidth: 1, padding: 10, cornerRadius: 8,
+        titleFont: { weight: '600' }, bodyFont: { size: 12 }, displayColors: false,
+      },
     },
-    scales:{
-      x:{ grid:{color:GRID}, ticks:{font:{size:11},color:MUTED,callback:v=>v.toLocaleString('pt-BR')+' mm'} },
-      y:{ grid:{display:false}, ticks:{font:{size:13,weight:'500'},color:INK} }
-    }
+    scales: {
+      x: { grid: { color: GRID }, ticks: { font: { size: 11 }, color: MUTED, callback: (v) => n(v) + ' mm' } },
+      y: { grid: { display: false }, ticks: { font: { size: 13, weight: '500' }, color: INK } },
+    },
+  },
+});
+
+/* ---------- a cada mudança ---------- */
+function mostra() {
+  const visto = (id) => e.ver.includes(id), tudo = todos(e), fala = falado(e);
+  cada('.card, .plv-root .desc-card', (c) => c.classList.toggle('apagado', !visto(c.dataset.bioma)));
+  cada('.tog', (b) => { const v = visto(b.dataset.bioma); b.classList.toggle('on', v); b.setAttribute('aria-pressed', String(v)); });
+  $('btn-all').classList.toggle('on', tudo);
+  $('btn-all').setAttribute('aria-pressed', String(tudo));
+
+  for (const a of ABAS) {
+    const aqui = a === e.aba, t = $('aba-' + a);
+    t.classList.toggle('active', aqui);
+    t.setAttribute('aria-selected', String(aqui));
+    t.tabIndex = aqui ? 0 : -1;
+    $('view-' + a).hidden = !aqui;
   }
-});
 
-// ---------- legendas do total anual, do mais chuvoso ao mais seco ----------
-const descEl = $('desc-grid');
-annualSorted.slice().reverse().forEach(b=>{
-  descEl.innerHTML += `<div class="desc-card" style="--c:${b.color}">
-    <div class="desc-dot"></div>
-    <div>
-      <div class="desc-name">${b.name}</div>
-      <div class="desc-text">${b.desc}</div>
-    </div>
-  </div>`;
-});
+  some();
+  BIOMAS.forEach((b, i) => { chartM.data.datasets[i].hidden = !visto(b.id); });
+  const [d] = chartA.data.datasets;
+  d.backgroundColor = anual.map((b) => b.cor + (visto(b.id) ? 'cc' : '22'));
+  d.borderColor = anual.map((b) => b.cor + (visto(b.id) ? '' : '55'));
+  // O gráfico da aba escondida tem tamanho zero; sem o resize ele aparece vazio ao abrir.
+  const c = e.aba === 'anual' ? chartA : chartM;
+  c.resize();
+  chartM.update();
+  chartA.update();
+  $('chartMensal').setAttribute('aria-label', fala.mensal);
 
-// ---------- abas ----------
-let activeTab = 'mensal';
-function switchTab(tab){
-  if (tab === activeTab) return;
-  activeTab = tab;
-  $('view-mensal').hidden = tab !== 'mensal';
-  $('view-anual').hidden  = tab !== 'anual';
-  // O gráfico nasce dentro de um painel escondido (canvas de tamanho zero);
-  // sem este resize ele aparece vazio até o ResizeObserver do Chart.js reagir.
-  if (tab === 'anual') chartA.resize();
-  document.querySelectorAll('.plv-root .tab-btn').forEach(b=>{
-    const ativo = b.dataset.tab === tab;
-    b.classList.toggle('active', ativo);
-    b.setAttribute('aria-selected', String(ativo));
+  const l = paraLink(e);
+  if (l !== location.hash.slice(1)) history.replaceState(null, '', location.pathname + location.search + (l && `#${l}`));
+}
+
+cada('.tog', (b) => b.addEventListener('click', () => { e = clica(e, b.dataset.bioma); mostra(); }));
+$('btn-all').addEventListener('click', () => { e = { ...e, ver: novo().ver }; mostra(); });
+for (const a of ABAS) {
+  $('aba-' + a).addEventListener('click', () => { e = { ...e, aba: a }; mostra(); });
+  $('aba-' + a).addEventListener('keydown', (ev) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
+    ev.preventDefault();
+    e = { ...e, aba: ev.key === 'Home' ? ABAS[0] : ev.key === 'End' ? ABAS.at(-1) : ABAS.find((x) => x !== a) };
+    mostra();
+    $('aba-' + e.aba).focus();
   });
 }
-document.querySelectorAll('.plv-root .tab-btn').forEach(b=>
-  b.addEventListener('click', ()=>switchTab(b.dataset.tab))
-);
-$('btn-all').addEventListener('click', toggleAll);
+addEventListener('hashchange', () => { e = doLink(location.hash.slice(1)); mostra(); });
+$('btn-link').addEventListener('click', async () => {
+  const b = $('btn-link'), l = paraLink(e), url = location.origin + location.pathname + (l && `#${l}`);
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado'; } catch { prompt('Link desta escolha:', url); }
+  setTimeout(() => { b.textContent = 'Copiar link'; }, 1800);
+});
+
+mostra();
 </script>

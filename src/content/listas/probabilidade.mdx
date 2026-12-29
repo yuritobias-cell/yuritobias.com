@@ -1,14 +1,20 @@
 ---
 titulo: "Probabilidade"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre probabilidade: espaço amostral, probabilidade da união, probabilidade condicional a partir de uma tabela de dupla entrada e retiradas sucessivas sem reposição."
+resumo: "Probabilidade: espaço amostral, união, condicional e retiradas sem reposição. Lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "15"
 instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento."
+treino:
+  - ferramenta: "monty-hall"
+    titulo: "O jogo das três portas"
+    nota: "Trocar de porta ou manter? Jogue, simule muitas partidas e veja por que a primeira resposta costuma estar errada."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 
 1. Uma caixa contém 7 bolas numeradas de 1 a 7. Retira-se uma bola ao acaso. A probabilidade de o número sorteado ser **par** é:
 
@@ -32,7 +38,7 @@ import Frac from '../../components/mat/Frac.astro';
 
 1. Uma pesquisa (com *dados fictícios*) com 120 estudantes de Poços de Caldas os classificou quanto ao turno e ao gosto por leitura:
 
-   <table class="tabela">
+   <table class="tabela larga">
      <caption>Estudantes por turno e gosto por leitura</caption>
      <thead>
        <tr><th scope="col">Turno</th><th scope="col">Gosta</th><th scope="col">Não gosta</th><th scope="col">Total</th></tr>
@@ -53,3 +59,13 @@ import Frac from '../../components/mat/Frac.astro';
 
    1. os dois retirarem ficha premiada;
    1. exatamente um dos dois retirar ficha premiada.
+
+<Gabarito>
+  **1.** Alternativa c), <Frac n="3" d="7" />
+
+  **2.** Alternativa a), 0,65
+
+  **3.** a) <Frac n="75" d="120" /> = <Frac n="5" d="8" /> = 62,5%; b) <Frac n="40" d="60" /> = <Frac n="2" d="3" />
+
+  **4.** a) <Frac n="7" d="22" />; b) <Frac n="35" d="66" />
+</Gabarito>

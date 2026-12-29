@@ -1,14 +1,25 @@
 ---
 titulo: "Poliedros, Relação de Euler e Prisma"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio: arestas e vértices de poliedros convexos pela relação de Euler — tetraedro truncado, rombicuboctaedro — e área da base, área lateral, área total e volume de um prisma reto de base triangular."
+resumo: "Relação de Euler, e áreas e volume do prisma reto de base triangular: lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "24"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento. Lembre-se: V − A + F = 2."
+treino:
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=cubo-truncado"
+    titulo: "Poliedros em 3D para contar vértices, arestas e faces"
+    nota: "Gire, conte e confira com a relação de Euler. O tetraedro truncado e o rombicuboctaedro, das questões 2 e 3, também estão lá."
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=prisma&n=3"
+    titulo: "Prisma triangular para girar e abrir"
+    nota: "Abra a planificação e veja as peças da área total: três retângulos e duas bases."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Solido from '../../components/mat/Solido.astro';
 
 1. Um poliedro convexo de 12 faces tem 6 faces triangulares, 4 faces quadrangulares e 2 faces pentagonais. Calcule o número de arestas e vértices desse poliedro.
@@ -52,3 +63,25 @@ import Solido from '../../components/mat/Solido.astro';
    1. a área total;
    1. o volume do prisma;
    1. os números de vértices, arestas e faces, verificando a relação de Euler.
+
+<Gabarito>
+  **1.** 22 arestas e 12 vértices
+
+  **2.** 18 arestas e 12 vértices
+
+  **3.** 48 arestas e 24 vértices
+
+  **4.** a) 20 arestas; b) 12 vértices
+
+  **5.** a) 10 faces; b) 14 vértices
+
+  **6.** <i>x</i> = 6 e 16 vértices
+
+  **7.** Alternativa b), <i>x</i> = 4
+
+  **8.** a) 24 cm<sup>2</sup><br />
+  b) 240 cm<sup>2</sup> (hipotenusa de 10 cm)<br />
+  c) 288 cm<sup>2</sup><br />
+  d) 240 cm<sup>3</sup><br />
+  e) <i>V</i> = 6, <i>A</i> = 9 e <i>F</i> = 5; 6 − 9 + 5 = 2
+</Gabarito>

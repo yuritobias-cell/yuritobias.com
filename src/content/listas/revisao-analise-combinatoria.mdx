@@ -1,0 +1,132 @@
+---
+titulo: "Revisão: Análise Combinatória"
+descricao: "Lista de revisão da 2ª etapa do 2º ano do Ensino Médio sobre contagem: princípio multiplicativo, permutações, anagramas com letras repetidas, arranjos, combinações e equações com fatorial."
+resumo: "Princípio da contagem, permutação, anagramas, arranjo, combinação e fatorial. Revisão do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R3"
+instrucoes: "Resolva cada questão no caderno, com desenvolvimento completo e legível."
+treino:
+  - ferramenta: "testador-senhas"
+    ajuste: "#c=10&n=2"
+    titulo: "Quantas senhas existem?"
+    nota: "O princípio da contagem em uso, com senhas de dois dígitos. Aqui eles podem se repetir; na questão 7, não."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+
+1. A cantina do SESI oferece **3 tipos** de suco, **4 tipos** de lanche e **2 tipos** de sobremesa. Um aluno que escolhe exatamente uma opção de cada categoria pode montar quantas refeições diferentes?
+
+   <Alt cols={4}>
+     <li>9</li>
+     <li>18</li>
+     <li>24</li>
+     <li>36</li>
+   </Alt>
+
+1. Uma peça industrial percorre **3 etapas** de produção em uma fábrica parceira do SESI. Na primeira etapa há **5 máquinas** disponíveis, na segunda há **3** e na terceira há **4**. De quantas formas diferentes uma peça pode percorrer as três etapas?
+
+   <Alt cols={4}>
+     <li>12</li>
+     <li>36</li>
+     <li>60</li>
+     <li>120</li>
+   </Alt>
+
+1. Uma prateleira deve exibir **6 livros distintos** em fila. De quantas formas diferentes esses livros podem ser organizados?
+
+   <Alt cols={4}>
+     <li>36</li>
+     <li>120</li>
+     <li>360</li>
+     <li>720</li>
+   </Alt>
+
+1. Quantos anagramas distintos podem ser formados com todas as letras da palavra **ARARA**?
+
+   <Alt cols={4}>
+     <li>5</li>
+     <li>8</li>
+     <li>10</li>
+     <li>15</li>
+   </Alt>
+
+1. Em uma gincana com **8 equipes**, serão premiadas as que ficarem em 1º, 2º e 3º lugar. De quantas formas diferentes o pódio pode ser distribuído?
+
+   <Alt cols={4}>
+     <li>56</li>
+     <li>168</li>
+     <li>336</li>
+     <li>512</li>
+   </Alt>
+
+1. Uma dupla de representantes será escolhida entre **8 candidatos**. Quantas duplas diferentes podem ser formadas?
+
+   <Alt cols={4}>
+     <li>16</li>
+     <li>28</li>
+     <li>56</li>
+     <li>64</li>
+   </Alt>
+
+1. Uma empresa cria senhas de acesso formadas por **1 letra** (entre as 5 vogais do português: A, E, I, O, U) seguida de **2 dígitos distintos**, escolhidos entre 0 e 9. Quantas senhas diferentes podem ser criadas? *Apresente o desenvolvimento completo.*
+
+1. Nas oitavas de final de um campeonato de futebol, **8 confrontos** estão definidos. Cada confronto tem exatamente um vencedor, que avança à fase seguinte. Quantos cenários distintos são possíveis para a fase de quartas de final? *Apresente o desenvolvimento completo.*
+
+1. Uma banda preparou **7 músicas** para um show em evento do SESI. De quantas formas diferentes pode ser organizada a ordem de apresentação das músicas? *Apresente o desenvolvimento completo.*
+
+1. Quantos anagramas distintos podem ser formados com todas as letras da palavra **MATEMÁTICA**? *Apresente o desenvolvimento completo, identificando as letras repetidas.*
+
+1. Quantos anagramas distintos podem ser formados com todas as letras da palavra **CONTEXTO**? *Apresente o desenvolvimento completo, identificando as letras repetidas.*
+
+1. De um grupo de **15 estudantes**, serão escolhidos e nomeados um **presidente**, um **vice-presidente** e um **secretário** para o grêmio escolar (cargos distintos). De quantas formas diferentes essa diretoria pode ser formada? *Apresente o desenvolvimento completo, utilizando a fórmula do arranjo.*
+
+1. Em uma turma de **12 alunos** do programa *Tô Ligado na Indústria* do SESI, serão formados grupos de estudo com **5 integrantes** cada. Quantos grupos diferentes podem ser formados? *Apresente o desenvolvimento completo, utilizando a fórmula da combinação.*
+
+1. Qual é o valor da expressão <Frac n="10!" d="7! · 2!" />?
+
+   <Alt cols={4}>
+     <li>90</li>
+     <li>180</li>
+     <li>360</li>
+     <li>720</li>
+   </Alt>
+
+1. Determine o valor de <i>n</i> na equação abaixo, sendo <i>n</i> um número natural. *Apresente o desenvolvimento completo.*
+
+   <Formula centro><Frac n="<i>n</i>!" d="(<i>n</i> − 2)!" /> = 72</Formula>
+
+<Gabarito>
+  **1.** Alternativa c): 3 · 4 · 2 = 24
+
+  **2.** Alternativa c): 5 · 3 · 4 = 60
+
+  **3.** Alternativa d): 6! = 720
+
+  **4.** Alternativa c): <Frac n="5!" d="3! · 2!" /> = 10, com A três vezes e R duas
+
+  **5.** Alternativa c): 8 · 7 · 6 = 336
+
+  **6.** Alternativa b): <Frac n="8 · 7" d="2" /> = 28
+
+  **7.** 5 · 10 · 9 = 450 senhas
+
+  **8.** 2<sup>8</sup> = 256 cenários
+
+  **9.** 7! = 5&nbsp;040 formas
+
+  **10.** <Frac n="10!" d="3! · 2! · 2!" /> = 151&nbsp;200 anagramas, com A três vezes, M duas e T duas
+
+  **11.** <Frac n="8!" d="2! · 2!" /> = 10&nbsp;080 anagramas, com O duas vezes e T duas
+
+  **12.** <Frac n="15!" d="12!" /> = 15 · 14 · 13 = 2&nbsp;730 formas
+
+  **13.** <Frac n="12!" d="5! · 7!" /> = 792 grupos
+
+  **14.** Alternativa c): <Frac n="10 · 9 · 8" d="2" /> = 360
+
+  **15.** <i>n</i> = 9, porque <i>n</i> · (<i>n</i> − 1) = 72 dá 9 ou −8, e <i>n</i> é natural
+</Gabarito>

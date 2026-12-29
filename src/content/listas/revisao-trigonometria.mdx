@@ -1,0 +1,84 @@
+---
+titulo: "Revisão: Circunferência Trigonométrica, Lei dos Senos e Lei dos Cossenos"
+descricao: "Lista de revisão da 1ª etapa do 2º ano do Ensino Médio: sinais e valores na circunferência trigonométrica, graus e radianos, Lei dos Senos e Lei dos Cossenos em vigas, fachadas e terrenos."
+resumo: "Revisão do 2º ano do Ensino Médio: circunferência trigonométrica, radianos, Lei dos Senos e Lei dos Cossenos. Com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R1"
+instrucoes: "Apresente todo o desenvolvimento. Respostas sem justificativa não serão consideradas."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g225/1"
+    titulo: "Sinais e valores nos quatro quadrantes"
+    nota: "Leve o ponto até os ângulos da questão 2 e confira o quadrante, os sinais e os valores exatos."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Para cada conjunto de condições abaixo, determine em qual quadrante da circunferência trigonométrica o arco θ se encontra. Justifique sua resposta indicando o sinal de cada função em cada quadrante.
+
+   1. sen θ &gt; 0 e cos θ &gt; 0
+   1. sen θ &lt; 0 e cos θ &gt; 0
+   1. sen θ &lt; 0 e tg θ &lt; 0
+   1. cos θ &lt; 0 e tg θ &gt; 0
+
+1. Determine, sem uso de calculadora, os valores exatos de sen θ, cos θ e tg θ para cada arco abaixo. Para cada um, identifique o quadrante e o arco de referência utilizado.
+
+   <Alt cols={3}>
+     <li>θ = 120°</li>
+     <li>θ = 225°</li>
+     <li>θ = 300°</li>
+   </Alt>
+
+1. Em um projeto de paisagismo, o arquiteto trabalha com ângulos expressos em duas unidades diferentes. Utilizando a relação 180° = π rad, realize as conversões a seguir e apresente o desenvolvimento de cada uma.
+
+   1. Converta para radianos: 45°, 150° e 270°.
+   1. Converta para graus: <Frac n="π" d="3" /> rad, <Frac n="3π" d="4" /> rad e <Frac n="5π" d="3" /> rad.
+
+1. Uma viga de sustentação forma um triângulo com ângulos internos de 30°, 60° e 90°. O lado oposto ao ângulo de 90° mede 8&nbsp;m. Utilizando a Lei dos Senos, determine os comprimentos dos lados opostos aos ângulos de 30° e 60°. Expresse os resultados na forma exata.
+
+1. A fachada triangular de um galpão industrial possui ângulos de 45°, 45° e 90°. O lado oposto ao ângulo reto — a cumeeira — mede 10&nbsp;m. Utilizando a Lei dos Senos, calcule o comprimento dos outros dois lados da fachada. Apresente o desenvolvimento completo e expresse o resultado na forma exata.
+
+1. Em um projeto de cobertura triangular, os ângulos internos medem 30°, 120° e 30°. A viga oposta ao ângulo de 120° mede 6&nbsp;m. Utilizando a Lei dos Senos e os valores da circunferência trigonométrica, calcule o comprimento das outras duas vigas. Apresente o desenvolvimento completo.
+
+1. Dois corredores de um museu partem do mesmo ponto e formam entre si um ângulo de 60°. Um deles mede 5&nbsp;m e o outro, 5&nbsp;m. Utilizando a Lei dos Cossenos, calcule a distância entre as extremidades dos dois corredores. Expresse o resultado na forma exata.
+
+1. Uma estrutura metálica triangular possui lados medindo 6&nbsp;m, 6&nbsp;m e 6<Raiz>2</Raiz>&nbsp;m. Utilizando a Lei dos Cossenos, calcule a medida do maior ângulo interno da estrutura. Apresente o desenvolvimento completo.
+
+1. Um terreno triangular destinado à construção de uma praça possui lados medindo 5&nbsp;m, 7&nbsp;m e 8&nbsp;m. Utilizando a Lei dos Cossenos, calcule a medida do ângulo oposto ao lado de 7&nbsp;m. Apresente o desenvolvimento completo.
+
+1. A cobertura triangular de um pavilhão possui ângulos internos de 30°, 120° e 30°. A viga central, oposta ao ângulo de 120°, mede 14&nbsp;m.
+
+   1. Utilizando a circunferência trigonométrica, determine o valor exato de sen(120°). Justifique indicando o quadrante e o arco de referência.
+   1. Com base no item **a)**, aplique a Lei dos Senos para calcular o comprimento das vigas laterais (opostas aos ângulos de 30°). Apresente o desenvolvimento completo e expresse o resultado na forma exata.
+
+<Gabarito>
+  **1.** a) 1º quadrante, o único em que seno e cosseno são positivos<br />
+  b) 4º quadrante: abaixo do eixo <i>x</i> o seno é negativo, e à direita do eixo <i>y</i> o cosseno é positivo<br />
+  c) 4º quadrante: o seno também é negativo no 3º, mas lá a tangente é positiva<br />
+  d) 3º quadrante: o cosseno também é negativo no 2º, mas lá a tangente é negativa
+
+  **2.** a) 2º quadrante, arco de referência 60°: seno <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>, cosseno −<Frac n="1" d="2" /> e tangente −<Raiz>3</Raiz><br />
+  b) 3º quadrante, arco de referência 45°: seno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>, cosseno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e tangente 1<br />
+  c) 4º quadrante, arco de referência 60°: seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>, cosseno <Frac n="1" d="2" /> e tangente −<Raiz>3</Raiz>
+
+  **3.** a) <Frac n="π" d="4" /> rad, <Frac n="5π" d="6" /> rad e <Frac n="3π" d="2" /> rad; b) 60°, 135° e 300°
+
+  **4.** 4&nbsp;m, oposto ao ângulo de 30°, e 4<Raiz>3</Raiz>&nbsp;m, oposto ao de 60°
+
+  **5.** 5<Raiz>2</Raiz>&nbsp;m cada um
+
+  **6.** 2<Raiz>3</Raiz>&nbsp;m cada uma
+
+  **7.** 5&nbsp;m: os três lados são iguais, e o triângulo é equilátero
+
+  **8.** 90°, porque o cosseno do ângulo oposto ao lado de 6<Raiz>2</Raiz>&nbsp;m é 0
+
+  **9.** 60°, porque o cosseno é <Frac n="1" d="2" />
+
+  **10.** a) <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>: 120° está no 2º quadrante, com arco de referência 60°, e ali o seno é positivo<br />
+  b) <Frac><Fragment slot="n">14<Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac> m cada uma
+</Gabarito>

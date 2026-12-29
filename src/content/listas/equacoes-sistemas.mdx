@@ -1,14 +1,25 @@
 ---
 titulo: "Equações e Sistemas do 1º Grau"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio para retomar equações do 1º grau: equação com frações, problemas de idade e de preço e sistemas lineares com duas incógnitas."
+resumo: "Equações do 1º grau com frações, problemas de idade e preço e sistemas: lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "15"
 instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento."
+treino:
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq1,eq1m&nivel=basico"
+    titulo: "Lista de equações do 1º grau"
+    nota: "Com e sem frações, como nas questões 1 e 2. O gabarito comentado mostra cada linha."
+  - ferramenta: "gerador-sistemas"
+    ajuste: "?tipos=s2,prob&nivel=basico"
+    titulo: "Lista de sistemas 2×2"
+    nota: "Sistemas prontos para resolver e problemas para montar o sistema."
 ---
 
 import Frac from '../../components/mat/Frac.astro';
 import Formula from '../../components/mat/Formula.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Sistema from '../../components/mat/Sistema.astro';
 
 1. Resolva a equação:
@@ -31,3 +42,15 @@ import Sistema from '../../components/mat/Sistema.astro';
 
    1. <Sistema n={2}><span><i>x</i> + <i>y</i> = 10</span><span><i>x</i> − <i>y</i> = 2</span></Sistema>
    1. <Sistema n={2}><span>3<i>x</i> + 2<i>y</i> = 16</span><span><i>x</i> − <i>y</i> = 2</span></Sistema>
+
+<Gabarito>
+  **1.** <i>x</i> = −2
+
+  **2.** <i>x</i> = 5
+
+  **3.** 12 anos
+
+  **4.** Bicicleta: R$ 575,00; capacete: R$ 275,00
+
+  **5.** a) <i>x</i> = 6 e <i>y</i> = 4; b) <i>x</i> = 4 e <i>y</i> = 2
+</Gabarito>

@@ -1,10 +1,13 @@
 ---
 /* Gabarito ao final da lista, fechado por padrão — no PDF ele vem no rodapé
    da folha; na tela o aluno abre quando quiser conferir, sem ver as respostas
-   antes de resolver. É um <details>, então funciona sem JavaScript. */
+   antes de resolver. É um <details>, então funciona sem JavaScript.
+
+   Um parágrafo por questão, com o número em negrito. No papel vale o que está
+   na tela: fechado, não sai; aberto, sai numa folha à parte. */
 ---
 <details class="gabarito">
-  <summary>Ver gabarito</summary>
+  <summary><span class="ver">Ver </span>gabarito</summary>
   <div class="gabarito-corpo"><slot /></div>
 </details>
 
@@ -25,8 +28,17 @@
   }
   summary:hover { text-decoration: underline; }
   .gabarito-corpo { padding: 0 1rem 0.9rem; line-height: 1.7; }
-  .gabarito-corpo :global(p) { margin: 0; }
+  .gabarito-corpo :global(p) { margin: 0 0 0.55rem; }
+  .gabarito-corpo :global(p:last-child) { margin-bottom: 0; }
+  /* Folga para frações de linhas seguidas não se encostarem. */
+  .gabarito-corpo :global(.fr) { margin-block: 0.14em; }
   @media print {
-    .gabarito { border: none; background: none; margin-top: 1.5rem; }
+    .gabarito { border: none; background: none; margin-top: 0; break-before: page; }
+    .gabarito:not([open]) { display: none; }
+    .ver { display: none; }
+    summary { list-style: none; padding: 0 0 0.6rem; color: inherit; font-weight: 600; }
+    summary::first-letter { text-transform: uppercase; }
+    .gabarito-corpo { padding: 0; }
+    .gabarito-corpo :global(p) { break-inside: avoid; }
   }
 </style>

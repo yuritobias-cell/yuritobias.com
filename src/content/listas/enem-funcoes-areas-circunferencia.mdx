@@ -1,0 +1,202 @@
+---
+titulo: "Primeira Lista ENEM: Funções, Áreas e Circunferência"
+descricao: "Nove questões do ENEM para o 1º ano do Ensino Médio: lucro e volume como funções, área do círculo e do trapézio, comprimento de arcos em uma pista, embalagens, loteamento em hectares, representações de números racionais e termo geral de uma sequência."
+resumo: "Nove questões do ENEM sobre funções, áreas, arcos, números racionais e sequências. Lista do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "13"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Todas são do ENEM."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=afim&a=2&b=-6"
+    titulo: "Gráfico da função do 1º grau"
+    nota: "Digite o lucro da questão 1 e veja a partir de que quantidade ele deixa de ser negativo."
+  - ferramenta: "gerador-progressoes"
+    ajuste: "?progs=pa&tipos=termo,lei&nivel=basico"
+    titulo: "Lista de progressão aritmética"
+    nota: "Escrever o termo geral, como na questão 9, com questões novas a cada sorteio."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+
+1. **(ENEM)** Uma indústria fabrica um único tipo de produto e sempre vende tudo o que produz. O custo total para fabricar uma quantidade <i>q</i> de produtos é dado por uma função, simbolizada por CT, enquanto o faturamento que a empresa obtém com a venda da quantidade <i>q</i> também é uma função, simbolizada por FT. O lucro total (LT) obtido pela venda da quantidade <i>q</i> de produtos é dado pela expressão LT(<i>q</i>) = FT(<i>q</i>) − CT(<i>q</i>).
+
+   Considerando-se as funções FT(<i>q</i>) = 5<i>q</i> e CT(<i>q</i>) = 2<i>q</i> + 12 como faturamento e custo, qual a quantidade mínima de produtos que a indústria terá de fabricar para não ter prejuízo?
+
+   <Alt cols={5}>
+     <li>0</li>
+     <li>1</li>
+     <li>3</li>
+     <li>4</li>
+     <li>5</li>
+   </Alt>
+
+1. **(ENEM)** Um laticínio possui dois reservatórios de leite. Cada reservatório é abastecido por uma torneira acoplada a um tanque resfriado. O volume, em litros, desses reservatórios depende da quantidade inicial de leite no reservatório e do tempo <i>t</i>, em horas, em que as duas torneiras ficam abertas. Os volumes dos reservatórios são dados pelas funções <i>V</i><sub>1</sub>(<i>t</i>) = 250<i>t</i><sup>3</sup> − 100<i>t</i> + 3&nbsp;000 e <i>V</i><sub>2</sub>(<i>t</i>) = 150<i>t</i><sup>3</sup> + 69<i>t</i> + 3&nbsp;000.
+
+   Depois de aberta cada torneira, o volume de leite de um reservatório é igual ao do outro no instante <i>t</i> = 0 e, também, no tempo <i>t</i> igual a
+
+   <Alt cols={5}>
+     <li>1,3&nbsp;h.</li>
+     <li>1,69&nbsp;h.</li>
+     <li>10,0&nbsp;h.</li>
+     <li>13,0&nbsp;h.</li>
+     <li>16,9&nbsp;h.</li>
+   </Alt>
+
+1. **(ENEM)** Em 2011, um tsunami atingiu os reatores da usina nuclear de Fukushima, no Japão, liberando radiação para o meio ambiente e provocando um dos maiores acidentes radioativos da história. Inicialmente, foi delimitada uma área de isolamento correspondente a um círculo com raio de 30&nbsp;km, centrado no local do acidente radioativo.
+
+   <p><small>Disponível em: noticias.uol.com.br. Acesso em: 24 abr. 2024 (adaptado).</small></p>
+
+   Considere que, para aumentar a margem de segurança, o raio do círculo da área de isolamento foi ampliado para 40&nbsp;km, mantendo-se o mesmo centro.
+
+   Use 3 como valor aproximado para π.
+
+   O aumento da medida da área de isolamento, em quilômetro quadrado, foi de
+
+   <Alt cols={5}>
+     <li>300.</li>
+     <li>2&nbsp;100.</li>
+     <li>4&nbsp;800.</li>
+     <li>7&nbsp;500.</li>
+     <li>14&nbsp;700.</li>
+   </Alt>
+
+1. **(ENEM)** Um ciclista, durante seu treinamento, percorreu duas voltas completas na pista de automobilismo. Essa pista é formada por três trechos retilíneos e cinco trechos curvilíneos, que são arcos de circunferências, conforme ilustrado na figura.
+
+   <Figuras>
+     <Geo pontos={{ T: [207, 360], P: [122, 392.6], Q: [296.9, 374.2], U: [382.4, 405.4], R: [398.2, 315.7], C: [404.8, 278.3], S: [442.2, 284.9], B: [367.7, 163.1], V: [458, 152], W: [403.2, 79.3], L: [114, 168.7], X: [96.6, 79.3], Y: [29, 201.3], Z: [500, 201.3] }} regioes={[{ d: [['M', 'Y'], ['L', 'P'], ['A', 'T', 'Q', 'h'], ['A', 'U', 'R', 'ah'], ['A', 'C', 'S', 'h'], ['L', 'V'], ['A', 'B', 'W', 'h'], ['L', 'X'], ['A', 'L', 'Y', 'h']], contorno: 'realce' }]} tracejados={[['T', 'P'], ['T', 'Q'], ['U', 'Q'], ['U', 'R'], ['C', 'R'], ['C', 'S'], ['B', 'V'], ['B', 'W'], ['L', 'X'], ['L', 'Y']]} marcas={['T', 'U', 'C', 'B', 'L']} angulos={[{ v: 'T', de: 'P', para: 'Q', texto: '150°', raio: 13 }, { v: 'U', de: 'Q', para: 'R', texto: '80°', raio: 13 }, { v: 'B', de: 'V', para: 'W', texto: '60°', raio: 15 }, { v: 'L', de: 'Y', para: 'X', texto: '100°', raio: 8 }]} retos={[['R', 'C', 'S']]} cotas={[{ de: 'Y', para: 'P', texto: '560 m' }, { de: 'S', para: 'V', texto: '370 m', dist: 10 }, { de: 'X', para: 'W', texto: '800 m' }]} tamanho={262} descricao="Pista fechada com três trechos retos, de 560 m, 370 m e 800 m, e cinco arcos: quatro com ângulos centrais de 150°, 80°, 60° e 100° e um com ângulo central reto. O arco de 80° é curvado para dentro da pista" />
+   </Figuras>
+
+   Um dos arcos é subtendido por um ângulo reto, e a medida de seu raio é 90&nbsp;m. A medida do raio dos demais arcos é 260&nbsp;m, e as medidas de seus ângulos centrais estão indicadas na figura.
+
+   Utilize 3 como valor aproximado para π.
+
+   Qual foi a distância, em metro, percorrida pelo ciclista?
+
+   <Alt cols={5}>
+     <li>7&nbsp;620</li>
+     <li>7&nbsp;110</li>
+     <li>5&nbsp;540</li>
+     <li>5&nbsp;285</li>
+     <li>4&nbsp;900</li>
+   </Alt>
+
+1. **(ENEM)** Um confeiteiro passou a produzir tortas em formato de cilindro circular reto, com raio da base variando entre 12&nbsp;cm e 16&nbsp;cm e altura de 6&nbsp;cm. Essas tortas deverão ser embaladas em caixas com formato de prisma reto de base quadrada, de modo que seja possível acomodar a torta em seu interior e ainda restar pelo menos 1&nbsp;cm de distância entre a torta e as superfícies internas da caixa, lateral e superior. Ele dispõe, originalmente, de caixas no formato pretendido, cujas dimensões internas são 14&nbsp;cm de comprimento do lado da base e 7&nbsp;cm de altura, que não atendem às suas necessidades. Portanto, ele comprará novas caixas, com o mesmo formato das caixas originais, mas com comprimento do lado da base maior, que sejam adequadas para embalar todos os tipos de torta que produz.
+
+   A aresta da base das novas caixas deve ser, no mínimo, quantos centímetros maior do que a das caixas originais?
+
+   <Alt cols={5}>
+     <li>4</li>
+     <li>12</li>
+     <li>16</li>
+     <li>18</li>
+     <li>20</li>
+   </Alt>
+
+1. **(ENEM)** O proprietário de um terreno em declive decidiu construir dois muros nas laterais de sua propriedade, ambos com 40 metros de comprimento, 2 metros de altura em uma das extremidades e 2,5 metros na outra, conforme representado na figura.
+
+   <Figuras>
+     <Geo pontos={{ A: [0, 0], B: [10, 0], C: [10, -2.3], D: [0, -2.95] }} poligonos={[['A', 'B', 'C', 'D']]} regioes={[{ d: [['M', 'A'], ['L', 'B'], ['L', 'C'], ['L', 'D'], ['Z']], pintado: true, contorno: false }]} retos={[['B', 'A', 'D'], ['A', 'B', 'C']]} cotas={[{ de: 'A', para: 'B', texto: '40 m', dist: 14 }]} medidas={[{ de: 'A', para: 'D', texto: '2,5 m', dist: 6 }, { de: 'B', para: 'C', texto: '2 m', dist: 6 }]} tamanho={250} descricao="Muro em forma de trapézio retângulo: a parte de cima é horizontal e mede 40 m, os lados verticais medem 2,5 m e 2 m, e a base acompanha o declive do terreno" />
+   </Figuras>
+
+   Para realizar a obra, esse proprietário consultou cinco pedreiros, que cobram o mesmo valor por metro quadrado de muro construído. A medida da área total orçada por esses pedreiros foi:
+
+   - pedreiro I: 160&nbsp;m<sup>2</sup>;
+   - pedreiro II: 200&nbsp;m<sup>2</sup>;
+   - pedreiro III: 180&nbsp;m<sup>2</sup>;
+   - pedreiro IV: 90&nbsp;m<sup>2</sup>;
+   - pedreiro V: 169&nbsp;m<sup>2</sup>.
+
+   O proprietário avaliou as medidas apresentadas nesses orçamentos e contratou o pedreiro que apresentou a medida da área que permite realizar essa construção com o menor custo.
+
+   O pedreiro contratado foi o
+
+   <Alt cols={5}>
+     <li>I.</li>
+     <li>II.</li>
+     <li>III.</li>
+     <li>IV.</li>
+     <li>V.</li>
+   </Alt>
+
+1. **(ENEM)** Uma unidade de medida comum usada para expressar áreas de terrenos de grandes dimensões é o hectare, que equivale a 10&nbsp;000&nbsp;m<sup>2</sup>. Um fazendeiro decide fazer um loteamento utilizando 3 hectares de sua fazenda, dos quais 0,9 hectare será usado para a construção de ruas e calçadas e o restante será dividido em terrenos com área de 300&nbsp;m<sup>2</sup> cada um. Os 20 primeiros terrenos vendidos terão preços promocionais de R$&nbsp;20&nbsp;000,00 cada, e os demais, R$&nbsp;30&nbsp;000,00 cada.
+
+   Nas condições estabelecidas, o valor total, em real, obtido pelo fazendeiro com a venda de todos os terrenos será igual a
+
+   <Alt cols={5}>
+     <li>700&nbsp;000.</li>
+     <li>1&nbsp;600&nbsp;000.</li>
+     <li>1&nbsp;900&nbsp;000.</li>
+     <li>2&nbsp;200&nbsp;000.</li>
+     <li>2&nbsp;800&nbsp;000.</li>
+   </Alt>
+
+1. **(ENEM)** Uma professora de matemática utiliza em suas aulas uma “máquina caça-números” para verificar os conhecimentos de seus estudantes sobre representações de números racionais. Essa máquina tem um visor dividido em seis compartimentos e, na lateral, uma alavanca. Cada estudante puxa a alavanca e espera que os compartimentos parem de girar. A partir daí, precisa responder para a professora em quais posições se encontram os números que representam a mesma quantidade.
+
+   Um estudante puxou a alavanca, aguardou que os compartimentos parassem de girar e observou os números apresentados no visor. A configuração da máquina naquele instante está apresentada na imagem.
+
+   <table class="tabela larga">
+     <caption>Encontre três quantidades iguais</caption>
+     <thead>
+       <tr><th scope="col">I</th><th scope="col">II</th><th scope="col">III</th><th scope="col">IV</th><th scope="col">V</th><th scope="col">VI</th></tr>
+     </thead>
+     <tbody>
+       <tr><td>4<sup>1/2</sup></td><td>4<Frac n="1" d="2" /></td><td><Frac n="10" d="45" /></td><td><Frac n="18" d="4" /></td><td>4,5</td><td><Frac n="4" d="5" /></td></tr>
+     </tbody>
+   </table>
+
+   Esse estudante respondeu corretamente à pergunta da professora.
+
+   As posições indicadas pelo estudante foram
+
+   <Alt cols={5}>
+     <li>I, II e IV.</li>
+     <li>II, IV e V.</li>
+     <li>II, III e V.</li>
+     <li>III, V e VI.</li>
+     <li>III, IV e VI.</li>
+   </Alt>
+
+1. **(ENEM)** Com o objetivo de trabalhar a concentração e a sincronia de movimentos dos alunos de uma de suas turmas, um professor de educação física dividiu essa turma em três grupos (A, B e C) e estipulou a seguinte atividade: os alunos do grupo A deveriam bater palmas a cada 2&nbsp;s, os alunos do grupo B deveriam bater palmas a cada 3&nbsp;s e os alunos do grupo C deveriam bater palmas a cada 4&nbsp;s.
+
+   O professor zerou o cronômetro e os três grupos começaram a bater palmas quando ele registrou 1&nbsp;s. Os movimentos prosseguiram até o cronômetro registrar 60&nbsp;s.
+
+   Um estagiário anotou no papel a sequência formada pelos instantes em que os três grupos bateram palmas simultaneamente.
+
+   Qual é o termo geral da sequência anotada?
+
+   <Alt cols={1}>
+     <li>12<i>n</i>, com <i>n</i> um número natural, tal que 1 ⩽ <i>n</i> ⩽ 5.</li>
+     <li>24<i>n</i>, com <i>n</i> um número natural, tal que 1 ⩽ <i>n</i> ⩽ 2.</li>
+     <li>12(<i>n</i> − 1), com <i>n</i> um número natural, tal que 1 ⩽ <i>n</i> ⩽ 6.</li>
+     <li>12(<i>n</i> − 1) + 1, com <i>n</i> um número natural, tal que 1 ⩽ <i>n</i> ⩽ 5.</li>
+     <li>24(<i>n</i> − 1) + 1, com <i>n</i> um número natural, tal que 1 ⩽ <i>n</i> ⩽ 3.</li>
+   </Alt>
+
+<Gabarito>
+  **1.** Alternativa d), 4: o lucro 5<i>q</i> − (2<i>q</i> + 12) = 3<i>q</i> − 12 só deixa de ser negativo a partir de <i>q</i> = 4
+
+  **2.** Alternativa a), 1,3&nbsp;h: igualando os volumes, 100<i>t</i><sup>3</sup> = 169<i>t</i>, e, para <i>t</i> diferente de 0, <i>t</i><sup>2</sup> = 1,69
+
+  **3.** Alternativa b), 2&nbsp;100: 3 · 40<sup>2</sup> − 3 · 30<sup>2</sup> = 4&nbsp;800 − 2&nbsp;700
+
+  **4.** Alternativa b), 7&nbsp;110<br />
+  Trechos retos: 560 + 800 + 370 = 1&nbsp;730&nbsp;m<br />
+  Arcos de raio 260&nbsp;m: 150° + 80° + 60° + 100° = 390°, e <Frac n="390" d="360" /> · 2 · 3 · 260 = 1&nbsp;690&nbsp;m<br />
+  Arco de raio 90&nbsp;m: <Frac n="1" d="4" /> · 2 · 3 · 90 = 135&nbsp;m<br />
+  Uma volta tem 3&nbsp;555&nbsp;m, e duas têm 7&nbsp;110&nbsp;m
+
+  **5.** Alternativa e), 20: a maior torta tem 32&nbsp;cm de diâmetro e pede uma base de 32 + 2 = 34&nbsp;cm, e 34 − 14 = 20
+
+  **6.** Alternativa c), III: cada muro é um trapézio de <Frac n="(2,5 + 2) · 40" d="2" /> = 90&nbsp;m<sup>2</sup>, e os dois somam 180&nbsp;m<sup>2</sup>
+
+  **7.** Alternativa c), 1&nbsp;900&nbsp;000: sobram 2,1 hectares, ou 21&nbsp;000&nbsp;m<sup>2</sup>, que dão 70 terrenos, e 20&nbsp;·&nbsp;20&nbsp;000 + 50&nbsp;·&nbsp;30&nbsp;000 = 1&nbsp;900&nbsp;000
+
+  **8.** Alternativa b), II, IV e V: as três valem 4,5. A posição I vale 2, a III vale <Frac n="2" d="9" /> e a VI vale 0,8
+
+  **9.** Alternativa d), 12(<i>n</i> − 1) + 1: os grupos batem juntos a cada mmc(2, 3, 4) = 12&nbsp;s, a partir de 1&nbsp;s, ou seja, em 1, 13, 25, 37 e 49&nbsp;s
+</Gabarito>

@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Planificações para Imprimir"
-  description="Planificações em folhas A4 prontas para recortar e montar: poliedros de Platão, prismas, pirâmides, cilindro, cone e as 11 planificações do cubo — com abas numeradas, medidas em centímetros, folha de respostas com área e volume, impressão e download em PDF ou SVG."
+  description="Planificações para imprimir, recortar e montar: poliedros de Platão, prismas, pirâmides, cilindro, cone e cubo, em folha A4 com medidas e abas."
 >
   <div class="pi-root" role="main">
     <header class="masthead">
@@ -139,7 +139,8 @@ import Layout from '../../layouts/Layout.astro';
       diferença de tamanho. Os arquimedianos têm muitas faces e, em geral, não comportam
       aresta grande numa A4.</p>
       <p class="nota-final">As planificações dos poliedros são as mesmas do Simulador de Poliedros,
-      escolhidas entre várias possíveis por não terem faces sobrepostas. Nada é enviado para servidor nenhum.</p>
+      escolhidas entre várias possíveis por não terem faces sobrepostas. As folhas são montadas no seu
+      navegador. O site conta só que foram impressas ou baixadas, nunca o que há nelas.</p>
     </section>
   </div>
 </Layout>
@@ -153,7 +154,7 @@ import Layout from '../../layouts/Layout.astro';
      (src/utils/folha-planificacao.js + src/utils/pdf.js).
      ============================================================ */
   .pi-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule-c:#E2DDD6;
+    --bg:#F8F6F1; --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule-c:#E2DDD6;
     --paper:#FFFFFF; --destaque:#A8442B;
     --font-display:'Playfair Display',Georgia,serif;
     --font-body:'IBM Plex Sans',system-ui,sans-serif;
@@ -293,6 +294,7 @@ import { REDONDOS, montaRedondo } from '../../utils/redondos.js';
 import { REDES_CUBO, cuboComRede, tamanho } from '../../utils/redes-cubo.js';
 import { folhaDaPlanificacao, folhaDasOnze, folhasMontaCubo, folhasDeRespostas } from '../../utils/folha-planificacao.js';
 import { pdfDePaginas, svgDaPagina } from '../../utils/pdf.js';
+import { baixa } from '../../utils/baixa.js';
 
 const $ = (id) => document.getElementById(id);
 const INCLINACAO = 25;   // graus em relação à vertical: a aresta lateral faz 65° com a base
@@ -453,16 +455,6 @@ function render() {
 const nomeArquivo = (f) => (f.solido ? 'planificacao-' : '') + f.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const tituloDe = (f) => (f.solido ? `Planificação — ${f.nome}` : f.nome);
-function baixa(blob, nome) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nome;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
 $('btnImprimir').addEventListener('click', () => window.print());
 $('btnPdf').addEventListener('click', () => {
   if (!folhas.length) return;

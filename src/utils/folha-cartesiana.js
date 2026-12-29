@@ -171,8 +171,8 @@ export function folhaDoDesenho(d, op) {
 
   /* ---------- rodapé ---------- */
   const yr = 297 - MARGEM;
-  itens.push({ t: 'text', x: MARGEM, y: yr, size: 2.5, txt: 'Desenhos no Plano Cartesiano · yuritobias.com', cor: '#888888' });
-  itens.push({ t: 'text', x: 210 - MARGEM, y: yr, size: 2.5, txt: gab ? 'Gabarito do professor' : 'Folha do aluno', cor: '#888888', ancora: 'end' });
+  itens.push({ t: 'text', x: MARGEM, y: yr, size: 2.5, txt: 'Desenhos no Plano Cartesiano · yuritobias.com', cor: '#6a6a6a' });
+  itens.push({ t: 'text', x: 210 - MARGEM, y: yr, size: 2.5, txt: gab ? 'Gabarito do professor' : 'Folha do aluno', cor: '#6a6a6a', ancora: 'end' });
 
   return { itens, casa: k };
 }

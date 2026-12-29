@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Malhas para Imprimir"
-  description="Gere folhas A4 de malha quadriculada, milimetrada, pontilhada, isométrica ou hexagonal, planos cartesianos, retas numéricas e eixos em π. Escolha o passo em centímetros e quantos quadros por folha — e imprima ou baixe em PDF, em tamanho real."
+  description="Folhas A4 para imprimir em tamanho real: malha quadriculada, milimetrada, pontilhada, isométrica e hexagonal, planos cartesianos e retas numéricas."
 >
 
 
@@ -236,7 +236,8 @@ import Layout from '../../layouts/Layout.astro';
       bater, todas as folhas seguintes batem. O endereço da página guarda as suas escolhas: copie o
       link para voltar à mesma folha depois.</p>
       <p class="nota-final">Malhas geradas a partir das folhas em LaTeX/TikZ que uso em sala.
-      Nada é enviado para servidor nenhum — a folha é montada e impressa aqui mesmo.
+      A folha é montada aqui mesmo, no seu navegador. O site conta só que ela foi impressa ou
+      baixada, nunca o que há nela.
       <span class="marca">Yuri Tobias · Escola SESI Poços de Caldas</span></p>
     </section>
 
@@ -259,7 +260,7 @@ import Layout from '../../layouts/Layout.astro';
     /* tokens (escopados nesta ferramenta) */
     --bg:#F8F6F1;
     --ink:#1C1917;
-    --muted:#78716C;
+    --muted:var(--color-muted);
     --accent:#1B4F4F;
     --rule-c:#E2DDD6;
     --paper:#FFFFFF;
@@ -350,7 +351,7 @@ import Layout from '../../layouts/Layout.astro';
     border:1px solid var(--rule-c);border-radius:10px;padding:10px 12px;background:var(--bg)
   }
   .mal-root input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-  .mal-root input[type="text"]::placeholder{color:#A8A29E}
+  .mal-root input[type="text"]::placeholder{color:var(--muted)}
 
   .mal-root .slider{margin-bottom:12px}
   .mal-root .slider label{
@@ -427,6 +428,7 @@ import Layout from '../../layouts/Layout.astro';
 // @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
 import { TIPOS, folhaDeMalha, cm } from '../../utils/malhas.js';
 import { pdfDePaginas, svgDaPagina } from '../../utils/pdf.js';
+import { baixa } from '../../utils/baixa.js';
 
 const PADRAO = {
   tipos: ['quadriculada'], passo: 0.5, traco: 'medio', cor: 'cinza', moldura: true,
@@ -582,16 +584,6 @@ $('btn-restaurar').addEventListener('click', () => {
 /* ---------- impressão e downloads ---------- */
 const nome = () => (folhas.length > 1 ? 'malhas' : `malha-${TIPOS[folhas[0].tipo].nome}`)
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/π/g, 'pi').replace(/[^a-z0-9]+/g, '-');
-function baixa(blob, arquivo) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = arquivo;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
 $('btn-imprimir').addEventListener('click', () => window.print());
 $('btn-pdf').addEventListener('click', () => {
   baixa(pdfDePaginas(folhas.map((f) => f.itens), 'Malhas para imprimir', { paisagem: opcoes().paisagem }), `${nome()}.pdf`);

@@ -1,0 +1,144 @@
+---
+titulo: "Revisão: Funções — Domínio, Paridade, Composta e Inversa"
+descricao: "Lista de revisão da 2ª etapa do 1º ano do Ensino Médio sobre funções: valor numérico, domínio, imagem, função par e ímpar, função composta e função inversa."
+resumo: "Valor numérico, domínio, imagem, paridade, função composta e inversa. Revisão do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "R3"
+instrucoes: "Resolva cada questão no caderno, com desenvolvimento completo e legível."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=racional&a=5&m=-3&n=0"
+    titulo: "O domínio no gráfico"
+    nota: "É a função da questão 3: o gráfico nunca chega à reta vertical do valor que fica fora do domínio."
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=cubica&a=1&r=-1&s=0&t=1"
+    titulo: "Uma função ímpar no gráfico"
+    nota: "É a função g da questão 10: meia volta em torno da origem leva o gráfico nele mesmo."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Dada <i>f</i>(<i>x</i>) = 3<i>x</i> − 5, assinale o valor correto de <i>f</i>(4).
+
+   <Alt cols={4}>
+     <li>5</li>
+     <li>7</li>
+     <li>9</li>
+     <li>12</li>
+   </Alt>
+
+1. Dada <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 3<i>x</i> + 2, assinale o valor correto de <i>f</i>(−1).
+
+   <Alt cols={4}>
+     <li>−2</li>
+     <li>0</li>
+     <li>4</li>
+     <li>6</li>
+   </Alt>
+
+1. Assinale a alternativa que apresenta o domínio de <i>f</i>(<i>x</i>) = <Frac n="5" d="<i>x</i> + 3" />.
+
+   <Alt cols={2}>
+     <li>ℝ</li>
+     <li>ℝ − \{3\}</li>
+     <li>ℝ − \{−3\}</li>
+     <li>ℝ − \{−5\}</li>
+   </Alt>
+
+1. Assinale a alternativa que apresenta o domínio de <i>f</i>(<i>x</i>) = <Raiz>2<i>x</i> − 6</Raiz>.
+
+   <Alt cols={2}>
+     <li>ℝ</li>
+     <li>(3, +∞)</li>
+     <li>[−3, +∞)</li>
+     <li>[3, +∞)</li>
+   </Alt>
+
+1. A função <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> + 2<i>x</i> é:
+
+   <Alt cols={2}>
+     <li>Par, pois <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>).</li>
+     <li>Ímpar, pois <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>).</li>
+     <li>Nem par nem ímpar.</li>
+     <li>Constante.</li>
+   </Alt>
+
+1. Dadas <i>f</i>(<i>x</i>) = <i>x</i> + 2 e <i>g</i>(<i>x</i>) = 3<i>x</i>, assinale o valor de (<i>f</i><span class="comp">∘</span><i>g</i>)(2).
+
+   <Alt cols={4}>
+     <li>5</li>
+     <li>6</li>
+     <li>8</li>
+     <li>12</li>
+   </Alt>
+
+1. A função inversa de <i>f</i>(<i>x</i>) = 2<i>x</i> + 6 é:
+
+   <Alt cols={2}>
+     <li><i>f</i><sup>−1</sup>(<i>x</i>) = 2<i>x</i> − 6</li>
+     <li><i>f</i><sup>−1</sup>(<i>x</i>) = <Frac n="<i>x</i> + 6" d="2" /></li>
+     <li><i>f</i><sup>−1</sup>(<i>x</i>) = <Frac n="<i>x</i> − 6" d="2" /></li>
+     <li><i>f</i><sup>−1</sup>(<i>x</i>) = −2<i>x</i> + 6</li>
+   </Alt>
+
+1. Dada <i>f</i>(<i>x</i>) = 2<i>x</i> − 4, calcule e simplifique:
+
+   1. <i>f</i>(3<i>a</i>)
+   1. <i>f</i>(<i>x</i> − 1) − <i>f</i>(<i>x</i>)
+
+1. A função <i>f</i>(<i>x</i>) = <i>x</i> + 3 tem domínio restrito ao conjunto <i>A</i> = \{−2, −1, 0, 1, 2\}.
+
+   1. Determine a imagem de <i>f</i>.
+   1. Calcule <i>f</i>(−2) + <i>f</i>(2).
+
+1. Verifique algebricamente se cada função é par, ímpar ou nenhuma das duas. Apresente o desenvolvimento completo.
+
+   <Alt cols={2}>
+     <li><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4</li>
+     <li><i>g</i>(<i>x</i>) = <i>x</i><sup>3</sup> − <i>x</i></li>
+   </Alt>
+
+1. Dadas <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 1 e <i>g</i>(<i>x</i>) = 2<i>x</i> − 3, determine:
+
+   1. (<i>f</i><span class="comp">∘</span><i>g</i>)(<i>x</i>)
+   1. (<i>g</i><span class="comp">∘</span><i>f</i>)(<i>x</i>)
+   1. O valor de (<i>g</i><span class="comp">∘</span><i>f</i>)(2)
+
+1. Dada <i>f</i>(<i>x</i>) = 3<i>x</i> + 9, determine o que se pede.
+
+   1. Determine <i>f</i><sup>−1</sup>(<i>x</i>).
+   1. Calcule <i>f</i><sup>−1</sup>(−3) e <i>f</i><sup>−1</sup>(6).
+   1. Verifique que <i>f</i><sup>−1</sup>(<i>f</i>(<i>x</i>)) = <i>x</i>.
+
+<Gabarito>
+  **1.** Alternativa b), 7: 3 · 4 − 5 = 7
+
+  **2.** Alternativa d), 6: 1 + 3 + 2 = 6
+
+  **3.** Alternativa c), ℝ − \{−3\}: o denominador não pode ser zero, então <i>x</i> ≠ −3
+
+  **4.** Alternativa d), [3, +∞): é preciso ter 2<i>x</i> − 6 ⩾ 0, então <i>x</i> ⩾ 3
+
+  **5.** Alternativa b), ímpar: <i>f</i>(−<i>x</i>) = −<i>x</i><sup>3</sup> − 2<i>x</i> = −<i>f</i>(<i>x</i>)
+
+  **6.** Alternativa c), 8: <i>g</i>(2) = 6 e <i>f</i>(6) = 8
+
+  **7.** Alternativa c): de <i>y</i> = 2<i>x</i> + 6 vem <i>x</i> = <Frac n="<i>y</i> − 6" d="2" />
+
+  **8.** a) 2 · 3<i>a</i> − 4 = 6<i>a</i> − 4; b) (2<i>x</i> − 6) − (2<i>x</i> − 4) = −2
+
+  **9.** a) Im(<i>f</i>) = \{1, 2, 3, 4, 5\}; b) 1 + 5 = 6
+
+  **10.** a) Par: <i>f</i>(−<i>x</i>) = (−<i>x</i>)<sup>2</sup> − 4 = <i>x</i><sup>2</sup> − 4 = <i>f</i>(<i>x</i>)<br />
+  b) Ímpar: <i>g</i>(−<i>x</i>) = (−<i>x</i>)<sup>3</sup> − (−<i>x</i>) = −<i>x</i><sup>3</sup> + <i>x</i> = −<i>g</i>(<i>x</i>)
+
+  **11.** a) (2<i>x</i> − 3)<sup>2</sup> + 1 = 4<i>x</i><sup>2</sup> − 12<i>x</i> + 10; b) 2(<i>x</i><sup>2</sup> + 1) − 3 = 2<i>x</i><sup>2</sup> − 1; c) 2 · 4 − 1 = 7
+
+  **12.** a) <i>f</i><sup>−1</sup>(<i>x</i>) = <Frac n="<i>x</i> − 9" d="3" /><br />
+  b) <i>f</i><sup>−1</sup>(−3) = −4 e <i>f</i><sup>−1</sup>(6) = −1<br />
+  c) <i>f</i><sup>−1</sup>(<i>f</i>(<i>x</i>)) = <Frac n="(3<i>x</i> + 9) − 9" d="3" /> = <Frac n="3<i>x</i>" d="3" /> = <i>x</i>
+</Gabarito>

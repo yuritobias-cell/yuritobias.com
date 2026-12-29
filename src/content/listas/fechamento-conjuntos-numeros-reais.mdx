@@ -1,0 +1,112 @@
+---
+titulo: "Fechamento de Capítulo: Conjuntos e Números Reais"
+descricao: "Lista de fechamento de capítulo do 1º ano do Ensino Médio: expoentes racionais, radicais, racionalização de denominadores, fração geratriz e diagrama de Venn."
+resumo: "Expoentes racionais, radicais, racionalização, fração geratriz e diagrama de Venn. Lista do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "06"
+instrucoes: "Resolva as questões diretamente no seu caderno."
+treino:
+  - ferramenta: "gerador-inteiros-e-fracoes"
+    ajuste: "?tipos=conv&conjuntos=frac"
+    titulo: "Lista de decimais e frações"
+    nota: "Passar decimal exato para fração e simplificar: a mesma conta que fecha a questão 5."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+import Venn from '../../components/mat/Venn.astro';
+
+1. Calcule as expressões abaixo, aplicando as propriedades dos **expoentes racionais**. Escreva o resultado na forma de potência e, quando possível, como número inteiro ou fração:
+
+   <Alt cols={3}>
+     <li>8<sup>2/3</sup></li>
+     <li>16<sup>3/4</sup></li>
+     <li>27<sup>−1/3</sup></li>
+     <li><span class="par">(</span><Frac n="1" d="4" /><span class="par">)</span><sup>3/2</sup></li>
+     <li>32<sup>2/5</sup> · 32<sup>1/5</sup></li>
+     <li><Frac n="9<sup>5/2</sup>" d="9<sup>3/2</sup>" /></li>
+   </Alt>
+
+1. Reescreva cada expressão abaixo convertendo entre **radicais e potências de expoente racional**, simplificando sempre que possível:
+
+   <Alt cols={3}>
+     <li><Raiz i="3"><i>x</i><sup>5</sup></Raiz></li>
+     <li><Raiz i="4">81</Raiz></li>
+     <li><i>x</i><sup>3/4</sup> · <i>x</i><sup>1/4</sup></li>
+     <li>(<Raiz i="5"><i>a</i><sup>3</sup></Raiz>)<sup>2</sup></li>
+     <li><Frac><Fragment slot="n"><Raiz i="3">64</Raiz></Fragment><Fragment slot="d"><Raiz i="3">8</Raiz></Fragment></Frac></li>
+     <li>(<i>x</i><sup>2/3</sup>)<sup>6</sup></li>
+   </Alt>
+
+1. Racionalize os denominadores das frações abaixo:
+
+   <Alt cols={3}>
+     <li><Frac><Fragment slot="n">6</Fragment><Fragment slot="d"><Raiz>3</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">10</Fragment><Fragment slot="d"><Raiz>5</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">4</Fragment><Fragment slot="d"><Raiz>7</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d"><Raiz>6</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">3</Fragment><Fragment slot="d">2<Raiz>3</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">5</Fragment><Fragment slot="d"><Raiz>10</Raiz></Fragment></Frac></li>
+   </Alt>
+
+1. Racionalize os denominadores das expressões abaixo utilizando o **conjugado**:
+
+   <Alt cols={2}>
+     <li><Frac><Fragment slot="n">4</Fragment><Fragment slot="d"><Raiz>5</Raiz> + 1</Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">3</Fragment><Fragment slot="d"><Raiz>7</Raiz> − 2</Fragment></Frac></li>
+     <li><Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d"><Raiz>3</Raiz> + <Raiz>2</Raiz></Fragment></Frac></li>
+     <li><Frac><Fragment slot="n">6</Fragment><Fragment slot="d"><Raiz>10</Raiz> − <Raiz>4</Raiz></Fragment></Frac></li>
+   </Alt>
+
+1. Determine uma **fração geratriz** para cada dízima periódica abaixo. Simplifique as frações obtidas:
+
+   <Alt cols={3}>
+     <li>0,777…</li>
+     <li>0,636363…</li>
+     <li>1,444…</li>
+     <li>0,2777…</li>
+     <li>3,121212…</li>
+     <li>0,8333…</li>
+   </Alt>
+
+1. **(Revisão — Diagrama de Venn)** Em uma turma de 35 alunos, foi feita uma pesquisa sobre o uso de duas redes sociais: Instagram (<i>I</i>) e TikTok (<i>T</i>). Os resultados foram:
+
+   - 20 alunos usam Instagram;
+   - 18 alunos usam TikTok;
+   - 8 alunos usam as duas redes sociais.
+
+   <Figuras>
+     <Venn conjuntos={['I', 'T']} valores={['?', 8, '?', '?']} />
+   </Figuras>
+
+   Com base nos dados, responda:
+
+   1. Quantos alunos usam **apenas** Instagram?
+   1. Quantos alunos usam **apenas** TikTok?
+   1. Quantos alunos **não** usam nenhuma das duas redes sociais?
+   1. Complete o diagrama de Venn acima com os valores encontrados.
+
+<Gabarito>
+  **1.** a) 2<sup>2</sup> = 4; b) 2<sup>3</sup> = 8; c) 3<sup>−1</sup> = <Frac n="1" d="3" />; d) <span class="par">(</span><Frac n="1" d="2" /><span class="par">)</span><sup>3</sup> = <Frac n="1" d="8" />; e) 32<sup>3/5</sup> = 2<sup>3</sup> = 8; f) 9<sup>1</sup> = 9
+
+  **2.** a) <i>x</i><sup>5/3</sup>; b) 81<sup>1/4</sup> = 3; c) <i>x</i><sup>1</sup> = <i>x</i>; d) <i>a</i><sup>6/5</sup>; e) <Frac n="4" d="2" /> = 2; f) <i>x</i><sup>4</sup>
+
+  **3.** a) <Frac><Fragment slot="n">6<Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac> = 2<Raiz>3</Raiz>; b) <Frac><Fragment slot="n">10<Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac> = 2<Raiz>5</Raiz>; c) <Frac><Fragment slot="n">4<Raiz>7</Raiz></Fragment><Fragment slot="d">7</Fragment></Frac><br />
+  d) <Frac><Fragment slot="n"><Raiz>12</Raiz></Fragment><Fragment slot="d">6</Fragment></Frac> = <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac>; e) <Frac><Fragment slot="n">3<Raiz>3</Raiz></Fragment><Fragment slot="d">6</Fragment></Frac> = <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; f) <Frac><Fragment slot="n">5<Raiz>10</Raiz></Fragment><Fragment slot="d">10</Fragment></Frac> = <Frac><Fragment slot="n"><Raiz>10</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+
+  **4.** a) <Frac><Fragment slot="n">4(<Raiz>5</Raiz> − 1)</Fragment><Fragment slot="d">5 − 1</Fragment></Frac> = <Raiz>5</Raiz> − 1; b) <Frac><Fragment slot="n">3(<Raiz>7</Raiz> + 2)</Fragment><Fragment slot="d">7 − 4</Fragment></Frac> = <Raiz>7</Raiz> + 2<br />
+  c) <Frac><Fragment slot="n"><Raiz>3</Raiz>(<Raiz>3</Raiz> − <Raiz>2</Raiz>)</Fragment><Fragment slot="d">3 − 2</Fragment></Frac> = 3 − <Raiz>6</Raiz>; d) <Frac><Fragment slot="n">6(<Raiz>10</Raiz> + 2)</Fragment><Fragment slot="d">10 − 4</Fragment></Frac> = <Raiz>10</Raiz> + 2, pois <Raiz>4</Raiz> = 2
+
+  **5.** a) <Frac n="7" d="9" />; b) <Frac n="63" d="99" /> = <Frac n="7" d="11" />; c) <Frac n="14 − 1" d="9" /> = <Frac n="13" d="9" /><br />
+  d) <Frac n="27 − 2" d="90" /> = <Frac n="25" d="90" /> = <Frac n="5" d="18" />; e) <Frac n="312 − 3" d="99" /> = <Frac n="309" d="99" /> = <Frac n="103" d="33" />; f) <Frac n="83 − 8" d="90" /> = <Frac n="75" d="90" /> = <Frac n="5" d="6" />
+
+  **6.** a) 20 − 8 = 12; b) 18 − 8 = 10; c) 35 − (12 + 8 + 10) = 5; d) Diagrama abaixo
+
+  <Figuras>
+    <Venn conjuntos={['I', 'T']} valores={[12, 8, 10, 5]} rotulo="Questão 6, d)" />
+  </Figuras>
+</Gabarito>

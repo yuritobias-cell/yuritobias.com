@@ -65,12 +65,13 @@ interface Props {
      ['O', centro, raio]      circunferência inteira (um sub-caminho só dela)
      ['Z']                    fecha
    `pintado` preenche (regra par-ímpar: um círculo dentro de outro vira coroa,
-   um círculo dentro do quadrado vira as "pontas"); `contorno` é true, false,
+   um círculo dentro do quadrado vira as "pontas") — com 'escuro', no cinza forte
+   da questão que fala em "cor cinza escura"; `contorno` é true, false,
    'tracejado' ou 'realce' (o arco grosso e colorido de "arco AB = 70°"). */
 type Passo = ['M', Ref] | ['L', Ref] | ['A', Ref, Ref, 'h' | 'ah'] | ['O', Ref, number] | ['Z'];
 interface Regiao {
   d: Passo[];
-  pintado?: boolean;
+  pintado?: boolean | 'escuro';
   contorno?: boolean | 'tracejado' | 'realce';
 }
 
@@ -281,7 +282,7 @@ const id = `geo-${h.toString(36)}`;
       </marker>
     </defs>
     {chao && <path class="chao" d={chao} />}
-    {regioes.map((r, i) => r.pintado && <path class="pinta" d={caminhos[i].escreve(T, s)} />)}
+    {regioes.map((r, i) => r.pintado && <path class:list={['pinta', { escuro: r.pintado === 'escuro' }]} d={caminhos[i].escreve(T, s)} />)}
     {poligonos.map((pg) => <polygon points={pts(pg.map(T))} />)}
     {regioes.map((r, i) => (r.contorno ?? true) && (
       <path class:list={[{ esc: r.contorno === 'tracejado', realce: r.contorno === 'realce' }]} d={caminhos[i].escreve(T, s)} />
@@ -311,6 +312,7 @@ const id = `geo-${h.toString(36)}`;
   .esc { stroke-dasharray: 4 3; stroke-width: 1; }
   .chao { stroke-width: 0.9; }
   .pinta { fill: color-mix(in srgb, var(--accent) 16%, transparent); fill-rule: evenodd; stroke: none; }
+  .pinta.escuro { fill: color-mix(in srgb, var(--ink) 65%, transparent); }
   .realce { stroke: var(--accent); stroke-width: 2.6; }
   .marca { fill: currentColor; stroke: none; }
   text {

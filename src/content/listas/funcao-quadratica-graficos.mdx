@@ -1,15 +1,27 @@
 ---
 titulo: "Função do 2º Grau — Gráficos, Raízes, Concavidade e Vértice"
 descricao: "Lista de exercícios do 9º ano sobre função quadrática: coeficientes e concavidade, discriminante e raízes, coordenadas do vértice, construção e leitura do gráfico da parábola e aplicações com lançamento de bola e lucro de uma loja."
+resumo: "Função quadrática: concavidade, discriminante, raízes, vértice e gráfico da parábola, com problemas. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "14"
 instrucoes: "Resolva as questões diretamente no seu caderno, registrando todos os cálculos."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=1&b=2&c=-3"
+    titulo: "Gráfico da função do 2º grau"
+    nota: "Mude o sinal de a e veja a concavidade virar. Troque a, b e c pelos da questão e confira o seu esboço."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq2i,eq2&naturezas=inteira,vazio&nivel=basico"
+    titulo: "Lista de equações do 2º grau"
+    nota: "Calcular o Δ e as raízes, como na questão 2. Algumas não têm raiz real."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
 import Formula from '../../components/mat/Formula.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Plano from '../../components/mat/Plano.astro';
 
 1. Para cada função do 2º grau <i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> abaixo, identifique os coeficientes <i>a</i>, <i>b</i> e <i>c</i>, indique a **concavidade** da parábola (para cima ou para baixo) e diga se ela possui ponto de **máximo** ou de **mínimo**.
@@ -84,3 +96,34 @@ import Plano from '../../components/mat/Plano.astro';
    1. Para qual preço de venda o lucro é máximo? Qual é esse lucro máximo?
    1. Para quais preços de venda o lucro é nulo (a loja não tem lucro nem prejuízo)?
    1. Para preços de venda entre R$ 10,00 e R$ 30,00, o lucro da loja é positivo ou negativo? Justifique usando o gráfico da função.
+
+<Gabarito>
+  **1.** a) <i>a</i> = 1, <i>b</i> = −4, <i>c</i> = 3; para cima; mínimo<br />
+  b) <i>a</i> = −2, <i>b</i> = 8, <i>c</i> = −6; para baixo; máximo<br />
+  c) <i>a</i> = 3, <i>b</i> = 0, <i>c</i> = −12; para cima; mínimo<br />
+  d) <i>a</i> = −1, <i>b</i> = 5, <i>c</i> = 0; para baixo; máximo
+
+  **2.** a) Δ = 1; duas raízes reais, 2 e 3<br />
+  b) Δ = 0; uma raiz real (dupla), 3<br />
+  c) Δ = −19; nenhuma raiz real<br />
+  d) Δ = 64; duas raízes reais, −2 e 2
+
+  **3.** a) <i>V</i>(3, −4), mínimo; b) <i>V</i>(2, 1), máximo; c) <i>V</i>(1, −2), mínimo
+
+  **4.** a) Para cima; b) −1 e 3; c) (0, −3); d) <i>V</i>(1, −4); e) Gráfico abaixo
+
+  <Figuras>
+    <Plano x={[-3, 5]} y={[-5, 5]} ux={20} uy={20} grade rotulosX={[-2, 2, 4]} rotulosY={[-4, -2, 2, 4]} curva={(x) => x * x - 2 * x - 3} dominio={[-1.9, 3.9]} pontos={[[-1, 0], [3, 0], [0, -3], [1, -4]]} rotulo="Questão 4" descricao="Gráfico de f: parábola com concavidade para cima, que corta o eixo x em −1 e 3, o eixo y em −3 e tem vértice (1, −4)" />
+  </Figuras>
+
+  **5.** a) Para baixo, o que indica <i>a</i> &lt; 0; b) −1 e 3; c) <i>V</i>(1, 4), ponto de máximo; d) (0, 3); e) 4
+
+  **6.** a) Para baixo: a bola sobe até uma altura máxima e depois desce<br />
+  b) 20 m, no instante <i>t</i> = 2 s<br />
+  c) <i>t</i> = 4 s<br />
+  d) 15 m
+
+  **7.** a) R$ 20,00; lucro de R$ 200,00<br />
+  b) R$ 10,00 e R$ 30,00<br />
+  c) Positivo: a parábola tem concavidade para baixo e fica acima do eixo entre as raízes 10 e 30
+</Gabarito>

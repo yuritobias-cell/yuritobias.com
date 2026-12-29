@@ -126,9 +126,8 @@ const PRISMA = {
     const d = h * Math.tan((inclinacao * Math.PI) / 180);
     const base = poligonoRegular(n, a ? raioDaAresta(n, a) : raioBase(n));
     const s = prisma(base, [d, h, 0]);
-    // aresta lateral e altura destacadas: as do vértice da frente, à direita
-    const k = 0;
-    const B = s.V[k], T = s.V[n + k];
+    // aresta lateral e altura destacadas: as do vértice da frente, à esquerda
+    const B = s.V[0], T = s.V[n];
     s.extras = { aresta: [B, T], altura: [T, [T[0], 0, T[2]]] };
     return s;
   },
@@ -235,7 +234,7 @@ const CONCAVOS = [
   },
   {
     id: 'prisma-estrela', nome: 'Prisma de base estrelada', curto: 'Prisma estrelado', estilo: ['tira', 'estrela'],
-    resumo: 'Base em estrela de cinco pontas — um decágono não convexo. Ligue a ponta de duas pontas vizinhas e o segmento passa pelo ar.',
+    resumo: 'Base em estrela de cinco pontas — um decágono não convexo. Ligue os bicos de duas pontas vizinhas e o segmento passa pelo ar.',
     construir: () => prisma(baseEstrela, [0, 0.9, 0]),
     legenda: () => [
       { papel: 'base', texto: '2 bases: decágonos não convexos (estrelas)' },

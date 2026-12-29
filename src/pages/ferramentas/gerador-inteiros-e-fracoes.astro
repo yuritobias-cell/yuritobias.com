@@ -1,0 +1,356 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/ferramenta-folha.css';
+---
+
+<Layout
+  title="Gerador de Inteiros e Frações"
+  description="Gere listas de números inteiros e frações: contas, potências, expressões, reta numérica, comparação e problemas, em folha A4 com gabarito."
+>
+
+  <div class="ff-root inteiros" role="main">
+    <div class="wrap">
+
+      <header class="masthead">
+        <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Números</p>
+        <h1>Gerador de <em>inteiros e frações</em></h1>
+        <p class="lede">Contas com sinal, frações, potências, expressões, reta numérica e problemas, tudo
+        sorteado na hora. Escolha só inteiros, só frações ou os dois, com ou sem negativas, em dois níveis.
+        O gabarito comentado mostra cada linha da conta: o sinal que troca, o denominador comum, a
+        simplificação. Não gostou de uma questão? <em>Troque só ela</em>, no botão ao lado do enunciado.
+        O que vai para o papel é só a folha; os controles não são impressos. Tudo roda no
+        seu navegador.</p>
+      </header>
+
+      <!-- ================= CONTROLES (não imprimem) ================= -->
+      <div class="toolbar">
+
+        <div class="blocos quatro">
+
+          <section class="bloco largo">
+            <h2>O que a questão pede</h2>
+            <p class="hint">A quantidade é dividida entre os tipos marcados. O tipo que serve a inteiros e a frações entra com os dois.</p>
+            <div class="subgrupos" id="tipos" role="group" aria-label="O que a questão pede">
+              <div>
+                <span class="card-label">Contas</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="soma" aria-pressed="true">Somar e subtrair</button>
+                  <button class="chip" type="button" data-v="mult" aria-pressed="true">Multiplicar e dividir</button>
+                  <button class="chip" type="button" data-v="pot" aria-pressed="false">Potências</button>
+                  <button class="chip" type="button" data-v="expr" aria-pressed="true">Expressões numéricas</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Reta e ordem</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="reta" aria-pressed="false">Reta numérica</button>
+                  <button class="chip" type="button" data-v="ordem" aria-pressed="false">Comparar e ordenar</button>
+                  <button class="chip" type="button" data-v="modulo" aria-pressed="false">Módulo, oposto e distância</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Só com frações</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="equiv" aria-pressed="false">Simplificar e completar</button>
+                  <button class="chip" type="button" data-v="conv" aria-pressed="false">Misto, decimal e fração</button>
+                  <button class="chip" type="button" data-v="parte" aria-pressed="false">Fração de uma quantidade</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Pensar e aplicar</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="lacuna" aria-pressed="false">Número que falta</button>
+                  <button class="chip" type="button" data-v="vf" aria-pressed="false">Verdadeiro ou falso</button>
+                  <button class="chip" type="button" data-v="prob" aria-pressed="false">Problemas</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco">
+            <h2>Números</h2>
+            <div class="chips" id="conjuntos" role="group" aria-label="Conjuntos numéricos">
+              <button class="chip" type="button" data-v="int" aria-pressed="true">Inteiros</button>
+              <button class="chip" type="button" data-v="frac" aria-pressed="true">Frações</button>
+            </div>
+            <label class="check"><input type="checkbox" id="neg" checked /> Frações negativas também</label>
+            <p class="hint">Desmarcado, frações e respostas são todas positivas, como no 6º ano. Os inteiros têm sempre negativos.</p>
+          </section>
+
+          <section class="bloco">
+            <h2>Lista</h2>
+            <div class="campos">
+              <label class="num"><span class="card-label">Questões</span>
+                <input type="number" id="qtd" min="1" max="40" step="1" value="12" /></label>
+              <label class="num"><span class="card-label">Versões</span>
+                <input type="number" id="versoes" min="1" max="8" step="1" value="1" /></label>
+            </div>
+            <p class="hint">Cada versão é uma folha com questões diferentes e a mesma dificuldade.</p>
+            <div class="campo">
+              <span class="card-label">Nível</span>
+              <div class="chips" id="nivel" role="group" aria-label="Nível">
+                <button class="chip mini" type="button" data-v="basico" aria-pressed="false">introdutório</button>
+                <button class="chip mini" type="button" data-v="padrao" aria-pressed="true">padrão</button>
+              </div>
+            </div>
+            <p class="hint">Introdutório: números menores, duas parcelas por conta, denominadores fáceis de igualar e
+            expressões com duas operações.</p>
+            <label class="check"><input type="checkbox" id="agrupar" /> Agrupar as questões por tipo</label>
+          </section>
+
+          <section class="bloco">
+            <h2>Folha do aluno</h2>
+            <div class="chips" id="layout" role="group" aria-label="Layout da folha">
+              <button class="chip" type="button" data-v="compacta" aria-pressed="true">Compacta · 2 colunas</button>
+              <button class="chip" type="button" data-v="espaco"   aria-pressed="false">Com espaço para resolver</button>
+            </div>
+            <div class="campo" id="campoLinhas" hidden>
+              <label class="num"><span class="card-label">Linhas por questão</span>
+                <input type="number" id="linhas" min="2" max="14" step="1" value="3" /></label>
+            </div>
+            <div class="campo">
+              <label class="card-label" for="escola">Nome da escola</label>
+              <input type="text" id="escola" maxlength="70" placeholder="Ex.: Escola SESI Poços de Caldas" />
+            </div>
+            <div class="campo">
+              <label class="card-label" for="titulo">Título da atividade</label>
+              <input type="text" id="titulo" maxlength="90" value="Números inteiros e frações" />
+            </div>
+            <div class="campo">
+              <label class="card-label" for="instrucao">Instrução</label>
+              <input type="text" id="instrucao" maxlength="140" value="Resolva cada item e dê as frações na forma irredutível." />
+            </div>
+            <label class="check"><input type="checkbox" id="ident" checked /> Espaço para nome, turma e data</label>
+            <label class="check"><input type="checkbox" id="qr" /> QR code com o link desta lista</label>
+          </section>
+
+          <section class="bloco">
+            <h2>Gabarito</h2>
+            <p class="hint">Sai depois de todas as folhas dos alunos, em páginas separadas.</p>
+            <label class="check"><input type="checkbox" id="temGab" checked /> Incluir gabarito do professor</label>
+            <div class="chips" id="gabTipo" role="group" aria-label="Tipo de gabarito">
+              <button class="chip" type="button" data-v="compacto"  aria-pressed="true">Só as respostas</button>
+              <button class="chip" type="button" data-v="comentado" aria-pressed="false">Comentado</button>
+            </div>
+            <label class="check"><input type="checkbox" id="regra" checked /> Lembrar a regra no comentado</label>
+          </section>
+
+        </div>
+
+        <div class="acoes">
+          <button class="btn" type="button" id="gerar">Gerar outra lista</button>
+          <button class="btn sec" type="button" id="imprimir">Imprimir / Salvar PDF</button>
+          <button class="btn sec" type="button" id="link">Copiar link da lista</button>
+          <button class="btn sec" type="button" id="restaurar">Restaurar padrões</button>
+          <button class="btn sec" type="button" id="desfazer" hidden>Desfazer as trocas</button>
+          <input type="hidden" id="trocas" value="" />
+        </div>
+        <p class="aviso" id="aviso" hidden></p>
+      </div>
+
+      <!-- ================= SAÍDA (isto é o que imprime) ================= -->
+      <div class="saida" id="saida"></div>
+
+      <p class="rodape" id="resumo"></p>
+
+      <!-- ================= TEORIA ================= -->
+      <section class="teoria">
+        <h2>Como as contas são escolhidas</h2>
+        <p>Sortear números ao acaso dá questões ruins: divisões que não fecham, denominadores como 143,
+        respostas que ninguém confere de cabeça. Por isso o gerador constrói a divisão de inteiros <b>a partir do
+        quociente</b>, a fração a simplificar <b>a partir da irredutível</b>, e recusa a conta em que algum passo
+        saia do tamanho do nível. Nas expressões com inteiros, todo resultado parcial também é inteiro.</p>
+        <p>O gabarito comentado não é um texto pronto: cada linha é calculada a partir da anterior, na
+        <b>ordem das operações</b>. Primeiro o que está dentro dos parênteses mais internos; depois as potências,
+        as multiplicações e as divisões; por último, as somas e as subtrações.</p>
+
+        <h2>Onde o aluno costuma errar</h2>
+        <p><b>Menos com menos dá mais</b> vale para multiplicar e para tirar parênteses, não para juntar duas
+        dívidas: <span class="mat">−3 − 5 = −8</span>. Outro engano comum é a potência:
+        <span class="mat">(−3)<sup>2</sup> = 9</span>, mas <span class="mat">−3<sup>2</sup> = −9</span>, porque sem
+        parênteses o expoente é só do 3. As potências alternam as duas formas de propósito.</p>
+        <p>Nas frações, os falsos do <b>verdadeiro ou falso</b> são os erros de sempre: somar os denominadores,
+        elevar só o numerador, esquecer de inverter a segunda fração na divisão, multiplicar em cima <em>e</em>
+        embaixo por um inteiro. O gabarito traz a igualdade certa.</p>
+        <p>Na <b>reta numérica</b>, nem todo tracinho vem com número. O aluno primeiro descobre quanto vale cada
+        espaço, contando quantos há entre dois números escritos, e só depois lê ou marca os pontos.</p>
+      </section>
+
+    </div>
+  </div>
+
+</Layout>
+
+<style is:global>
+  /* Só o que é desta ferramenta — o resto vem de styles/ferramenta-folha.css. */
+
+  /* Lacuna a preencher. */
+  .ff-root .lacuna{ display:inline-block; min-width:3em; border-bottom:1.5px solid #666;
+    margin:0 .15em; vertical-align:-.15em; }
+
+  /* Onde vai o <, o > ou o =, e o número que falta numa fração. */
+  .ff-root .caixa{ display:inline-block; width:1.35em; height:1.35em; border:1.2px solid #666;
+    border-radius:3px; margin:0 .2em; vertical-align:-.3em; }
+  .ff-root .fr .caixa{ width:1.7em; margin:.12em .1em; vertical-align:middle; }
+
+  /* As palavras do enunciado fora da serifada da conta. */
+  .ff-root .ordem{ font-family:'IBM Plex Sans',sans-serif; font-size:.82rem; color:#555;
+    margin-right:.15em; }
+
+  /* Parênteses, colchetes e módulo da altura da fração que está dentro. */
+  .ff-root .alto{ display:inline-block; transform:scaleY(2); transform-origin:50% 58%; padding:0 .06em; }
+  .ff-root .alto + sup{ position:relative; top:-.75em; }
+
+  /* 1 3/4: a parte inteira colada na fração. */
+  .ff-root .misto .fr{ margin-left:.12em; }
+
+  .ff-root .reta-num{ display:block; width:100%; max-width:20rem; margin:.35rem 0 .1rem; }
+  .ff-root .reta-num text{ font-family:var(--mat); }
+  .ff-root .reta-num .p{ font-family:'IBM Plex Sans',sans-serif; }
+
+  .ff-root.inteiros .questoes{ gap:.85rem 2.2rem; }
+  .ff-root.inteiros .pauta span{ height:7.3mm; }
+</style>
+
+<script>
+// @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
+
+import { semear, novaSemente } from '../../utils/matematica.js';
+import { FAMILIAS, conjuntosDe } from '../../utils/inteiros-fracoes.js';
+import { $, limita, chips, montaLista, montaFolhas, resumo } from '../../utils/folha.js';
+import { trocador } from '../../utils/trocas.js';
+import { aplicaUrl, guardaUrl, extrasDaFolha, copiaLink } from '../../utils/estado.js';
+
+const PADRAO = {
+  tipos: ['soma', 'mult', 'expr'], conjuntos: ['int', 'frac'], neg: true, nivel: 'padrao',
+  layout: 'compacta', linhas: 3, gabTipo: 'compacto',
+  qtd: 12, versoes: 1, agrupar: false, regra: true,
+  escola: '', titulo: 'Números inteiros e frações',
+  instrucao: 'Resolva cada item e dê as frações na forma irredutível.',
+  ident: true, qr: false, temGab: true, trocas: '',
+};
+
+let listas = [];
+let semente;                 // sorteia a lista e volta com ela, pela URL
+
+const ctl = {
+  tipos:     chips('tipos', true, gerar),
+  conjuntos: chips('conjuntos', true, gerar),
+  nivel:     chips('nivel', false, gerar),
+  layout:    chips('layout', false, pintar),
+  gabTipo:   chips('gabTipo', false, pintar),
+};
+
+function lerConfig() {
+  return {
+    tipos: ctl.tipos.ler(),
+    conjuntos: ctl.conjuntos.ler(),
+    neg: $('neg').checked,
+    basico: ctl.nivel.ler() === 'basico',
+    qtd: limita($('qtd'), 1, 40),
+    versoes: limita($('versoes'), 1, 8),
+    agrupar: $('agrupar').checked,
+    regra: $('regra').checked,
+    layout: ctl.layout.ler(),
+    trocar: true,
+    linhas: limita($('linhas'), 2, 14),
+    escola: $('escola').value.trim(),
+    titulo: $('titulo').value.trim(),
+    instrucao: $('instrucao').value.trim(),
+    ident: $('ident').checked,
+    temGab: $('temGab').checked,
+    gabTipo: ctl.gabTipo.ler(),
+  };
+}
+
+/* Um tipo que serve a inteiros e a frações vira dois (soma-int e soma-frac), para
+   a quantidade se dividir por igual entre eles. */
+const viaveisDe = (cfg) => cfg.tipos.flatMap((k) =>
+  conjuntosDe(k, cfg.conjuntos, cfg.neg).map((c) => ({ k: `${k}-${c}`, tipo: k, gerar: FAMILIAS[k][c] })));
+const nomes = (tipos) => tipos.map((k) => FAMILIAS[k].nome);
+
+const gerarDe = (f, cfg) => f.gerar(cfg);
+
+const troca = trocador({
+  semente: () => semente,
+  sorteia: (fam) => {
+    const cfg = lerConfig();
+    return gerarDe(viaveisDe(cfg).find((f) => f.k === fam), cfg);
+  },
+  aoTrocar: (novas) => { listas = novas; pintar(); },
+});
+
+/* Mexer num controle que muda as questões descarta as trocas. Quem só muda o
+   gabarito chama sortear() direto, e elas ficam. */
+function gerar() {
+  troca.esquece();
+  sortear();
+}
+
+function sortear() {
+  semear(semente);
+  const cfg = lerConfig();
+  const viaveis = viaveisDe(cfg);
+  const fora = cfg.tipos.filter((k) => !viaveis.some((f) => f.tipo === k));
+  const aviso = $('aviso');
+  const semTipo = fora.length ? `Fora da lista: ${nomes(fora).join(', ')}. ${fora.every((k) => FAMILIAS[k].pedeNeg)
+    ? 'Marque “Frações negativas também” ou inclua os inteiros.' : 'Marque “Frações” para incluir.'}` : '';
+
+  if (!viaveis.length) {
+    listas = [];
+    aviso.hidden = false;
+    aviso.textContent = semTipo;
+    $('saida').innerHTML = '';
+    $('resumo').textContent = '';
+    guardaUrl(PADRAO, ctl, semente);
+    return;
+  }
+
+  const novas = [];
+  for (let i = 0; i < cfg.versoes; i++) {
+    novas.push(montaLista(viaveis, cfg.qtd, cfg.agrupar, (f) => gerarDe(f, cfg)));
+  }
+
+  /* Só potências introdutórias, por exemplo, não dão 40 questões diferentes. */
+  const repete = novas.some((l) => new Set(l.map((q) => q.html)).size < l.length);
+  aviso.hidden = !semTipo && !repete;
+  aviso.textContent = [
+    semTipo,
+    repete ? 'Há questões repetidas: com os tipos marcados, neste nível, não existem tantas contas diferentes. '
+      + 'Marque mais um tipo, passe para o nível padrão ou peça menos questões.' : '',
+  ].filter(Boolean).join(' ');
+  troca.recebe(novas);
+}
+
+function pintar() {
+  const cfg = lerConfig();
+  Object.assign(cfg, extrasDaFolha(PADRAO, ctl, semente));
+  guardaUrl(PADRAO, ctl, semente);
+  $('campoLinhas').hidden = cfg.layout !== 'espaco';
+  if (!listas.length) return;
+  $('saida').innerHTML = montaFolhas(listas, cfg, () => '');
+  $('resumo').textContent = resumo(listas[0].length, listas.length, cfg.temGab,
+    nomes([...new Set(viaveisDe(cfg).map((f) => f.tipo))]));
+}
+
+/* --- ligações dos controles ----------------------------------------------- */
+['qtd', 'versoes', 'agrupar', 'neg'].forEach((id) => $(id).addEventListener('change', gerar));
+['escola', 'titulo', 'instrucao'].forEach((id) => $(id).addEventListener('input', pintar));
+['linhas', 'ident', 'qr', 'temGab'].forEach((id) => $(id).addEventListener('change', pintar));
+$('regra').addEventListener('change', sortear);
+
+$('gerar').addEventListener('click', () => { semente = novaSemente(); gerar(); });
+$('imprimir').addEventListener('click', () => window.print());
+$('link').addEventListener('click', (ev) => copiaLink(ev.currentTarget, PADRAO, ctl, semente));
+$('restaurar').addEventListener('click', () => {
+  Object.entries(ctl).forEach(([campo, c]) => c.repor(PADRAO[campo]));
+  ['qtd', 'versoes', 'linhas', 'escola', 'titulo', 'instrucao'].forEach((id) => { $(id).value = PADRAO[id]; });
+  ['agrupar', 'neg', 'ident', 'qr', 'temGab', 'regra'].forEach((id) => { $(id).checked = PADRAO[id]; });
+  semente = novaSemente();
+  gerar();
+});
+
+/* A URL manda: quem abriu o link de uma lista recebe aquela lista, não outra. */
+semente = aplicaUrl(PADRAO, ctl) || novaSemente();
+sortear();
+</script>

@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Gerador de QR Code"
-  description="Gere QR codes de link, Wi-Fi, WhatsApp, e-mail ou contato, com as suas cores e uma imagem no centro. A página testa a leitura na hora e monta a folha A4 com vários códigos. Baixe em PNG ou SVG — tudo no seu navegador, sem enviar nada."
+  description="Crie QR code de link, Wi-Fi, WhatsApp, e-mail ou contato, com suas cores e imagem no centro. Baixe em PNG ou SVG: nada sai do seu navegador."
 >
 
 
@@ -320,7 +320,8 @@ import Layout from '../../layouts/Layout.astro';
       o fundo. Invertido (claro sobre escuro) alguns leitores até resolvem, mas muitos desistem.</p>
 
       <p class="nota-final">Nada do que você digita ou envia aqui vai para um servidor: o código é
-      montado inteiramente no navegador, e a página funciona offline depois da primeira visita.
+      montado inteiramente no navegador, e a página funciona offline depois da primeira visita. O site
+      conta só que um código foi impresso, baixado ou copiado, nunca o que há nele.
       <span class="marca">QR Code é marca registrada da DENSO WAVE.</span></p>
     </section>
 
@@ -339,7 +340,7 @@ import Layout from '../../layouts/Layout.astro';
     /* tokens (escopados nesta ferramenta) */
     --bg:#F8F6F1;
     --ink:#1C1917;
-    --muted:#78716C;
+    --muted:var(--color-muted);
     --accent:#1B4F4F;
     --rule-c:#E2DDD6;
     --paper:#FFFFFF;
@@ -480,7 +481,7 @@ import Layout from '../../layouts/Layout.astro';
   }
   .qr-root .linha{display:block;margin-bottom:12px}
   .qr-root .linha > span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-  .qr-root .linha i{font-style:normal;opacity:.8}
+  .qr-root .linha i{font-style:normal}
   .qr-root .linha textarea{min-height:0}
   .qr-root .linha.curta{max-width:130px}
   .qr-root .linha.legenda{margin:16px 0 0;border-top:1px solid var(--rule-c);padding-top:14px}
@@ -673,7 +674,7 @@ import Layout from '../../layouts/Layout.astro';
   .qr-root .theory .nota-final{
     font-size:13px;border-top:1px solid var(--rule-c);padding-top:14px;margin-top:18px
   }
-  .qr-root .theory .marca{display:block;margin-top:5px;font-size:12px;opacity:.75}
+  .qr-root .theory .marca{display:block;margin-top:5px;font-size:12px}
 
   @media (prefers-reduced-motion:reduce){.qr-root *{transition:none!important}}
 
@@ -698,6 +699,7 @@ import {
   CONTEUDOS, pareceDominio, leLista, codifica, versaoDe, medidas, montaSvg,
   montaFolhas, gradeDaFolha, ladoPara, alcanceDe, ENSAIOS,
 } from '../../utils/qr-arte.js';
+import { baixa } from '../../utils/baixa.js';
 
 /* ---------- estado ---------- */
 const PADRAO = 'https://yuritobias.com/ferramentas';
@@ -1066,27 +1068,11 @@ function removerLogo() {
 }
 
 /* ---------- downloads ---------- */
-function conta(evento, titulo) {
-  window.goatcounter?.count?.({ path: evento, title: `Gerador de QR Code: ${titulo}`, event: true });
-}
-
 function nomeArquivo(ext) {
   const base = (atual.arquivo ? `qrcode-${atual.arquivo}` : 'qrcode')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   return `${base}.${ext}`;
-}
-
-function baixar(blob, formato) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nomeArquivo(formato);
-  // Âncora solta de propósito: o clique não sobe até o rastreador de PDFs do
-  // Layout, que registraria o UUID do blob. O evento certo é contado abaixo.
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-  conta(`qrcode-download-${formato}`, `download ${formato.toUpperCase()}`);
 }
 
 /* PNG com um número inteiro de pixels por módulo: assim todos saem do mesmo
@@ -1108,7 +1094,7 @@ async function geraPng(px) {
 const tamanhoPng = () => parseInt(v('png-tam'), 10);
 
 $('dl-png').addEventListener('click', async () => {
-  try { baixar(await geraPng(tamanhoPng()), 'png'); }
+  try { baixa(await geraPng(tamanhoPng()), nomeArquivo('png')); }
   catch { alerta('Não foi possível gerar o PNG. Tente baixar o SVG.'); }
 });
 
@@ -1116,7 +1102,7 @@ $('dl-png').addEventListener('click', async () => {
 // arquivo abra no tamanho padrão de 150px em editores como Inkscape.
 $('dl-svg').addEventListener('click', () => {
   const svg = montaSvg(atual.qr, estado, { px: 1024, resumo: atual.resumo, mede });
-  baixar(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'svg');
+  baixa(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), nomeArquivo('svg'));
 });
 
 if (window.ClipboardItem && navigator.clipboard?.write) {
@@ -1127,13 +1113,13 @@ if (window.ClipboardItem && navigator.clipboard?.write) {
       // A promessa vai dentro do item: o Safari só aceita se a cópia começar no clique.
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': geraPng(tamanhoPng()) })]);
       botao.textContent = 'Copiada';
-      conta('qrcode-copiar', 'copiar imagem');
+      window.contaUso?.('copiar-imagem');
     } catch { botao.textContent = 'Não deu para copiar'; }
     setTimeout(() => { botao.textContent = 'Copiar imagem'; }, 1800);
   });
 }
 
-$('imprimir').addEventListener('click', () => { conta('qrcode-folha', 'imprimir folha'); window.print(); });
+$('imprimir').addEventListener('click', () => window.print());
 
 /* ---------- ligações ---------- */
 function grupoChips(idGrupo, aoEscolher) {

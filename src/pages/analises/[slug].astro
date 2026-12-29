@@ -36,7 +36,7 @@ const schema = {
 };
 ---
 
-<Layout title={analise.titulo} description={analise.descricao} ogImage={ogImage} ogType="article" schema={schema}>
+<Layout title={analise.titulo} description={analise.resumo ?? analise.descricao} ogImage={ogImage} ogType="article" schema={schema}>
   <main>
     <a href="/analises" class="voltar">← Análises</a>
 

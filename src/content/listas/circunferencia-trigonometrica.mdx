@@ -1,0 +1,138 @@
+---
+titulo: "Circunferência Trigonométrica: Seno, Cosseno e Tangente"
+descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre a circunferência trigonométrica: converter graus e radianos, determinar seno, cosseno e tangente nos quatro quadrantes e justificar igualdades entre ângulos."
+resumo: "Graus e radianos, seno, cosseno e tangente nos quatro quadrantes: lista do 2º ano do Ensino Médio, com tabela de valores, gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "06"
+instrucoes: "Resolva as questões diretamente no seu caderno. Utilize a circunferência trigonométrica como referência sempre que necessário."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g120/1"
+    titulo: "Seno, cosseno e tangente de 120° em diante"
+    nota: "Mova o ponto pelos quatro quadrantes, confira os valores e tente os desafios."
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=folha"
+    titulo: "Circunferência para completar"
+    nota: "Uma folha em branco para preencher ângulos e valores, como revisão."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+<table class="tabela larga">
+  <caption>Tabela de valores notáveis</caption>
+  <thead>
+    <tr><th scope="col">Ângulo</th><th scope="col">0°</th><th scope="col">30°</th><th scope="col">45°</th><th scope="col">60°</th><th scope="col">90°</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">sen</th><td>0</td><td><Frac n="1" d="2" /></td><td><Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac></td><td><Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac></td><td>1</td></tr>
+    <tr><th scope="row">cos</th><td>1</td><td><Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac></td><td><Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac></td><td><Frac n="1" d="2" /></td><td>0</td></tr>
+    <tr><th scope="row">tg</th><td>0</td><td><Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac></td><td>1</td><td><Raiz>3</Raiz></td><td>não existe</td></tr>
+  </tbody>
+</table>
+
+<Figuras>
+  <Geo regioes={[{ d: [['O', [0, 0], 1]] }]}
+       setas={[[[-1.3, 0], [1.35, 0]], [[0, -1.3], [0, 1.35]]]}
+       textos={[
+         { em: [0.45, 0.62], texto: 'I ' }, { em: [-0.45, 0.62], texto: 'II' }, { em: [-0.45, -0.66], texto: 'III' }, { em: [0.45, -0.66], texto: 'IV' },
+         { em: [0.45, 0.4], texto: 'sen +' }, { em: [0.45, 0.2], texto: 'cos +' }, { em: [-0.45, 0.4], texto: 'sen +' }, { em: [-0.45, 0.2], texto: 'cos −' },
+         { em: [-0.45, -0.2], texto: 'cos −' }, { em: [-0.45, -0.4], texto: 'sen −' }, { em: [0.45, -0.2], texto: 'cos +' }, { em: [0.45, -0.4], texto: 'sen −' },
+         { em: [1.08, -0.11], texto: '1' }, { em: [-1.12, -0.11], texto: '−1' }, { em: [-0.08, 1.1], texto: '1' }, { em: [-0.12, -1.1], texto: '−1' },
+         { em: [1.36, -0.13], texto: 'x' }, { em: [-0.11, 1.33], texto: 'y' },
+       ]}
+       tamanho={270}
+       descricao="Circunferência de raio 1 centrada na origem, com o sinal de seno e cosseno em cada quadrante: I, seno e cosseno positivos; II, seno positivo e cosseno negativo; III, seno e cosseno negativos; IV, seno negativo e cosseno positivo" />
+</Figuras>
+
+1. Converta os ângulos abaixo de **graus para radianos**, usando a relação 180° = π rad:
+
+   <Alt cols={6}>
+     <li>120°</li>
+     <li>150°</li>
+     <li>210°</li>
+     <li>240°</li>
+     <li>300°</li>
+     <li>330°</li>
+   </Alt>
+
+1. Converta os ângulos abaixo de **radianos para graus**:
+
+   <Alt cols={6}>
+     <li><Frac n="2π" d="3" /></li>
+     <li><Frac n="3π" d="4" /></li>
+     <li><Frac n="5π" d="4" /></li>
+     <li><Frac n="7π" d="6" /></li>
+     <li><Frac n="5π" d="3" /></li>
+     <li><Frac n="11π" d="6" /></li>
+   </Alt>
+
+1. Usando a circunferência trigonométrica e a tabela de referência acima, determine o **seno e o cosseno** dos ângulos abaixo. Para cada item, indique também em qual **quadrante** o ângulo se encontra:
+
+   <Alt cols={3}>
+     <li>120°</li>
+     <li>135°</li>
+     <li>150°</li>
+     <li>210°</li>
+     <li>225°</li>
+     <li>240°</li>
+     <li>300°</li>
+     <li>315°</li>
+     <li>330°</li>
+   </Alt>
+
+1. Determine a **tangente** dos ângulos abaixo, usando a relação tg θ = <Frac n="sen θ" d="cos θ" />. Indique quando a tangente **não existe**:
+
+   <Alt cols={6}>
+     <li>120°</li>
+     <li><Frac n="5π" d="4" /> rad</li>
+     <li>300°</li>
+     <li><Frac n="2π" d="3" /> rad</li>
+     <li>270°</li>
+     <li><Frac n="7π" d="6" /> rad</li>
+   </Alt>
+
+1. Para cada afirmação abaixo, diga se é **verdadeira** ou **falsa** e justifique usando a circunferência trigonométrica:
+
+   1. sen 150° = sen 30°
+   1. cos 120° = cos 60°
+   1. tg 225° = tg 45°
+   1. sen 210° = −sen 30°
+
+1. Um ponteiro de relógio analógico parte da posição 0° e gira no sentido anti-horário. Responda:
+
+   1. Após uma rotação de <Frac n="5π" d="3" /> rad, em qual quadrante o ponteiro se encontra? Calcule o seno e o cosseno do ângulo correspondente.
+   1. Qual o menor ângulo positivo (em graus) com o mesmo seno que 210°?
+   1. Qual o menor ângulo positivo (em graus) com o mesmo cosseno que <Frac n="3π" d="4" /> rad?
+
+<Gabarito>
+  **1.** a) <Frac n="2π" d="3" /> rad; b) <Frac n="5π" d="6" /> rad; c) <Frac n="7π" d="6" /> rad; d) <Frac n="4π" d="3" /> rad; e) <Frac n="5π" d="3" /> rad; f) <Frac n="11π" d="6" /> rad
+
+  **2.** a) 120°; b) 135°; c) 225°; d) 210°; e) 300°; f) 330°
+
+  **3.** a) seno <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno −<Frac n="1" d="2" />; 2º quadrante<br />
+  b) seno <Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 2º quadrante<br />
+  c) seno <Frac n="1" d="2" /> e cosseno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 2º quadrante<br />
+  d) seno −<Frac n="1" d="2" /> e cosseno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 3º quadrante<br />
+  e) seno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 3º quadrante<br />
+  f) seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno −<Frac n="1" d="2" />; 3º quadrante<br />
+  g) seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno <Frac n="1" d="2" />; 4º quadrante<br />
+  h) seno −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno <Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 4º quadrante<br />
+  i) seno −<Frac n="1" d="2" /> e cosseno <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; 4º quadrante
+
+  **4.** a) −<Raiz>3</Raiz>; b) 1; c) −<Raiz>3</Raiz>; d) −<Raiz>3</Raiz>; e) não existe, porque cos 270° = 0; f) <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac>
+
+  **5.** a) Verdadeira: 150° e 30° são simétricos em relação ao eixo <i>y</i> e têm a mesma altura, <Frac n="1" d="2" /><br />
+  b) Falsa: cos 120° = −<Frac n="1" d="2" /> e cos 60° = <Frac n="1" d="2" /><br />
+  c) Verdadeira: 225° = 180° + 45°, os dois pontos ficam na mesma reta que passa pela origem, e a tangente é 1 nos dois<br />
+  d) Verdadeira: 210° = 180° + 30°, os dois pontos são opostos em relação à origem, e os senos são −<Frac n="1" d="2" /> e <Frac n="1" d="2" />
+
+  **6.** a) 4º quadrante (300°); seno −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac> e cosseno <Frac n="1" d="2" /><br />
+  b) O próprio 210°. Na primeira volta, só 330° tem o mesmo seno, −<Frac n="1" d="2" /><br />
+  c) 135°, que é o próprio <Frac n="3π" d="4" /> rad. Na primeira volta, só 225° tem o mesmo cosseno, −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+</Gabarito>

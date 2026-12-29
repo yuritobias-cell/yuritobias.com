@@ -14,6 +14,8 @@ export interface Material {
   titulo: string;
   descricao: string;
   arquivo?: string;
+  /** Pasta de public/materiais/ onde está o `arquivo`, quando ele já foi publicado por outra série. */
+  pasta?: string;
   video?: { url: string; topicos: string[] };
   /** PDF do gabarito, na mesma pasta do `arquivo` — o QR da lista cai nele quando não há vídeo. */
   gabarito?: string;
@@ -29,6 +31,8 @@ export interface Prova {
   titulo: string;
   descricao: string;
   arquivo: string;
+  /** Como em Material: o PDF que já está na pasta de outra série. */
+  pasta?: string;
   assuntos?: string[];
 }
 
@@ -69,13 +73,17 @@ function validarDatas(serie: Serie) {
 }
 
 function validarPdfs(serie: Serie) {
-  const dir = path.join(process.cwd(), 'public', 'materiais', serie.pastaPdf);
+  const raiz = path.join(process.cwd(), 'public', 'materiais');
+  const dir = path.join(raiz, serie.pastaPdf);
   if (!fs.existsSync(dir)) {
     throw new Error(`[materiais/${serie.slug}] pasta de PDFs ausente: public/materiais/${serie.pastaPdf}/`);
   }
   const emDisco = new Set(fs.readdirSync(dir));
   const faltando = [...serie.materiais, ...serie.provas, ...serie.formativas]
-    .flatMap((m) => [m.arquivo, 'gabarito' in m ? m.gabarito : undefined])
+    .flatMap((m) => [
+      m.pasta && m.arquivo && fs.existsSync(path.join(raiz, m.pasta, m.arquivo)) ? undefined : m.arquivo,
+      'gabarito' in m ? m.gabarito : undefined,
+    ])
     .filter((a) => a && !emDisco.has(a));
   if (faltando.length > 0) {
     throw new Error(
@@ -127,6 +135,10 @@ validarSlugs();
 /** Endereço público de uma série — as arquivadas vivem sob /materiais/arquivo/. */
 export const urlSerie = (s: Serie) =>
   s.arquivada ? `/materiais/arquivo/${s.ano}/${s.slug}` : `/materiais/${s.slug}`;
+
+/** Endereço do PDF de um material: na pasta da série ou, se ele tiver `pasta`, na de outra. */
+export const urlPdf = (s: Serie, m: Material | Prova) =>
+  m.arquivo ? `/materiais/${m.pasta ?? s.pastaPdf}/${m.arquivo}` : undefined;
 
 export const seriesAtivas = series.filter((s) => !s.arquivada);
 export const seriesArquivadas = series.filter((s) => s.arquivada);

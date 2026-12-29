@@ -63,7 +63,9 @@ export function chips(id, multi, aoMudar) {
    o resto vai para tipos sorteados. `gerarDe(tipo)` devolve uma questão ou
    null; questões repetidas na mesma folha são recusadas enquanto houver
    tentativa sobrando. Cada questão sai marcada com o tipo (`fam`), que é o que
-   permite trocá-la depois por outra igual (ver trocas.js).
+   permite trocá-la depois por outra igual (ver trocas.js). A questão que traz
+   `molde` (qual enunciado) e `moldes` (quantos há) só repete um enunciado depois
+   de o tipo passar por todos.
    -------------------------------------------------------------------------- */
 export function montaLista(viaveis, qtd, agrupar, gerarDe) {
   const cotas = new Array(viaveis.length).fill(Math.floor(qtd / viaveis.length));
@@ -73,15 +75,20 @@ export function montaLista(viaveis, qtd, agrupar, gerarDe) {
   const vistos = new Set();
   const qs = [];
   viaveis.forEach((f, i) => {
+    const rodada = new Set();
     for (let n = 0; n < cotas[i]; n++) {
-      let q = null;
+      let q = null, pulos = 0;
       for (let t = 0; t < 40; t++) {
         const cand = gerarDe(f);
         if (!cand) continue;
+        if (rodada.has(cand.molde) && pulos++ < 200) { t--; continue; }
         if (vistos.has(cand.html) && t < 34) continue;
         q = cand; break;
       }
-      if (q) { q.fam = f.k; vistos.add(q.html); qs.push(q); }
+      if (!q) continue;
+      q.fam = f.k; vistos.add(q.html); qs.push(q);
+      if (q.moldes) rodada.add(q.molde);
+      if (rodada.size === q.moldes) rodada.clear();
     }
   });
   return agrupar ? qs : embaralha(qs);

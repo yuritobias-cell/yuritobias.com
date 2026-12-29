@@ -1,0 +1,128 @@
+---
+titulo: "Revisão: Áreas de Figuras Planas"
+descricao: "Lista de revisão da 1ª etapa do 1º ano do Ensino Médio sobre áreas de figuras planas: fórmula de Heron, triângulos isósceles, losangos, trapézios, figuras compostas e calçadas ao redor de um quadrado."
+resumo: "Fórmula de Heron, triângulo, losango, trapézio e figuras compostas. Revisão do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "R2"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento completo."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Usando a fórmula de Heron (<i>A</i> = <Raiz><i>p</i>(<i>p</i> − <i>a</i>)(<i>p</i> − <i>b</i>)(<i>p</i> − <i>c</i>)</Raiz>), qual é a área de um triângulo com lados medindo 5&nbsp;cm, 12&nbsp;cm e 13&nbsp;cm?
+
+   <Alt cols={5}>
+     <li>20&nbsp;cm<sup>2</sup></li>
+     <li>25&nbsp;cm<sup>2</sup></li>
+     <li>30&nbsp;cm<sup>2</sup></li>
+     <li>36&nbsp;cm<sup>2</sup></li>
+     <li>40&nbsp;cm<sup>2</sup></li>
+   </Alt>
+
+1. Usando a fórmula de Heron, qual é a área de um triângulo com lados medindo 9&nbsp;cm, 12&nbsp;cm e 15&nbsp;cm?
+
+   <Alt cols={5}>
+     <li>48&nbsp;cm<sup>2</sup></li>
+     <li>54&nbsp;cm<sup>2</sup></li>
+     <li>60&nbsp;cm<sup>2</sup></li>
+     <li>66&nbsp;cm<sup>2</sup></li>
+     <li>72&nbsp;cm<sup>2</sup></li>
+   </Alt>
+
+1. Os lados de um losango medem 10&nbsp;cm e uma de suas diagonais mede 16&nbsp;cm. Determine a medida da outra diagonal.
+
+1. Os lados de um losango medem 13&nbsp;cm e uma de suas diagonais mede 10&nbsp;cm. Determine a medida da outra diagonal.
+
+1. Um triângulo isósceles tem lados medindo 13&nbsp;cm, 13&nbsp;cm e 10&nbsp;cm. A área desse triângulo é:
+
+   <Alt cols={5}>
+     <li>48&nbsp;cm<sup>2</sup></li>
+     <li>55&nbsp;cm<sup>2</sup></li>
+     <li>60&nbsp;cm<sup>2</sup></li>
+     <li>65&nbsp;cm<sup>2</sup></li>
+     <li>72&nbsp;cm<sup>2</sup></li>
+   </Alt>
+
+1. Um triângulo isósceles tem os dois lados iguais medindo 5&nbsp;cm e a base medindo 8&nbsp;cm. Calcule a altura relativa à base e, em seguida, a área desse triângulo.
+
+1. Calcule a área de cada figura, apresentando a fórmula utilizada e o desenvolvimento completo:
+
+   1. Triângulo com base 14&nbsp;cm e altura 9&nbsp;cm
+   1. Losango com diagonais <i>d</i> = 10&nbsp;cm e <i>D</i> = 6&nbsp;cm
+   1. Trapézio com bases <i>B</i> = 11&nbsp;cm, <i>b</i> = 5&nbsp;cm e altura <i>h</i> = 6&nbsp;cm
+
+1. Calcule a área de cada figura, apresentando a fórmula utilizada e o desenvolvimento completo:
+
+   1. Triângulo com base 7&nbsp;cm e altura 10&nbsp;cm
+   1. Losango com diagonais <i>d</i> = 9&nbsp;cm e <i>D</i> = 14&nbsp;cm
+   1. Trapézio com bases <i>B</i> = 9&nbsp;cm, <i>b</i> = 3&nbsp;cm e altura <i>h</i> = 8&nbsp;cm
+
+1. A figura abaixo representa um **retângulo** de base 12&nbsp;cm e altura 5&nbsp;cm, do qual foi retirado um **triângulo retângulo** de um dos cantos, com catetos de 4&nbsp;cm e 3&nbsp;cm. Determine a **área** da figura sombreada.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [0, 0]], ['L', [12, 0]], ['L', [12, 2]], ['L', [8, 5]], ['L', [0, 5]], ['Z']], pintado: true }]} tracejados={[[[8, 5], [12, 5]], [[12, 5], [12, 2]]]} retos={[[[8, 5], [12, 5], [12, 2]]]} medidas={[{ de: [8, 5], para: [12, 5], texto: '4 cm' }, { de: [12, 5], para: [12, 2], texto: '3 cm' }, { de: [0, 0], para: [0, 5], texto: '5 cm' }, { de: [0, 0], para: [12, 0], texto: '12 cm' }]} tamanho={230} descricao="Retângulo pintado de 12 cm por 5 cm, sem o canto de cima à direita: dali saiu um triângulo retângulo, tracejado, com catetos de 4 cm na horizontal e 3 cm na vertical" />
+   </Figuras>
+
+1. A figura abaixo é formada por um **retângulo** de base 15&nbsp;cm e altura 6&nbsp;cm, com um **trapézio** apoiado sobre a base superior do retângulo, com base maior 15&nbsp;cm, base menor 9&nbsp;cm e altura 4&nbsp;cm. Determine a **área total** da figura.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [0, 0]], ['L', [15, 0]], ['L', [15, 6]], ['L', [12, 10]], ['L', [3, 10]], ['L', [0, 6]], ['Z']], pintado: true }]} segmentos={[[[0, 6], [15, 6]]]} tracejados={[[[12, 10], [15, 10]], [[15, 10], [15, 6]]]} medidas={[{ de: [3, 10], para: [12, 10], texto: '9 cm' }, { de: [15, 10], para: [15, 6], texto: '4 cm' }, { de: [15, 6], para: [15, 0], texto: '6 cm' }, { de: [0, 0], para: [15, 0], texto: '15 cm' }]} tamanho={220} descricao="Retângulo de 15 cm por 6 cm com um trapézio apoiado em cima: a base maior do trapézio é o lado de 15 cm, a base menor mede 9 cm e a altura, 4 cm" />
+   </Figuras>
+
+1. Calcule a área dos trapézios abaixo, apresentando o desenvolvimento completo:
+
+   1. <i>B</i> = 18&nbsp;cm, <i>b</i> = 8&nbsp;cm e <i>h</i> = 6&nbsp;cm
+   1. <i>B</i> = 22&nbsp;cm, <i>b</i> = 10&nbsp;cm e <i>h</i> = 7&nbsp;cm
+
+1. Calcule a área dos trapézios abaixo, apresentando o desenvolvimento completo:
+
+   1. <i>B</i> = 16&nbsp;cm, <i>b</i> = 4&nbsp;cm e <i>h</i> = 9&nbsp;cm
+   1. <i>B</i> = 25&nbsp;cm, <i>b</i> = 15&nbsp;cm e <i>h</i> = 4&nbsp;cm
+
+1. Um jardim quadrado tem área igual a 100&nbsp;m<sup>2</sup>. Ao redor desse jardim será construída uma calçada de largura constante igual a 2&nbsp;m. Qual é a área, em metro quadrado, ocupada pela calçada?
+
+   <Alt cols={5}>
+     <li>56&nbsp;m<sup>2</sup></li>
+     <li>72&nbsp;m<sup>2</sup></li>
+     <li>84&nbsp;m<sup>2</sup></li>
+     <li>96&nbsp;m<sup>2</sup></li>
+     <li>100&nbsp;m<sup>2</sup></li>
+   </Alt>
+
+1. Um canteiro quadrado tem área de 144&nbsp;m<sup>2</sup>. Ao redor desse canteiro será construída uma calçada de largura constante igual a 3&nbsp;m. Calcule a área, em metro quadrado, ocupada pela calçada. Apresente o desenvolvimento completo.
+
+<Gabarito>
+  **1.** Alternativa c), 30&nbsp;cm<sup>2</sup>: <i>p</i> = 15 e <i>A</i> = <Raiz>15 · 10 · 3 · 2</Raiz> = <Raiz>900</Raiz>
+
+  **2.** Alternativa b), 54&nbsp;cm<sup>2</sup>: <i>p</i> = 18 e <i>A</i> = <Raiz>18 · 9 · 6 · 3</Raiz> = <Raiz>2&nbsp;916</Raiz>
+
+  **3.** 12&nbsp;cm: metade da diagonal é <Raiz>10<sup>2</sup> − 8<sup>2</sup></Raiz> = 6&nbsp;cm
+
+  **4.** 24&nbsp;cm: metade da diagonal é <Raiz>13<sup>2</sup> − 5<sup>2</sup></Raiz> = 12&nbsp;cm
+
+  **5.** Alternativa c), 60&nbsp;cm<sup>2</sup>: a altura relativa à base de 10&nbsp;cm mede <Raiz>13<sup>2</sup> − 5<sup>2</sup></Raiz> = 12&nbsp;cm
+
+  **6.** Altura de <Raiz>5<sup>2</sup> − 4<sup>2</sup></Raiz> = 3&nbsp;cm e área de <Frac n="8 · 3" d="2" /> = 12&nbsp;cm<sup>2</sup>
+
+  **7.** a) <Frac n="14 · 9" d="2" /> = 63&nbsp;cm<sup>2</sup>; b) <Frac n="10 · 6" d="2" /> = 30&nbsp;cm<sup>2</sup>; c) <Frac n="(11 + 5) · 6" d="2" /> = 48&nbsp;cm<sup>2</sup>
+
+  **8.** a) <Frac n="7 · 10" d="2" /> = 35&nbsp;cm<sup>2</sup>; b) <Frac n="9 · 14" d="2" /> = 63&nbsp;cm<sup>2</sup>; c) <Frac n="(9 + 3) · 8" d="2" /> = 48&nbsp;cm<sup>2</sup>
+
+  **9.** 60 − 6 = 54&nbsp;cm<sup>2</sup>, pois o retângulo tem 60&nbsp;cm<sup>2</sup> e o triângulo, 6&nbsp;cm<sup>2</sup>
+
+  **10.** 90 + 48 = 138&nbsp;cm<sup>2</sup>, pois o retângulo tem 90&nbsp;cm<sup>2</sup> e o trapézio, 48&nbsp;cm<sup>2</sup>
+
+  **11.** a) <Frac n="(18 + 8) · 6" d="2" /> = 78&nbsp;cm<sup>2</sup>; b) <Frac n="(22 + 10) · 7" d="2" /> = 112&nbsp;cm<sup>2</sup>
+
+  **12.** a) <Frac n="(16 + 4) · 9" d="2" /> = 90&nbsp;cm<sup>2</sup>; b) <Frac n="(25 + 15) · 4" d="2" /> = 80&nbsp;cm<sup>2</sup>
+
+  **13.** Alternativa d), 96&nbsp;m<sup>2</sup>: o jardim tem 10&nbsp;m de lado e, com a calçada, 14&nbsp;m; então 196 − 100 = 96
+
+  **14.** 180&nbsp;m<sup>2</sup>: o canteiro tem 12&nbsp;m de lado e, com a calçada, 18&nbsp;m; então 324 − 144 = 180
+</Gabarito>

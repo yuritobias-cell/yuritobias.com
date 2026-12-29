@@ -1,10 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { ALTURA, INCLINACAO } from '../../utils/poliedros-painel.js';
 ---
 
 <Layout
   title="Simulador de Poliedros"
-  description="Gire, abra e feche poliedros em 3D: os cinco de Platão, prismas e pirâmides retos e oblíquos, arquimedianos e côncavos — com a planificação animada, a Relação de Euler e o teste do segmento que separa convexos de côncavos."
+  description="Poliedros em 3D para girar, abrir e fechar: Platão, prismas, pirâmides, arquimedianos e côncavos, com planificação animada e Relação de Euler."
 >
   <div class="pl-root" role="main">
     <header class="masthead">
@@ -17,12 +18,12 @@ import Layout from '../../layouts/Layout.astro';
     </header>
 
     <div class="tabs" role="tablist" aria-label="Família de poliedros" id="abas"></div>
-    <div class="chips" id="chips" aria-label="Poliedro"></div>
+    <div class="chips" id="chips" role="group" aria-label="Poliedro"></div>
 
-    <div class="stage">
+    <div class="stage" id="solido" role="tabpanel">
       <div class="canvas-card">
         <div class="palco" id="palco">
-          <canvas id="tela" role="img" aria-label="Poliedro em 3D"></canvas>
+          <canvas id="tela" role="img" tabindex="0" aria-label="Poliedro em 3D"></canvas>
           <div class="rotulos" id="rotulos" aria-hidden="true"></div>
           <div class="selo" id="selo"></div>
           <div class="aviso" id="aviso" hidden></div>
@@ -46,7 +47,8 @@ import Layout from '../../layouts/Layout.astro';
           <label class="toggle on"><input type="checkbox" id="tChao" checked /> Plano de apoio</label>
           <button class="btn" type="button" id="enquadrar">Enquadrar</button>
         </div>
-        <p class="dica">Arraste para girar · Ctrl + rolar (ou pinça) para aproximar · botão direito para deslocar</p>
+        <p class="dica so-mouse">Arraste para girar, ou use as setas do teclado · Ctrl + rolar (ou pinça) para aproximar · botão direito para deslocar</p>
+        <p class="dica so-dedo">Arraste de lado para girar · dois dedos para inclinar e aproximar</p>
       </div>
 
       <div class="painel">
@@ -77,14 +79,14 @@ import Layout from '../../layouts/Layout.astro';
             </div>
           </div>
           <div class="deslizes">
-            <label class="desliza"><span>Lados da base</span>
+            <div class="desliza" role="group" aria-labelledby="rLados"><span id="rLados">Lados da base</span>
               <div class="lados" id="lados"></div>
-            </label>
+            </div>
             <label class="desliza" id="lInc"><span>Inclinação <b id="vInc"></b></span>
-              <input type="range" id="inc" min="0" max="50" step="1" value="25" />
+              <input type="range" id="inc" min={INCLINACAO.min} max={INCLINACAO.max} step="1" value={INCLINACAO.usual} />
             </label>
             <label class="desliza"><span>Altura <b id="vH"></b></span>
-              <input type="range" id="h" min="1" max="3.2" step="0.05" value="2.2" />
+              <input type="range" id="h" min={ALTURA.min} max={ALTURA.max} step={ALTURA.passo} value="2.2" />
             </label>
           </div>
           <dl class="medidas" id="medidas"></dl>
@@ -122,8 +124,8 @@ import Layout from '../../layouts/Layout.astro';
         </div>
       </div>
       <svg class="rede" id="rede" aria-label="Planificação do poliedro"></svg>
-      <p class="dica">Linha contínua: recortar · tracejada: dobrar. Passe o mouse sobre uma face para achá-la no sólido.
-      Esta é uma das planificações possíveis — o cubo, sozinho, tem 11 diferentes.
+      <p class="dica">Linha contínua: recortar · tracejada: dobrar. <span class="so-mouse">Passe o mouse ou clique</span><span class="so-dedo">Toque</span>
+      em uma face, aqui ou no sólido, para ver a mesma face nos dois desenhos. Esta é uma das planificações possíveis — o cubo, sozinho, tem 11 diferentes.
       Para escolher a aresta em centímetros, numerar as abas e baixar em PDF:
       <a id="linkImprimir" href="/ferramentas/planificacoes-para-imprimir">Planificações para Imprimir</a>.</p>
     </section>
@@ -148,8 +150,9 @@ import Layout from '../../layouts/Layout.astro';
       </div>
       <div class="card">
         <h2>Poliedros de Platão</h2>
-        <p>Faces regulares e iguais, o mesmo número delas em cada vértice — e só existem cinco.
-        Nos <b>arquimedianos</b> as faces são regulares, mas de dois ou três tipos.</p>
+        <p>Convexos, com faces regulares e iguais e o mesmo número delas em cada vértice — só existem
+        cinco. Nos <b>arquimedianos</b> as faces são regulares, mas de dois ou três tipos, e todos os
+        vértices são iguais. São treze; aqui estão sete.</p>
       </div>
     </section>
 
@@ -165,7 +168,7 @@ import Layout from '../../layouts/Layout.astro';
      está em src/utils/poliedros.js e o catálogo em poliedros-catalogo.js.
      ============================================================ */
   .pl-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule:#E2DDD6;
+    --bg:#F8F6F1; --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule:#E2DDD6;
     --papel:#FFFFFF; --palco:#FBFAF7;
     --dentro:#2E7D5B; --fora:#C0392B; --destaque:#A8442B;
     --font-display:'Playfair Display',Georgia,serif;
@@ -175,7 +178,7 @@ import Layout from '../../layouts/Layout.astro';
     --radius:14px;
 
     font-family:var(--font-body); line-height:1.5; color:var(--ink);
-    max-width:1240px; margin:0 auto; padding:30px 22px 56px;
+    width:100%; max-width:1240px; margin:0 auto; padding:30px 22px 56px;
     -webkit-font-smoothing:antialiased;
   }
   .pl-root, .pl-root *{box-sizing:border-box}
@@ -208,6 +211,7 @@ import Layout from '../../layouts/Layout.astro';
 
   /* ----- layout ----- */
   .pl-root .stage{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;align-items:start}
+  .pl-root .stage > *{min-width:0}
   @media (max-width:940px){.pl-root .stage{grid-template-columns:1fr}}
 
   .pl-root .canvas-card,.pl-root .card,.pl-root .rede-card{
@@ -216,11 +220,12 @@ import Layout from '../../layouts/Layout.astro';
   .pl-root .palco{position:relative;aspect-ratio:4/3.1;border-radius:9px;overflow:hidden;
     background:radial-gradient(ellipse at 50% 35%,#fff 0,var(--palco) 60%,#F2EFE8 100%)}
   @media (max-width:600px){.pl-root .palco{aspect-ratio:1/1}}
-  .pl-root #tela{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  .pl-root #tela{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+  .pl-root #tela:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:9px}
   .pl-root #tela:active{cursor:grabbing}
   .pl-root .palco.marcando #tela{cursor:crosshair}
   .pl-root .rotulos{position:absolute;inset:0;pointer-events:none}
-  .pl-root .r3d{position:absolute;transform:translate(-50%,-50%);font-family:var(--mat);
+  .pl-root .r3d{position:absolute;transform:translateY(-50%);font-family:var(--mat);
     font-style:italic;font-size:15px;color:var(--ink);background:rgba(255,255,255,.82);
     padding:0 5px;border-radius:5px;white-space:nowrap;line-height:1.35}
   .pl-root .r3d.alt{color:var(--accent);font-weight:600}
@@ -310,12 +315,47 @@ import Layout from '../../layouts/Layout.astro';
   .pl-root .btn-leve{color:var(--muted)}
   .pl-root .dica{font-size:12.5px;color:var(--muted);margin:0;text-align:center}
 
+  .pl-root .so-dedo{display:none}
+  @media (hover:none) and (pointer:coarse){
+    .pl-root .so-mouse{display:none}
+    .pl-root .so-dedo{display:revert}
+    .pl-root .chip,.pl-root .btn,.pl-root .toggle{min-height:40px}
+    .pl-root .lados{gap:4px}
+    .pl-root .lados button{min-width:38px;min-height:40px}
+    .pl-root .regua input,.pl-root .desliza input{min-height:32px}
+  }
+
+  /* ----- o sólido fica à vista enquanto se mexe nos cartões -----
+     Os botões do teste e os controles de inclinação ficam longe do desenho: numa coluna só,
+     ele gruda no alto da tela; em duas, é o cartão inteiro que acompanha. */
+  @media (min-width:941px) and (min-height:800px){.pl-root .canvas-card{position:sticky;top:14px}}
+  @media (max-width:940px) and (min-height:480px){
+    .pl-root .stage{display:block}
+    .pl-root .canvas-card{display:contents}
+    .pl-root .palco{position:sticky;top:0;z-index:5;aspect-ratio:auto;height:min(82vw,42vh);height:min(82vw,42svh);
+      border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 10px 14px -12px rgba(28,25,23,.4)}
+    .pl-root .dobra,.pl-root .stage .canvas-card > .controles,.pl-root .stage .canvas-card > .dica{margin-top:12px}
+    .pl-root .painel{margin-top:20px}
+    .pl-root .painel :is(button,input){scroll-margin-top:46vh}
+  }
+  @media (min-width:600px) and (max-width:940px) and (max-height:479px){
+    .pl-root .stage{grid-template-columns:1fr 1fr;gap:14px}
+    .pl-root .canvas-card{position:sticky;top:6px}
+    .pl-root .palco{aspect-ratio:auto;height:calc(100vh - 90px)}
+    .pl-root .regua .ponta{display:none}
+  }
+  @media (max-width:600px){
+    .pl-root .tabs{gap:6px;margin-top:18px}
+    .pl-root .tab{padding:9px 11px;letter-spacing:.02em}
+  }
+
   /* ----- planificação ----- */
   .pl-root .rede-card{margin-top:22px;padding:18px}
   .pl-root .rede-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .pl-root svg.rede{display:block;width:100%;height:auto;max-height:560px}
   .pl-root .rede .face{stroke:none;transition:filter .12s}
-  .pl-root .rede .face:hover,.pl-root .rede .face.acesa{filter:brightness(.88) saturate(1.3)}
+  .pl-root .rede .face{cursor:pointer}
+  .pl-root .rede .face.acesa{fill-opacity:1;filter:saturate(1.25)}
   .pl-root .rede .corte{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .pl-root .rede .vinco{stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 4;fill:none;opacity:.75;vector-effect:non-scaling-stroke}
   .pl-root .rede .aba{fill:#EEEAE2;stroke:none}
@@ -354,25 +394,22 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import {
-  transformacoes, aplica, triangulaFaces, arestas, classificaSegmento, foraDe,
-  pontoNaSuperficie, segmentoQueMaisSai, normalFace, dist,
+  transformacoes, aplica, triangulaFaces, classificaSegmento, pontoNaSuperficie, segmentoQueMaisSai, normalFace, dist,
 } from '../../utils/poliedros.js';
 import { organizaRede } from '../../utils/planificacao.js';
 import { GRUPOS, LADOS, doGrupo, porId, monta, valor, corDe } from '../../utils/poliedros-catalogo.js';
+import {
+  FRASE_CONVEXO, INCLINACAO, contas, daBusca, escapa, fraseSegmento, fraseTeste, medidas, novosParams, paraBusca, paraImprimir,
+} from '../../utils/poliedros-painel.js';
 
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
-const fmt = (x, c = 2) => x.toFixed(c).replace('.', ',');
 
 /* ---------- estado ---------- */
-const PARAM_PADRAO = {
-  prisma: { n: 5, h: 2.2, inclinacao: 0 },
-  piramide: { n: 4, h: 2.2, inclinacao: 0 },
-};
 const est = {
   grupo: 'platonicos',
   id: 'cubo',
-  params: structuredClone(PARAM_PADRAO),
+  params: novosParams(),
   ultimo: { platonicos: 'cubo', prismas: 'prisma', piramides: 'piramide', arquimedianos: 'cuboctaedro', outros: 'paralelepipedo', concavos: 'prisma-l' },
   t: 0,
   transparente: false,
@@ -383,7 +420,10 @@ const est = {
   marcando: false,
 };
 /* inclinação usada quando se aperta "Oblíquo" — lembra a última */
-const incObliqua = { prisma: 25, piramide: 25 };
+const incObliqua = { prisma: INCLINACAO.usual, piramide: INCLINACAO.usual };
+/* quem pediu menos movimento ao aparelho não recebe giro automático nem animação */
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Toque = matchMedia('(hover:none) and (pointer:coarse)').matches ? 'Toque' : 'Clique';
 
 let M = null;            // o sólido montado (ver monta() no catálogo)
 let tris = null;         // triângulos do sólido, para o teste do segmento
@@ -413,7 +453,7 @@ camera.add(luz); // a luz acompanha a câmera: a face de frente nunca fica no es
 const chao = new THREE.GridHelper(16, 32, 0xd8d2c7, 0xe9e5dd);
 chao.material.transparent = true;
 chao.material.opacity = 0.75;
-chao.position.y = -0.002;
+chao.position.y = -0.02; // rente demais, o quadriculado aparecia por cima da rede aberta
 cena.add(chao);
 
 let controles = null;
@@ -424,8 +464,12 @@ if (renderer) {
   controles.dampingFactor = 0.08;
   controles.minDistance = 2.5;
   controles.maxDistance = 40;
-  controles.autoRotate = true;
+  controles.autoRotate = !calmo;
   controles.autoRotateSpeed = 1.1;
+  /* Um dedo na vertical rola a página; na horizontal, gira o sólido. O OrbitControls põe 'none'
+     no canvas, e aí o dedo sobre o desenho prendia a tela. */
+  controles.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  tela.style.touchAction = 'pan-y';
   /* A roda do mouse rola a página; aproximar é com Ctrl/⌘ + roda (a pinça do
      trackpad já chega assim). Sem isso, a página fica presa no 3D ao rolar. */
   palco.addEventListener('wheel', (e) => {
@@ -462,12 +506,13 @@ function limpa(obj) {
   obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && !matsLinha.includes(o.material)) o.material.dispose?.(); });
   obj.parent?.remove(obj);
 }
-function rotulo(texto, p, classe) {
+/* `lado`: o texto fica do lado de fora da aresta, e não sobre o sólido */
+function rotulo(texto, p, classe, lado = false) {
   const el = document.createElement('span');
   el.className = 'r3d ' + (classe || '');
   el.innerHTML = texto;
   $('rotulos').appendChild(el);
-  rotulos.push({ el, p: new THREE.Vector3(...p) });
+  rotulos.push({ el, p: new THREE.Vector3(...p), lado, w: el.offsetWidth });
 }
 function limpaRotulos() {
   rotulos.length = 0;
@@ -552,7 +597,7 @@ function constroiExtras() {
   if (ex.aresta) {
     const [B, A] = ex.aresta;
     extras3D.add(linhas([[B, A]], matAre));
-    rotulo('aresta lateral', em(B, A, 0.3), 'are');
+    rotulo('aresta lateral', em(B, A, 0.3), 'are', true);
   }
   if (ex.centro) {
     const O = ex.centro;
@@ -588,7 +633,9 @@ function aplicaAbertura() {
   const pts = s.F.flatMap((f, k) => f.map((i) => aplica(transf1[k], s.V[i])));
   const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[2]);
   centroRede = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2];
-  raiz.position.set(-centroRede[0] * suave(t), 0, -centroRede[1] * suave(t));
+  // no meio do caminho um bico pode passar por baixo do plano de apoio: o conjunto sobe o tanto que falta
+  const fundo = Math.min(0, ...s.F.flatMap((f, k) => f.map((i) => aplica(T[k], s.V[i])[1])));
+  raiz.position.set(-centroRede[0] * suave(t), -fundo, -centroRede[1] * suave(t));
 
   const fechado = t < 1e-3;
   if (pontosV) pontosV.visible = fechado && est.vertices;
@@ -596,6 +643,7 @@ function aplicaAbertura() {
   rotulos.forEach((r) => (r.el.style.display = fechado && est.altura ? '' : 'none'));
   segs3D.visible = fechado;
   $('t').value = Math.round(t * 1000);
+  $('t').setAttribute('aria-valuetext', fechado ? 'fechado' : t > 0.999 ? 'planificado' : `${Math.round(t * 100)}% aberto`);
   $('abrir').textContent = t > 0.5 ? 'Fechar' : 'Planificar';
   for (const b of ['marcar', 'sortear', 'testar', 'achar']) $(b).disabled = !fechado;
   $('aviso').hidden = fechado || !temSegmento();
@@ -627,7 +675,7 @@ function voa(paraT, duracao = 0) {
   const esf = new THREE.Spherical().setFromVector3(off);
   const fim = alvoDaCamera(paraT);
   voo = {
-    t0: performance.now(), dur: duracao || (Math.abs(paraT - est.t) > 0.01 ? 1700 : 700),
+    t0: performance.now(), dur: calmo ? 1 : duracao || (Math.abs(paraT - est.t) > 0.01 ? 1700 : 700),
     deT: est.t, paraT,
     deAlvo: controles.target.clone(), deR: esf.radius, deFi: esf.phi, teta: esf.theta,
     fim,
@@ -682,18 +730,27 @@ tela.addEventListener('webglcontextrestored', () => {
 
 const v3 = new THREE.Vector3();
 function posicionaRotulos() {
+  if (!rotulos.length) return;
   const w = palco.clientWidth, h = palco.clientHeight;
+  const meio = ((v3.set(0, 0, 0).add(raiz.position).project(camera).x + 1) / 2) * w;
   for (const r of rotulos) {
     v3.copy(r.p).add(raiz.position).project(camera);
-    r.el.style.left = ((v3.x + 1) / 2) * w + 'px';
+    const x = ((v3.x + 1) / 2) * w;
+    const esq = !r.lado ? x - r.w / 2 : x < meio ? x - r.w - 8 : x + 8;
+    r.el.style.left = Math.max(4, Math.min(w - r.w - 4, esq)) + 'px';
     r.el.style.top = ((1 - v3.y) / 2) * h + 'px';
   }
 }
+/* fora da tela, nada é desenhado: o giro sozinho gastava bateria à toa */
+let aVista = true, antes = 0;
+new IntersectionObserver(([x]) => { aVista = x.isIntersecting; pede(); }).observe(palco);
 function laco(agora) {
   requestAnimationFrame(laco);
-  if (!renderer || !M) return;
+  const dt = Math.min(0.1, (agora - antes) / 1000);
+  antes = agora;
+  if (!renderer || !M || (!aVista && !voo)) return;
   const voando = passoVoo(agora);
-  const mexeu = controles.update();
+  const mexeu = controles.update(dt); // pelo relógio: numa tela de 120 Hz girava em dobro
   if (voando || mexeu || sujo) {
     renderer.render(cena, camera);
     posicionaRotulos();
@@ -748,16 +805,10 @@ function desenhaSegmento(P, Q) {
   ultimoSeg = { P, Q, tr };
   return tr;
 }
-function contaSegmento(tr, P, Q) {
-  const fora = foraDe(tr);
-  if (fora < 1e-6) return '<span class="ok">✓ O segmento ficou inteiro dentro do sólido.</span>';
-  return `<span class="nao">✗ ${Math.round(fora * 100)}% do segmento passa por fora do sólido</span> — o poliedro é côncavo.`;
-}
-
 function mostraSegmento(P, Q, prefixo = '') {
   limpaSegmentos();
   const tr = desenhaSegmento(P, Q);
-  $('veredito').innerHTML = prefixo + contaSegmento(tr, P, Q);
+  $('veredito').innerHTML = prefixo + fraseSegmento(tr);
   aplicaVisual();
 }
 
@@ -777,7 +828,7 @@ $('testar').addEventListener('click', () => {
   for (let i = 0; i < N; i++) {
     const P = pontoNaSuperficie(M.solido, r, tris), Q = pontoNaSuperficie(M.solido, r, tris);
     const tr = classificaSegmento(M.solido, P, Q, tris);
-    if (foraDe(tr) > 1e-6) escaparam++;
+    if (escapa(tr)) escaparam++;
     for (const t of tr) (t.dentro ? dentroPos : foraPos).push(...naReta(P, Q, t.s0), ...naReta(P, Q, t.s1));
   }
   const nuvem = (pos, cor, op) => {
@@ -789,18 +840,16 @@ $('testar').addEventListener('click', () => {
   };
   nuvem(dentroPos, 0x2e7d5b, 0.5);
   if (foraPos.length) nuvem(foraPos, 0xc0392b, 0.95);
-  $('veredito').innerHTML = escaparam
-    ? `<span class="nao">${escaparam} de ${N}</span> segmentos sorteados passaram por fora. Um só já bastaria: o poliedro é <b>côncavo</b>.`
-    : `<span class="ok">Nenhum dos ${N}</span> segmentos sorteados saiu do sólido. Em um poliedro <b>convexo</b>, nenhum segmento sai — sorteie quantos quiser.`;
+  $('veredito').innerHTML = fraseTeste(escaparam, N);
   aplicaVisual();
 });
 
 $('achar').addEventListener('click', () => {
   paraDeGirar();
-  const s = segmentoQueMaisSai(M.solido, tris);
+  const s = M.convexo ? null : segmentoQueMaisSai(M.solido, tris);
   if (!s) {
     limpaSegmentos();
-    $('veredito').innerHTML = `<span class="ok">Não existe.</span> Testei os segmentos entre todos os pares de vértices e nenhum sai: este poliedro é <b>convexo</b>.`;
+    $('veredito').innerHTML = FRASE_CONVEXO;
     aplicaVisual();
     return;
   }
@@ -821,39 +870,74 @@ function alternaMarcar(liga = !est.marcando) {
   if (liga) {
     paraDeGirar();
     limpaSegmentos();
-    $('veredito').innerHTML = 'Clique em um ponto da superfície do sólido…';
+    $('veredito').innerHTML = `${Toque} em um ponto da superfície do sólido…`;
   }
   aplicaVisual();
 }
 $('marcar').addEventListener('click', () => alternaMarcar());
 
-/* clique (sem arrastar) no sólido marca um ponto */
+/* clique (sem arrastar) no sólido: marca um ponto ou, fora do modo de marcar, acende a face */
 const raio = new THREE.Raycaster();
 let apertou = null;
 tela.addEventListener('pointerdown', (e) => {
-  apertou = { x: e.clientX, y: e.clientY, t: performance.now() };
-  paraDeGirar();
+  apertou = { x: e.clientX, y: e.clientY, olho: camera.position.clone() };
+  if (e.pointerType === 'mouse') paraDeGirar(); // o dedo pode estar só rolando a página
+});
+/* o navegador tomou o gesto para rolar a página: desfaz o pedacinho que já tinha inclinado o sólido */
+tela.addEventListener('pointercancel', () => {
+  if (apertou && controles && !voo) {
+    controles.enableDamping = false; // sem o embalo, update() esquece o movimento que sobrou
+    controles.update();
+    camera.position.copy(apertou.olho);
+    controles.enableDamping = true;
+    pede();
+  }
+  apertou = null;
 });
 tela.addEventListener('pointerup', (e) => {
-  if (!apertou || !est.marcando || est.t > 1e-3) return;
-  if (Math.hypot(e.clientX - apertou.x, e.clientY - apertou.y) > 6) return;
+  if (!apertou) return;
+  const parado = Math.hypot(e.clientX - apertou.x, e.clientY - apertou.y) <= (e.pointerType === 'mouse' ? 6 : 12);
+  apertou = null;
+  paraDeGirar();
+  if (!parado || e.button > 0) return;
   const r = tela.getBoundingClientRect();
   raio.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
   const hit = raio.intersectObjects(faces3D.map((f) => f.mesh), false)[0];
-  if (!hit) return;
+  if (!est.marcando) { fixaFace(hit ? hit.object.userData.face : null); return; }
+  if (!hit || est.t > 1e-3) return;
   const p = raiz.worldToLocal(hit.point.clone()).toArray();
   if (pontosMarcados.length >= 2 || ultimoSeg) limpaSegmentos();
   pontosMarcados.push(p);
   if (pontosMarcados.length === 1) {
     bolinha(p, 0x1c1917);
-    $('veredito').innerHTML = 'Agora clique no segundo ponto.';
+    $('veredito').innerHTML = `${Toque} agora no segundo ponto.`;
   } else {
     const [P, Q] = pontosMarcados;
     limpaSegmentos();
     const tr = desenhaSegmento(P, Q);
-    $('veredito').innerHTML = contaSegmento(tr, P, Q) + ' <span class="mais">Clique de novo para outro segmento.</span>';
+    $('veredito').innerHTML = fraseSegmento(tr) + ` <span class="mais">${Toque} de novo para outro segmento.</span>`;
   }
   aplicaVisual();
+});
+
+/* setas giram, + e − aproximam: o mesmo que o mouse faz, pelo teclado */
+const PASSO = Math.PI / 18;
+const TECLAS = {
+  ArrowLeft: [-PASSO, 0, 1], ArrowRight: [PASSO, 0, 1], ArrowUp: [0, -PASSO, 1], ArrowDown: [0, PASSO, 1],
+  '+': [0, 0, 0.88], '=': [0, 0, 0.88], '-': [0, 0, 1 / 0.88],
+};
+tela.addEventListener('keydown', (e) => {
+  const k = TECLAS[e.key];
+  if (!k || !controles || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault();
+  paraDeGirar();
+  if (voo) return;
+  const esf = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controles.target));
+  esf.theta += k[0];
+  esf.phi = Math.max(0.05, Math.min(Math.PI - 0.05, esf.phi + k[1]));
+  esf.radius = Math.max(controles.minDistance, Math.min(controles.maxDistance, esf.radius * k[2]));
+  camera.position.copy(controles.target).add(new THREE.Vector3().setFromSpherical(esf));
+  pede();
 });
 
 function paraDeGirar() {
@@ -896,15 +980,22 @@ function desenhaRede() {
   for (const s of cortes) html += linha(s, 'corte');
   svg.innerHTML = html;
   $('tituloRede').textContent = `${M.nome} — ${M.solido.F.length} faces`;
+  acende();
 }
 
-/* face sob o mouse na rede acende no sólido, e vice-versa */
-$('rede').addEventListener('pointerover', (e) => {
-  const k = e.target.dataset?.face;
-  faces3D.forEach(({ mat }, i) => mat.emissive.setHex(String(i) === k ? 0x553311 : 0x000000));
+/* a mesma face acesa na rede e no sólido: a que está sob o mouse ou a última clicada */
+let sobre = null, fixa = null;
+function acende() {
+  const k = sobre ?? fixa;
+  faces3D.forEach(({ mat }, i) => mat.emissive.setHex(i === k ? 0x553311 : 0x000000));
+  $('rede').querySelectorAll('.face').forEach((p) => p.classList.toggle('acesa', Number(p.dataset.face) === k));
   pede();
-});
-$('rede').addEventListener('pointerleave', () => { faces3D.forEach(({ mat }) => mat.emissive.setHex(0)); pede(); });
+}
+const faceDe = (e) => (e.target.dataset?.face === undefined ? null : Number(e.target.dataset.face));
+function fixaFace(k) { fixa = k === fixa ? null : k; acende(); }
+$('rede').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { sobre = faceDe(e); acende(); } });
+$('rede').addEventListener('pointerleave', () => { sobre = null; acende(); });
+$('rede').addEventListener('click', (e) => fixaFace(faceDe(e)));
 
 function preparaImpressao() {
   const { polys, abas } = redeAtual;
@@ -919,7 +1010,7 @@ function preparaImpressao() {
   const tudo = [...P, ...(est.abas ? A : [])].flat();
   xs = tudo.map((p) => p[0]); ys = tudo.map((p) => p[1]);
   const x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0, h = y1 - Math.min(...ys);
-  const k = Math.min(186 / w, 255 / h); // mm por unidade — cabe na A4 com margem e título
+  const k = Math.min(186 / w, 244 / h); // mm por unidade — com o título, cabe em uma folha A4 só
   const mm = ([x, y]) => [(x - x0) * k, (y1 - y) * k];
   const pts = (p) => p.map((q) => mm(q).map((v) => v.toFixed(2)).join(',')).join(' ');
   const ln = (s, cls) => { const [a, b] = s.map(mm); return `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
@@ -929,8 +1020,9 @@ function preparaImpressao() {
   for (const s of V) svg += ln(s, 'vinco');
   for (const s of C) svg += ln(s, 'corte');
   svg += '</svg>';
+  const n = contas(M);
   $('impressao').innerHTML = `<h1>${M.nome}</h1><p>Recorte na linha contínua, dobre na tracejada${est.abas ? ' e cole as abas por dentro' : ''}. ` +
-    `${M.solido.V.length} vértices, ${arestas(M.solido).length} arestas e ${M.solido.F.length} faces · yuritobias.com/ferramentas/simulador-poliedros</p>${svg}`;
+    `${n.V} vértices, ${n.A} arestas e ${n.F} faces · yuritobias.com/ferramentas/simulador-poliedros</p>${svg}`;
 }
 $('imprimir').addEventListener('click', () => { preparaImpressao(); window.print(); });
 window.addEventListener('beforeprint', preparaImpressao);
@@ -948,8 +1040,7 @@ function textoEtiquetas() {
 }
 
 function atualizaPainel() {
-  const s = M.solido;
-  const nA = arestas(s).length, nV = s.V.length, nF = s.F.length;
+  const { V: nV, A: nA, F: nF, euler, pelasFaces } = contas(M);
   $('idGrupo').textContent = GRUPOS.find((g) => g.id === M.entrada.grupo).nome;
   $('idNome').textContent = M.nome;
   $('idEtiquetas').innerHTML = textoEtiquetas();
@@ -957,15 +1048,10 @@ function atualizaPainel() {
   $('selo').textContent = M.nome;
   tela.setAttribute('aria-label', `${M.nome} em 3D: ${nV} vértices, ${nA} arestas e ${nF} faces`);
   $('nV').textContent = nV; $('nA').textContent = nA; $('nF').textContent = nF;
-  $('euler').textContent = `V − A + F = ${nV} − ${nA} + ${nF} = ${nV - nA + nF}`;
+  $('euler').textContent = euler;
   $('faces').innerHTML = M.legenda.map((l) => `<li><span class="sw" style="background:${corDe(l.papel)}"></span>${l.texto}</li>`).join('');
 
-  // A pela soma dos lados das faces, agrupada por número de lados
-  const qtd = {};
-  s.F.forEach((f) => { qtd[f.length] = (qtd[f.length] || 0) + 1; });
-  const termos = Object.keys(qtd).map(Number).sort((a, b) => a - b).map((n) => `${qtd[n]}·${n}`);
-  const soma = s.F.reduce((a, f) => a + f.length, 0);
-  $('conta').innerHTML = `Arestas pelas faces: <span class="mat">A = (${termos.join(' + ')}) ÷ 2 = ${soma} ÷ 2 = ${soma / 2}</span>`;
+  $('conta').innerHTML = `Arestas pelas faces: <span class="mat">${pelasFaces}</span>`;
 
   atualizaInclinacao();
 }
@@ -981,68 +1067,51 @@ function atualizaInclinacao() {
   $('inc').value = p.inclinacao || incObliqua[tipo];
   $('vInc').textContent = `${p.inclinacao}°`;
   $('h').value = p.h;
-  $('vH').textContent = fmt(p.h);
+  $('vH').textContent = p.h.toFixed(2).replace('.', ',');
   $('lados').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.n) === p.n));
 
-  const d = p.h * Math.tan((p.inclinacao * Math.PI) / 180);
-  const linhas = [];
-  if (tipo === 'prisma') {
-    const aresta = Math.hypot(p.h, d);
-    linhas.push(['Altura (h)', fmt(p.h)]);
-    linhas.push(['Aresta lateral', fmt(aresta)]);
-    linhas.push(['Ângulo da aresta lateral com a base', `${90 - p.inclinacao}°`]);
-    linhas.push(['Faces laterais', obl ? 'paralelogramos' : 'retângulos']);
-    $('explicaIncl').innerHTML = obl
-      ? 'A aresta lateral é a <b>hipotenusa</b> de um triângulo retângulo que tem a altura como cateto — por isso é sempre maior que a altura.'
-      : 'No prisma reto a aresta lateral <b>é</b> a altura: as duas medem o mesmo.';
-  } else {
-    const ex = M.extras;
-    const A = ex.altura[0];
-    const base = M.solido.F[0].map((i) => M.solido.V[i]);
-    const laterais = base.map((q) => dist(q, A));
-    const mn = Math.min(...laterais), mx = Math.max(...laterais);
-    const dentro = pontoNoPoligono([ex.altura[1][0], ex.altura[1][2]], base.map((q) => [q[0], q[2]]));
-    linhas.push(['Altura (h)', fmt(p.h)]);
-    linhas.push(['Distância do pé da altura (H) ao centro (O)', fmt(d)]);
-    linhas.push(['Arestas laterais', mx - mn < 1e-6 ? `todas iguais a ${fmt(mx)}` : `de ${fmt(mn)} a ${fmt(mx)}`]);
-    linhas.push(['O pé da altura cai', dist(ex.altura[1], ex.centro) < 1e-6 ? 'no centro da base' : dentro ? 'dentro da base' : 'fora da base']);
-    $('explicaIncl').innerHTML = obl
-      ? 'Na oblíqua o vértice não fica sobre o centro O da base: o pé H da altura se afasta de O e as arestas laterais deixam de ser iguais.'
-      : 'Na reta o vértice fica exatamente sobre o centro O da base: o pé da altura é O.';
-  }
-  $('medidas').innerHTML = linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-}
-
-function pontoNoPoligono([x, y], poly) {
-  let dentro = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i], [xj, yj] = poly[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
-  }
-  return dentro;
+  const { linhas: itens, explica } = medidas(M);
+  $('explicaIncl').innerHTML = explica;
+  $('medidas').innerHTML = itens.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }
 
 /* ================================================================
    Seleção
    ================================================================ */
-function desenhaAbas() {
-  $('abas').innerHTML = GRUPOS.map((g) => `<button class="tab" role="tab" data-grupo="${g.id}" aria-selected="${g.id === est.grupo}">${g.nome}</button>`).join('');
+/* As abas são desenhadas uma vez e os botões de um grupo só quando ele muda: refazê-los a cada
+   clique tirava o foco de quem usa o teclado. */
+$('abas').innerHTML = GRUPOS.map((g) => `<button class="tab" type="button" role="tab" id="aba-${g.id}" aria-controls="solido" data-grupo="${g.id}">${g.nome}</button>`).join('');
+function marcaAbas() {
+  $('abas').querySelectorAll('.tab').forEach((b) => {
+    const sim = b.dataset.grupo === est.grupo;
+    b.setAttribute('aria-selected', sim);
+    b.tabIndex = sim ? 0 : -1;
+  });
+  $('solido').setAttribute('aria-labelledby', `aba-${est.grupo}`);
 }
 function desenhaChips() {
   const lista = doGrupo(est.grupo);
   if (lista.length === 1 && lista[0].parametrico) {
-    // prismas e pirâmides: um chip por número de lados
-    const tipo = lista[0].parametrico, n = est.params[tipo].n;
-    $('chips').innerHTML = LADOS.map((k) => `<button class="chip" type="button" data-n="${k}" aria-pressed="${k === n}">${valor(lista[0].curto, { n: k })}</button>`).join('');
+    // prismas e pirâmides: um botão por número de lados; a aba já diz se é prisma ou pirâmide
+    $('chips').innerHTML = LADOS.map((k) => {
+      const nome = valor(lista[0].curto, { n: k }), curto = nome.replace(/^\S+ /, '');
+      return `<button class="chip" type="button" data-n="${k}" aria-label="${nome}">${curto[0].toUpperCase() + curto.slice(1)}</button>`;
+    }).join('');
   } else {
-    $('chips').innerHTML = lista.map((e) => `<button class="chip" type="button" data-id="${e.id}" aria-pressed="${e.id === est.id}">${valor(e.curto, {})}</button>`).join('');
+    $('chips').innerHTML = lista.map((e) => `<button class="chip" type="button" data-id="${e.id}">${valor(e.curto, {})}</button>`).join('');
   }
+  marcaChips();
+}
+function marcaChips() {
+  const tipo = porId(est.id).parametrico;
+  $('chips').querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', tipo ? Number(b.dataset.n) === est.params[tipo].n : b.dataset.id === est.id));
 }
 
 function seleciona({ suave = true } = {}) {
   const entrada = porId(est.id);
   const params = entrada.parametrico ? est.params[entrada.parametrico] : {};
   M = monta(entrada, params);
+  sobre = fixa = null;
   constroiCena();
   atualizaPainel();
   desenhaRede();
@@ -1052,14 +1121,24 @@ function seleciona({ suave = true } = {}) {
   guardaUrl();
 }
 
-$('abas').addEventListener('click', (e) => {
-  const b = e.target.closest('.tab');
-  if (!b) return;
-  est.grupo = b.dataset.grupo;
-  est.id = est.ultimo[est.grupo];
-  desenhaAbas();
+function trocaGrupo(g) {
+  est.grupo = g;
+  est.id = est.ultimo[g];
+  marcaAbas();
   desenhaChips();
   seleciona();
+}
+$('abas').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab');
+  if (b) trocaGrupo(b.dataset.grupo);
+});
+$('abas').addEventListener('keydown', (e) => {
+  const i = GRUPOS.findIndex((g) => g.id === est.grupo), n = GRUPOS.length;
+  const j = { ArrowRight: i + 1, ArrowLeft: i + n - 1, Home: 0, End: n - 1 }[e.key];
+  if (j === undefined) return;
+  e.preventDefault();
+  trocaGrupo(GRUPOS[j % n].id);
+  $(`aba-${est.grupo}`).focus();
 });
 $('chips').addEventListener('click', (e) => {
   const b = e.target.closest('.chip');
@@ -1070,7 +1149,7 @@ $('chips').addEventListener('click', (e) => {
     est.id = b.dataset.id;
     est.ultimo[est.grupo] = est.id;
   }
-  desenhaChips();
+  marcaChips();
   seleciona();
 });
 
@@ -1080,7 +1159,7 @@ $('lados').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   est.params[porId(est.id).parametrico].n = Number(b.dataset.n);
-  desenhaChips();
+  marcaChips();
   seleciona();
 });
 document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
@@ -1099,7 +1178,7 @@ function refazLeve() {
 }
 $('inc').addEventListener('input', (e) => {
   const tipo = porId(est.id).parametrico;
-  est.params[tipo].inclinacao = incObliqua[tipo] = Math.max(1, Number(e.target.value));
+  est.params[tipo].inclinacao = incObliqua[tipo] = Number(e.target.value);
   refazLeve();
 });
 $('h').addEventListener('input', (e) => {
@@ -1134,41 +1213,22 @@ $('tGirar').addEventListener('change', (e) => {
 
 /* ---------- endereço: o sólido escolhido vai para a URL ---------- */
 function guardaUrl() {
-  const u = new URL(location.href);
-  u.search = '';
-  u.searchParams.set('p', est.id);
-  const e = porId(est.id);
-  if (e.parametrico) {
-    const p = est.params[e.parametrico];
-    u.searchParams.set('n', p.n);
-    if (p.inclinacao) u.searchParams.set('inc', p.inclinacao);
-    if (p.h !== PARAM_PADRAO[e.parametrico].h) u.searchParams.set('h', p.h);
-  }
-  history.replaceState(null, '', u);
-  // o mesmo sólido na ferramenta de impressão
-  const alvo = new URL('/ferramentas/planificacoes-para-imprimir', location.origin);
-  alvo.searchParams.set('s', e.parametrico ? `${e.id}-${est.params[e.parametrico].n}` : e.id);
-  if (e.parametrico && est.params[e.parametrico].inclinacao) alvo.searchParams.set('obliquo', '1');
-  $('linkImprimir').href = alvo.pathname + alvo.search;
+  history.replaceState(null, '', location.pathname + paraBusca(est.id, est.params));
+  $('linkImprimir').href = paraImprimir(est.id, est.params); // o mesmo sólido na ferramenta de impressão
 }
-function leUrl() {
-  const q = new URLSearchParams(location.search);
-  const e = porId(q.get('p'));
-  if (!e) return;
-  est.id = e.id;
-  est.grupo = e.grupo;
-  est.ultimo[e.grupo] = e.id;
-  if (e.parametrico) {
-    const p = est.params[e.parametrico];
-    const n = Number(q.get('n')), inc = Number(q.get('inc')), h = Number(q.get('h'));
-    if (LADOS.includes(n)) p.n = n;
-    if (inc > 0 && inc <= 50) p.inclinacao = incObliqua[e.parametrico] = Math.round(inc);
-    if (h >= 1 && h <= 3.2) p.h = h;
+const veio = daBusca(location.search);
+if (veio) {
+  est.id = veio.id;
+  est.grupo = porId(veio.id).grupo;
+  est.ultimo[est.grupo] = veio.id;
+  if (veio.tipo) {
+    est.params[veio.tipo] = veio.params;
+    if (veio.params.inclinacao) incObliqua[veio.tipo] = veio.params.inclinacao;
   }
 }
 
-leUrl();
-desenhaAbas();
+if (calmo) { $('tGirar').checked = false; $('tGirar').closest('.toggle').classList.remove('on'); }
+marcaAbas();
 desenhaChips();
 redimensiona();
 seleciona({ suave: false });

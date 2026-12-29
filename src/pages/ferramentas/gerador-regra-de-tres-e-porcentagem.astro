@@ -1,0 +1,338 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/ferramenta-folha.css';
+---
+
+<Layout
+  title="Gerador de Regra de Três e Porcentagem"
+  description="Gere listas de razão, proporção, regra de três simples e composta, porcentagem e juros simples, em folha A4 para imprimir, com gabarito."
+>
+
+  <div class="ff-root proporcao" role="main">
+    <div class="wrap">
+
+      <header class="masthead">
+        <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=suporte">Suporte</a> · Proporção e porcentagem</p>
+        <h1>Gerador de <em>regra de três e porcentagem</em></h1>
+        <p class="lede">Razão, escala, grandezas diretas e inversas, regra de três simples e composta,
+        porcentagem, desconto, aumento e juros simples, tudo sorteado na hora. O gabarito comentado monta a
+        tabela das grandezas, diz por que cada uma é direta ou inversa e segue até a resposta. Não gostou de uma
+        questão? <em>Troque só ela</em>, no botão ao lado do enunciado. O que vai para o papel é só a folha; os
+        controles não são impressos. Tudo roda no seu navegador.</p>
+      </header>
+
+      <!-- ================= CONTROLES (não imprimem) ================= -->
+      <div class="toolbar">
+
+        <div class="blocos quatro">
+
+          <section class="bloco largo">
+            <h2>O que a questão pede</h2>
+            <p class="hint">A quantidade é dividida entre os tipos marcados.</p>
+            <div class="subgrupos" id="tipos" role="group" aria-label="O que a questão pede">
+              <div>
+                <span class="card-label">Razão e proporção</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="razao" aria-pressed="false">Razão e escala</button>
+                  <button class="chip" type="button" data-v="grandezas" aria-pressed="false">Direta ou inversa?</button>
+                  <button class="chip" type="button" data-v="prop" aria-pressed="false">Termo que falta</button>
+                  <button class="chip" type="button" data-v="divide" aria-pressed="false">Dividir em partes</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Regra de três</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="direta" aria-pressed="true">Simples direta</button>
+                  <button class="chip" type="button" data-v="inversa" aria-pressed="true">Simples inversa</button>
+                  <button class="chip" type="button" data-v="composta" aria-pressed="false">Composta</button>
+                  <button class="chip" type="button" data-v="vfprop" aria-pressed="false">Verdadeiro ou falso</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Porcentagem</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="calc" aria-pressed="true">Calcular porcentagens</button>
+                  <button class="chip" type="button" data-v="forma" aria-pressed="false">Fração, decimal e %</button>
+                  <button class="chip" type="button" data-v="prob" aria-pressed="false">Problemas</button>
+                  <button class="chip" type="button" data-v="vfpct" aria-pressed="false">Verdadeiro ou falso</button>
+                </div>
+              </div>
+              <div>
+                <span class="card-label">Aumento e desconto</span>
+                <div class="chips">
+                  <button class="chip" type="button" data-v="final" aria-pressed="true">Preço final</button>
+                  <button class="chip" type="button" data-v="taxa" aria-pressed="false">Taxa da variação</button>
+                  <button class="chip" type="button" data-v="antes" aria-pressed="false">Valor de antes</button>
+                  <button class="chip" type="button" data-v="seguidas" aria-pressed="false">Variações seguidas</button>
+                  <button class="chip" type="button" data-v="juros" aria-pressed="false">Juros simples</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco">
+            <h2>Lista</h2>
+            <div class="campos">
+              <label class="num"><span class="card-label">Questões</span>
+                <input type="number" id="qtd" min="1" max="40" step="1" value="12" /></label>
+              <label class="num"><span class="card-label">Versões</span>
+                <input type="number" id="versoes" min="1" max="8" step="1" value="1" /></label>
+            </div>
+            <p class="hint">Cada versão é uma folha com questões diferentes e a mesma dificuldade.</p>
+            <div class="campo">
+              <span class="card-label">Nível</span>
+              <div class="chips" id="nivel" role="group" aria-label="Nível">
+                <button class="chip mini" type="button" data-v="basico" aria-pressed="false">introdutório</button>
+                <button class="chip mini" type="button" data-v="padrao" aria-pressed="true">padrão</button>
+              </div>
+            </div>
+            <p class="hint">Introdutório: números menores, porcentagens fáceis de calcular e só reais inteiros.</p>
+            <label class="check"><input type="checkbox" id="cent" checked /> Preços com centavos no nível padrão</label>
+            <label class="check"><input type="checkbox" id="agrupar" /> Agrupar as questões por tipo</label>
+          </section>
+
+          <section class="bloco">
+            <h2>Folha do aluno</h2>
+            <div class="chips" id="layout" role="group" aria-label="Layout da folha">
+              <button class="chip" type="button" data-v="compacta" aria-pressed="true">Compacta · 2 colunas</button>
+              <button class="chip" type="button" data-v="espaco"   aria-pressed="false">Com espaço para resolver</button>
+            </div>
+            <div class="campo" id="campoLinhas" hidden>
+              <label class="num"><span class="card-label">Linhas por questão</span>
+                <input type="number" id="linhas" min="2" max="14" step="1" value="3" /></label>
+            </div>
+            <div class="campo">
+              <label class="card-label" for="escola">Nome da escola</label>
+              <input type="text" id="escola" maxlength="70" placeholder="Ex.: Escola SESI Poços de Caldas" />
+            </div>
+            <div class="campo">
+              <label class="card-label" for="titulo">Título da atividade</label>
+              <input type="text" id="titulo" maxlength="90" value="Regra de três e porcentagem" />
+            </div>
+            <div class="campo">
+              <label class="card-label" for="instrucao">Instrução</label>
+              <input type="text" id="instrucao" maxlength="140" value="Resolva cada item. Deixe os cálculos na folha." />
+            </div>
+            <label class="check"><input type="checkbox" id="ident" checked /> Espaço para nome, turma e data</label>
+            <label class="check"><input type="checkbox" id="quadro" /> Tabela em branco nas regras de três</label>
+            <label class="check"><input type="checkbox" id="qr" /> QR code com o link desta lista</label>
+          </section>
+
+          <section class="bloco">
+            <h2>Gabarito</h2>
+            <p class="hint">Sai depois de todas as folhas dos alunos, em páginas separadas.</p>
+            <label class="check"><input type="checkbox" id="temGab" checked /> Incluir gabarito do professor</label>
+            <div class="chips" id="gabTipo" role="group" aria-label="Tipo de gabarito">
+              <button class="chip" type="button" data-v="compacto"  aria-pressed="true">Só as respostas</button>
+              <button class="chip" type="button" data-v="comentado" aria-pressed="false">Comentado</button>
+            </div>
+            <label class="check"><input type="checkbox" id="regra" checked /> Lembrar a regra no comentado</label>
+          </section>
+
+        </div>
+
+        <div class="acoes">
+          <button class="btn" type="button" id="gerar">Gerar outra lista</button>
+          <button class="btn sec" type="button" id="imprimir">Imprimir / Salvar PDF</button>
+          <button class="btn sec" type="button" id="link">Copiar link da lista</button>
+          <button class="btn sec" type="button" id="restaurar">Restaurar padrões</button>
+          <button class="btn sec" type="button" id="desfazer" hidden>Desfazer as trocas</button>
+          <input type="hidden" id="trocas" value="" />
+        </div>
+        <p class="aviso" id="aviso" hidden></p>
+      </div>
+
+      <!-- ================= SAÍDA (isto é o que imprime) ================= -->
+      <div class="saida" id="saida"></div>
+
+      <p class="rodape" id="resumo"></p>
+
+      <!-- ================= TEORIA ================= -->
+      <section class="teoria">
+        <h2>Como as contas são escolhidas</h2>
+        <p>Se os números de uma regra de três fossem sorteados soltos, quase sempre sairiam 3,71 pintores. Por isso o
+        gerador começa pela <b>relação entre as grandezas</b>: escolhe o preço de um caderno, o ritmo de uma
+        máquina ou o total de trabalho, e dele tira as duas situações do enunciado. Nas porcentagens, o valor
+        inicial é escolhido para o resultado caber em reais e centavos.</p>
+        <p>No gabarito comentado, a tabela traz a grandeza pedida na última coluna. A razão dela fica sozinha de um lado, e as
+        outras entram do outro: a <b>direta</b> como está na tabela, a <b>inversa</b> invertida. É o mesmo
+        caminho na simples e na composta, e por isso vale a pena ensinar as duas com a mesma montagem.</p>
+
+        <h2>Onde o aluno costuma errar</h2>
+        <p>O primeiro engano é montar a conta sem perguntar o que acontece: com o <b>dobro de pintores</b>, o
+        serviço leva a metade do tempo, não o dobro. O segundo é achar que toda grandeza que cresce junto é
+        proporcional. O lado e a área de um quadrado crescem juntos, mas dobrar o lado <em>quadruplica</em> a área.
+        Os tipos <b>direta ou inversa</b> e <b>verdadeiro ou falso</b> trazem casos assim, inclusive pares que não
+        são uma coisa nem outra.</p>
+        <p>Na porcentagem, a pergunta é sempre <b>por cento de quê</b>. Um aumento de 20% seguido de um desconto
+        de 20% não volta ao começo, porque o desconto incide sobre um valor maior:
+        <span class="mat">1,2 · 0,8 = 0,96</span>. Pelo mesmo motivo, para achar o preço <b>de antes</b> não adianta
+        somar de volta a porcentagem ao preço com desconto.</p>
+      </section>
+
+    </div>
+  </div>
+
+</Layout>
+
+<style is:global>
+  /* Só o que é desta ferramenta — o resto vem de styles/ferramenta-folha.css. */
+
+  /* Quadradinho para escrever D, I, N ou um número da tabela. */
+  .ff-root .caixa{ display:inline-block; width:1.45em; height:1.35em; border:1.2px solid #666;
+    border-radius:3px; margin:0 .2em; vertical-align:-.3em; }
+
+  /* As palavras do enunciado fora da serifada da conta. */
+  .ff-root .ordem{ font-family:'IBM Plex Sans',sans-serif; font-size:.82rem; color:#555;
+    margin-right:.15em; }
+
+  /* Tabela das grandezas; a deitada tem o nome na primeira coluna. */
+  .ff-root .grade{ display:grid; width:fit-content; max-width:100%; grid-template-columns:repeat(var(--c),auto);
+    margin:.35rem 0 .15rem; border:1px solid #999; border-width:1px 0 0 1px; }
+  .ff-root .grade > span{ border:1px solid #999; border-width:0 1px 1px 0; padding:.18rem .7rem;
+    text-align:center; }
+  .ff-root .grade .cab{ font-family:'IBM Plex Sans',sans-serif; font-size:.78rem; font-weight:600; color:#333;
+    line-height:1.25; }
+  .ff-root .grade small{ display:block; font-size:.7rem; font-weight:400; color:#666; }
+  .ff-root .grade.deitada .cab{ font-family:var(--mat); font-size:1em; font-weight:400; }
+  .ff-root .grade.deitada > span{ padding:.18rem .55rem; min-width:2.3em; }
+  /* Em branco, divide a coluna da folha por igual e deixa altura para escrever à mão. */
+  .ff-root .grade.vazia{ width:100%; max-width:calc(var(--c) * 6.4em); grid-template-columns:repeat(var(--c),minmax(0,1fr)); }
+  .ff-root .grade.vazia > span{ min-height:2.1em; }
+  .ff-root .gab .grade.vazia{ display:none; }
+  /* No gabarito, as contas ficam ao lado da tabela das grandezas: economiza papel. */
+  @media print, (min-width:640px){
+    .ff-root .passos:has(.grade:not(.deitada)){ display:grid; grid-template-columns:auto 1fr; gap:0 2.2rem; }
+    .ff-root .passos:has(.grade:not(.deitada)) p{ grid-column:2; margin-bottom:.18rem; }
+    .ff-root .passos:has(.grade:not(.deitada)) p.nota{ grid-column:1 / -1; }
+    .ff-root .passos p:has(> .grade:not(.deitada)){ grid-column:1; grid-row:auto / span 12; }
+  }
+
+  /* As situações para classificar, uma por linha. */
+  .ff-root .itens{ display:grid; gap:.3rem; margin-top:.3rem; font-family:'IBM Plex Sans',sans-serif;
+    font-size:.88rem; line-height:1.45; }
+  .ff-root .itens > span{ display:grid; grid-template-columns:auto 1fr; gap:.45rem; align-items:start; }
+  .ff-root .itens .caixa{ margin:0; }
+
+  .ff-root.proporcao .questoes{ gap:.85rem 2.2rem; }
+  .ff-root.proporcao .pauta span{ height:7.3mm; }
+</style>
+
+<script>
+// @ts-nocheck — JS vanilla da ferramenta; sem tipagem TS
+
+import { semear, novaSemente } from '../../utils/matematica.js';
+import { FAMILIAS } from '../../utils/proporcao.js';
+import { $, limita, chips, montaLista, montaFolhas, resumo } from '../../utils/folha.js';
+import { trocador } from '../../utils/trocas.js';
+import { aplicaUrl, guardaUrl, extrasDaFolha, copiaLink } from '../../utils/estado.js';
+
+const PADRAO = {
+  tipos: ['direta', 'inversa', 'calc', 'final'], nivel: 'padrao', cent: true,
+  layout: 'compacta', linhas: 3, gabTipo: 'compacto',
+  qtd: 12, versoes: 1, agrupar: false, regra: true, quadro: false,
+  escola: '', titulo: 'Regra de três e porcentagem',
+  instrucao: 'Resolva cada item. Deixe os cálculos na folha.',
+  ident: true, qr: false, temGab: true, trocas: '',
+};
+
+let listas = [];
+let semente;                 // sorteia a lista e volta com ela, pela URL
+
+const ctl = {
+  tipos:   chips('tipos', true, gerar),
+  nivel:   chips('nivel', false, gerar),
+  layout:  chips('layout', false, pintar),
+  gabTipo: chips('gabTipo', false, pintar),
+};
+
+function lerConfig() {
+  return {
+    tipos: ctl.tipos.ler(),
+    cent: $('cent').checked,
+    quadro: $('quadro').checked,
+    basico: ctl.nivel.ler() === 'basico',
+    qtd: limita($('qtd'), 1, 40),
+    versoes: limita($('versoes'), 1, 8),
+    agrupar: $('agrupar').checked,
+    regra: $('regra').checked,
+    layout: ctl.layout.ler(),
+    trocar: true,
+    linhas: limita($('linhas'), 2, 14),
+    escola: $('escola').value.trim(),
+    titulo: $('titulo').value.trim(),
+    instrucao: $('instrucao').value.trim(),
+    ident: $('ident').checked,
+    temGab: $('temGab').checked,
+    gabTipo: ctl.gabTipo.ler(),
+  };
+}
+
+const viaveisDe = (cfg) => cfg.tipos.map((k) => ({ k, nome: FAMILIAS[k].nome, gerar: FAMILIAS[k].gerar }));
+const gerarDe = (f, cfg) => f.gerar(cfg);
+
+const troca = trocador({
+  semente: () => semente,
+  sorteia: (fam) => {
+    const cfg = lerConfig();
+    return gerarDe(viaveisDe(cfg).find((f) => f.k === fam), cfg);
+  },
+  aoTrocar: (novas) => { listas = novas; pintar(); },
+});
+
+/* Mexer num controle que muda as questões descarta as trocas. Quem só muda o
+   gabarito ou a tabela em branco chama sortear() direto, e elas ficam. */
+function gerar() {
+  troca.esquece();
+  sortear();
+}
+
+function sortear() {
+  semear(semente);
+  const cfg = lerConfig();
+  const viaveis = viaveisDe(cfg);
+  const novas = [];
+  for (let i = 0; i < cfg.versoes; i++) {
+    novas.push(montaLista(viaveis, cfg.qtd, cfg.agrupar, (f) => gerarDe(f, cfg)));
+  }
+
+  /* A porcentagem introdutória em fração e decimal, sozinha, não dá 40 questões diferentes. */
+  const repete = novas.some((l) => new Set(l.map((q) => q.html)).size < l.length);
+  $('aviso').hidden = !repete;
+  $('aviso').textContent = repete ? 'Há questões repetidas: com os tipos marcados, neste nível, não existem tantas '
+    + 'contas diferentes. Marque mais um tipo, passe para o nível padrão ou peça menos questões.' : '';
+  troca.recebe(novas);
+}
+
+function pintar() {
+  const cfg = lerConfig();
+  Object.assign(cfg, extrasDaFolha(PADRAO, ctl, semente));
+  guardaUrl(PADRAO, ctl, semente);
+  $('campoLinhas').hidden = cfg.layout !== 'espaco';
+  if (!listas.length) return;
+  $('saida').innerHTML = montaFolhas(listas, cfg, () => '');
+  $('resumo').textContent = resumo(listas[0].length, listas.length, cfg.temGab,
+    viaveisDe(cfg).map((f) => f.nome));
+}
+
+/* --- ligações dos controles ----------------------------------------------- */
+['qtd', 'versoes', 'agrupar', 'cent'].forEach((id) => $(id).addEventListener('change', gerar));
+['escola', 'titulo', 'instrucao'].forEach((id) => $(id).addEventListener('input', pintar));
+['linhas', 'ident', 'qr', 'temGab'].forEach((id) => $(id).addEventListener('change', pintar));
+['regra', 'quadro'].forEach((id) => $(id).addEventListener('change', sortear));
+
+$('gerar').addEventListener('click', () => { semente = novaSemente(); gerar(); });
+$('imprimir').addEventListener('click', () => window.print());
+$('link').addEventListener('click', (ev) => copiaLink(ev.currentTarget, PADRAO, ctl, semente));
+$('restaurar').addEventListener('click', () => {
+  Object.entries(ctl).forEach(([campo, c]) => c.repor(PADRAO[campo]));
+  ['qtd', 'versoes', 'linhas', 'escola', 'titulo', 'instrucao'].forEach((id) => { $(id).value = PADRAO[id]; });
+  ['agrupar', 'cent', 'quadro', 'ident', 'qr', 'temGab', 'regra'].forEach((id) => { $(id).checked = PADRAO[id]; });
+  semente = novaSemente();
+  gerar();
+});
+
+/* A URL manda: quem abriu o link de uma lista recebe aquela lista, não outra. */
+semente = aplicaUrl(PADRAO, ctl) || novaSemente();
+sortear();
+</script>

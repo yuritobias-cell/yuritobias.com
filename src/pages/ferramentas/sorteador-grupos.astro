@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Sorteador de Grupos"
-  description="Sorteie os grupos da turma: tamanho ou número de grupos, faltas do dia, quem fica junto ou separado, sem repetir os grupos anteriores. Com telão, funções e folha para imprimir. A lista fica só no seu navegador."
+  description="Sorteie os grupos da turma com faltas, quem fica junto ou separado e sem repetir sorteios anteriores. A lista de nomes fica só no seu navegador."
 >
   <div class="srt-root" role="main">
     <div class="wrap">
@@ -13,7 +13,7 @@ import Layout from '../../layouts/Layout.astro';
         <h1>Sorteador de <em>grupos</em></h1>
         <p class="lede">Cole a lista da turma, diga o tamanho dos grupos e sorteie. Dá para marcar quem faltou,
         separar ou juntar colegas e evitar que as mesmas pessoas caiam juntas de novo. Os nomes ficam só
-        neste navegador: nada é enviado.</p>
+        neste navegador e nunca são enviados.</p>
       </header>
 
       <!-- ================= TURMA ================= -->
@@ -109,7 +109,7 @@ import Layout from '../../layouts/Layout.astro';
       <section class="teoria">
         <div><h2>De quantas maneiras?</h2><p id="contaDivisoes"></p></div>
         <div><h2>Até quando dá para não repetir</h2><p id="contaRodadas"></p></div>
-        <div><h2>Onde ficam os nomes</h2><p>Só neste navegador. Em um computador da escola, use <b>Apagar turma</b> ao terminar; para continuar em outro, baixe a cópia.</p></div>
+        <div><h2>Onde ficam os nomes</h2><p>Só neste navegador. Em um computador da escola, use <b>Apagar turma</b> ao terminar; para continuar em outro, baixe a cópia. O site conta só que houve uma impressão ou um download, sem nenhum nome.</p></div>
       </section>
     </div>
   </div>
@@ -141,7 +141,7 @@ import Layout from '../../layouts/Layout.astro';
   .srt-root :is(input[type=text],input[type=number],textarea,select){ background:#fff; border:1px solid var(--traco); border-radius:9px; padding:.5rem .7rem; font:inherit; color:var(--tinta); max-width:100%; }
   .srt-root textarea{ width:100%; resize:vertical; line-height:1.6; }
   .srt-root input[type=number]{ width:5rem; text-align:center; }
-  .srt-root :is(input,textarea)::placeholder{ color:#8d877c; }
+  .srt-root :is(input,textarea)::placeholder{ color:var(--muted); }
   .srt-root :is(input,textarea,select,button,a,summary):focus-visible, .srt-root .arquivo:focus-within{ outline:2px solid var(--tinta); outline-offset:2px; }
   .srt-root summary{ cursor:pointer; border-radius:6px; }
   .srt-root .resumo{ font-size:.88rem; color:var(--neutro); margin-left:.4rem; }
@@ -253,6 +253,7 @@ import Layout from '../../layouts/Layout.astro';
     leNomes, arrumaCaixa, emOrdem, nomesCurtos, tamanhos, descreve, quantasDivisoes, embaralha,
     sorteia, confere, troca, move, lista, NOMES_DE_GRUPO, nomeDoGrupo, TURMA_NOVA, limpaTurma,
   } from '../../utils/grupos.js';
+  import { baixa } from '../../utils/baixa.js';
 
   const $ = (id) => document.getElementById(id);
   const cria = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; if (tag === 'button') e.type = 'button'; return e; };
@@ -512,8 +513,8 @@ import Layout from '../../layouts/Layout.astro';
     }));
   }
   $('baixarCopia').addEventListener('click', () => {
-    const a = cria('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tipo: 'sorteador-grupos', turmas: dados.turmas }, null, 1)], { type: 'application/json' }));
-    a.download = `turmas-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const copia = JSON.stringify({ tipo: 'sorteador-grupos', turmas: dados.turmas }, null, 1);
+    baixa(new Blob([copia], { type: 'application/json' }), `turmas-${new Date().toISOString().slice(0, 10)}.json`);
   });
   $('abrirCopia').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = '';

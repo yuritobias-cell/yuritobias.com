@@ -46,77 +46,40 @@ const total = (await montarIndice()).length;
 </Layout>
 
 <script>
-  // Acentos fora, comprimento igual: tirando só a marca de cada caractere, as
-  // posições continuam batendo com o texto original — é o que deixa destacar o
-  // trecho encontrado sem precisar de um segundo índice.
-  const chato = /[À-ɏ]/g;
-  const simples = (s: string) => s.replace(chato, (c) => c.normalize('NFD')[0]).toLowerCase();
+  /* Quem decide o que casa, em que ordem e o que destacar é src/utils/procura.js;
+     aqui ficam só o campo, o índice e o desenho dos resultados. */
+  import { criaBusca, emOrdem } from '../utils/procura.js';
+  import sinonimos from '../data/sinonimos.json';
 
   interface Item { t: string; d: string; u: string; s: string; c?: string; x?: string; p?: string; b?: number }
-  type Preparado = Item & { ht: string; hd: string; hc: string };
+  type Marcas = [number, number][];
+  interface Achado { item: Item; p: number; marcas: { t?: Marcas; d?: Marcas; c?: Marcas } }
+  type Procura = (consulta: string) => { achados: Achado[]; corrigida: string };
 
   const elQ = document.getElementById('q') as HTMLInputElement;
   const elEstado = document.getElementById('estado')!;
   const elRes = document.getElementById('resultados')!;
 
-  let itens: Preparado[] = [];
+  let procura: Procura | null = null;
   let carregando: Promise<void> | null = null;
 
   const carregar = () =>
     (carregando ??= fetch('/busca-index.json')
       .then((r) => r.json())
-      .then((dados: Item[]) => {
-        itens = dados.map((i) => ({
-          ...i,
-          ht: simples(i.t),
-          hd: simples(i.d),
-          hc: simples([i.c ?? '', i.x ?? ''].join(' ')),
-        }));
-      })
+      .then((dados: Item[]) => { procura = criaBusca(dados, sinonimos) as Procura; })
       .catch(() => {
         // Esquece a tentativa: a próxima tecla tenta de novo (a rede pode ter voltado).
         carregando = null;
       }));
-
-  /* Pontuação: o que casa no título vale mais que no resto, e quanto mais perto
-     do começo, melhor — "trigonometria" acha "Trigonometria I" antes de "Para
-     Casa — Trigonometria", e as duas antes de uma descrição que só a mencione.
-     Começo de palavra conta como começo: senão "malha" não acharia "Malhas". */
-  const inicioDePalavra = (i: number, h: string) => i === 0 || !/[a-z0-9]/.test(h[i - 1]);
-
-  function pontos(item: Preparado, termos: string[]): number {
-    let total = 0;
-    for (const termo of termos) {
-      const nt = item.ht.indexOf(termo);
-      const nd = item.hd.indexOf(termo);
-      const nc = item.hc.indexOf(termo);
-      if (nt < 0 && nd < 0 && nc < 0) return 0;         // todo termo tem de aparecer
-      if (nt === 0) total += 120;
-      else if (nt > 0) total += inicioDePalavra(nt, item.ht) ? 100 : 60;
-      if (nc >= 0) total += inicioDePalavra(nc, item.hc) ? 20 : 12;
-      if (nd >= 0) total += inicioDePalavra(nd, item.hd) ? 10 : 6;
-    }
-    return total * (item.b ?? 1);
-  }
 
   const escapa = (s: string) =>
     s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
   /* Destaca os trechos encontrados. O texto é escapado antes de qualquer
      marcação — o que chega aqui é dado, inclusive o que foi digitado. */
-  function destaca(texto: string, termos: string[]): string {
-    const alvo = simples(texto);
-    const marcas: [number, number][] = [];
-    for (const termo of termos) {
-      let i = alvo.indexOf(termo);
-      while (i >= 0) { marcas.push([i, i + termo.length]); i = alvo.indexOf(termo, i + termo.length); }
-    }
-    if (!marcas.length) return escapa(texto);
-    marcas.sort((a, b) => a[0] - b[0]);
-
+  function destaca(texto: string, marcas?: Marcas): string {
     let saida = '', fim = 0;
-    for (const [i, j] of marcas) {
-      if (i < fim) continue;                            // sobreposição: vale a primeira
+    for (const [i, j] of emOrdem(marcas)) {
       saida += escapa(texto.slice(fim, i)) + '<mark>' + escapa(texto.slice(i, j)) + '</mark>';
       fim = j;
     }
@@ -124,22 +87,19 @@ const total = (await montarIndice()).length;
   }
 
   function pintar(consulta: string) {
-    const termos = simples(consulta).split(/\s+/).filter(Boolean);
-    if (!termos.length) { elRes.innerHTML = ''; elEstado.textContent = ''; return; }
+    if (!consulta || !procura) { elRes.innerHTML = ''; elEstado.textContent = ''; return; }
 
-    const achados = itens
-      .map((item) => ({ item, p: pontos(item, termos) }))
-      .filter((r) => r.p > 0)
-      .sort((a, b) => b.p - a.p || a.item.t.localeCompare(b.item.t, 'pt-BR'))
-      .slice(0, 60);
+    const { achados: todos, corrigida } = procura(consulta);
+    const achados = todos.slice(0, 60);
 
     if (!achados.length) {
       elRes.innerHTML = '';
       elEstado.textContent = `Nada encontrado para “${consulta}”.`;
       return;
     }
-    elEstado.textContent = `${achados.length}${achados.length === 60 ? '+' : ''} `
-      + `${achados.length === 1 ? 'resultado' : 'resultados'}.`;
+    // Palavra corrigida é dita: sem isso, o resultado pareceria sem motivo.
+    elEstado.textContent = `${achados.length}${todos.length > 60 ? '+' : ''} `
+      + `${achados.length === 1 ? 'resultado' : 'resultados'}${corrigida ? ` para “${corrigida}”` : ''}.`;
 
     // Agrupa mantendo a ordem da pontuação: o grupo do melhor resultado vem antes.
     const grupos = new Map<string, typeof achados>();
@@ -151,14 +111,14 @@ const total = (await montarIndice()).length;
     elRes.innerHTML = [...grupos].map(([secao, rs]) => `
       <section class="grupo">
         <h2>${escapa(secao)} <span class="n">${rs.length}</span></h2>
-        <ul>${rs.map(({ item }) => `
+        <ul>${rs.map(({ item, marcas }) => `
           <li>
             <a class="hit" href="${escapa(item.u)}">
               <span class="linha">
-                <span class="titulo">${destaca(item.t, termos)}</span>
-                ${item.c ? `<span class="ctx">${destaca(item.c, termos)}</span>` : ''}
+                <span class="titulo">${destaca(item.t, marcas.t)}</span>
+                ${item.c ? `<span class="ctx">${destaca(item.c, marcas.c)}</span>` : ''}
               </span>
-              <span class="desc">${destaca(item.d, termos)}</span>
+              <span class="desc">${destaca(item.d, marcas.d)}</span>
             </a>
             ${item.p ? `<a class="pdf" href="${escapa(item.p)}" download>PDF ↓</a>` : ''}
           </li>`).join('')}
@@ -180,9 +140,9 @@ const total = (await montarIndice()).length;
     const consulta = elQ.value.trim();
     guardaUrl(consulta);
     if (!consulta) { pintar(''); return; }
-    if (!itens.length) { elEstado.textContent = 'Carregando o índice…'; await carregar(); }
+    if (!procura) { elEstado.textContent = 'Carregando o índice…'; await carregar(); }
     // Sem índice não há o que pintar — e "nada encontrado" seria mentira.
-    if (!itens.length) {
+    if (!procura) {
       elRes.innerHTML = '';
       elEstado.textContent = 'Não foi possível carregar o índice da busca. Verifique a conexão e tente de novo.';
       return;

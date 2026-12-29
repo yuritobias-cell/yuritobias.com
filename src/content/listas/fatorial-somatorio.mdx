@@ -1,13 +1,20 @@
 ---
 titulo: "Princípio Fundamental da Contagem, Fatorial e Somatórios"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre contagem, fatorial e somatório: princípio multiplicativo, simplificação de expressões e equações com fatorial, cálculo de somatórios e a soma dos n primeiros naturais."
+resumo: "Princípio multiplicativo, fatorial e somatório: expressões, equações e somas. Lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "10"
 instrucoes: "Resolva os exercícios diretamente no seu caderno."
+treino:
+  - ferramenta: "testador-senhas"
+    ajuste: "#c=36&n=3"
+    titulo: "Quantas senhas existem?"
+    nota: "O princípio da contagem em uso: 36 × 36 × 36 senhas de três símbolos. Aqui eles podem se repetir; na questão 3, não."
 ---
 
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Soma from '../../components/mat/Soma.astro';
 
 1. Em uma lanchonete, um combo é formado pela escolha de **1 sanduíche**, **1 bebida** e **1 sobremesa**. O cardápio oferece 4 opções de sanduíche, 3 opções de bebida e 2 opções de sobremesa. De quantas maneiras diferentes um cliente pode montar o seu combo?
@@ -63,3 +70,27 @@ import Soma from '../../components/mat/Soma.astro';
 
    1. Represente a soma total das notas usando notação de somatório, identificando o termo geral.
    1. Calcule essa soma e determine a média aritmética das notas.
+
+<Gabarito>
+  **1.** 4 · 3 · 2 = 24 maneiras
+
+  **2.** 5 · 4 · 3 = 60 maneiras
+
+  **3.** 26 · 25 · 10 · 9 · 8 = 468 000 senhas
+
+  **4.** a) 125; b) 60; c) 24
+
+  **5.** a) 120; b) 42; c) 5; d) 45
+
+  **6.** a) <i>n</i> + 1; b) (<i>n</i> + 2)(<i>n</i> + 1) = <i>n</i><sup>2</sup> + 3<i>n</i> + 2; c) <i>n</i>
+
+  **7.** a) <i>n</i> = 7; b) <i>n</i> = 5
+
+  **8.** a) 15; b) 30; c) 36; d) 35
+
+  **9.** a) <Soma de="<i>k</i>=1" ate="20" /><i>k</i>; b) <Soma de="<i>k</i>=1" ate="5" /><i>k</i><sup>2</sup>; c) <Soma de="<i>k</i>=1" ate="6" />2<i>k</i>
+
+  **10.** a) 5050; b) 1275; c) 5050 − 1275 = 3775
+
+  **11.** a) <Soma de="<i>k</i>=1" ate="5" />(<i>k</i> + 5), com termo geral <i>k</i> + 5; b) Soma 40 e média 8,0
+</Gabarito>

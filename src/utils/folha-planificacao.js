@@ -227,8 +227,8 @@ function cabecalho(itens, titulo, linhas, op) {
 }
 function rodape(itens, direita = 'Imprima em A4 com escala 100% para as medidas valerem') {
   const y = 297 - MARGEM;
-  itens.push({ t: 'text', x: MARGEM, y, size: 2.5, txt: 'Planificações para Imprimir · yuritobias.com', cor: '#888888' });
-  itens.push({ t: 'text', x: 210 - MARGEM, y, size: 2.5, txt: direita, cor: '#888888', ancora: 'end' });
+  itens.push({ t: 'text', x: MARGEM, y, size: 2.5, txt: 'Planificações para Imprimir · yuritobias.com', cor: '#6a6a6a' });
+  itens.push({ t: 'text', x: 210 - MARGEM, y, size: 2.5, txt: direita, cor: '#6a6a6a', ancora: 'end' });
 }
 
 /* ==========================================================================

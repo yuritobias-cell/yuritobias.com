@@ -1,15 +1,26 @@
 ---
 titulo: "Funções e Inequações do 1º Grau"
 descricao: "Lista de exercícios do 1º ano do Ensino Médio: tabela e gráfico da função afim, zero e crescimento, domínio de funções racionais, inequações do 1º grau na reta real e problemas de comparação de preços e de meta de salário."
+resumo: "Gráfico, zero e crescimento da função afim, domínio e inequações do 1º grau: lista do 1º ano do Ensino Médio, com gabarito e PDF."
 serie: "1em"
 ano: 2026
 material: "17"
 instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento."
+treino:
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=in1&nivel=basico"
+    titulo: "Lista de inequações do 1º grau"
+    nota: "No gabarito, a solução aparece desenhada na reta real, como pede a questão 3."
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=afim&a=-2&b=4"
+    titulo: "Gráfico da função do 1º grau"
+    nota: "Zero e crescimento junto do gráfico. Troque a e b pelos da questão 1 e confira."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Figuras from '../../components/mat/Figuras.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Plano from '../../components/mat/Plano.astro';
 
 1. Considere a função afim <i>f</i>(<i>x</i>) = −<i>x</i> + 3.
@@ -46,3 +57,21 @@ import Plano from '../../components/mat/Plano.astro';
 1. Duas empresas de transporte cobram por uma viagem de <i>x</i> quilômetros da seguinte forma: a **Empresa A** cobra taxa fixa de R$ 40,00 mais R$ 0,50 por quilômetro; a **Empresa B** cobra taxa fixa de R$ 25,00 mais R$ 0,80 por quilômetro. Escrevendo e resolvendo uma inequação, determine a partir de quantos quilômetros a Empresa A passa a ser mais barata que a Empresa B.
 
 1. Um vendedor recebe um salário fixo de R$ 1.200,00 por mês, mais R$ 45,00 por peça vendida. Ele pretende receber, no mínimo, R$ 3.000,00 no próximo mês. Escreva a inequação que representa a situação e determine o número mínimo de peças que ele precisa vender.
+
+<Gabarito>
+  **1.** a) <i>f</i>(−1) = 4, <i>f</i>(0) = 3, <i>f</i>(2) = 1 e <i>f</i>(4) = −1; b) O zero é <i>x</i> = 3 e a função é decrescente
+
+  <Figuras>
+    <Plano x={[-3, 5]} y={[-3, 5]} ux={20} uy={20} grade rotulosX={[-2, 2, 4]} rotulosY={[-2, 2, 4]} curva={(x) => 3 - x} dominio={[-2, 5]} pontos={[[-1, 4], [0, 3], [2, 1], [3, 0], [4, -1]]} rotulo="Questão 1" descricao="Gráfico de f: reta decrescente que passa por (−1, 4), (0, 3), (2, 1), (3, 0) e (4, −1)" />
+  </Figuras>
+
+  **2.** a) <i>D</i> = ℝ − \{−2\}; zero: <i>x</i> = 3<br />
+  b) <i>D</i> = ℝ − \{4\}; zero: <i>x</i> = −<Frac n="5" d="2" />
+
+  **3.** a) <i>x</i> ≤ 6 (bolinha fechada em 6, reta marcada para a esquerda)<br />
+  b) <i>x</i> &lt; −4 (bolinha aberta em −4, reta marcada para a esquerda)
+
+  **4.** 40 + 0,50<i>x</i> &lt; 25 + 0,80<i>x</i>, ou seja, <i>x</i> > 50: acima de 50 km (com 50 km, as duas cobram R$ 65,00)
+
+  **5.** 1200 + 45<i>x</i> ≥ 3000, ou seja, <i>x</i> ≥ 40: no mínimo 40 peças
+</Gabarito>

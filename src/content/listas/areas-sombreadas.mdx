@@ -1,6 +1,7 @@
 ---
 titulo: "Áreas Sombreadas"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre áreas de regiões sombreadas formadas por quadrados, retângulos, círculos, semicírculos e quartos de círculo: pétalas, lentes, a estrela entre quatro arcos e figuras com semicircunferências sobre um diâmetro."
+resumo: "Áreas sombreadas com quadrados, círculos e semicírculos: pétalas, lentes e estrela. Lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "21"
@@ -8,6 +9,8 @@ instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolviment
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Geo from '../../components/mat/Geo.astro';
 
 1. Calcule, em função de <i>a</i>, a área da superfície sombreada em cada figura.
@@ -117,3 +120,19 @@ import Geo from '../../components/mat/Geo.astro';
           tamanho={150} rotulo="b)"
           descricao="Semicírculo de diâmetro AB com três semicírculos menores recortados embaixo, de diâmetros AC, CD e DB; a região entre o arco grande e os três arcos menores está pintada" />
    </Figuras>
+
+<Gabarito>
+  **1.** a) <Frac n="π<i>a</i><sup>2</sup>" d="4" /> − <Frac n="<i>a</i><sup>2</sup>" d="2" /> = <Frac n="(π − 2)<i>a</i><sup>2</sup>" d="4" /><br />
+  b) 2<i>a</i><sup>2</sup> − <Frac n="π<i>a</i><sup>2</sup>" d="2" /> = <Frac n="(4 − π)<i>a</i><sup>2</sup>" d="2" /><br />
+  c) <Frac n="π<i>a</i><sup>2</sup>" d="2" /> − <i>a</i><sup>2</sup> = <Frac n="(π − 2)<i>a</i><sup>2</sup>" d="2" />
+
+  **2.** 32 − 8π ≈ 6,88 cm<sup>2</sup>
+
+  **3.** a) 4 − <Frac n="π" d="2" /> ≈ 2,43 cm<sup>2</sup>; b) 2π − 4 ≈ 2,28 cm<sup>2</sup>; c) 4 − π ≈ 0,86 cm<sup>2</sup>
+
+  **4.** a) 64π ≈ 200,96 cm<sup>2</sup>; b) 192π ≈ 602,88 cm<sup>2</sup>
+
+  **5.** 25π ≈ 78,5 cm<sup>2</sup>
+
+  **6.** a) 25π ≈ 78,5 cm<sup>2</sup>; b) 31,25π ≈ 98,13 cm<sup>2</sup>
+</Gabarito>

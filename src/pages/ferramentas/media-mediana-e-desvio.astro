@@ -1,0 +1,687 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/matematica.css';
+---
+
+<Layout
+  title="Média, Mediana e Desvio-Padrão"
+  description="Média, mediana, moda e desvio-padrão com as contas passo a passo: digite os dados ou arraste os pontos do gráfico. Com desafios e folha para imprimir."
+>
+  <div class="es-root" role="main">
+
+    <header class="masthead">
+      <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=simulacoes">Simulações</a> · Estatística</p>
+      <h1>Média, mediana e <em>desvio</em></h1>
+      <p class="lede">A média é o ponto de equilíbrio dos dados, a mediana divide a lista ao meio e o
+      desvio-padrão diz o quanto os valores se espalham. Digite um conjunto ou arraste os pontos e
+      veja cada medida responder.</p>
+    </header>
+
+    <div class="familias" role="group" aria-label="O que fazer">
+      <button class="fam" type="button" data-t="explorar">Explorar</button>
+      <button class="fam" type="button" data-t="comparar">Comparar dois conjuntos</button>
+      <button class="fam" type="button" data-t="desafio">Desafio</button>
+      <button class="fam" type="button" data-t="folha">Folha para imprimir</button>
+    </div>
+
+    <!-- ============================ Explorar ============================ -->
+    <section class="aba" id="aba-explorar" aria-label="Explorar">
+      <div class="card entrada">
+        <label class="rotulo" for="dados">Dados</label>
+        <textarea id="dados" rows="2" spellcheck="false" autocomplete="off" aria-describedby="dica leu"></textarea>
+        <p class="nota" id="dica">Separe os números com espaço ou cole uma coluna da planilha. A vírgula é decimal, e <b>7x3</b> é o valor 7 três vezes.</p>
+        <p class="recado" id="leu" aria-live="polite"></p>
+        <div class="barra" id="exemplos" role="group" aria-label="Exemplos"><span class="nota">Exemplos:</span></div>
+        <p class="nota" id="sobre"></p>
+      </div>
+
+      <div class="card">
+        <div class="barra" id="ver" role="group" aria-label="O que marcar no gráfico">
+          <label class="toggle me"><input type="checkbox" data-v="media"> Média</label>
+          <label class="toggle md"><input type="checkbox" data-v="mediana"> Mediana</label>
+          <label class="toggle fx"><input type="checkbox" data-v="faixa"> Um desvio para cada lado da média</label>
+        </div>
+        <div class="grafico" id="graf"></div>
+        <p class="nota tela">Arraste um ponto para mudar o valor. <span class="teclas">No teclado, ↑ e ↓ escolhem o ponto, ← e → movem e Delete tira.</span></p>
+        <div class="barra">
+          <button class="btn" type="button" id="poe">Acrescentar um valor</button>
+          <button class="btn" type="button" id="tira">Tirar o ponto escolhido</button>
+          <button class="btn leve" type="button" id="volta">Desfazer</button>
+        </div>
+        <dl class="medidas" id="medidas"></dl>
+        <p class="texto" id="frase" aria-live="polite"></p>
+      </div>
+
+      <div class="card" id="contas">
+        <div class="barra opcoes">
+          <label class="toggle"><input type="checkbox" id="fq"> Usar tabela de frequências</label>
+          <label class="toggle"><input type="checkbox" id="dm"> Mostrar o desvio médio</label>
+          <label>Na variância, dividir por <select id="am"><option value="0">n (todos os dados)</option><option value="1">n − 1 (amostra)</option></select></label>
+        </div>
+        <details open><summary>Média</summary><div id="cMedia"></div></details>
+        <details open><summary>Mediana e moda</summary><div id="cMediana"></div></details>
+        <details open><summary>Desvio-padrão</summary><div id="cDesvio"></div></details>
+      </div>
+    </section>
+
+    <!-- ============================ Comparar ============================ -->
+    <section class="aba" id="aba-comparar" aria-label="Comparar dois conjuntos" hidden>
+      <div class="card entrada">
+        <div class="barra" id="pares" role="group" aria-label="Exemplos de pares"><span class="nota">Exemplos:</span></div>
+        <p class="nota" id="sobrePar"></p>
+        <div class="dois">
+          <div><label>Nome <input type="text" id="na" maxlength="20" autocomplete="off"></label><textarea id="da" rows="2" spellcheck="false" autocomplete="off" aria-label="Dados do primeiro conjunto"></textarea></div>
+          <div><label>Nome <input type="text" id="nb" maxlength="20" autocomplete="off"></label><textarea id="db" rows="2" spellcheck="false" autocomplete="off" aria-label="Dados do segundo conjunto"></textarea></div>
+        </div>
+        <p class="recado" id="leuPar" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <div class="legenda"><span class="me">média</span><span class="md">mediana</span><span class="fx">um desvio para cada lado</span></div>
+        <div class="grafico" id="grafA"></div>
+        <div class="grafico" id="grafB"></div>
+        <div class="rola"><table class="placar" id="placar"></table></div>
+        <p class="texto" id="veredito" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============================ Desafio ============================ -->
+    <section class="aba" id="aba-desafio" aria-label="Desafio" hidden>
+      <div class="card">
+        <div class="barra">
+          <label>Tipo <select id="qTipo"><option value="">Sortear</option></select></label>
+          <button class="btn" type="button" id="qOutra">Outra questão</button>
+          <span class="nota" id="qPlacar"></span>
+        </div>
+        <div class="questao" id="questao"></div>
+        <div class="grafico" id="grafQ" hidden></div>
+        <form id="resposta" autocomplete="off"></form>
+        <div class="barra">
+          <button class="btn forte" type="button" id="qConfere">Conferir</button>
+          <button class="btn" type="button" id="qVer">Ver a resolução</button>
+        </div>
+        <p class="recado" id="qMsg" aria-live="polite"></p>
+        <div class="gab" id="qGab" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============================ Folha ============================ -->
+    <section class="aba" id="aba-folha" aria-label="Folha para imprimir" hidden>
+      <div class="stage">
+        <div class="card painel">
+          <div class="rotulo">O que vai na folha</div>
+          <fieldset id="fTipos"><legend>Questões</legend></fieldset>
+          <label class="linha">Quantas questões <input id="fN" type="number" min="0" max="20" inputmode="numeric"></label>
+          <label class="toggle"><input type="checkbox" id="fTab"> Tabela dos desvios para completar</label>
+          <p class="nota" id="fNota">Usa os dados da aba Explorar.</p>
+          <label class="toggle"><input type="checkbox" id="fEsp"> Espaço para resolver</label>
+          <label class="toggle"><input type="checkbox" id="fGab"> Gabarito em folha separada</label>
+          <div class="barra">
+            <button class="btn forte" type="button" id="imprimir">Imprimir</button>
+            <button class="btn" type="button" id="sorteia">Sortear outra vez</button>
+          </div>
+        </div>
+        <div id="papel"></div>
+      </div>
+    </section>
+
+    <div class="barra fim">
+      <button class="btn" type="button" id="link">Copiar link</button>
+      <button class="btn" type="button" id="copiaImg">Copiar imagem</button>
+      <button class="btn" type="button" id="png">Baixar PNG</button>
+      <button class="btn" type="button" id="imprimeTela">Imprimir</button>
+    </div>
+
+    <section class="teoria" aria-label="Ideias para a aula">
+      <div><h2>Quem se mexe?</h2><p>Abra "Um salário muito alto" e arraste só o maior valor. A média corre atrás dele e a mediana fica parada: pergunte qual das duas descreve melhor a empresa.</p></div>
+      <div><h2>Desvio é distância</h2><p>Junte os pontos em volta da média e acompanhe a faixa clara. Ela encolhe até sumir quando todos os valores ficam iguais.</p></div>
+      <div><h2>Mesma média, outra história</h2><p>Compare dois conjuntos de média igual. É assim que as provas costumam perguntar quem é mais regular: o de menor desvio-padrão.</p></div>
+      <div><h2>Dados da turma</h2><p>Colete alturas, tempo até a escola ou horas de sono e cole a coluna da planilha. Peça um palpite para a média antes de olhar.</p></div>
+    </section>
+  </div>
+</Layout>
+
+<style is:global>
+  /* Escopado sob .es-root. As frações empilhadas vêm de src/styles/matematica.css. */
+  .es-root{
+    --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
+    --media:#00766B; --mediana:#B5472A; --faixa:#DDF0ED;
+    --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; color:var(--ink);
+    width:100%; min-width:0; max-width:1040px; margin:0 auto; padding:30px 22px 56px;
+  }
+  .es-root, .es-root *{ box-sizing:border-box; }
+  .es-root [hidden]{ display:none !important; }
+  .es-root .masthead{ margin-bottom:22px; }
+  .es-root .eyebrow{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .es-root .eyebrow a{ color:inherit; text-decoration:none; border-bottom:1px solid transparent; }
+  .es-root .eyebrow a:hover{ border-bottom-color:currentColor; }
+  .es-root h1{ font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(30px,5vw,46px); line-height:1.06; margin:0; letter-spacing:-.01em; }
+  .es-root h1 em{ font-style:italic; font-weight:400; color:var(--accent); }
+  .es-root .lede{ color:var(--muted); max-width:66ch; margin:12px 0 0; font-size:15px; }
+
+  .es-root .familias{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 16px; }
+  .es-root .fam{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--ink); font:inherit; font-weight:500; font-size:14px; padding:8px 15px; border-radius:999px; cursor:pointer; }
+  .es-root .fam:hover{ border-color:var(--accent); }
+  .es-root .fam[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  .es-root .card{ background:var(--papel); border:1px solid var(--rule); border-radius:14px; padding:16px 18px; min-width:0; }
+  .es-root .aba > * + *{ margin-top:16px; }
+  .es-root .rotulo{ display:block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .es-root .texto{ margin:12px 0 0; font-size:15.5px; max-width:70ch; }
+  .es-root .nota{ font-size:13.5px; color:var(--muted); margin:6px 0 0; }
+  .es-root .barra .nota{ margin:0; }
+  .es-root .recado{ margin:8px 0 0; font-size:14.5px; }
+  .es-root .recado:empty{ display:none; }
+
+  .es-root .barra{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; font-size:14px; }
+  .es-root .card > .barra:first-child{ margin-top:0; }
+  .es-root .btn{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--accent); font:inherit; font-size:14px; font-weight:500; border-radius:999px; padding:8px 15px; cursor:pointer; }
+  .es-root .btn:hover{ border-color:var(--accent); }
+  .es-root .btn:disabled{ opacity:.5; cursor:default; }
+  .es-root .btn.forte{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .es-root .btn.leve{ color:var(--muted); }
+  .es-root .mini{ appearance:none; border:1px solid var(--rule); background:var(--papel); color:var(--ink); font:inherit; font-size:13.5px; border-radius:8px; padding:5px 11px; cursor:pointer; }
+  .es-root .mini:hover{ border-color:var(--accent); }
+  .es-root .mini[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .es-root :is(button,input,select,textarea,a,summary):focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .es-root :is(input[type=number],input[type=text],select,textarea){ font:inherit; font-size:16px; color:var(--ink); background:var(--papel); border:1px solid var(--rule); border-radius:8px; padding:7px 9px; }
+  .es-root select{ font-size:14.5px; max-width:100%; }
+  .es-root textarea{ display:block; width:100%; resize:vertical; font-variant-numeric:tabular-nums; }
+  .es-root input[type=number]{ width:4.6rem; text-align:center; }
+  .es-root .toggle{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; border:1px solid var(--rule); border-radius:999px; padding:6px 13px; cursor:pointer; }
+  .es-root .toggle:has(:checked){ border-color:var(--accent); color:var(--accent); }
+  .es-root .toggle input{ accent-color:var(--accent); }
+  .es-root .me:has(:checked){ border-color:var(--media); color:var(--media); } .es-root .me input{ accent-color:var(--media); }
+  .es-root .md:has(:checked){ border-color:var(--mediana); color:var(--mediana); } .es-root .md input{ accent-color:var(--mediana); }
+
+  .es-root .grafico{ margin:12px 0 4px; min-width:0; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .es-root .grafico svg{ display:block; max-width:100%; height:auto; }
+  .es-root .grafico .pt{ cursor:grab; outline:none; }
+  .es-root .grafico .pt:focus-visible{ stroke:var(--accent); stroke-width:4; paint-order:stroke; }
+  .es-root .grafico.pega, .es-root .grafico.pega .pt{ cursor:grabbing; }
+  .es-root .grafico.parado{ touch-action:auto; } .es-root .grafico.parado .pt{ cursor:default; }
+
+  .es-root .medidas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:14px 18px; margin:16px 0 0; padding-top:14px; border-top:1px solid var(--rule); }
+  .es-root .medidas dt{ font-size:13px; color:var(--muted); }
+  .es-root .medidas dt::before{ content:""; display:inline-block; width:12px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; background:var(--cor,transparent); }
+  .es-root .medidas dt:not(.c)::before{ display:none; }
+  .es-root .medidas dd{ margin:0; font-size:24px; font-weight:600; line-height:1.25; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .es-root .medidas dd small{ display:block; font-size:12.5px; font-weight:400; color:var(--muted); min-height:1.4em; }
+
+  .es-root .opcoes label:not(.toggle){ display:inline-flex; flex-wrap:wrap; gap:6px 8px; align-items:center; }
+  .es-root details{ border-top:1px solid var(--rule); padding:12px 0 4px; margin-top:12px; }
+  .es-root summary{ cursor:pointer; font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:700; }
+  .es-root :is(details,.gab,.gabarito) p{ margin:8px 0 0; font-size:15px; }
+  .es-root .conta{ font-size:18px !important; overflow-x:auto; padding:4px 0; }
+  .es-root .conta .fr{ font-size:.94em; white-space:nowrap; }
+  .es-root .xb{ font-style:italic; font-family:var(--mat); position:relative; display:inline-block; line-height:1; }
+  .es-root .xb::before{ content:""; position:absolute; left:.06em; right:0; top:.16em; border-top:1px solid currentColor; }
+  .es-root .rol{ display:flex; flex-wrap:wrap; gap:5px; font-variant-numeric:tabular-nums; }
+  .es-root .rol > *{ border:1px solid var(--rule); border-radius:6px; padding:1px 7px; font-weight:400; }
+  .es-root .rol .centro{ background:var(--mediana); border-color:var(--mediana); color:#fff; font-weight:600; }
+  .es-root .rola{ overflow:auto; max-height:26rem; margin-top:10px; }
+  .es-root table{ border-collapse:collapse; font-size:14.5px; font-variant-numeric:tabular-nums; }
+  .es-root :is(th,td){ text-align:right; padding:5px 14px; border-bottom:1px solid var(--rule); white-space:nowrap; }
+  .es-root .desvios thead th{ position:sticky; top:0; background:var(--papel); font-weight:600; font-family:var(--mat); font-size:15.5px; }
+  .es-root .desvios tfoot td{ font-weight:600; border-bottom:0; border-top:1.5px solid var(--ink); }
+  .es-root .desvios :is(th,td):first-child, .es-root .placar :is(th,td):first-child{ text-align:left; padding-left:2px; }
+  .es-root .placar{ font-size:15px; } .es-root .placar th{ font-weight:500; } .es-root .placar thead th{ font-weight:600; }
+  .es-root .freq{ margin:10px 0 0; } .es-root .freq :is(th,td){ border:1px solid #CFC6B8; text-align:center; padding:4px 11px; } .es-root .freq th{ font-weight:500; } .es-root .freq th[scope=row]{ text-align:left; }
+
+  .es-root .dois{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; font-size:14px; }
+  .es-root .dois label{ display:flex; align-items:center; gap:8px; margin-bottom:8px; } .es-root .dois input{ min-width:0; flex:1; }
+  .es-root .legenda{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13.5px; color:var(--muted); }
+  .es-root .legenda span{ display:inline-flex; align-items:center; gap:7px; border:0; }
+  .es-root .legenda span::before{ content:""; width:18px; border-top:2px solid var(--media); }
+  .es-root .legenda .md::before{ border-top:2px dashed var(--mediana); } .es-root .legenda .fx::before{ border:0; height:12px; background:var(--faixa); }
+
+  .es-root .questao{ margin-top:14px; font-size:16.5px; } .es-root .questao p{ margin:0; max-width:68ch; }
+  .es-root .dados{ font-variant-numeric:tabular-nums; } .es-root .dados span{ white-space:nowrap; }
+  .es-root form{ display:grid; gap:10px; margin-top:14px; justify-items:start; }
+  .es-root form label{ display:flex; align-items:center; gap:10px; font-size:15px; } .es-root form input[type=text]{ width:7.5rem; }
+  .es-root form fieldset{ border:0; padding:0; margin:0; min-width:0; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:15px; }
+  .es-root form legend{ float:left; padding:0; margin-right:4px; max-width:62ch; } .es-root form.frases legend{ float:none; margin-bottom:4px; }
+  .es-root .certo{ --s:'✓'; --k:#1E7A46; } .es-root .errado{ --s:'✗'; --k:#B3261E; }
+  .es-root :is(.certo,.errado)::after{ content:var(--s); color:var(--k); font-weight:700; }
+  .es-root .gab{ margin-top:14px; border-top:1px solid var(--rule); padding-top:8px; }
+  .es-root :is(.gab,.gabarito) ul{ margin:8px 0 0; padding-left:1.1em; list-style:disc; font-size:15px; } .es-root :is(.gab,.gabarito) li + li{ margin-top:4px; }
+
+  .es-root .stage{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); gap:18px; align-items:start; }
+  .es-root .painel{ display:grid; gap:11px; justify-items:start; } .es-root .painel .rotulo, .es-root .painel .nota, .es-root .painel .barra{ margin:0; }
+  .es-root .painel fieldset{ border:0; padding:0; margin:0; display:grid; gap:7px; font-size:14.5px; } .es-root .painel legend{ padding:0 0 6px; font-weight:500; font-size:14.5px; }
+  .es-root .painel fieldset label{ display:flex; gap:8px; align-items:center; } .es-root .painel fieldset input{ accent-color:var(--accent); }
+  .es-root .painel .linha{ display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; font-size:14.5px; }
+  .es-root .papel{ background:#fff; border:1px solid var(--rule); border-radius:10px; padding:26px 28px; font-size:14.5px; }
+  .es-root .papel + .papel{ margin-top:16px; }
+  .es-root .papel h2{ font-family:'Playfair Display',Georgia,serif; font-size:22px; line-height:1.15; margin:0; }
+  .es-root .nomes{ display:flex; gap:20px; margin:14px 0 18px; font-size:13.5px; } .es-root .nomes span{ display:flex; gap:6px; align-items:flex-end; flex:1; } .es-root .nomes span:first-child{ flex:3; } .es-root .nomes i{ flex:1; border-bottom:1px solid #57534E; }
+  .es-root .papel ol{ margin:0; padding:0; list-style:none; counter-reset:q; }
+  .es-root .papel ol > li{ counter-increment:q; position:relative; padding-left:26px; break-inside:avoid; } .es-root .papel ol > li + li{ margin-top:18px; }
+  .es-root .papel ol > li::before{ content:counter(q) "."; position:absolute; left:0; font-weight:600; }
+  .es-root .papel p{ margin:0; font-size:inherit; } .es-root .papel p + p, .es-root .papel .rol, .es-root .papel .conta{ margin-top:5px; }
+  .es-root .papel .conta{ font-size:1.08em !important; }
+  .es-root .papel svg{ display:block; max-width:100%; height:auto; margin-top:6px; }
+  .es-root .papel .campos{ display:flex; flex-wrap:wrap; gap:9px 22px; margin-top:10px; } .es-root .papel .campos span{ display:inline-flex; gap:6px; align-items:flex-end; } .es-root .papel .campos i{ width:64px; border-bottom:1px solid #57534E; }
+  .es-root .papel .frase{ display:flex; gap:8px; margin-top:7px; } .es-root .papel .frase b{ font-weight:400; white-space:pre; }
+  .es-root .papel .espaco{ height:112px; }
+  .es-root .papel .desvios{ margin-top:10px; } .es-root .papel .desvios :is(th,td){ border:1px solid #A8A29E; text-align:center !important; padding:4px 10px; min-width:78px; height:28px; position:static; } .es-root .papel .desvios tfoot td{ border-top-width:1.5px; }
+  .es-root .papel .dois{ font-size:inherit; margin-top:4px; }
+
+  .es-root .fim{ margin-top:16px; }
+  .es-root .teoria{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px 28px; margin-top:32px; padding-top:24px; border-top:1px solid var(--rule); }
+  .es-root .teoria h2{ font-family:'Playfair Display',Georgia,serif; font-size:18px; margin:0 0 5px; color:var(--accent); }
+  .es-root .teoria p{ margin:0; font-size:14.5px; color:var(--muted); }
+
+  @media (pointer:coarse){ .es-root .teclas{ display:none; } }
+  @media (max-width:820px){ .es-root .stage{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:640px){
+    .es-root{ padding:22px 12px 44px; }
+    .es-root .card{ padding:14px; }
+    .es-root .dois{ grid-template-columns:minmax(0,1fr); }
+    .es-root .medidas{ grid-template-columns:repeat(2,minmax(0,1fr)); } .es-root .medidas dd{ font-size:21px; }
+    .es-root .papel{ padding:18px 14px; } .es-root .papel .desvios :is(th,td){ min-width:0; padding:4px 7px; }
+    .es-root .papel > .rola{ max-height:none; }
+    .es-root .nomes{ flex-wrap:wrap; gap:12px 18px; } .es-root .nomes span:first-child{ flex-basis:100%; } .es-root .papel .campos span{ max-width:100%; }
+    .es-root :is(th,td){ padding:5px 9px; }
+  }
+
+  @media print{
+    @page{ size:A4; margin:13mm; }
+    html, body{ background:#fff !important; }
+    body > nav, body > footer{ display:none !important; }
+    .es-root{ padding:0; max-width:none; }
+    .es-root :is(.masthead,.familias,.teoria,.fim,.painel,.btn,.toggle,.opcoes,#dica,#exemplos,#sobre,#pares,.tela,#qTipo,#aba-desafio .barra){ display:none !important; }
+    .es-root .card{ border:0; padding:0; } .es-root .rola{ max-height:none; overflow:visible; }
+    .es-root :is(.grafico,.medidas,tr,.conta){ break-inside:avoid; }
+    .es-root details:not([open]){ display:none; }
+    .es-root .stage{ display:block; }
+    .es-root .papel{ border:0; border-radius:0; padding:0; margin:0 !important; font-size:11pt; }
+    .es-root .papel + .papel{ break-before:page; }
+    .es-root .gabarito{ font-size:10pt; } .es-root .gabarito ol{ columns:2; column-gap:9mm; } .es-root .gabarito .rol > *{ padding:0 1.4mm; }
+    .es-root .papel .conta{ overflow:visible; }
+    .es-root .papel .dois{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .es-root .papel .espaco{ height:29mm; }
+    .es-root *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+
+<script>
+// @ts-nocheck — vanilla JS de navegador; as contas ficam em utils/estatistica.js, as questões em
+// utils/estatistica-questoes.js e o desenho em utils/estatistica-figuras.js.
+import { semear, novaSemente } from '../../utils/matematica.js';
+import { MIL, MAX_N, MAX_V, XB, EXEMPLOS, PARES, leDados, escreveDados, paraLink, doLink as valoresDoLink, medidas, paraContas, dentroDaFaixa, compara, casasDe, casasPara, casasQuad, zeros, escreve, escreveRaiz, comAp, txtV, fIgual, contaMedia, contaMediana, contaModa, contaDesvio, contaDm, linhasDesvio } from '../../utils/estatistica.js';
+import { pontos, janelaDe, escala, passoDe, esc } from '../../utils/estatistica-figuras.js';
+import { baixa } from '../../utils/baixa.js';
+import { TIPOS, questao, listaDe, confereItem, confereMonta, respostaDe } from '../../utils/estatistica-questoes.js';
+
+const $ = (id) => document.getElementById(id);
+const raizEl = document.querySelector('.es-root');
+const cria = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
+const ABAS = ['explorar', 'comparar', 'desafio', 'folha'];
+const NOMES = ['Conjunto A', 'Conjunto B'];
+const acha = (l, id) => l.find((x) => x.id === id);
+
+const S = {
+  t: 'explorar', vs: [], tab: false, ex: 'notas', am: false, dm: false, ver: { media: true, mediana: true, faixa: true },
+  par: 'atletas', a: [], b: [], na: '', nb: '',
+  q: '', f: { t: Object.keys(TIPOS), n: 6, tab: false, esp: true, gab: true, s: '1' },
+};
+let base = null;                              // as medidas antes de arrastar: é delas que sai o "era 7"
+
+/* ---------- o gráfico que se arrasta ----------
+   o: { vs, muda(novos, fim), extra(), lim?, fixo? }. Com `lim`, o ponto não sai do intervalo. */
+function quadro(el, o) {
+  const q = { sel: null, jan: null, pega: null, W: 0 };
+  const valores = () => o.vs();
+  q.enquadra = (jan) => { q.jan = jan ?? janelaDe(valores()); };
+  q.passo = () => o.passo ?? passoDe(q.jan, casasDe(valores()));
+  q.render = () => {
+    const W = Math.round(el.clientWidth) || q.W; if (!W || !q.jan) return;
+    q.W = W;
+    const vs = valores(), foco = el.contains(document.activeElement);
+    if (q.sel !== null && q.sel >= vs.length) q.sel = vs.length ? vs.length - 1 : null;
+    el.innerHTML = pontos({ W, vs, jan: q.jan, sel: q.sel, mexe: !o.fixo, ...o.extra() });
+    if (foco) el.querySelector('.pt[tabindex="0"]')?.focus({ preventScroll: true });
+  };
+  if (o.fixo) { el.classList.add('parado'); return q; }
+  const lim = (v) => { const [a, b] = o.lim ?? [-MAX_V * MIL, MAX_V * MIL]; return Math.min(b, Math.max(a, v)); };
+  const poe = (v, fim) => { const vs = [...valores()]; if (vs[q.sel] === v && !fim) return; vs[q.sel] = v; o.muda(vs, fim); };
+  // Ao soltar, a janela cresce se o ponto chegou à borda e se fecha se sobrou espaço demais.
+  q.ajeita = () => {
+    if (o.lim) return;
+    const ideal = janelaDe(valores()), vao = q.jan.b - q.jan.a;
+    if (ideal.a < q.jan.a || ideal.b > q.jan.b || ideal.b - ideal.a < vao * .45) q.jan = ideal;
+  };
+  const noSvg = (e) => { const r = el.firstElementChild.getBoundingClientRect(), k = q.W / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button || !el.firstElementChild) return;
+    const [x, y] = noSvg(e); let melhor = null, d = 26;
+    el.querySelectorAll('.pt').forEach((c) => { const k = Math.hypot(c.getAttribute('cx') - x, c.getAttribute('cy') - y); if (k < d) { d = k; melhor = c; } });
+    if (!melhor) return;
+    e.preventDefault();
+    q.sel = +melhor.dataset.i; q.pega = { id: e.pointerId, dx: melhor.getAttribute('cx') - x, antes: [...valores()], mexeu: false };
+    el.setPointerCapture(e.pointerId); el.classList.add('pega');
+    q.render(); el.querySelector('.pt[tabindex="0"]')?.focus({ preventScroll: true });
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!q.pega || e.pointerId !== q.pega.id) return;
+    const x = Math.min(q.jan.b, Math.max(q.jan.a, escala(q.jan, q.W).x(noSvg(e)[0] + q.pega.dx))), p = q.passo(), v = lim(Math.round(x * MIL / p) * p);
+    if (v === valores()[q.sel]) return;
+    if (!q.pega.mexeu) { q.pega.mexeu = true; o.guarda?.(); }
+    poe(v, false);
+  });
+  const solta = (e) => { if (!q.pega || e.pointerId !== q.pega.id) return; const m = q.pega.mexeu; q.pega = null; el.classList.remove('pega'); if (m) { q.ajeita(); o.muda([...valores()], true); } };
+  el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
+  el.addEventListener('keydown', (e) => {
+    const vs = valores(); if (!e.target.closest('.pt') || !vs.length) return;
+    q.sel ??= +e.target.closest('.pt').dataset.i;
+    const lado = { ArrowLeft: -1, ArrowRight: 1, PageDown: -10, PageUp: 10 }[e.key];
+    if (lado) { e.preventDefault(); o.guarda?.(); const v = lim(vs[q.sel] + lado * q.passo()), n = [...vs]; n[q.sel] = v; if (v / MIL < q.jan.a || v / MIL > q.jan.b) q.jan = janelaDe(n); o.muda(n, true); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const ordem = vs.map((v, i) => i).sort((a, b) => vs[a] - vs[b] || a - b), k = ordem.indexOf(q.sel) + (e.key === 'ArrowUp' ? 1 : -1);
+      q.sel = ordem[Math.min(ordem.length - 1, Math.max(0, k))]; q.render(); return;
+    }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && o.tira) { e.preventDefault(); o.tira(); }
+  });
+  return q;
+}
+
+/* ============================ explorar ============================ */
+const historia = [];
+const guarda = () => { historia.push({ vs: [...S.vs], tab: S.tab, ex: S.ex, base }); if (historia.length > 60) historia.shift(); $('volta').disabled = false; };
+const G = quadro($('graf'), {
+  vs: () => S.vs, guarda, tira: () => tira(),
+  extra: () => ({ ver: S.ver, amostra: S.am }),
+  muda: (vs) => { S.vs = vs; S.ex = null; escreveTexto(); renderExplorar(); },
+});
+const escreveTexto = () => { if (document.activeElement !== $('dados')) $('dados').value = escreveDados(S.vs, S.tab); };
+function carrega(vs, { tab = false, ex = null } = {}) {
+  S.vs = vs; S.tab = tab; S.ex = ex; base = medidas(vs, S.am); G.sel = null; G.enquadra();
+  escreveTexto(); $('leu').textContent = ''; renderExplorar();
+}
+function aviso(r) {
+  const l = [];
+  if (!r.vs.length) l.push('Digite pelo menos um número.');
+  if (r.fora.length) l.push(`Não entendi: ${r.fora.slice(0, 5).join(', ')}${r.fora.length > 5 ? '…' : ''}.`);
+  if (r.arredondou) l.push('Arredondei para três casas decimais.');
+  if (r.cortou) l.push(`Usei só os primeiros ${MAX_N} valores.`);
+  return l.join(' ');
+}
+$('dados').addEventListener('focus', () => { $('dados').dataset.novo = '1'; });
+$('dados').addEventListener('input', () => {
+  if ($('dados').dataset.novo) { guarda(); delete $('dados').dataset.novo; }
+  const r = leDados($('dados').value);
+  S.vs = r.vs; S.tab = r.tabela; S.ex = null; base = medidas(r.vs, S.am); G.sel = null; G.enquadra();
+  $('leu').textContent = aviso(r); renderExplorar();
+});
+$('exemplos').append(...EXEMPLOS.map((x) => { const b = cria('button', { className: 'mini', type: 'button', textContent: x.nome }); b.dataset.e = x.id; return b; }));
+$('exemplos').addEventListener('click', (e) => { const x = acha(EXEMPLOS, e.target.closest('[data-e]')?.dataset.e); if (!x) return; guarda(); const r = leDados(x.d); carrega(r.vs, { tab: r.tabela, ex: x.id }); });
+$('ver').addEventListener('change', (e) => { S.ver[e.target.dataset.v] = e.target.checked; renderExplorar(); });
+$('poe').addEventListener('click', () => {
+  if (S.vs.length >= MAX_N) return;
+  guarda();
+  const p = G.passo(), m = medidas(S.vs), v = m ? Math.round(Number(m.mediana.n) * MIL / Number(m.mediana.d) / p) * p : 5 * MIL;
+  S.vs = [...S.vs, v]; S.ex = null; G.sel = S.vs.length - 1; if (!m) G.enquadra();
+  escreveTexto(); renderExplorar();
+});
+function tira() {
+  if (G.sel === null || !S.vs.length) return;
+  guarda(); S.vs = S.vs.filter((_, i) => i !== G.sel); S.ex = null; G.sel = S.vs.length ? Math.min(G.sel, S.vs.length - 1) : null; G.ajeita(); escreveTexto(); renderExplorar();
+}
+$('tira').addEventListener('click', tira);
+$('volta').addEventListener('click', () => { const h = historia.pop(); if (!h) return; Object.assign(S, { vs: h.vs, tab: h.tab, ex: h.ex }); base = h.base; G.sel = null; G.enquadra(); $('leu').textContent = ''; escreveTexto(); renderExplorar(); });
+$('fq').addEventListener('change', () => { S.tab = $('fq').checked; escreveTexto(); renderExplorar(); });
+$('dm').addEventListener('change', () => { S.dm = $('dm').checked; renderExplorar(); });
+$('am').addEventListener('change', () => { S.am = $('am').value === '1'; base = null; renderExplorar(); });
+
+const textoModa = (m) => { const z = zeros(m.rol); return !m.moda.length ? 'não há' : m.moda.length > 3 ? `${m.moda.length} modas` : m.moda.map((v) => txtV(v, z)).join(' e '); };
+const textoDesvio = (m, c) => (m.desvio ? comAp(escreveRaiz(m.desvio, c)) : '—');
+function tabelaDesvios(m, c, comDm = S.dm, tab = S.tab) {
+  const l = linhasDesvio(m, tab, c, comDm);
+  return { ap: l.ap, html: `<div class="rola"><table class="desvios"><thead><tr>${l.colunas.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.linhas.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${l.soma.map((x) => `<td>${x}</td>`).join('')}</tr></tfoot></table></div>` };
+}
+function renderExplorar() {
+  document.querySelectorAll('#exemplos .mini').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.e === S.ex)));
+  $('sobre').textContent = acha(EXEMPLOS, S.ex)?.nota ?? ''; $('sobre').hidden = !S.ex;
+  document.querySelectorAll('#ver input').forEach((i) => { i.checked = S.ver[i.dataset.v]; });
+  $('fq').checked = S.tab; $('dm').checked = S.dm; $('am').value = S.am ? '1' : '0';
+  G.render();
+  const m = S.vs.length ? paraContas(S.vs, S.am) : null;
+  $('contas').hidden = !m; $('volta').disabled = !historia.length; $('tira').disabled = G.sel === null; $('poe').disabled = S.vs.length >= MAX_N;
+  if (!m) { $('medidas').replaceChildren(); $('frase').textContent = ''; guardaLink(); return; }
+  const c = casasPara(S.vs), era = (x, y, w) => (base && y && !(x === y) ? `era ${w}` : '');
+  const difF = (a, b) => (base && a && b && !fIgual(a, b) ? `era ${comAp(escreve(b, casasPara(base.rol)))}` : '');
+  const blocos = [
+    ['Média', comAp(escreve(m.media, c)), difF(m.media, base?.media), 'var(--media)'],
+    ['Mediana', escreve(m.mediana, c).t, difF(m.mediana, base?.mediana), 'var(--mediana)'],
+    ['Moda', textoModa(m), base ? era(textoModa(m), textoModa(base), textoModa(base)) : ''],
+    [m.div === m.n ? 'Desvio-padrão (σ)' : 'Desvio-padrão (s)', textoDesvio(m, c), base?.desvio && m.desvio && !fIgual(base.variancia, m.variancia) ? `era ${textoDesvio(base, casasPara(base.rol))}` : ''],
+    ['Amplitude', txtV(m.amplitude), base ? era(m.amplitude, base.amplitude, txtV(base.amplitude)) : ''],
+    ['Quantidade', String(m.n), base ? era(m.n, base.n, base.n) : ''],
+  ];
+  $('medidas').innerHTML = blocos.map(([r, v, e, cor]) => `<div><dt${cor ? ` class="c" style="--cor:${cor}"` : ''}>${r}</dt><dd>${v}<small>${e}</small></dd></div>`).join('');
+  $('frase').textContent = frase(m, c);
+  $('cMedia').innerHTML = contaMedia(m, S.tab, c);
+  $('cMediana').innerHTML = contaMediana(m, S.tab, c) + contaModa(m);
+  const t = tabelaDesvios(m, c);
+  $('cDesvio').innerHTML = `<p>Tire a média de cada valor. A soma dessas diferenças é sempre zero, por isso cada uma é elevada ao quadrado.</p>${t.html}`
+    + (t.ap ? '<p class="nota">Os números com ≈ aparecem arredondados, mas as contas usam o valor sem arredondar.</p>' : '')
+    + `<p>A variância é a ${S.am ? 'soma dos quadrados dividida por <i>n</i> − 1' : 'média dos quadrados'}, e o desvio-padrão é a raiz dela.</p>${contaDesvio(m, c)}`
+    + (S.dm ? `<p>O desvio médio usa a distância até a média, sem o sinal.</p>${contaDm(m, c)}` : '');
+  guardaLink();
+}
+function frase(m, c) {
+  if (m.n === 1) return 'Com um valor só, a média e a mediana são iguais a ele.';
+  if (m.amplitude === 0) return 'Todos os valores são iguais: nada se afasta da média, e o desvio-padrão é zero.';
+  const a = Number(m.media.n) / Number(m.media.d) - Number(m.mediana.n) / Number(m.mediana.d), d = m.desvio?.v ?? 0;
+  const lado = Math.abs(a) < d * .02 ? 'Média e mediana ficam praticamente no mesmo lugar.' : a > 0 ? 'A média está à direita da mediana: os valores mais altos a puxam para cima.' : 'A média está à esquerda da mediana: os valores mais baixos a puxam para baixo.';
+  const f = dentroDaFaixa(m); if (f === null) return lado;
+  const v = Number(m.media.n) / Number(m.media.d), w = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: c }).replace('-', '−');
+  return `${lado} Entre ${w(v - d)} e ${w(v + d)}, um desvio para cada lado da média, ${f === 1 ? 'está 1' : `estão ${f}`} dos ${m.n} valores.`;
+}
+
+/* ============================ comparar ============================ */
+const nome = (k) => (S[k].trim() || NOMES[k === 'na' ? 0 : 1]);
+let janPar = null;
+const GP = ['a', 'b'].map((k) => quadro($(k === 'a' ? 'grafA' : 'grafB'), {
+  vs: () => S[k], extra: () => ({ H: 210, nome: nome(`n${k}`), ver: { media: true, mediana: true, faixa: true } }),
+  muda: (vs, fim) => { S[k] = vs; S.par = null; if (document.activeElement !== $(`d${k}`)) $(`d${k}`).value = escreveDados(vs); if (fim) enquadraPar(); renderPar(); },
+}));
+function enquadraPar() { janPar = janelaDe(S.a, S.b); GP.forEach((g) => { g.jan = janPar; }); }
+$('pares').append(...PARES.map((x) => { const b = cria('button', { className: 'mini', type: 'button', textContent: x.nome }); b.dataset.p = x.id; return b; }));
+function carregaPar(x) { Object.assign(S, { par: x.id, na: x.na, nb: x.nb, a: leDados(x.a).vs, b: leDados(x.b).vs }); textosPar(); }
+function textosPar() { $('na').value = S.na; $('nb').value = S.nb; $('da').value = escreveDados(S.a); $('db').value = escreveDados(S.b); $('leuPar').textContent = ''; GP.forEach((g) => { g.sel = null; }); enquadraPar(); }
+$('pares').addEventListener('click', (e) => { const x = acha(PARES, e.target.closest('[data-p]')?.dataset.p); if (x) { carregaPar(x); renderPar(); } });
+for (const k of ['a', 'b']) {
+  $(`d${k}`).addEventListener('input', () => { const r = leDados($(`d${k}`).value); S[k] = r.vs; S.par = null; GP.forEach((g) => { g.sel = null; }); $('leuPar').textContent = aviso(r); enquadraPar(); renderPar(); });
+  $(`n${k}`).addEventListener('input', () => { S[`n${k}`] = $(`n${k}`).value; renderPar(); });
+}
+function renderPar() {
+  document.querySelectorAll('#pares .mini').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === S.par)));
+  $('sobrePar').textContent = acha(PARES, S.par)?.nota ?? ''; $('sobrePar').hidden = !S.par;
+  GP.forEach((g) => g.render());
+  const ms = [medidas(S.a), medidas(S.b)], ns = [nome('na'), nome('nb')];
+  const linha = (rot, faz) => `<tr><th scope="row">${rot}</th>${ms.map((m) => `<td>${m ? faz(m, casasPara(m.rol)) : '—'}</td>`).join('')}</tr>`;
+  $('placar').innerHTML = `<thead><tr><td></td>${ns.map((n) => `<th scope="col">${esc(n)}</th>`).join('')}</tr></thead><tbody>${linha('Quantidade', (m) => m.n)}${linha('Média', (m, c) => comAp(escreve(m.media, c)))}${linha('Mediana', (m, c) => escreve(m.mediana, c).t)}${linha('Variância', (m, c) => comAp(escreve(m.variancia, casasQuad(m, c), 4)))}${linha('Desvio-padrão', textoDesvio)}</tbody>`;
+  $('veredito').textContent = ms[0] && ms[1] ? compara(ms[0], ms[1], ns[0], ns[1]) : '';
+  guardaLink();
+}
+
+/* ============================ desafio ============================ */
+let Q = null, montado = [], feitas = 0, certas = 0, jaFoi = false;
+for (const [k, v] of Object.entries(TIPOS)) $('qTipo').append(new Option(v.nome, k));
+const GQ = quadro($('grafQ'), { vs: () => montado, passo: MIL, lim: [0, 10 * MIL], extra: () => ({ H: 200, ver: {} }), muda: (vs) => { montado = vs; GQ.render(); $('qMsg').textContent = ''; } });
+const figura = (f, W, H, jan) => pontos({ W, H, vs: f.vs, nome: f.nome, jan, ver: {} });
+function novaQ() {
+  semear(novaSemente());
+  const k = S.q || Object.keys(TIPOS)[Math.floor(Math.random() * Object.keys(TIPOS).length)];
+  Q = questao(k); jaFoi = false;
+  if (Q.monta) { const n = Q.monta.n; montado = Array.from({ length: n }, (_, i) => Math.round(i * 10 / (n - 1)) * MIL); GQ.sel = null; GQ.jan = { a: 0, b: 10 }; }
+  renderQ();
+}
+function renderQ() {
+  const larg = Math.min(720, Math.round($('questao').clientWidth) || 600), jan = Q.figs && janelaDe(...Q.figs.map((f) => f.vs));
+  $('questao').innerHTML = Q.html + (Q.figs ? `<div class="grafico parado">${Q.figs.map((f) => figura(f, larg, 170, jan)).join('')}</div>` : '') + (Q.monta ? '<p class="nota">Arraste os pontos até o conjunto servir.</p>' : '');
+  $('grafQ').hidden = !Q.monta;
+  if (Q.monta) GQ.render();
+  $('resposta').className = Q.tipo === 'vf' ? 'frases' : '';
+  $('resposta').replaceChildren(...Q.itens.map((it) => {
+    if (it.tipo === 'num') { const i = cria('input', { type: 'text', inputMode: 'decimal', name: it.id, maxLength: 14 }); return cria('label', {}, `${it.rot}:`, i); }
+    return cria('fieldset', {}, cria('legend', { textContent: it.rot + (Q.tipo === 'vf' ? '' : ':') }), ...it.op.map((o) => cria('label', { className: 'toggle' }, cria('input', { type: 'radio', name: it.id, value: o }), o)));
+  }));
+  if (Q.itens.some((x) => x.tipo === 'num')) $('resposta').append(cria('p', { className: 'nota', textContent: 'Se a conta não for exata, arredonde para duas casas decimais.' }));
+  $('qMsg').textContent = ''; $('qGab').hidden = true; $('qGab').innerHTML = ''; $('qConfere').disabled = false; $('qTipo').value = S.q; placarQ();
+}
+const placarQ = () => { $('qPlacar').textContent = feitas ? `${certas} de ${feitas} certas de primeira` : ''; };
+function conta(certo) { if (jaFoi) return; jaFoi = true; feitas++; if (certo) certas++; placarQ(); }
+function confere() {
+  if (Q.monta) {
+    const r = confereMonta(Q, montado), m = medidas(montado);
+    $('qMsg').textContent = r.certo ? 'Certo! O conjunto serve.' : `Ainda não: a média está em ${comAp(escreve(m.media))} e a mediana em ${escreve(m.mediana).t}.`;
+    conta(r.certo); return;
+  }
+  const campos = Q.itens.map((it) => { const el = it.tipo === 'num' ? $('resposta').elements[it.id] : $('resposta').querySelector(`input[name="${it.id}"]:checked`); return { it, r: el?.value?.trim() ?? '' }; });
+  if (campos.some((c) => !c.r)) { $('qMsg').textContent = campos.length > 1 ? 'Responda a todos os itens antes de conferir.' : 'Escreva a resposta antes de conferir.'; return; }
+  let ok = 0;
+  campos.forEach(({ it, r }) => {
+    const bom = confereItem(it, r); ok += bom;
+    const caixa = $('resposta').querySelector(`[name="${it.id}"]`).closest(it.tipo === 'num' ? 'label' : 'fieldset');
+    caixa.classList.toggle('certo', bom); caixa.classList.toggle('errado', !bom);
+  });
+  $('qMsg').textContent = ok === campos.length ? 'Certo!' : campos.length === 1 ? 'Ainda não. Tente de novo ou veja a resolução.' : `${ok} de ${campos.length} certas. Reveja as marcadas com ✗.`;
+  conta(ok === campos.length);
+}
+$('qConfere').addEventListener('click', confere);
+$('resposta').addEventListener('submit', (e) => { e.preventDefault(); confere(); });
+$('resposta').addEventListener('input', (e) => { const c = e.target.closest('.certo, .errado'); c?.classList.remove('certo', 'errado'); });
+$('qVer').addEventListener('click', () => {
+  jaFoi = true;
+  const resp = Q.itens.length && Q.tipo !== 'vf' ? `<p>${Q.itens.map((it) => `${it.rot}: <b>${respostaDe(it)}</b>`).join(' · ')}</p>` : '';
+  $('qGab').innerHTML = resp + (Q.tipo === 'vf' ? `<ul>${Q.itens.map((it, i) => Q.gab.match(/<li>.*?<\/li>/g)[i].replace('<li>', `<li>${it.rot} `)).join('')}</ul>` : Q.gab); $('qGab').hidden = false;
+});
+$('qOutra').addEventListener('click', novaQ);
+$('qTipo').addEventListener('change', () => { S.q = $('qTipo').value; novaQ(); guardaLink(); });
+
+/* ============================ folha ============================ */
+$('fTipos').append(...Object.entries(TIPOS).map(([k, v]) => cria('label', {}, cria('input', { type: 'checkbox', value: k }), v.nome)));
+const cabeca = (t) => `<h2>${t}</h2>`;
+const nomes = '<div class="nomes"><span>Nome: <i></i></span><span>Turma: <i></i></span><span>Data: <i></i></span></div>';
+function campos(q) {
+  if (q.tipo === 'vf') return q.itens.map((it) => `<div class="frase"><b>(    )</b><span>${it.rot}</span></div>`).join('');
+  if (q.monta) return '<div class="campos"><span>Conjunto: <i style="width:220px;min-width:0"></i></span></div>';
+  if (q.itens[0].tipo === 'num') return `<div class="campos">${q.itens.map((it) => `<span>${it.rot}: <i></i></span>`).join('')}</div>`;
+  return q.itens.map((it) => `<div class="campos"><span>${it.rot}:</span>${it.op.map((o) => `<span><b style="font-weight:400;white-space:pre">(   )</b> ${o}</span>`).join('')}</div>`).join('');
+}
+function emBranco(m, c) {
+  const l = linhasDesvio(m, S.tab, c, false), k = S.tab ? 2 : 1;
+  const tr = (r, tag = 'td') => `<tr>${r.map((x) => `<${tag}>${x}</${tag}>`).join('')}</tr>`;
+  return `<div class="rola"><table class="desvios"><thead>${tr(l.colunas, 'th')}</thead><tbody>${l.linhas.map((r) => tr(r.map((x, i) => (i < k ? x : '')))).join('')}</tbody><tfoot>${tr(l.soma.map((x, i) => (i ? '' : x)))}</tfoot></table></div>`;
+}
+function renderFolha() {
+  const f = S.f;
+  document.querySelectorAll('#fTipos input').forEach((i) => { i.checked = f.t.includes(i.value); });
+  if (document.activeElement !== $('fN')) $('fN').value = f.n;
+  $('fTab').checked = f.tab; $('fEsp').checked = f.esp; $('fGab').checked = f.gab;
+  const m = S.vs.length ? paraContas(S.vs) : null, c = m && casasPara(S.vs), linhas = m ? (S.tab ? m.freq.length : m.n) : 0, cabe = linhas > 0 && linhas <= 24;
+  $('fTab').disabled = !cabe; $('fNota').textContent = cabe ? 'Usa os dados da aba Explorar.' : linhas ? 'A tabela comporta até 24 linhas. Diminua os dados na aba Explorar.' : 'Digite os dados na aba Explorar.';
+  semear(f.s);
+  const qs = f.t.length ? listaDe(Object.keys(TIPOS).filter((k) => f.t.includes(k)), f.n) : [];
+  const larg = 640, itens = [], gab = [];
+  if (f.tab && cabe) {
+    itens.push(`<p>Complete a tabela e calcule a média, a mediana e o desvio-padrão destes dados: <span class="dados">${escreveTabela(m)}</span>.</p>${emBranco(m, c)}<div class="campos"><span>Média: <i></i></span><span>Mediana: <i></i></span><span>Variância: <i></i></span><span>Desvio-padrão: <i></i></span></div>`);
+    gab.push(`<p><b>Média: ${comAp(escreve(m.media, c))} · Mediana: ${escreve(m.mediana, c).t} · Desvio-padrão: ${textoDesvio(m, c)}</b></p>` + contaMedia(m, S.tab, c) + contaMediana(m, S.tab, c) + tabelaDesvios(m, c, false).html + contaDesvio(m, c));
+  }
+  for (const q of qs) {
+    const jan = q.figs && janelaDe(...q.figs.map((x) => x.vs)), folga = f.esp && ['calcular', 'tabela', 'media', 'montar'].includes(q.tipo);
+    itens.push(q.html + (q.figs ? q.figs.map((x) => figura(x, larg, 130, jan)).join('') : '') + (folga ? '<div class="espaco"></div>' : '') + campos(q));
+    const r = q.itens.length && q.tipo !== 'vf' ? `<p><b>${q.itens.map((it) => `${it.rot}: ${respostaDe(it)}`).join(' · ')}</b></p>` : '';
+    gab.push(r + q.gab);
+  }
+  const li = (l) => `<ol>${l.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+  $('papel').innerHTML = itens.length
+    ? `<div class="papel">${cabeca('Média, mediana e desvio-padrão')}${nomes}${li(itens)}</div>${f.gab ? `<div class="papel gabarito">${cabeca('Gabarito')}<div style="height:12px"></div>${li(gab)}</div>` : ''}`
+    : '<div class="papel"><p>Marque pelo menos um tipo de questão ou a tabela dos desvios.</p></div>';
+  $('imprimir').disabled = !itens.length; $('sorteia').disabled = !qs.length;
+  guardaLink();
+}
+const escreveTabela = (m) => { const z = zeros(m.rol); return S.tab ? m.freq.map(({ v, f }) => `<span>${txtV(v, z)} (${f} ${f === 1 ? 'vez' : 'vezes'})</span>`).join('; ') : m.vs.map((v) => `<span>${txtV(v, z)}</span>`).join('; '); };
+$('fTipos').addEventListener('change', () => { S.f.t = [...document.querySelectorAll('#fTipos input:checked')].map((i) => i.value); renderFolha(); });
+$('fN').addEventListener('input', () => { const v = $('fN').valueAsNumber; if (Number.isInteger(v) && v >= 0 && v <= 20) { S.f.n = v; renderFolha(); } });
+$('fN').addEventListener('blur', () => { $('fN').value = S.f.n; });
+for (const [id, k] of [['fTab', 'tab'], ['fEsp', 'esp'], ['fGab', 'gab']]) $(id).addEventListener('change', () => { S.f[k] = $(id).checked; renderFolha(); });
+$('sorteia').addEventListener('click', () => { S.f.s = String(novaSemente()); renderFolha(); });
+$('imprimir').addEventListener('click', () => window.print()); $('imprimeTela').addEventListener('click', () => window.print());
+
+/* ============================ link ============================
+   Os nomes escritos à mão ficam fora: podem ser de alunos. */
+const FL = [['media', 'm'], ['mediana', 'd'], ['faixa', 'f']];
+function montaLink() {
+  const p = new URLSearchParams({ t: S.t });
+  if (S.t === 'comparar') { if (S.par) p.set('p', S.par); else { p.set('a', paraLink(S.a)); p.set('b', paraLink(S.b)); } return p; }
+  if (S.t === 'desafio') { if (S.q) p.set('q', S.q); return p; }
+  if (S.t === 'explorar' || S.f.tab) { if (S.ex) p.set('e', S.ex); else p.set('d', paraLink(S.vs)); if (S.tab) p.set('fq', '1'); }
+  if (S.t === 'explorar') { p.set('v', FL.map(([k, l]) => (S.ver[k] ? l : '')).join('') || '0'); if (S.am) p.set('am', '1'); if (S.dm) p.set('dm', '1'); }
+  if (S.t === 'folha') { const f = S.f; p.set('k', f.t.join('.')); p.set('n', f.n); p.set('o', (f.tab ? 't' : '') + (f.esp ? 'e' : '') + (f.gab ? 'g' : '') || '0'); p.set('s', f.s); }
+  return p;
+}
+let espera = 0;
+const guardaLink = () => { clearTimeout(espera); espera = setTimeout(() => history.replaceState(null, '', `#${montaLink()}`), 300); };
+function leLink(h) {
+  const p = new URLSearchParams(h);
+  S.t = ABAS.includes(p.get('t')) ? p.get('t') : 'explorar';
+  const ex = acha(EXEMPLOS, p.get('e')), d = p.has('d') ? valoresDoLink(p.get('d')) : [];
+  if (d.length && !ex) Object.assign(S, { vs: d, tab: p.get('fq') === '1', ex: null });
+  else { const x = ex ?? EXEMPLOS[0], r = leDados(x.d); Object.assign(S, { vs: r.vs, ex: x.id, tab: p.has('e') ? p.get('fq') === '1' : r.tabela }); }
+  if (p.has('v')) for (const [k, l] of FL) S.ver[k] = p.get('v').includes(l);
+  S.am = p.get('am') === '1'; S.dm = p.get('dm') === '1';
+  const a = valoresDoLink(p.get('a')), b = valoresDoLink(p.get('b'));
+  if (a.length && b.length) { Object.assign(S, { par: null, a, b, na: '', nb: '' }); textosPar(); } else carregaPar(acha(PARES, p.get('p')) ?? PARES[0]);
+  S.q = TIPOS[p.get('q')] ? p.get('q') : '';
+  const f = S.f, tipos = (p.get('k') ?? '').split('.').filter((k) => TIPOS[k]), n = Number(p.get('n'));
+  if (p.has('k')) f.t = tipos;
+  if (p.has('n') && Number.isInteger(n) && n >= 0 && n <= 20) f.n = n;
+  if (p.has('o')) { const o = p.get('o'); f.tab = o.includes('t'); f.esp = o.includes('e'); f.gab = o.includes('g'); }
+  if (/^\w{1,12}$/.test(p.get('s') ?? '')) f.s = p.get('s');
+}
+
+/* ============================ página ============================ */
+function aba(t, foco = false) {
+  S.t = t;
+  for (const x of ABAS) $(`aba-${x}`).hidden = x !== t;
+  document.querySelectorAll('.fam').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  for (const id of ['copiaImg', 'png']) $(id).hidden = !['explorar', 'comparar'].includes(t);
+  $('imprimeTela').hidden = t === 'folha' || t === 'desafio';
+  ({ explorar: renderExplorar, comparar: renderPar, desafio: () => (Q ? renderLargura() : novaQ()), folha: renderFolha })[t]();
+  guardaLink();
+}
+const renderLargura = () => { if (Q.monta) GQ.render(); };
+document.querySelector('.familias').addEventListener('click', (e) => { const t = e.target.closest('[data-t]')?.dataset.t; if (t) aba(t); });
+async function recado(b, faz) { const antes = (b.dataset.rotulo ??= b.textContent); try { b.textContent = await faz(); } catch { b.textContent = 'Não deu certo'; } setTimeout(() => { b.textContent = antes; }, 1800); }
+function imagem() {
+  if (S.t === 'explorar') return { w: 760, h: 260, svg: pontos({ W: 760, H: 260, vs: S.vs, jan: G.jan, ver: S.ver, amostra: S.am }) };
+  const d = [S.a, S.b].map((vs, i) => pontos({ W: 760, H: 220, vs, jan: janPar, nome: nome(i ? 'nb' : 'na'), ver: { media: true, mediana: true, faixa: true } }));
+  return { w: 760, h: 440, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440">${d.map((s, i) => s.replace('<svg ', `<svg y="${i * 220}" `)).join('')}</svg>` };
+}
+async function pngBlob() {
+  const { w, h, svg } = imagem(), img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    img.src = url; await img.decode();
+    const c = document.createElement('canvas'); c.width = w * 3; c.height = h * 3;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro()), 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+$('link').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${montaLink()}`); return 'Copiado'; }));
+$('copiaImg').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]); return 'Copiada'; }));
+$('png').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(await pngBlob(), 'grafico-de-pontos.png')));
+
+const abre = () => { leLink(location.hash.slice(1)); historia.length = 0; base = medidas(S.vs, S.am); G.sel = null; G.enquadra(); $('dados').value = escreveDados(S.vs, S.tab); aba(S.t); };
+addEventListener('hashchange', abre);
+let largura = 0;
+new ResizeObserver(() => {
+  const w = Math.round(raizEl.clientWidth); if (!w || w === largura || matchMedia('print').matches) return; largura = w;
+  if (S.t === 'explorar') G.render(); else if (S.t === 'comparar') GP.forEach((g) => g.render()); else if (S.t === 'desafio' && Q) renderLargura();
+}).observe(raizEl);
+abre();
+</script>

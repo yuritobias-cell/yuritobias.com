@@ -1,0 +1,102 @@
+{
+  "2027-7ano": [
+    {
+      "tema": "Números inteiros e racionais",
+      "itens": [
+        { "ferramenta": "gerador-inteiros-e-fracoes", "ajuste": "?conjuntos=int&nivel=basico", "titulo": "Lista de números inteiros, nível introdutório", "nota": "Contas com sinal e expressões curtas. O gabarito comentado mostra cada linha." },
+        { "ferramenta": "gerador-inteiros-e-fracoes", "ajuste": "?tipos=soma,equiv,conv,parte&conjuntos=frac&nivel=basico&neg=0", "titulo": "Lista de frações para retomar o 6º ano", "nota": "Só frações positivas: equivalentes, soma, número misto, decimal e fração de uma quantidade." },
+        { "ferramenta": "cifrador-silabico", "ajuste": "#cifra=contas&conta=inteiros", "titulo": "Mensagem secreta com números negativos", "nota": "Cada conta com inteiros revela uma letra. Dá para escolher outro texto e imprimir a ficha." },
+        { "ferramenta": "malhas-para-imprimir", "ajuste": "?tipos=reta&divisoes=4", "titulo": "Reta numérica para imprimir", "nota": "Com a unidade dividida em partes iguais, para marcar frações e decimais." }
+      ]
+    },
+    {
+      "tema": "Equações",
+      "itens": [
+        { "ferramenta": "gerador-equacoes", "ajuste": "?tipos=eq1&nivel=basico", "titulo": "Equações do 1º grau, nível introdutório", "nota": "Uma lista nova a cada sorteio, com gabarito para conferir." },
+        { "material": "2026/9ano/02", "nota": "Equações e problemas curtos, com gabarito. Vale tentar depois da lista introdutória." }
+      ]
+    },
+    {
+      "tema": "Proporcionalidade",
+      "itens": [
+        { "ferramenta": "gerador-regra-de-tres-e-porcentagem", "ajuste": "?tipos=grandezas,direta,inversa&nivel=basico&quadro=1", "titulo": "Lista de regra de três, nível introdutório", "nota": "Primeiro, decidir se as grandezas são diretas ou inversas. Cada problema traz a tabela em branco para organizar os dados." },
+        { "ferramenta": "gerador-regra-de-tres-e-porcentagem", "ajuste": "?tipos=calc,forma,final&nivel=basico", "titulo": "Lista de porcentagem, nível introdutório", "nota": "Calcular porcentagens, passar para fração e decimal e achar o preço com desconto." },
+        { "ferramenta": "explorador-de-funcoes", "ajuste": "#f=afim&a=2&b=0", "titulo": "O gráfico de duas grandezas proporcionais", "nota": "A reta passa pela origem: quando x dobra, y também dobra. Mude o valor de a e compare." },
+        { "ferramenta": "cifrador-silabico", "ajuste": "#cifra=contas&conta=porcentagem", "titulo": "Mensagem secreta com porcentagem", "nota": "Cada porcentagem calculada revela uma letra." }
+      ]
+    },
+    {
+      "tema": "Geometria",
+      "itens": [
+        { "ferramenta": "desenhos-no-plano-cartesiano", "titulo": "Desenho secreto no plano cartesiano", "nota": "Marque os pontos, ligue na ordem e descubra a figura." },
+        { "ferramenta": "transformacoes-geometricas", "nota": "Arraste a figura e veja a translação, a rotação e a simetria acontecerem." },
+        { "material": "2026/1em/23", "nota": "Complemento, suplemento e retas paralelas. É do Ensino Médio: comece pelas primeiras questões." }
+      ]
+    }
+  ],
+  "2027-2em-integrado": [
+    {
+      "tema": "Trigonometria",
+      "itens": [
+        { "ferramenta": "circunferencia-trigonometrica", "nota": "Arraste o ponto e veja seno, cosseno e tangente em graus ou radianos." },
+        { "material": "2026/9ano/19", "nota": "Para retomar as razões no triângulo retângulo." },
+        { "material": "2026/2em/03", "nota": "Conversão entre graus e radianos e arcos côngruos." }
+      ]
+    },
+    {
+      "tema": "Funções trigonométricas",
+      "itens": [
+        { "ferramenta": "explorador-de-funcoes", "ajuste": "#f=sen", "titulo": "Gráfico do seno", "nota": "Mude os coeficientes e observe a amplitude, o período e o deslocamento." },
+        { "ferramenta": "malhas-para-imprimir", "ajuste": "?tipos=trigonometrico", "titulo": "Eixos em π para imprimir", "nota": "Folha pronta para esboçar seno e cosseno à mão." }
+      ]
+    },
+    {
+      "tema": "Sistemas lineares",
+      "itens": [
+        { "ferramenta": "gerador-sistemas", "ajuste": "?nivel=basico", "titulo": "Sistemas 2×2, nível introdutório", "nota": "Uma lista nova a cada sorteio, com o gabarito passo a passo se você quiser." },
+        { "material": "2026/1em/15", "nota": "Equações e sistemas do 1º grau, para retomar antes do 3×3." },
+        { "material": "2026/2em/09", "nota": "Sistemas 3×3 por escalonamento." }
+      ]
+    }
+  ],
+  "2027-3em": [
+    {
+      "tema": "Geometria espacial",
+      "itens": [
+        { "ferramenta": "simulador-poliedros", "nota": "Gire o sólido, abra a planificação e conte faces, arestas e vértices." },
+        { "ferramenta": "principio-de-cavalieri", "nota": "Por que sólidos bem diferentes podem ter o mesmo volume." },
+        { "material": "2026/2em/25", "nota": "Paralelepípedo, cubo e outros prismas." },
+        { "material": "2026/9ano/24", "nota": "Prismas, pirâmides, cilindros e cones, com capacidade em litros." }
+      ]
+    },
+    {
+      "tema": "Geometria analítica",
+      "itens": [
+        { "ferramenta": "reta-e-circunferencia", "nota": "Arraste os pontos e veja a equação da reta mudar, com distância, ponto médio e as contas ao lado." },
+        { "ferramenta": "reta-e-circunferencia", "ajuste": "#t=retacirc&e=1&v=0", "titulo": "Secante, tangente ou externa?", "nota": "A reta e a circunferência no mesmo plano, com a distância do centro comparada ao raio." },
+        { "ferramenta": "reta-e-circunferencia", "ajuste": "#t=folha&k=distancia.equacao.pontoreta.centro.retacirc.desenhar&n=6&o=eg&s=1", "titulo": "Folha de reta e circunferência", "nota": "Seis questões sorteadas, com espaço para resolver e gabarito." },
+        { "ferramenta": "explorador-de-funcoes", "ajuste": "#f=afim", "titulo": "A reta no plano cartesiano", "nota": "Arraste a reta e acompanhe a inclinação e o ponto em que ela corta cada eixo." },
+        { "ferramenta": "transformacoes-geometricas", "nota": "Vetores, rotação e simetria, com a regra que age nas coordenadas." }
+      ]
+    },
+    {
+      "tema": "Estatística",
+      "itens": [
+        { "ferramenta": "media-mediana-e-desvio", "nota": "Arraste os pontos e veja média, mediana e desvio-padrão responderem, com as contas ao lado." },
+        { "ferramenta": "media-mediana-e-desvio", "ajuste": "#t=comparar&p=atletas", "titulo": "Mesma média, desvios diferentes", "nota": "Dois conjuntos na mesma reta, para discutir quem é mais regular." },
+        { "ferramenta": "media-mediana-e-desvio", "ajuste": "#t=folha&k=calcular.tabela.media.muda.comparar.vf&n=6&o=eg&s=1", "titulo": "Folha de média, mediana e desvio", "nota": "Seis questões sorteadas, com espaço para resolver e gabarito." },
+        { "ferramenta": "pluviometria-biomas", "nota": "Leitura de gráficos: a chuva mês a mês em cada bioma brasileiro." },
+        { "analise": "censo-escolar-2025", "nota": "Dados reais das escolas do Brasil, para filtrar e comparar." }
+      ]
+    },
+    {
+      "tema": "Revisão para o ENEM",
+      "itens": [
+        { "ferramenta": "gerador-regra-de-tres-e-porcentagem", "ajuste": "?tipos=razao,composta,prob,antes,seguidas", "titulo": "Lista de proporção e porcentagem", "nota": "Escala, regra de três composta e variações seguidas, com gabarito." },
+        { "material": "2026/1em/13", "nota": "Questões do ENEM sobre conjuntos, áreas e circunferências." },
+        { "material": "2026/2em/13", "nota": "Questões do ENEM sobre análise combinatória e probabilidade." },
+        { "material": "2026/2em/27", "nota": "As 45 questões de Matemática resolvidas. O arquivo é grande, com 14 MB." }
+      ]
+    }
+  ]
+}

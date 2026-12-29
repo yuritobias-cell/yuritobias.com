@@ -1,0 +1,98 @@
+---
+titulo: "Trigonometria no Triângulo Retângulo"
+descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre razões trigonométricas no triângulo retângulo: calcular seno, cosseno, tangente e cotangente dos ângulos agudos e encontrar os catetos a partir da hipotenusa e de uma razão."
+resumo: "Seno, cosseno, tangente e cotangente no triângulo retângulo e cálculo dos catetos: lista do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "02"
+instrucoes: "Resolva as questões diretamente no seu caderno."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g30/1"
+    titulo: "Seno, cosseno e tangente para mover"
+    nota: "Arraste o ponto entre 0° e 90° e veja as três razões mudarem com o ângulo."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Dado o triângulo <i>ABC</i>, retângulo em <i>A</i>, calcule:
+
+   <Figuras>
+     <Geo pontos={{ A: [0, 0], B: [12, 0], C: [0, 9] }}
+          poligonos={[['A', 'B', 'C']]}
+          nomes={['A', 'B', 'C']}
+          medidas={[{ de: 'A', para: 'C', texto: '9' }, { de: 'A', para: 'B', texto: '12' }, { de: 'C', para: 'B', texto: '15' }]}
+          retos={[['B', 'A', 'C']]}
+          tamanho={180}
+          descricao="Triângulo ABC, retângulo em A: AC, vertical, mede 9; AB, horizontal, mede 12; a hipotenusa BC mede 15" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li>sen <i>B̂</i></li>
+     <li>cos <i>B̂</i></li>
+     <li>tg <i>B̂</i></li>
+     <li>cotg <i>B̂</i></li>
+     <li>sen <i>Ĉ</i></li>
+     <li>cos <i>Ĉ</i></li>
+     <li>tg <i>Ĉ</i></li>
+     <li>cotg <i>Ĉ</i></li>
+   </Alt>
+
+1. Dado o triângulo retângulo <i>CDE</i>, reto em <i>C</i>, calcule:
+
+   <Figuras>
+     <Geo pontos={{ E: [0, 0], C: [4, 0], D: [4, 2] }}
+          poligonos={[['E', 'C', 'D']]}
+          nomes={['E', 'C', 'D']}
+          medidas={[{ de: 'E', para: 'C', texto: '4' }, { de: 'C', para: 'D', texto: '2' }]}
+          retos={[['E', 'C', 'D']]}
+          tamanho={180}
+          descricao="Triângulo CDE, retângulo em C: EC, horizontal, mede 4 e CD, vertical, mede 2; a medida da hipotenusa DE não é dada" />
+   </Figuras>
+
+   <Alt cols={4}>
+     <li>sen <i>D̂</i></li>
+     <li>cos <i>D̂</i></li>
+     <li>tg <i>D̂</i></li>
+     <li>cotg <i>D̂</i></li>
+     <li>sen <i>Ê</i></li>
+     <li>cos <i>Ê</i></li>
+     <li>tg <i>Ê</i></li>
+     <li>cotg <i>Ê</i></li>
+   </Alt>
+
+1. Calcule as razões trigonométricas seno, cosseno, tangente e cotangente dos ângulos agudos do triângulo retângulo em que um dos catetos mede 3 e a hipotenusa 2<Raiz>3</Raiz>.
+
+1. Num triângulo <i>ABC</i> reto em <i>A</i>, determine as medidas dos catetos, sabendo que a hipotenusa vale 50 e sen <i>B̂</i> = <Frac n="4" d="5" />.
+
+1. Na figura abaixo, a hipotenusa mede 2<Raiz>17</Raiz> e cos <i>B̂</i> = <Frac><Fragment slot="n">2<Raiz>51</Raiz></Fragment><Fragment slot="d">17</Fragment></Frac>. Calcule os catetos.
+
+   <Figuras>
+     <Geo pontos={{ A: [0, 0], B: [0, 88], C: [141, 0] }}
+          poligonos={[['A', 'B', 'C']]}
+          nomes={['A', 'B', 'C']}
+          medidas={[{ de: 'B', para: 'C', texto: '2√17' }]}
+          retos={[['B', 'A', 'C']]}
+          tamanho={180}
+          descricao="Triângulo ABC, retângulo em A, com B acima de A e C à direita; a hipotenusa BC mede 2 raiz de 17" />
+   </Figuras>
+
+<Gabarito>
+  **1.** a) <Frac n="3" d="5" />; b) <Frac n="4" d="5" />; c) <Frac n="3" d="4" />; d) <Frac n="4" d="3" />; e) <Frac n="4" d="5" />; f) <Frac n="3" d="5" />; g) <Frac n="4" d="3" />; h) <Frac n="3" d="4" />
+
+  **2.** A hipotenusa mede 2<Raiz>5</Raiz>.<br />
+  a) <Frac><Fragment slot="n">2<Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac>; b) <Frac><Fragment slot="n"><Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac>; c) 2; d) <Frac n="1" d="2" />; e) <Frac><Fragment slot="n"><Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac>; f) <Frac><Fragment slot="n">2<Raiz>5</Raiz></Fragment><Fragment slot="d">5</Fragment></Frac>; g) <Frac n="1" d="2" />; h) 2
+
+  **3.** O outro cateto mede <Raiz>3</Raiz>.<br />
+  Ângulo oposto ao cateto 3 (60°): seno <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>, cosseno <Frac n="1" d="2" />, tangente <Raiz>3</Raiz> e cotangente <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac><br />
+  Ângulo oposto ao cateto <Raiz>3</Raiz> (30°): seno <Frac n="1" d="2" />, cosseno <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>, tangente <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac> e cotangente <Raiz>3</Raiz>
+
+  **4.** <i>AC</i> = 40 e <i>AB</i> = 30
+
+  **5.** <i>AB</i> = 4<Raiz>3</Raiz> e <i>AC</i> = 2<Raiz>5</Raiz>
+</Gabarito>

@@ -5,7 +5,7 @@ import '../../styles/matematica.css';
 
 <Layout
   title="Circunferência Trigonométrica"
-  description="Circunferência trigonométrica interativa: seno, cosseno, tangente, secante, cossecante e cotangente como segmentos, em graus ou radianos, com valores exatos. Mais de uma volta, simétricos, equações e inequações, desafios e folha para completar."
+  description="Circunferência trigonométrica interativa: seno, cosseno e tangente em graus ou radianos, com valores exatos, equações, desafios e folha para imprimir."
 >
   <div class="ct-root" role="main">
     <header class="masthead">
@@ -139,7 +139,7 @@ import '../../styles/matematica.css';
   /* Escopado sob .ct-root. A fração e o radical vêm de src/styles/matematica.css, a mesma
      folha das geradoras. */
   .ct-root{
-    --ink:#1C1917; --muted:#6B645D; --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
+    --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
     --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
     --mat:'STIX Two Text',Cambria,'Times New Roman',Times,serif;   /* algarismos alinhados: na Georgia o zero parece a letra o */
     font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; color:var(--ink);
@@ -290,6 +290,7 @@ import {
   RELS, NOTAVEIS, leValor, numK, exK, textoK, resolve, porque, desafio,
 } from '../../utils/trigonometria.js';
 import { COR, quadro, desenhaCirculo, desenhaGrafico, janelaGrafico, folha, FOLHA } from '../../utils/circunferencia.js';
+import { baixa } from '../../utils/baixa.js';
 
 const $ = (id) => document.getElementById(id);
 const PADRAO = () => ({ modo: 'ang', a: graus(30), un: 'g', fn: 'sen', ver: new Set('ti'), rel: 'eq', k: leValor('1/2'), folha: 'ebbb' });
@@ -534,7 +535,6 @@ async function pngBlob() {
     return await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro()), 'image/png'));
   } finally { URL.revokeObjectURL(url); }
 }
-function baixa(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'Baixado'; }
 for (const id of ['link', 'linkFolha']) $(id).addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${paraLink()}`); return 'Copiado'; }));
 $('copiaImg').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]); return 'Copiada'; }));
 $('png').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(await pngBlob(), 'circunferencia.png')));

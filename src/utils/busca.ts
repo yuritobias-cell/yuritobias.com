@@ -1,14 +1,14 @@
 /* Índice da busca do site, montado no build a partir das mesmas fontes que
    alimentam as páginas — manifestos das séries, das análises e das ferramentas,
-   mais a coleção do blog. Nada é catalogado à mão: material novo no JSON entra
-   na busca sozinho.
+   mais a coleção do blog. Material novo no JSON entra na busca sozinho; à mão,
+   só os sinônimos (src/data/sinonimos.json) e os `termos` de cada ferramenta.
 
    O índice é servido como um JSON estático em /busca-index.json e filtrado no
-   navegador (ver src/pages/busca.astro). São ~150 entradas de título e
-   descrição: não vale carregar um motor de busca para isso, nem mandar o que
-   o visitante digita para lugar nenhum. */
+   navegador (ver src/utils/procura.js). São ~180 entradas de título e
+   descrição: não vale carregar um motor de busca de terceiros para isso, nem
+   mandar o que o visitante digita para lugar nenhum. */
 import { getCollection } from 'astro:content';
-import { series, urlSerie } from './materiais';
+import { series, urlPdf, urlSerie } from './materiais';
 import { analisesPublicadas } from './analises';
 import { ferramentas } from './ferramentas';
 import { assuntos } from './assuntos';
@@ -68,7 +68,7 @@ export async function montarIndice(): Promise<ItemBusca[]> {
   for (const f of ferramentas) {
     itens.push({
       t: f.titulo, d: f.descricao, u: `/ferramentas/${f.slug}`, s: 'Ferramenta', c: f.assunto,
-      x: textoDeAssuntos(f.assuntos) || undefined,
+      x: [f.termos ?? '', textoDeAssuntos(f.assuntos)].join(' ').trim() || undefined,
     });
   }
 
@@ -80,7 +80,6 @@ export async function montarIndice(): Promise<ItemBusca[]> {
   for (const serie of series) {
     const base = urlSerie(serie);
     const arquivo = serie.arquivada ? ` · ${serie.ano}` : '';
-    const pdf = (nome?: string) => (nome ? `/materiais/${serie.pastaPdf}/${nome}` : undefined);
 
     itens.push({
       t: serie.tituloLongo,
@@ -108,8 +107,8 @@ export async function montarIndice(): Promise<ItemBusca[]> {
           u: html ? urlLista(html) : base,
           s: 'Material',
           c: `${serie.titulo} · ${grupo}${arquivo}`,
-          x: [apostila, topicos, textoDeAssuntos(m.assuntos)].join(' ').trim() || undefined,
-          p: pdf(m.arquivo),
+          x: [apostila, topicos, textoDeAssuntos(m.assuntos), m.arquivo ? 'PDF' : ''].join(' ').trim() || undefined,
+          p: urlPdf(serie, m),
         });
       }
     }

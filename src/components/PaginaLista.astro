@@ -6,6 +6,7 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/matematica.css';
 import { materialDaLista, type Lista } from '../utils/listas';
 import { assuntos as todosAssuntos } from '../utils/assuntos';
+import { abreFerramenta, ferramentas } from '../utils/ferramentas';
 import { render } from 'astro:content';
 
 interface Props { lista: Lista }
@@ -18,6 +19,15 @@ const nomeSerie = serie.arquivada ? `${serie.titulo} · ${serie.ano}` : serie.ti
 // Os assuntos são os do material no JSON da série — uma fonte só.
 const marcados = new Set(material.assuntos ?? []);
 const assuntos = todosAssuntos.filter((a) => marcados.has(a.slug));
+
+/* "Para treinar mais": as ferramentas do mesmo assunto, do `treino` do frontmatter. */
+const treino = (lista.data.treino ?? []).map((t) => ({ ...abreFerramenta(t, `[listas/${lista.id}]`), nota: t.nota }));
+
+/* Lista com o mesmo nome de um assunto ou de uma ferramenta ("Conjuntos", por exemplo):
+   na aba e no Google, o título diz qual das páginas é esta. */
+const { titulo } = lista.data;
+const homonima = todosAssuntos.some((a) => a.nome === titulo) || ferramentas.some((f) => f.titulo === titulo);
+const tituloDaAba = homonima ? `${titulo} — Lista de exercícios` : titulo;
 
 /* Declarar a lista como material didático é o que faz um buscador entender que
    a página é um exercício de matemática de uma série, e não um texto qualquer. */
@@ -48,7 +58,7 @@ const schema = [
 ];
 ---
 
-<Layout title={lista.data.titulo} description={lista.data.descricao} schema={schema}>
+<Layout title={tituloDaAba} description={lista.data.resumo ?? lista.data.descricao} schema={schema}>
   <main>
     <nav class="breadcrumb">
       <a href="/materiais">Materiais</a>
@@ -85,13 +95,27 @@ const schema = [
       <Content />
     </article>
 
+    {treino.length > 0 && (
+      <section class="treino" aria-labelledby="treinar-mais">
+        <h2 id="treinar-mais">Para treinar mais</h2>
+        <ul>
+          {treino.map((t) => (
+            <li>
+              <a href={t.url}>{t.titulo}</a>
+              <p>{t.nota}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <footer class="rodape">
       <p>
         {serie.tituloLongo} · Prof. Yuri Tobias · Escola SESI Poços de Caldas.
         Esta lista está sob <a href="/para-professores">CC BY-NC-SA 4.0</a> —
         use e adapte em sala de aula, com atribuição.
       </p>
-      <p><a href={urlSerie}>← Todos os materiais de {nomeSerie}</a></p>
+      <p class="volta"><a href={urlSerie}>← Todos os materiais de {nomeSerie}</a></p>
     </footer>
   </main>
 </Layout>
@@ -283,6 +307,9 @@ const schema = [
   @media (max-width: 560px) {
     .lista :global(ol.alt) { grid-template-columns: 1fr; }
   }
+  /* O enunciado que continua depois dos itens não encosta no último deles. */
+  .lista :global(ol.alt + p),
+  .lista :global(ul + p) { margin-top: 0.7rem; }
 
   /* Listas sem numeração — o `itemize` do LaTeX */
   .lista :global(ul) {
@@ -316,6 +343,8 @@ const schema = [
 
   /* Tabela de dados da questão — o `tabular` com \hline do LaTeX. A legenda
      existe para o leitor de tela; na tela ela fica discreta, sob a tabela. */
+  /* Link para fora do site no corpo da lista — um vídeo que a folha traz em QR. */
+  .lista :global(a.fora) { color: var(--accent); text-decoration: underline; }
   .lista :global(table.tabela) {
     border-collapse: collapse;
     margin: 0.8rem auto;
@@ -340,8 +369,50 @@ const schema = [
   /* Célula em branco é para o aluno completar: precisa de corpo para escrever. */
   .lista :global(table.tabela td:empty) { min-width: 2.8rem; height: 2rem; }
   .lista :global(table.tabela tbody th) { font-weight: 400; text-align: left; }
+  /* Tabela de muitas colunas: aperta no celular para não passar da tela. */
+  @media (max-width: 480px) {
+    .lista :global(table.larga) { font-size: 0.85rem; }
+    .lista :global(table.larga th),
+    .lista :global(table.larga td) { padding: 0.3rem 0.35rem; }
+    .lista :global(table.larga td:empty) { min-width: 1.6rem; }
+  }
   .lista :global(table.tabela thead),
   .lista :global(table.tabela tfoot) { background: white; }
+
+  .lista :global(table.tabela input) { accent-color: var(--accent); vertical-align: middle; }
+
+  /* Partes da lista ("Parte 1 – Prismas"); a numeração segue de uma para a outra. */
+  .lista :global(> h2) {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 2.6rem 0 0.9rem;
+    break-after: avoid;
+  }
+  .lista :global(> h2:first-child) { margin-top: 0; }
+
+  /* O itálico invade o expoente: em f⁻¹, o sinal encostava no gancho do f. */
+  .lista :global(i + sup) { margin-left: 0.08em; }
+
+  /* Função composta, f ∘ g: na fonte do texto o ∘ sai do tamanho de um ponto
+     de multiplicação; aqui o círculo é desenhado e o caractere fica escondido
+     (continua valendo para copiar e para o leitor de tela). */
+  .lista :global(.comp) {
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0.2em;
+    border: 0.075em solid currentColor;
+    border-radius: 50%;
+    vertical-align: 0.13em;
+    overflow: hidden;
+    text-indent: 2em;
+    white-space: nowrap;
+  }
+
+  /* Parênteses da altura da fração: sen(πt/3) com o arco empilhado. */
+  .lista :global(.par) { font-size: 1.9em; font-weight: 300; line-height: 0; vertical-align: -0.12em; }
 
   /* Texto-base citado (notícia, trecho de prova) — o `quote` do LaTeX. */
   .lista :global(blockquote) {
@@ -365,7 +436,32 @@ const schema = [
   .lista :global(em) { font-style: italic; }
   .lista :global(sup) { font-size: 0.7em; vertical-align: 0.45em; }
   .lista :global(sub) { font-size: 0.7em; vertical-align: -0.25em; }
+  /* O Tailwind já desloca sup e sub com top/bottom; somado ao vertical-align,
+     o expoente subia em dobro e encostava na linha de cima. */
+  .lista :global(sup:not(.rad-i)) { top: 0; }
+  .lista :global(sub) { bottom: 0; }
   .lista :global(i) { font-style: italic; }
+
+  /* Fração dentro da raiz: o sinal cresce até a altura dela, senão a barra
+     corta o numerador. */
+  .lista :global(.rad:has(.rad-b .fr)) {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 2em;
+    line-height: 1;
+  }
+  .lista :global(.rad:has(.rad-b .fr) .rad-b) { font-size: 0.5em; padding-top: 0.12em; }
+
+  /* ---------- as ferramentas do mesmo assunto ---------- */
+  .treino { margin-top: 3rem; }
+  .treino h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .treino ul { list-style: none; border-top: 1px solid var(--rule); }
+  .treino li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .treino li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .treino a { font-size: 0.98rem; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .treino a:hover { text-decoration-thickness: 2px; }
+  .treino p { font-size: 0.88rem; color: var(--ink); line-height: 1.55; margin-top: 0.25rem; }
 
   .rodape {
     margin-top: 3.5rem;
@@ -390,8 +486,15 @@ const schema = [
     @page { size: A4; margin: 15mm; }
     :global(body > nav), :global(body > footer) { display: none !important; }
     main { max-width: none; padding: 0; animation: none; }
-    .breadcrumb, .acoes, .assuntos { display: none !important; }
-    .lista :global(> ol > li) { break-inside: avoid; }
-    .rodape { margin-top: 1.5rem; }
+    /* No papel não servem o aviso de arquivo nem o link de volta: eram eles que
+       empurravam o rodapé, sozinho, para mais uma folha. */
+    .breadcrumb, .acoes, .assuntos, .treino, .aviso, .volta { display: none !important; }
+    .lista :global(> ol > li), .lista :global(> .lembrete) { break-inside: avoid; }
+    /* Questões um pouco mais juntas e rodapé baixo: sem isto, algumas listas
+       gastavam uma folha a mais só com as duas linhas do rodapé. */
+    .lista :global(> ol) { gap: 1.2rem; }
+    .lista :global(.figuras) { margin-block: 0.4rem 0; }
+    .instrucoes { margin-bottom: 1.4rem; }
+    .rodape { margin-top: 0.6rem; padding-top: 0.4rem; font-size: 0.72rem; line-height: 1.45; break-inside: avoid; break-before: avoid; }
   }
 </style>

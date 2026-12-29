@@ -1,13 +1,25 @@
 ---
 titulo: "Funções: Raízes e Ponto de Máximo ou Mínimo"
 descricao: "Lista de exercícios do 9º ano sobre funções afim e quadrática: calcular raízes, encontrar o ponto de máximo ou mínimo e analisar a altura de uma bola lançada para cima."
+resumo: "Funções afim e quadrática: raízes, ponto de máximo ou mínimo e altura de uma bola lançada para cima. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "15"
 instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=-1&b=2&c=3"
+    titulo: "Gráfico da função do 2º grau"
+    nota: "Raízes e vértice aparecem no gráfico. Troque a, b e c pelos da questão e confira a sua conta."
+  - ferramenta: "gerador-equacoes"
+    ajuste: "?tipos=eq2&nivel=basico"
+    titulo: "Lista de equações do 2º grau"
+    nota: "Achar as raízes da função é resolver esta equação."
 ---
 
 import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 
 1. Determine a raiz da função:
 
@@ -29,3 +41,15 @@ import Formula from '../../components/mat/Formula.astro';
 
    1. Determine o instante em que a bola toca o solo novamente.
    1. Determine a altura máxima atingida pela bola.
+
+<Gabarito>
+  **1.** <i>x</i> = 4
+
+  **2.** <i>x</i> = 2 e <i>x</i> = 3
+
+  **3.** <i>x</i> = <Frac n="5" d="2" /> e <i>x</i> = −1 (Δ = 49)
+
+  **4.** Ponto de máximo, <i>V</i>(2, 5)
+
+  **5.** a) 6 s; b) 9 m, no instante <i>t</i> = 3 s
+</Gabarito>

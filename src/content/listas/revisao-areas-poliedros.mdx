@@ -1,0 +1,213 @@
+---
+titulo: "Revisão: Áreas, Poliedros e Relação de Euler"
+descricao: "Lista de revisão da 3ª etapa do 2º ano do Ensino Médio: áreas de figuras planas e regiões sombreadas, planificação do cubo, Relação de Euler, área total e apótema da pirâmide, com formulário e questões do ENEM."
+resumo: "Áreas, regiões sombreadas, planificação, poliedros e Relação de Euler, com ENEM. Revisão do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R5"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Use π ≈ 3,14 e √3 ≈ 1,73 quando for pedido o valor aproximado. Ao terminar, confira suas respostas pelo gabarito ao final da lista."
+treino:
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=cubo-truncado"
+    titulo: "O cubo truncado em 3D"
+    nota: "Gire, conte vértices, arestas e faces e confira a questão 15. O dodecaedro, da 14, também está lá."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+<Lembrete titulo="Formulário">
+  <span>Retângulo: <i>A</i> = <i>b</i> · <i>h</i></span>
+  <span>Círculo: <i>A</i> = π<i>r</i><sup>2</sup></span>
+  <span>Trapézio: <i>A</i> = <Frac n="(<i>B</i> + <i>b</i>) · <i>h</i>" d="2" /></span>
+  <span>Setor circular: <i>A</i> = <Frac n="θ" d="360°" /> · π<i>r</i><sup>2</sup></span>
+  <span>Triângulo equilátero: <i>A</i> = <Frac><Fragment slot="n">ℓ<sup>2</sup><Raiz>3</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac></span>
+  <span>Hexágono regular: <i>A</i> = 6 · <Frac><Fragment slot="n">ℓ<sup>2</sup><Raiz>3</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac></span>
+  <span>Relação de Euler: <i>V</i> − <i>A</i> + <i>F</i> = 2</span>
+  <span>Arestas: <i>A</i> = <Frac n="soma dos lados das faces" d="2" /></span>
+</Lembrete>
+
+1. Um quadrado tem lado 6&nbsp;cm. Com centro em um de seus vértices, traça-se um arco de raio 6&nbsp;cm, formando um quarto de círculo dentro do quadrado. A área da região do quadrado que fica **fora** do quarto de círculo é:
+
+   <Alt cols={5}>
+     <li>36 − 9π</li>
+     <li>36 − 36π</li>
+     <li>9π</li>
+     <li>36 − 18π</li>
+     <li>9π − 36</li>
+   </Alt>
+
+1. A área de um hexágono regular de lado 2&nbsp;cm é:
+
+   <Alt cols={5}>
+     <li>3<Raiz>3</Raiz>&nbsp;cm<sup>2</sup></li>
+     <li>6<Raiz>3</Raiz>&nbsp;cm<sup>2</sup></li>
+     <li>12<Raiz>3</Raiz>&nbsp;cm<sup>2</sup></li>
+     <li>4<Raiz>3</Raiz>&nbsp;cm<sup>2</sup></li>
+     <li>24<Raiz>3</Raiz>&nbsp;cm<sup>2</sup></li>
+   </Alt>
+
+1. Um terreno tem a forma de um trapézio com bases de 10&nbsp;m e 6&nbsp;m e altura de 4&nbsp;m. Sua área é:
+
+   <Alt cols={5}>
+     <li>24&nbsp;m<sup>2</sup></li>
+     <li>40&nbsp;m<sup>2</sup></li>
+     <li>32&nbsp;m<sup>2</sup></li>
+     <li>64&nbsp;m<sup>2</sup></li>
+     <li>16&nbsp;m<sup>2</sup></li>
+   </Alt>
+
+1. Um poliedro convexo tem 12 vértices e 30 arestas. O número de faces desse poliedro é:
+
+   <Alt cols={5}>
+     <li>18</li>
+     <li>22</li>
+     <li>42</li>
+     <li>20</li>
+     <li>16</li>
+   </Alt>
+
+1. **(ENEM)** Dentre as diversas planificações possíveis para o cubo, uma delas é a que se encontra apresentada na Figura 1.
+
+   Em um cubo, foram pintados, em três de suas faces, quadrados de cor cinza escura, que ocupam um quarto dessas faces, tendo esses três quadrados um vértice em comum, conforme ilustrado na Figura 2.
+
+   <Figuras>
+     <Geo poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={160} rotulo="Figura 1" descricao="Planificação do cubo em escada: dois quadrados lado a lado, dois abaixo deles, deslocados um para a direita, e mais dois abaixo, deslocados outro para a direita" />
+     <Geo regioes={[{ d: [['M', [1, 1]], ['L', [2, 1]], ['L', [2, 2]], ['L', [1, 2]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, 2]], ['L', [2, 2]], ['L', [2.4, 2.3]], ['L', [1.4, 2.3]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [2, 2]], ['L', [2.4, 2.3]], ['L', [2.4, 1.3]], ['L', [2, 1]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [2, 0], [2, 2], [0, 2]], [[0, 2], [2, 2], [2.8, 2.6], [0.8, 2.6]], [[2, 0], [2.8, 0.6], [2.8, 2.6], [2, 2]]]} tracejados={[[[0, 0], [0.8, 0.6]], [[0.8, 0.6], [2.8, 0.6]], [[0.8, 0.6], [0.8, 2.6]]]} tamanho={130} rotulo="Figura 2" descricao="Cubo com três quadrados pintados, um na face da frente, um na de cima e um na da direita, que se encontram no mesmo vértice" />
+   </Figuras>
+
+   A planificação do cubo da Figura 2, conforme o tipo de planificação apresentada na Figura 1, é
+
+   <Alt cols={3}>
+     <li><Geo regioes={[{ d: [['M', [0.5, -0.5]], ['L', [1, -0.5]], ['L', [1, 0]], ['L', [0.5, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, -0.5]], ['L', [1.5, -0.5]], ['L', [1.5, 0]], ['L', [1, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [3.5, -2.5]], ['L', [4, -2.5]], ['L', [4, -2]], ['L', [3.5, -2]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={104} descricao="Seis quadrados em escada; estão pintados o canto de cima, à direita, do primeiro, o canto de cima, à esquerda, do segundo e o canto de cima, à direita, do sexto" /></li>
+     <li><Geo regioes={[{ d: [['M', [0.5, -0.5]], ['L', [1, -0.5]], ['L', [1, 0]], ['L', [0.5, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, -0.5]], ['L', [1.5, -0.5]], ['L', [1.5, 0]], ['L', [1, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [2.5, -1.5]], ['L', [3, -1.5]], ['L', [3, -1]], ['L', [2.5, -1]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={104} descricao="Seis quadrados em escada; estão pintados o canto de cima, à direita, do primeiro, o canto de cima, à esquerda, do segundo e o canto de cima, à direita, do quarto" /></li>
+     <li><Geo regioes={[{ d: [['M', [0.5, -0.5]], ['L', [1, -0.5]], ['L', [1, 0]], ['L', [0.5, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, -0.5]], ['L', [1.5, -0.5]], ['L', [1.5, 0]], ['L', [1, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [2.5, -3]], ['L', [3, -3]], ['L', [3, -2.5]], ['L', [2.5, -2.5]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={104} descricao="Seis quadrados em escada; estão pintados o canto de cima, à direita, do primeiro, o canto de cima, à esquerda, do segundo e o canto de baixo, à direita, do quinto" /></li>
+     <li><Geo regioes={[{ d: [['M', [0.5, -0.5]], ['L', [1, -0.5]], ['L', [1, 0]], ['L', [0.5, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, -0.5]], ['L', [1.5, -0.5]], ['L', [1.5, 0]], ['L', [1, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [3.5, -3]], ['L', [4, -3]], ['L', [4, -2.5]], ['L', [3.5, -2.5]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={104} descricao="Seis quadrados em escada; estão pintados o canto de cima, à direita, do primeiro, o canto de cima, à esquerda, do segundo e o canto de baixo, à direita, do sexto" /></li>
+     <li><Geo regioes={[{ d: [['M', [0.5, -0.5]], ['L', [1, -0.5]], ['L', [1, 0]], ['L', [0.5, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [1, -0.5]], ['L', [1.5, -0.5]], ['L', [1.5, 0]], ['L', [1, 0]], ['Z']], pintado: 'escuro', contorno: false }, { d: [['M', [2, -3]], ['L', [2.5, -3]], ['L', [2.5, -2.5]], ['L', [2, -2.5]], ['Z']], pintado: 'escuro', contorno: false }]} poligonos={[[[0, 0], [1, 0], [1, -1], [0, -1]], [[1, 0], [2, 0], [2, -1], [1, -1]], [[1, -1], [2, -1], [2, -2], [1, -2]], [[2, -1], [3, -1], [3, -2], [2, -2]], [[2, -2], [3, -2], [3, -3], [2, -3]], [[3, -2], [4, -2], [4, -3], [3, -3]]]} tamanho={104} descricao="Seis quadrados em escada; estão pintados o canto de cima, à direita, do primeiro, o canto de cima, à esquerda, do segundo e o canto de baixo, à esquerda, do quinto" /></li>
+   </Alt>
+
+1. **(ENEM)** No ano de 1751, o matemático Euler conseguiu demonstrar a famosa relação para poliedros convexos que relaciona o número de suas faces (<i>F</i>), arestas (<i>A</i>) e vértices (<i>V</i>): <i>V</i> + <i>F</i> = <i>A</i> + 2. No entanto, na busca dessa demonstração, essa relação foi sendo testada em poliedros convexos e não convexos. Observou-se que alguns poliedros não convexos satisfaziam a relação e outros não. Um exemplo de poliedro não convexo é dado na figura. Todas as faces que não podem ser vistas diretamente são retangulares.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [-8.700, -1.220]], ['L', [-2.610, -4.370]], ['L', [-2.610, -7.650]], ['L', [-8.700, -4.500]], ['Z']], pintado: true, contorno: false }, { d: [['M', [-0.174, 1.570]], ['L', [-5.394, -1.130]], ['L', [-4.126, -1.786]], ['L', [-0.174, 0.258]], ['Z']], pintado: true, contorno: false }]} poligonos={[[[0.000, 3.280], [-8.700, -1.220], [-2.610, -4.370], [6.090, 0.130]], [[-0.174, 1.570], [-5.394, -1.130], [-2.436, -2.660], [2.784, 0.040]], [[-8.700, -1.220], [-2.610, -4.370], [-2.610, -7.650], [-8.700, -4.500]], [[6.090, 0.130], [-2.610, -4.370], [-2.610, -7.650], [6.090, -3.150]]]} segmentos={[[[-0.174, 1.570], [-0.174, 0.258]], [[-0.174, 0.258], [-4.126, -1.786]], [[-0.174, 0.258], [1.516, -0.616]]]} tamanho={210} descricao="Bloco retangular visto de cima, com um rebaixo também retangular na face de cima, que não atravessa o bloco" />
+   </Figuras>
+
+   Qual a relação entre os vértices, as faces e as arestas do poliedro apresentado na figura?
+
+   <Alt cols={3}>
+     <li><i>V</i> + <i>F</i> = <i>A</i></li>
+     <li><i>V</i> + <i>F</i> = <i>A</i> − 1</li>
+     <li><i>V</i> + <i>F</i> = <i>A</i> + 1</li>
+     <li><i>V</i> + <i>F</i> = <i>A</i> + 2</li>
+     <li><i>V</i> + <i>F</i> = <i>A</i> + 3</li>
+   </Alt>
+
+1. O número de arestas de um prisma de base hexagonal é:
+
+   <Alt cols={5}>
+     <li>12</li>
+     <li>18</li>
+     <li>6</li>
+     <li>24</li>
+     <li>36</li>
+   </Alt>
+
+1. A área total de um cubo de aresta 5&nbsp;cm é:
+
+   <Alt cols={5}>
+     <li>125&nbsp;cm<sup>2</sup></li>
+     <li>25&nbsp;cm<sup>2</sup></li>
+     <li>150&nbsp;cm<sup>2</sup></li>
+     <li>100&nbsp;cm<sup>2</sup></li>
+     <li>75&nbsp;cm<sup>2</sup></li>
+   </Alt>
+
+1. A figura abaixo é um retângulo de lados 6&nbsp;cm e 12&nbsp;cm. Os dois arcos têm raio 6&nbsp;cm e centros nos vértices superiores do retângulo.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [0, 0]], ['L', [12, 0]], ['A', [12, 6], [6, 6], 'h'], ['A', [0, 6], [0, 0], 'h'], ['Z']], pintado: true }]} poligonos={[[[0, 0], [12, 0], [12, 6], [0, 6]]]} medidas={[{ de: [0, 0], para: [0, 6], texto: '6 cm' }, { de: [0, 0], para: [12, 0], texto: '12 cm' }]} tamanho={210} descricao="Retângulo de 12 cm por 6 cm com dois quartos de circunferência de raio 6 cm, centrados nos vértices de cima; está pintada a região entre os dois arcos e o lado de baixo" />
+   </Figuras>
+
+   1. Calcule a área do retângulo.
+   1. Calcule a área dos dois setores circulares (em função de π).
+   1. Determine a área sombreada, em função de π e aproximada.
+
+1. Uma placa quadrada de lado 10&nbsp;cm tem um furo circular inscrito no quadrado (o círculo toca os quatro lados). Determine a área da parte que sobra da placa (região sombreada), em função de π e aproximada.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [0, 0]], ['L', [10, 0]], ['L', [10, 10]], ['L', [0, 10]], ['Z'], ['O', [5, 5], 5]], pintado: true }]} medidas={[{ de: [0, 0], para: [10, 0], texto: '10 cm' }]} tamanho={120} descricao="Quadrado de lado 10 cm com um círculo inscrito em branco; estão pintados os quatro cantos" />
+   </Figuras>
+
+1. O piso de um salão tem a forma de um hexágono regular de lado 6&nbsp;m e será revestido com um piso que custa R$&nbsp;40,00 o metro quadrado.
+
+   1. Calcule a área do salão.
+   1. Calcule o custo do revestimento.
+
+1. Uma quadra de vôlei ocupa um retângulo de 18&nbsp;m por 9&nbsp;m. Por segurança, deve haver um afastamento mínimo de 3&nbsp;m entre as linhas da quadra e qualquer obstáculo, em todos os lados. Um clube avalia quatro terrenos retangulares: 22 × 14, 25 × 15, 24 × 16 e 30 × 12 (medidas em metros).
+
+   1. Quais as dimensões mínimas do retângulo que o terreno precisa comportar?
+   1. Quais terrenos comportam a quadra? Entre eles, qual tem a menor área?
+
+1. Um poliedro convexo tem 4 faces triangulares e 5 faces quadrangulares. Determine o número de faces, de arestas e de vértices desse poliedro.
+
+1. O dodecaedro regular tem 12 faces, todas pentagonais. Determine o seu número de arestas e, pela Relação de Euler, o seu número de vértices.
+
+1. De cada vértice de um cubo retira-se uma pequena pirâmide, cortando o cubo por um plano próximo ao vértice (os cortes não se intersectam). Cada corte gera uma nova face triangular.
+
+   1. Quantos vértices tem o cubo truncado?
+   1. Quantas faces?
+   1. Quantas arestas? Verifique a Relação de Euler.
+
+1. Um jogador deseja montar um cubo 5 × 5 × 5 com cubinhos. Ele já completou as três camadas de baixo e colocou 20 cubinhos na quarta camada. Quantos cubinhos ainda faltam para completar o cubo?
+
+1. Uma pirâmide quadrangular regular tem aresta da base de 10&nbsp;cm e altura de 12&nbsp;cm.
+
+   1. Determine o apótema da pirâmide.
+   1. Calcule a área lateral.
+   1. Calcule a área total.
+
+1. Uma embalagem tem a forma de um paralelepípedo reto-retângulo de dimensões 20&nbsp;cm, 10&nbsp;cm e 5&nbsp;cm. Quantos centímetros quadrados de papelão são necessários para fabricá-la, desconsiderando as abas?
+
+<Gabarito>
+  **1.** Alternativa a), 36 − 9π
+
+  **2.** Alternativa b), 6<Raiz>3</Raiz>&nbsp;cm<sup>2</sup>
+
+  **3.** Alternativa c), 32&nbsp;m<sup>2</sup>
+
+  **4.** Alternativa d), 20
+
+  **5.** Alternativa d). Ao dobrar a planificação, o canto em que os dois primeiros quadrados pintados se encontram coincide com o canto de baixo, à direita, da última face
+
+  **6.** Alternativa e). O sólido tem <i>V</i> = 16, <i>F</i> = 11 e <i>A</i> = 24, e 16 + 11 = 24 + 3
+
+  **7.** Alternativa b), 18
+
+  **8.** Alternativa c), 150&nbsp;cm<sup>2</sup>
+
+  **9.** a) 72&nbsp;cm<sup>2</sup>; b) 18π cm<sup>2</sup>; c) 72 − 18π ≈ 15,48&nbsp;cm<sup>2</sup>
+
+  **10.** 100 − 25π ≈ 21,5&nbsp;cm<sup>2</sup>
+
+  **11.** a) 54<Raiz>3</Raiz> ≈ 93,42&nbsp;m<sup>2</sup>; b) R$&nbsp;3&nbsp;736,80
+
+  **12.** a) 24&nbsp;m por 15&nbsp;m<br />
+  b) 25 × 15 e 24 × 16; o de menor área é o de 25 × 15, com 375&nbsp;m<sup>2</sup> contra 384&nbsp;m<sup>2</sup>
+
+  **13.** 9 faces, 16 arestas e 9 vértices
+
+  **14.** 30 arestas e 20 vértices
+
+  **15.** a) 24; b) 14; c) 36, e 24 − 36 + 14 = 2
+
+  **16.** 30 cubinhos
+
+  **17.** a) 13&nbsp;cm; b) 260&nbsp;cm<sup>2</sup>; c) 360&nbsp;cm<sup>2</sup>
+
+  **18.** 700&nbsp;cm<sup>2</sup>
+</Gabarito>

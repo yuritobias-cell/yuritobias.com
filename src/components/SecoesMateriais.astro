@@ -1,7 +1,7 @@
 ---
 /* Seções de uma série de materiais (Para Casa, Revisões de Prova, Somativas e Formativas anteriores).
    Usado pela página ativa (/materiais/<slug>) e pela do arquivo (/materiais/arquivo/<ano>/<slug>). */
-import type { Material, Serie } from '../utils/materiais';
+import { urlPdf, type Material, type Serie } from '../utils/materiais';
 import { assuntosDaSerie } from '../utils/assuntos';
 import { mapaDeListas, listaDe, urlLista } from '../utils/listas';
 
@@ -40,114 +40,120 @@ const disponiveis = (n: number, singular: string, plural: string) =>
 )}
 
 <!-- Seção: Para Casa -->
-<section class="secao">
-  <h2 class="secao-titulo">Para Casa</h2>
-  <p class="subtitle">{disponiveis(paracasa.length, 'material', 'materiais')}</p>
-  <ul class="lista">
-    {paracasa.map((m) => (
-      <li class="item">
-        <div class="item-info">
-          <span class="numero">{m.n}</span>
-          <div class="item-texto">
-            <p class="titulo">{m.titulo}</p>
-            <p class="descricao">{m.descricao}</p>
-            {m.apostila && (
-              <p class="apostila-ref">
-                <span class="apostila-tag">Apostila</span>{m.apostila.ordem}
-              </p>
+{paracasa.length > 0 && (
+  <section class="secao">
+    <h2 class="secao-titulo">Para Casa</h2>
+    <p class="subtitle">{disponiveis(paracasa.length, 'material', 'materiais')}</p>
+    <ul class="lista">
+      {paracasa.map((m) => (
+        <li class="item">
+          <div class="item-info">
+            <span class="numero">{m.n}</span>
+            <div class="item-texto">
+              <p class="titulo">{m.titulo}</p>
+              <p class="descricao">{m.descricao}</p>
+              {m.apostila && (
+                <p class="apostila-ref">
+                  <span class="apostila-tag">Apostila</span>{m.apostila.ordem}
+                </p>
+              )}
+            </div>
+          </div>
+          <div class="acoes">
+            {lista(m) && (
+              <a href={urlLista(lista(m)!)} class="btn btn-html">Ler online</a>
+            )}
+            {m.arquivo && (
+              <a href={urlPdf(serie, m)} download class="btn">
+                Baixar PDF
+              </a>
+            )}
+            {m.apostila && m.apostila.data && (
+              <span class="badge-data" data-date={m.apostila.data}>{formatarData(m.apostila.data)}</span>
             )}
           </div>
-        </div>
-        <div class="acoes">
-          {lista(m) && (
-            <a href={urlLista(lista(m)!)} class="btn btn-html">Ler online</a>
-          )}
-          {m.arquivo && (
-            <a href={`${basePdf}/${m.arquivo}`} download class="btn">
-              Baixar PDF
-            </a>
-          )}
-          {m.apostila && m.apostila.data && (
-            <span class="badge-data" data-date={m.apostila.data}>{formatarData(m.apostila.data)}</span>
-          )}
-        </div>
-      </li>
-    ))}
-  </ul>
-</section>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <!-- Seção: Revisão -->
-<section class="secao">
-  <h2 class="secao-titulo">Revisões de Prova</h2>
-  <p class="subtitle">{disponiveis(revisoes.length, 'lista', 'listas')}</p>
-  <ul class="lista">
-    {revisoes.map((m) => (
-      <li class="item">
-        <div class="item-info">
-          <span class="numero">{m.n}</span>
-          <div class="item-texto">
-            <p class="titulo">{m.titulo}</p>
-            <p class="descricao">{m.descricao}</p>
-            {m.video && m.video.topicos.length > 0 && (
-              <ul class="topicos">
-                {m.video.topicos.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
+{revisoes.length > 0 && (
+  <section class="secao">
+    <h2 class="secao-titulo">Revisões de Prova</h2>
+    <p class="subtitle">{disponiveis(revisoes.length, 'lista', 'listas')}</p>
+    <ul class="lista">
+      {revisoes.map((m) => (
+        <li class="item">
+          <div class="item-info">
+            <span class="numero">{m.n}</span>
+            <div class="item-texto">
+              <p class="titulo">{m.titulo}</p>
+              <p class="descricao">{m.descricao}</p>
+              {m.video && m.video.topicos.length > 0 && (
+                <ul class="topicos">
+                  {m.video.topicos.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+          <div class="acoes">
+            {lista(m) && (
+              <a href={urlLista(lista(m)!)} class="btn btn-html">Ler online</a>
+            )}
+            {m.arquivo && (
+              <a href={urlPdf(serie, m)} download class="btn">
+                Baixar PDF
+              </a>
+            )}
+            {m.gabarito && (
+              <a href={`${basePdf}/${m.gabarito}`} download class="btn btn-video">
+                Gabarito
+              </a>
+            )}
+            {m.video?.url && (
+              <a href={m.video.url} target="_blank" rel="noopener noreferrer" class="btn btn-video">
+                ▶ Vídeo
+              </a>
             )}
           </div>
-        </div>
-        <div class="acoes">
-          {lista(m) && (
-            <a href={urlLista(lista(m)!)} class="btn btn-html">Ler online</a>
-          )}
-          {m.arquivo && (
-            <a href={`${basePdf}/${m.arquivo}`} download class="btn">
-              Baixar PDF
-            </a>
-          )}
-          {m.gabarito && (
-            <a href={`${basePdf}/${m.gabarito}`} download class="btn btn-video">
-              Gabarito
-            </a>
-          )}
-          {m.video?.url && (
-            <a href={m.video.url} target="_blank" rel="noopener noreferrer" class="btn btn-video">
-              ▶ Vídeo
-            </a>
-          )}
-        </div>
-      </li>
-    ))}
-  </ul>
-</section>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <!-- Seção: Provas Anteriores-->
-<section class="secao">
-  <h2 class="secao-titulo">Somativas anteriores</h2>
-  <p class="subtitle">{disponiveis(serie.provas.length, 'prova', 'provas')}</p>
-  <ul class="lista">
-    {serie.provas.map((p) => (
-      <li class="item">
-        <div class="item-info">
-          <span class="numero">{p.n}</span>
-          <div>
-            <p class="titulo">{p.titulo}</p>
-            <p class="descricao">{p.descricao}</p>
+{serie.provas.length > 0 && (
+  <section class="secao">
+    <h2 class="secao-titulo">Somativas anteriores</h2>
+    <p class="subtitle">{disponiveis(serie.provas.length, 'prova', 'provas')}</p>
+    <ul class="lista">
+      {serie.provas.map((p) => (
+        <li class="item">
+          <div class="item-info">
+            <span class="numero">{p.n}</span>
+            <div>
+              <p class="titulo">{p.titulo}</p>
+              <p class="descricao">{p.descricao}</p>
+            </div>
           </div>
-        </div>
-        <div class="acoes">
-          {lista(p) && (
-            <a href={urlLista(lista(p)!)} class="btn btn-html">Ler online</a>
-          )}
-          <a href={`${basePdf}/${p.arquivo}`} download class="btn">
-            Baixar PDF
-          </a>
-        </div>
-      </li>
-    ))}
-  </ul>
-</section>
+          <div class="acoes">
+            {lista(p) && (
+              <a href={urlLista(lista(p)!)} class="btn btn-html">Ler online</a>
+            )}
+            <a href={urlPdf(serie, p)} download class="btn">
+              Baixar PDF
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <!-- Seção: Formativas Anteriores -->
 {serie.formativas.length > 0 && (
@@ -168,7 +174,7 @@ const disponiveis = (n: number, singular: string, plural: string) =>
             {lista(p) && (
               <a href={urlLista(lista(p)!)} class="btn btn-html">Ler online</a>
             )}
-            <a href={`${basePdf}/${p.arquivo}`} download class="btn">
+            <a href={urlPdf(serie, p)} download class="btn">
               Baixar PDF
             </a>
           </div>

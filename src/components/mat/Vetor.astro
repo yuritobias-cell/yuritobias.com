@@ -1,0 +1,22 @@
+---
+/* Vetor com a seta por cima — o `\vec{u}` e o `\overrightarrow{AB}` do LaTeX:
+     <Vetor>u</Vetor>, <Vetor>AB</Vetor>
+   A seta é desenhada em CSS e cresce com o texto. O acento combinante do Unicode
+   (u⃗) não serve: cobre uma letra só, e cada fonte o põe numa altura. */
+---
+<i class="vet"><slot /></i>
+
+<style>
+  .vet { position: relative; display: inline-block; line-height: 1; padding: 0.24em 0.06em 0 0; }
+  .vet::before,
+  .vet::after { content: ""; position: absolute; right: 0; }
+  .vet::before { left: 0.06em; top: 0.13em; border-top: 1px solid currentColor; }
+  .vet::after {
+    top: calc(0.13em + 0.5px);
+    width: 0.26em;
+    height: 0.26em;
+    border: solid currentColor;
+    border-width: 1px 1px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+</style>

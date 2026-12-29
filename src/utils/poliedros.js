@@ -457,6 +457,16 @@ export function rng(semente) {
   };
 }
 
+/** Embaralha no lugar (Fisher–Yates). Não troque por sort(() => r() - 0.5): a ordem que sai de um
+    comparador sorteado depende do navegador, e no Chrome mudava de uma visita para outra. */
+function embaralha(l, r) {
+  for (let i = l.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [l[i], l[j]] = [l[j], l[i]];
+  }
+  return l;
+}
+
 /** Árvore em largura a partir da raiz, com a ordem dos vizinhos embaralhada por `r`. */
 function arvoreLargura(viz, raiz, r) {
   const pai = viz.map(() => undefined);
@@ -465,7 +475,7 @@ function arvoreLargura(viz, raiz, r) {
   while (fila.length) {
     const f = fila.shift();
     const vs = viz[f].map((v) => v.g);
-    if (r) vs.sort(() => r() - 0.5);
+    if (r) embaralha(vs, r);
     for (const g of vs) if (pai[g] === undefined) { pai[g] = f; fila.push(g); }
   }
   return pai;

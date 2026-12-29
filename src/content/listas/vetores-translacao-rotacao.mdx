@@ -1,0 +1,77 @@
+---
+titulo: "Vetores, Translação e Rotação no Plano"
+descricao: "Lista do 2º ano do Ensino Médio sobre transformações geométricas: operações com vetores no plano cartesiano, translações e rotações em torno da origem."
+resumo: "Vetores no plano cartesiano, translações e rotações em torno da origem. Lista do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "16"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento."
+treino:
+  - ferramenta: "transformacoes-geometricas"
+    ajuste: "#t=translacao&p=1_2_5_4_6_2_2_0&v=-3_1"
+    titulo: "Translação por um vetor"
+    nota: "Abre no retângulo da questão 4: confira o seu desenho e depois mude o vetor."
+  - ferramenta: "transformacoes-geometricas"
+    ajuste: "#t=rotacao&p=2_1_5_1_5_3"
+    titulo: "Rotação em torno da origem"
+    nota: "Gire o triângulo da questão 6 de 90° em 90° e veja a regra que age nas coordenadas."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Plano from '../../components/mat/Plano.astro';
+import Vetor from '../../components/mat/Vetor.astro';
+
+1. Dados os pontos <i>A</i>(−1,&nbsp;2), <i>B</i>(3,&nbsp;−1) e <i>C</i>(0,&nbsp;4), calcule os componentes dos vetores:
+
+   <Alt cols={2}>
+     <li><Vetor>AB</Vetor> + <Vetor>AC</Vetor></li>
+     <li><Vetor>AB</Vetor> − <Vetor>AC</Vetor></li>
+   </Alt>
+
+1. Determine a translação:
+
+   1. do ponto <i>P</i>(−2,&nbsp;5) pelo vetor <Vetor>u</Vetor>&nbsp;(4,&nbsp;−3);
+   1. do ponto <i>Q</i>(1,&nbsp;0) pelo vetor <Vetor>AB</Vetor>, sendo <i>A</i>(2,&nbsp;−1) e <i>B</i>(−1,&nbsp;3).
+
+1. O ponto <i>M</i>(2,&nbsp;−3) foi transladado para <i>M</i>′(−1,&nbsp;2).
+
+   1. Determine os componentes do vetor dessa translação.
+   1. Aplique a mesma translação ao ponto <i>N</i>(4,&nbsp;0).
+
+1. Desenhe em um plano cartesiano o retângulo de vértices <i>A</i>(1,&nbsp;2), <i>B</i>(5,&nbsp;4), <i>C</i>(6,&nbsp;2) e <i>D</i>(2,&nbsp;0) e aplique uma translação pelo vetor <Vetor>v</Vetor>&nbsp;(−3,&nbsp;1).
+
+   1. Quais são as coordenadas dos vértices da figura <i>A</i>′<i>B</i>′<i>C</i>′<i>D</i>′?
+   1. A nova figura continua sendo um retângulo? Justifique.
+
+1. Considere o ponto <i>P</i>(3,&nbsp;−2). Determine as coordenadas da imagem de <i>P</i> após uma rotação, com centro na origem, de:
+
+   1. 90° no sentido anti-horário;
+   1. 180°;
+   1. 270° no sentido anti-horário.
+
+1. O triângulo <i>ABC</i> tem vértices <i>A</i>(2,&nbsp;1), <i>B</i>(5,&nbsp;1) e <i>C</i>(5,&nbsp;3). Ele sofre primeiro uma rotação de 180° em torno da origem e, em seguida, uma translação pelo vetor <Vetor>u</Vetor>&nbsp;(1,&nbsp;4).
+
+   1. Determine os vértices do triângulo obtido após cada uma das duas transformações.
+   1. O triângulo final é congruente ao triângulo <i>ABC</i>? Justifique sua resposta.
+
+<Gabarito>
+  **1.** a) (5,&nbsp;−1); b) (3,&nbsp;−5), pois <Vetor>AB</Vetor> = (4,&nbsp;−3) e <Vetor>AC</Vetor> = (1,&nbsp;2)
+
+  **2.** a) <i>P</i>′(2,&nbsp;2); b) <Vetor>AB</Vetor> = (−3,&nbsp;4), logo <i>Q</i>′(−2,&nbsp;4)
+
+  **3.** a) (−3,&nbsp;5); b) <i>N</i>′(1,&nbsp;5)
+
+  **4.** a) <i>A</i>′(−2,&nbsp;3), <i>B</i>′(2,&nbsp;5), <i>C</i>′(3,&nbsp;3) e <i>D</i>′(−1,&nbsp;1)<br />
+  b) Sim: a translação não muda as medidas dos lados nem dos ângulos
+
+  <Figuras>
+    <Plano x={[-3, 7]} y={[-1, 6]} ux={22} uy={22} grade rotulosX={[-2, 2, 4, 6]} rotulosY={[2, 5]} curvas={[{ f: (x) => 2 + (0.5) * (x - (1)), dominio: [1, 5], estilo: 'cinza' }, { f: (x) => 4 + (-2) * (x - (5)), dominio: [5, 6], estilo: 'cinza' }, { f: (x) => 2 + (0.5) * (x - (6)), dominio: [2, 6], estilo: 'cinza' }, { f: (x) => 0 + (-2) * (x - (2)), dominio: [1, 2], estilo: 'cinza' }, { f: (x) => 3 + (0.5) * (x - (-2)), dominio: [-2, 2] }, { f: (x) => 5 + (-2) * (x - (2)), dominio: [2, 3] }, { f: (x) => 3 + (0.5) * (x - (3)), dominio: [-1, 3] }, { f: (x) => 1 + (-2) * (x - (-1)), dominio: [-2, -1] }]} pontos={[[1, 2], [5, 4], [6, 2], [2, 0], [-2, 3], [2, 5], [3, 3], [-1, 1]]} rotulo="Questão 4: <i>ABCD</i> em cinza e <i>A</i>′<i>B</i>′<i>C</i>′<i>D</i>′ em verde" descricao="Dois retângulos iguais no plano quadriculado: o original, de vértices (1, 2), (5, 4), (6, 2) e (2, 0), e a imagem, de vértices (−2, 3), (2, 5), (3, 3) e (−1, 1)" />
+  </Figuras>
+
+  **5.** a) (2,&nbsp;3); b) (−3,&nbsp;2); c) (−2,&nbsp;−3)
+
+  **6.** a) Depois da rotação: (−2,&nbsp;−1), (−5,&nbsp;−1) e (−5,&nbsp;−3); depois da translação: (−1,&nbsp;3), (−4,&nbsp;3) e (−4,&nbsp;1)<br />
+  b) Sim: a rotação e a translação não mudam as medidas dos lados nem dos ângulos
+</Gabarito>

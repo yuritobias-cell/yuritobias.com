@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import contagem from '../contagem.js?raw';
 import { esquemaDaFerramenta, ferramentas } from '../utils/ferramentas';
 
 interface Props {
@@ -85,20 +86,8 @@ const ano = new Date().getFullYear();
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline data-ferramenta={slugFerramenta} set:html={contagem} />
     <script is:inline data-goatcounter="https://yuritobias.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script is:inline>
-      // Registra downloads de PDF como eventos no GoatCounter
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest && e.target.closest('a[download]');
-        if (!link || !window.goatcounter || !window.goatcounter.count) return;
-        var href = link.getAttribute('href') || '';
-        window.goatcounter.count({
-          path: 'download-' + href.split('/').pop(),
-          title: 'Download: ' + href,
-          event: true,
-        });
-      });
-    </script>
     <script is:inline>
       // Service worker: ferramentas e páginas visitadas funcionam offline.
       // Fora do localhost para não servir módulos velhos durante o desenvolvimento.
@@ -113,7 +102,11 @@ const ano = new Date().getFullYear();
     <a href="#conteudo" class="pular">Pular para o conteúdo</a>
     <nav>
       <a href="/" class="brand">Yuri Tobias</a>
-      <div class="nav-links">
+      <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-site" hidden>
+        <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="fechado" d="M2 5h14M2 9h14M2 13h14"/><path class="aberto" d="M4 4l10 10M14 4L4 14"/></svg>
+        Menu
+      </button>
+      <div class="nav-links" id="menu-site">
         <a href="/materiais" class:list={[{ active: pathname.startsWith('/materiais') }]} aria-current={pathname.startsWith('/materiais') ? 'page' : undefined}>Materiais</a>
         <a href="/assuntos" class:list={[{ active: pathname.startsWith('/assuntos') }]} aria-current={pathname.startsWith('/assuntos') ? 'page' : undefined}>Assuntos</a>
         <a href="/ferramentas" class:list={[{ active: pathname.startsWith('/ferramentas') }]} aria-current={pathname.startsWith('/ferramentas') ? 'page' : undefined}>Ferramentas</a>
@@ -125,6 +118,27 @@ const ano = new Date().getFullYear();
         <!-- <a href="/blog" class:list={[{ active: pathname.startsWith('/blog') }]} aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Blog</a> -->
       </div>
     </nav>
+    <script is:inline>
+      // Em tela estreita os links ficam atrás do botão "Menu". Sem JavaScript o botão
+      // continua escondido e os links aparecem todos, em mais de uma linha.
+      (function () {
+        var nav = document.querySelector('body > nav'), botao = nav.querySelector('.menu-botao');
+        function abre(sim) {
+          nav.classList.toggle('aberta', sim);
+          botao.setAttribute('aria-expanded', String(sim));
+        }
+        nav.classList.add('recolhe');
+        botao.hidden = false;
+        botao.addEventListener('click', function () { abre(!nav.classList.contains('aberta')); });
+        nav.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape' || !nav.classList.contains('aberta')) return;
+          abre(false);
+          botao.focus();
+        });
+        // Voltar no navegador traz a página como estava: sem isto, com o menu aberto.
+        window.addEventListener('pagehide', function () { abre(false); });
+      })();
+    </script>
     <div id="conteudo" tabindex="-1"></div>
     <slot />
     <footer>
@@ -210,22 +224,51 @@ const ano = new Date().getFullYear();
   .nav-links a.active { color: var(--accent); }
   .nav-links a.active { font-weight: 500; }
 
+  .menu-botao { display: none; }
+
   @media (max-width: 960px) {
     .nav-links { gap: 1.25rem; }
   }
 
-  @media (max-width: 640px) {
+  /* Abaixo disto os sete links não cabem ao lado do nome: vão para trás do botão. */
+  @media (max-width: 767px) {
     nav {
-      flex-direction: column;
-      gap: 0.85rem;
-      padding: 1rem 1.25rem;
-    }
-    .nav-links {
-      gap: 1.1rem;
       flex-wrap: wrap;
-      justify-content: center;
+      padding: 0.5rem 1.25rem;
     }
-    .nav-links a { font-size: 0.8rem; }
+    .brand { padding: 0.6rem 0; }
+
+    .menu-botao:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      margin-right: -0.75rem;
+      padding: 0 0.75rem;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: 500 0.85rem var(--font-body);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    nav:not(.aberta) .aberto, nav.aberta .fechado { display: none; }
+
+    .nav-links {
+      flex-basis: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1.25rem;
+      padding: 0.25rem 0 0.5rem;
+    }
+    nav.recolhe:not(.aberta) .nav-links { display: none; }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      border-top: 1px solid var(--rule);
+    }
   }
 
   footer {

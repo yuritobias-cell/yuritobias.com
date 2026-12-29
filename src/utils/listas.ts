@@ -12,7 +12,7 @@
    depois de arquivada.
    Ver README, "Listas em HTML" e "Virada do ano letivo". */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { series, urlSerie, type Material, type Serie } from './materiais';
+import { series, urlPdf, urlSerie, type Material, type Serie } from './materiais';
 
 export type Lista = CollectionEntry<'listas'>;
 
@@ -89,7 +89,7 @@ export function materialDaLista(lista: Lista) {
     material: m,
     serie,
     urlSerie: urlSerie(serie),
-    pdf: m.arquivo ? `/materiais/${serie.pastaPdf}/${m.arquivo}` : undefined,
+    pdf: urlPdf(serie, m),
   };
 }
 

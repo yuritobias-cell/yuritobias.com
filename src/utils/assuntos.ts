@@ -10,7 +10,7 @@
    Ver README, "Índice por assunto". */
 import { getCollection } from 'astro:content';
 import manifesto from '../data/assuntos.json';
-import { series, urlSerie, type Serie } from './materiais';
+import { series, urlPdf, urlSerie, type Serie } from './materiais';
 import { analisesPublicadas } from './analises';
 import { ferramentas } from './ferramentas';
 import { mapaDeListas, listaDe, urlLista } from './listas';
@@ -109,7 +109,7 @@ export async function montarAssuntos(): Promise<AssuntoCompleto[]> {
           descricao: m.descricao,
           url: html ? urlLista(html) : base,
           contexto: `${serie.titulo} · ${grupo}${sufixo}`,
-          pdf: m.arquivo ? `/materiais/${serie.pastaPdf}/${m.arquivo}` : undefined,
+          pdf: urlPdf(serie, m),
         });
         for (const s of slugs) {
           if (!seriesDe.has(s)) seriesDe.set(s, new Map());

@@ -1,0 +1,282 @@
+---
+titulo: "Revisão: Prismas, Pirâmides e Sólidos Compostos"
+descricao: "Lista de revisão da 3ª etapa do 2º ano do Ensino Médio: área e volume de prismas, conversão para litros, apótemas, área e volume de pirâmides e sólidos compostos, com quadros de fórmulas e autoavaliação."
+resumo: "Área e volume de prismas e pirâmides, litros, apótema e sólidos compostos. Revisão do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R6"
+instrucoes: "Resolva as questões no caderno, registrando todo o desenvolvimento. Os quadros Relembrando trazem as ideias principais de cada parte. Quando precisar, use √3 ≈ 1,73."
+treino:
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=piramide&n=4"
+    titulo: "Pirâmide quadrangular para girar e abrir"
+    nota: "Abra a planificação e veja as peças da área total: a base e quatro triângulos."
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=terco-cubo"
+    titulo: "A pirâmide que é um terço do cubo"
+    nota: "Três pirâmides iguais a esta montam o cubo, como na questão 19."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+import Solido from '../../components/mat/Solido.astro';
+
+## Parte 1 – Prismas: área e volume
+
+<Lembrete titulo="Relembrando">
+  <Geo poligonos={[[[0, 0], [3, 0], [3, 1.8], [0, 1.8]], [[0, 1.8], [3, 1.8], [4.2, 2.6], [1.2, 2.6]], [[3, 0], [4.2, 0.8], [4.2, 2.6], [3, 1.8]]]} tracejados={[[[0, 0], [1.2, 0.8]], [[1.2, 0.8], [4.2, 0.8]], [[1.2, 0.8], [1.2, 2.6]]]} medidas={[{ de: [0, 0], para: [3, 0], texto: 'a' }, { de: [3, 0], para: [4.2, 0.8], texto: 'b' }, { de: [0, 0], para: [0, 1.8], texto: 'c' }]} tamanho={150} descricao="Paralelepípedo com arestas a, b e c" />
+
+  <div class="formulas">
+    **Prisma:** <i>A</i><sub>t</sub> = <i>A</i><sub>l</sub> + 2<i>A</i><sub>b</sub> e <i>V</i> = <i>A</i><sub>b</sub> · <i>h</i><br />
+    **Paralelepípedo** (<i>a</i> × <i>b</i> × <i>c</i>): <i>V</i> = <i>a</i><i>b</i><i>c</i> e <i>A</i><sub>t</sub> = 2(<i>a</i><i>b</i> + <i>a</i><i>c</i> + <i>b</i><i>c</i>)<br />
+    **Cubo** (aresta <i>a</i>): <i>V</i> = <i>a</i><sup>3</sup> e <i>A</i><sub>t</sub> = 6<i>a</i><sup>2</sup><br />
+    **Bases:** triângulo equilátero de lado ℓ: <Frac><Fragment slot="n">ℓ<sup>2</sup><Raiz>3</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac>; hexágono regular: 6 · <Frac><Fragment slot="n">ℓ<sup>2</sup><Raiz>3</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac><br />
+    1&nbsp;L = 1&nbsp;dm<sup>3</sup> = 1&nbsp;000&nbsp;cm<sup>3</sup> e 1&nbsp;m<sup>3</sup> = 1&nbsp;000&nbsp;L
+  </div>
+</Lembrete>
+
+1. Um cubo tem aresta de 5&nbsp;cm. Calcule:
+
+   <Alt cols={2}>
+     <li>sua área total;</li>
+     <li>seu volume.</li>
+   </Alt>
+
+1. Um paralelepípedo retângulo tem dimensões 8&nbsp;cm, 5&nbsp;cm e 3&nbsp;cm. Calcule:
+
+   <Alt cols={2}>
+     <li>a área total;</li>
+     <li>o volume.</li>
+   </Alt>
+
+1. Uma piscina tem a forma de um paralelepípedo com 10&nbsp;m de comprimento, 4&nbsp;m de largura e 1,5&nbsp;m de profundidade. Sua capacidade, em litros, é:
+
+   <Alt cols={3}>
+     <li>6&nbsp;000&nbsp;L</li>
+     <li>15&nbsp;500&nbsp;L</li>
+     <li>60&nbsp;000&nbsp;L</li>
+     <li>600&nbsp;000&nbsp;L</li>
+     <li>6&nbsp;000&nbsp;000&nbsp;L</li>
+   </Alt>
+
+1. Um cubo tem volume de 216&nbsp;cm<sup>3</sup>. Sua área total é:
+
+   <Alt cols={5}>
+     <li>36</li>
+     <li>72</li>
+     <li>144</li>
+     <li>216</li>
+     <li>1&nbsp;296</li>
+   </Alt>
+
+1. Um prisma triangular regular tem aresta da base de 4&nbsp;cm e altura de 10&nbsp;cm. Calcule:
+
+   1. a área da base;
+   1. a área lateral e a área total;
+   1. o volume.
+
+1. Um prisma hexagonal regular tem aresta da base de 2&nbsp;cm e altura de 5&nbsp;cm. Calcule a área lateral e o volume desse prisma.
+
+1. Um tijolo maciço tem a forma de um paralelepípedo de 20&nbsp;cm × 10&nbsp;cm × 5&nbsp;cm. Quantos tijolos são necessários para formar 1&nbsp;m<sup>3</sup>?
+
+1. Um aquário com base de 50&nbsp;cm por 30&nbsp;cm tem água até certa altura. Ao colocar uma pedra totalmente submersa, o nível da água sobe 2&nbsp;cm. O volume da pedra é:
+
+   <Alt cols={5}>
+     <li>1,5&nbsp;L</li>
+     <li>3&nbsp;L</li>
+     <li>4,5&nbsp;L</li>
+     <li>30&nbsp;L</li>
+     <li>60&nbsp;L</li>
+   </Alt>
+
+1. Se as três dimensões de um paralelepípedo forem **dobradas**, o seu volume ficará multiplicado por:
+
+   <Alt cols={5}>
+     <li>2</li>
+     <li>3</li>
+     <li>4</li>
+     <li>6</li>
+     <li>8</li>
+   </Alt>
+
+## Parte 2 – Pirâmides: apótemas, área e volume
+
+<Lembrete titulo="Relembrando">
+  <Geo pontos={{ A: [0, 0], B: [2.4, 0], C: [3.4, 1.1], D: [1, 1.1], O: [1.7, 0.55], M: [1.2, 0], T: [1.7, 3.2] }} segmentos={[['A', 'B'], ['B', 'C'], ['A', 'T'], ['B', 'T'], ['C', 'T'], ['M', 'T'], ['O', 'M']]} tracejados={[['A', 'D'], ['D', 'C'], ['D', 'T'], ['O', 'T']]} textos={[{ em: [1.15, 0.55], texto: 'g' }, { em: [1.86, 1.6], texto: 'h' }, { em: [1.62, 0.2], texto: 'm' }]} tamanho={170} descricao="Pirâmide de base quadrada com a altura h, do vértice ao centro da base, o apótema g, do vértice ao meio de uma aresta da base, e o apótema m da base, do centro até essa mesma aresta" />
+
+  <div class="formulas">
+    <i>h</i>: altura da pirâmide<br />
+    <i>g</i>: apótema da pirâmide (altura de uma face lateral)<br />
+    <i>m</i>: apótema da base (na base quadrada, <i>m</i> é metade da aresta)<br />
+    **Triângulo retângulo:** <i>g</i><sup>2</sup> = <i>h</i><sup>2</sup> + <i>m</i><sup>2</sup><br />
+    <i>A</i><sub>l</sub> = soma das áreas das faces laterais (triângulos)<br />
+    <i>A</i><sub>t</sub> = <i>A</i><sub>l</sub> + <i>A</i><sub>b</sub><br />
+    <i>V</i> = <Frac n="<i>A</i><sub>b</sub> · <i>h</i>" d="3" />
+  </div>
+</Lembrete>
+
+1. Uma pirâmide quadrangular regular tem aresta da base de 8&nbsp;cm e altura de 3&nbsp;cm. Calcule:
+
+   1. o apótema da pirâmide;
+   1. a área lateral e a área total;
+   1. o volume.
+
+1. O volume de uma pirâmide de base retangular de 6&nbsp;cm por 4&nbsp;cm e altura de 9&nbsp;cm é:
+
+   <Alt cols={5}>
+     <li>24&nbsp;cm<sup>3</sup></li>
+     <li>72&nbsp;cm<sup>3</sup></li>
+     <li>108&nbsp;cm<sup>3</sup></li>
+     <li>216&nbsp;cm<sup>3</sup></li>
+     <li>648&nbsp;cm<sup>3</sup></li>
+   </Alt>
+
+1. Calcule o volume de uma pirâmide hexagonal regular com aresta da base de 2&nbsp;cm e altura de 6&nbsp;cm.
+
+1. Uma pirâmide tem volume de 200&nbsp;cm<sup>3</sup> e área da base de 50&nbsp;cm<sup>2</sup>. Sua altura é:
+
+   <Alt cols={5}>
+     <li>4</li>
+     <li>6</li>
+     <li>12</li>
+     <li>24</li>
+     <li>150</li>
+   </Alt>
+
+1. Uma barraca de acampamento tem a forma de uma pirâmide quadrangular regular, com aresta da base de 4&nbsp;m. A altura de cada face lateral (apótema da pirâmide) é de 3&nbsp;m.
+
+   1. Quantos m<sup>2</sup> de lona são necessários para as 4 faces laterais?
+   1. Qual é a altura da barraca?
+   1. Qual é o volume interno da barraca?
+
+1. A pirâmide de vidro do Museu do Louvre, em Paris, tem base quadrada com aproximadamente 35&nbsp;m de aresta e 21&nbsp;m de altura. Calcule, aproximadamente, o seu volume.
+
+1. Uma pirâmide quadrangular regular tem altura de 8&nbsp;cm e aresta da base de 12&nbsp;cm. O apótema dessa pirâmide mede:
+
+   <Alt cols={5}>
+     <li>8</li>
+     <li>10</li>
+     <li>12</li>
+     <li>14</li>
+     <li>20</li>
+   </Alt>
+
+## Parte 3 – Prisma × pirâmide e sólidos compostos
+
+<Lembrete titulo="Relembrando">
+  <Solido tipo="prisma" base={[[0, 0], [3, 0], [3, 3], [0, 3]]} altura={4} descricao="Prisma de base quadrada" />
+  <Solido tipo="piramide" base={[[0, 0], [3, 0], [3, 3], [0, 3]]} altura={4} descricao="Pirâmide de mesma base e mesma altura do prisma" />
+
+  <div class="formulas">
+    Se um prisma e uma pirâmide têm **mesma base** e **mesma altura**: <Formula><i>V</i><sub>pirâmide</sub> = <Frac n="1" d="3" /> <i>V</i><sub>prisma</sub></Formula>
+    São necessárias 3 pirâmides cheias para encher o prisma.<br />
+    **Sólidos compostos:** divida o sólido em partes conhecidas e **some** (ou **subtraia**) os volumes.
+  </div>
+</Lembrete>
+
+1. Uma pirâmide e um prisma têm a mesma base e a mesma altura. Se o volume da pirâmide é 80&nbsp;cm<sup>3</sup>, o volume do prisma é:
+
+   <Alt cols={5}>
+     <li>27&nbsp;cm<sup>3</sup></li>
+     <li>80&nbsp;cm<sup>3</sup></li>
+     <li>160&nbsp;cm<sup>3</sup></li>
+     <li>240&nbsp;cm<sup>3</sup></li>
+     <li>640&nbsp;cm<sup>3</sup></li>
+   </Alt>
+
+1. Uma casinha de cachorro é formada por um cubo de 1&nbsp;m de aresta coberto por um telhado em forma de pirâmide de mesma base e 0,6&nbsp;m de altura. Calcule o volume total da casinha.
+
+   <Figuras>
+     <Geo regioes={[{ d: [['M', [1, 1]], ['L', [1.4, 1.4]], ['L', [0.7, 1.8]], ['Z']], pintado: true, contorno: false }, { d: [['M', [0.34, 0]], ['L', [0.34, 0.5]], ['A', [0.5, 0.5], [0.66, 0.5], 'h'], ['L', [0.66, 0]]] }]} poligonos={[[[0, 0], [1, 0], [1, 1], [0, 1]], [[1, 0], [1.4, 0.4], [1.4, 1.4], [1, 1]], [[0, 1], [1, 1], [0.7, 1.8]], [[1, 1], [1.4, 1.4], [0.7, 1.8]]]} tracejados={[[[0.7, 1.8], [0.7, 1.2]]]} medidas={[{ de: [0, 0], para: [0, 1], texto: '1 m' }, { de: [0, 0], para: [1, 0], texto: '1 m' }]} textos={[{ em: [0.46, 1.17], texto: '0,6 m' }]} tamanho={170} descricao="Casinha formada por um cubo de aresta 1 m, com uma porta em arco, e um telhado em forma de pirâmide de 0,6 m de altura" />
+   </Figuras>
+
+1. De um bloco de madeira em forma de cubo de 6&nbsp;cm de aresta, um artesão esculpiu a maior pirâmide possível com a mesma base e a mesma altura do cubo. Quantos cm<sup>3</sup> de madeira foram retirados?
+
+1. Uma embalagem de chocolate tem a forma de um prisma triangular regular, com aresta da base de 4&nbsp;cm e comprimento de 20&nbsp;cm.
+
+   1. Qual é o volume da embalagem?
+   1. Quantos cm<sup>2</sup> de papelão são usados para fabricá-la (área total)?
+
+1. Um reservatório em forma de paralelepípedo, com 2&nbsp;m de comprimento, 1,5&nbsp;m de largura e 1&nbsp;m de altura, está vazio e é enchido por uma torneira com vazão de 20 litros por minuto. O tempo necessário para enchê-lo é:
+
+   <Alt cols={5}>
+     <li>1&nbsp;h 30&nbsp;min</li>
+     <li>2&nbsp;h</li>
+     <li>2&nbsp;h 30&nbsp;min</li>
+     <li>15&nbsp;h</li>
+     <li>25&nbsp;h</li>
+   </Alt>
+
+## Autoavaliação
+
+Marque como você se sente em cada conteúdo.
+
+<table class="tabela larga">
+  <caption>Autoavaliação por conteúdo</caption>
+  <thead>
+    <tr><th scope="col">Eu consigo…</th><th scope="col">Sim</th><th scope="col">Mais ou menos</th><th scope="col">Ainda não</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">calcular a área total e o volume de cubos e paralelepípedos.</th><td><input type="radio" name="auto1" aria-label="Sim" /></td><td><input type="radio" name="auto1" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto1" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">calcular área e volume de prismas de base triangular e hexagonal.</th><td><input type="radio" name="auto2" aria-label="Sim" /></td><td><input type="radio" name="auto2" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto2" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">converter volumes em capacidade (cm<sup>3</sup>, dm<sup>3</sup>, m<sup>3</sup> e litros).</th><td><input type="radio" name="auto3" aria-label="Sim" /></td><td><input type="radio" name="auto3" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto3" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">usar o triângulo retângulo <i>h</i>, <i>m</i>, <i>g</i> para encontrar apótema ou altura da pirâmide.</th><td><input type="radio" name="auto4" aria-label="Sim" /></td><td><input type="radio" name="auto4" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto4" aria-label="Ainda não" /></td></tr>
+    <tr><th scope="row">calcular área lateral, área total e volume de pirâmides e de sólidos compostos.</th><td><input type="radio" name="auto5" aria-label="Sim" /></td><td><input type="radio" name="auto5" aria-label="Mais ou menos" /></td><td><input type="radio" name="auto5" aria-label="Ainda não" /></td></tr>
+  </tbody>
+</table>
+
+Tente resolver sozinho primeiro e use a <a class="fora" href="/video/2026/2em/r6">correção da lista</a> para conferir e tirar dúvidas.
+
+<Gabarito>
+  **1.** a) 150&nbsp;cm<sup>2</sup>; b) 125&nbsp;cm<sup>3</sup>
+
+  **2.** a) 158&nbsp;cm<sup>2</sup>; b) 120&nbsp;cm<sup>3</sup>
+
+  **3.** Alternativa c), 60&nbsp;000&nbsp;L
+
+  **4.** Alternativa d), 216, em cm<sup>2</sup>
+
+  **5.** a) 4<Raiz>3</Raiz> ≈ 6,92&nbsp;cm<sup>2</sup><br />
+  b) área lateral de 120&nbsp;cm<sup>2</sup> e área total de 120 + 8<Raiz>3</Raiz> ≈ 133,84&nbsp;cm<sup>2</sup><br />
+  c) 40<Raiz>3</Raiz> ≈ 69,2&nbsp;cm<sup>3</sup>
+
+  **6.** Área lateral de 60&nbsp;cm<sup>2</sup> e volume de 30<Raiz>3</Raiz> ≈ 51,9&nbsp;cm<sup>3</sup>
+
+  **7.** 1&nbsp;000 tijolos
+
+  **8.** Alternativa b), 3&nbsp;L
+
+  **9.** Alternativa e), 8
+
+  **10.** a) 5&nbsp;cm<br />
+  b) área lateral de 80&nbsp;cm<sup>2</sup> e área total de 144&nbsp;cm<sup>2</sup><br />
+  c) 64&nbsp;cm<sup>3</sup>
+
+  **11.** Alternativa b), 72&nbsp;cm<sup>3</sup>
+
+  **12.** 12<Raiz>3</Raiz> ≈ 20,76&nbsp;cm<sup>3</sup>
+
+  **13.** Alternativa c), 12, em cm
+
+  **14.** a) 24&nbsp;m<sup>2</sup>; b) <Raiz>5</Raiz> ≈ 2,24&nbsp;m; c) <Frac><Fragment slot="n">16<Raiz>5</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac> ≈ 11,9&nbsp;m<sup>3</sup>
+
+  **15.** 8&nbsp;575&nbsp;m<sup>3</sup>
+
+  **16.** Alternativa b), 10, em cm
+
+  **17.** Alternativa d), 240&nbsp;cm<sup>3</sup>
+
+  **18.** 1,2&nbsp;m<sup>3</sup>
+
+  **19.** 144&nbsp;cm<sup>3</sup>
+
+  **20.** a) 80<Raiz>3</Raiz> ≈ 138,4&nbsp;cm<sup>3</sup>; b) 240 + 8<Raiz>3</Raiz> ≈ 253,84&nbsp;cm<sup>2</sup>
+
+  **21.** Alternativa c), 2&nbsp;h 30&nbsp;min
+</Gabarito>

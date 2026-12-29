@@ -5,7 +5,7 @@ import '../../styles/matematica.css';
 
 <Layout
   title="Explorador de Funções"
-  description="Mexa nos coeficientes e veja o gráfico responder: 1º, 2º e 3º graus, modular, raiz, racional, exponencial, logarítmica, seno e cosseno. Zeros, vértice, assíntotas e sinal com valores exatos, comparação de curvas e desafio."
+  description="Gráficos de funções do 1º ao 3º grau, modular, exponencial, logarítmica, seno e cosseno: mude os coeficientes e veja zeros, vértice e assíntotas."
 >
   <div class="ef-root" role="main">
     <header class="masthead">
@@ -108,7 +108,7 @@ import '../../styles/matematica.css';
   /* Escopado sob .ef-root. A fração e o radical vêm de src/styles/matematica.css, a mesma
      folha das geradoras. */
   .ef-root{
-    --ink:#1C1917; --muted:#6B645D; --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
+    --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule:#E2DDD6; --papel:#FFFFFF;
     --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
     --mat:'STIX Two Text',Cambria,'Times New Roman',Times,serif;   /* algarismos alinhados: na Georgia o zero parece a letra o */
     font-family:'IBM Plex Sans',system-ui,sans-serif; line-height:1.5; color:var(--ink);
@@ -222,6 +222,7 @@ import {
   leNumero, escreveNumero, valida, doPasso, dec, aprox, hh, parOrd, exR, exAp, exPi,
 } from '../../utils/funcoes.js';
 import { desenha, escala, rotuloPi } from '../../utils/plano.js';
+import { baixa } from '../../utils/baixa.js';
 
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -541,7 +542,6 @@ async function pngBlob() {
     return await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro()), 'image/png'));
   } finally { URL.revokeObjectURL(url); }
 }
-function baixa(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'Baixado'; }
 $('link').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${paraLink()}`); return 'Copiado'; }));
 $('copiaImg').addEventListener('click', (e) => recado(e.currentTarget, async () => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]); return 'Copiada'; }));
 $('png').addEventListener('click', (e) => recado(e.currentTarget, async () => baixa(await pngBlob(), 'grafico.png')));

@@ -16,6 +16,13 @@ import Layout from '../layouts/Layout.astro';
       <a href="/ferramentas">Ferramentas</a>
     </div>
   </main>
+  <script is:inline>
+    // Arquivos que mudaram de endereço: o link antigo, já compartilhado, leva ao novo.
+    var mudou = {
+      '/materiais/2em/enem-2026-resolucao-matematica.pdf': '/materiais/1em/enem-2026-resolucao-matematica.pdf',
+    }[location.pathname];
+    if (mudou) location.replace(mudou);
+  </script>
 </Layout>
 
 <style>

@@ -1,0 +1,184 @@
+---
+titulo: "Revisão: Funções Trigonométricas"
+descricao: "Lista de revisão da 1ª etapa do 2º ano do Ensino Médio sobre funções trigonométricas: amplitude, período, máximo e mínimo, tabela e gráfico, equações e modelos de roda-gigante, nível de rio e temperatura."
+resumo: "Funções seno e cosseno: amplitude, período, máximo e mínimo, gráfico e equações. Revisão do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R2"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento completo."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=cos&a=1&b=1&c=1&d=0"
+    titulo: "Gráfico do cosseno, com amplitude e período"
+    nota: "Abre na função da questão 7. Troque os coeficientes e confira período, máximo e mínimo das outras."
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=eq"
+    titulo: "Equações na circunferência"
+    nota: "As soluções aparecem marcadas na figura, como nas questões 9 e 10."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Plano from '../../components/mat/Plano.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Qual a amplitude <i>A</i> e o período <i>T</i> das seguintes funções?
+
+   <Alt cols={2}>
+     <li><i>f</i>(<i>x</i>) = 4 cos(3<i>x</i>)</li>
+     <li><i>f</i>(<i>x</i>) = <Frac n="1" d="2" /> sen(π<i>x</i>)</li>
+   </Alt>
+
+1. Os valores máximo e mínimo da função <i>f</i>(<i>x</i>) = 4 − 3 cos(<i>x</i>) são, respectivamente:
+
+   <Alt cols={5}>
+     <li>7 e 1</li>
+     <li>4 e 1</li>
+     <li>3 e −3</li>
+     <li>7 e −7</li>
+     <li>1 e −7</li>
+   </Alt>
+
+1. Os valores máximo e mínimo da função <i>f</i>(<i>x</i>) = −2 sen(<i>x</i>) + 5 são, respectivamente:
+
+   <Alt cols={5}>
+     <li>7 e 3</li>
+     <li>5 e 3</li>
+     <li>7 e 5</li>
+     <li>3 e −7</li>
+     <li>5 e −5</li>
+   </Alt>
+
+1. A altura de um passageiro em uma roda-gigante é modelada pela função
+
+   <Formula centro><i>h</i>(<i>t</i>) = 15 + 12 sen <span class="par">(</span><Frac n="π<i>t</i>" d="3" /><span class="par">)</span></Formula>
+
+   onde <i>h</i> é a altura em metros e <i>t</i> é o tempo em minutos. A altura máxima atingida pelo passageiro é:
+
+   <Alt cols={5}>
+     <li>12&nbsp;m</li>
+     <li>15&nbsp;m</li>
+     <li>24&nbsp;m</li>
+     <li>27&nbsp;m</li>
+     <li>30&nbsp;m</li>
+   </Alt>
+
+1. A pressão de uma onda sonora é descrita pela função <i>p</i>(<i>t</i>) = 5 sen(2π<i>t</i>) + 3, onde <i>p</i> é a pressão em pascals e <i>t</i> é o tempo em segundos. Os valores máximo e mínimo de pressão são, respectivamente:
+
+   <Alt cols={5}>
+     <li>5 e −5</li>
+     <li>8 e 3</li>
+     <li>8 e −2</li>
+     <li>3 e −2</li>
+     <li>5 e 3</li>
+   </Alt>
+
+1. Para cada função abaixo, determine a **amplitude**, o **período**, o **valor máximo** e o **valor mínimo**:
+
+   1. <i>f</i>(<i>x</i>) = −3 sen(2<i>x</i>) + 4
+   1. <i>f</i>(<i>x</i>) = 2 cos <span class="par">(</span><Frac n="<i>x</i>" d="3" /><span class="par">)</span> − 1
+   1. <i>f</i>(<i>x</i>) = 5 cos(4<i>x</i>) − 2
+   1. <i>f</i>(<i>x</i>) = −<Frac n="1" d="2" /> sen <span class="par">(</span><Frac n="π<i>x</i>" d="2" /><span class="par">)</span> + 3
+
+1. Considere a função <i>f</i>(<i>x</i>) = 1 + cos(<i>x</i>).
+
+   1. Copie e complete a tabela de valores abaixo no caderno:
+
+      <table class="tabela larga">
+        <caption>Valores de cos(<i>x</i>) e de <i>f</i>(<i>x</i>)</caption>
+        <thead>
+          <tr><th scope="col"><i>x</i></th><th scope="col">0</th><th scope="col"><Frac n="π" d="2" /></th><th scope="col">π</th><th scope="col"><Frac n="3π" d="2" /></th><th scope="col">2π</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">cos(<i>x</i>)</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><i>f</i>(<i>x</i>)</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+   1. Usando os valores da tabela, esboce o gráfico de <i>f</i>(<i>x</i>) = 1 + cos(<i>x</i>) para <i>x</i> ∈ [0, 2π] no caderno, marcando todos os pontos obtidos.
+
+1. Considere a função <i>f</i>(<i>x</i>) = 3 sen(<i>x</i>) − 1.
+
+   1. Copie e complete a tabela de valores abaixo no caderno:
+
+      <table class="tabela larga">
+        <caption>Valores de sen(<i>x</i>) e de <i>f</i>(<i>x</i>)</caption>
+        <thead>
+          <tr><th scope="col"><i>x</i></th><th scope="col">0</th><th scope="col"><Frac n="π" d="2" /></th><th scope="col">π</th><th scope="col"><Frac n="3π" d="2" /></th><th scope="col">2π</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">sen(<i>x</i>)</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><i>f</i>(<i>x</i>)</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+   1. Usando os valores da tabela, esboce o gráfico de <i>f</i>(<i>x</i>) = 3 sen(<i>x</i>) − 1 para <i>x</i> ∈ [0, 2π] no caderno, marcando todos os pontos obtidos.
+
+1. Resolva as equações trigonométricas no intervalo [0, 2π], identificando todas as soluções:
+
+   1. sen(<i>x</i>) = <Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+   1. cos(<i>x</i>) = −<Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+
+1. Resolva as equações trigonométricas no intervalo [0, 2π], apresentando o desenvolvimento completo:
+
+   <Alt cols={2}>
+     <li>2 sen(<i>x</i>) − 1 = 0</li>
+     <li>cos(<i>x</i>) + 1 = 0</li>
+   </Alt>
+
+1. O nível de um rio ao longo do ano é modelado pela função
+
+   <Formula centro><i>n</i>(<i>m</i>) = 4 + 2,5 sen <span class="par">(</span><Frac n="π<i>m</i>" d="6" /><span class="par">)</span></Formula>
+
+   onde <i>n</i> é o nível em metros e <i>m</i> é o número do mês (<i>m</i> = 1 em janeiro).
+
+   1. Qual é o nível máximo do rio? Em que mês ele ocorre pela primeira vez?
+   1. Qual é o nível mínimo do rio? Em que mês ele ocorre pela primeira vez?
+
+1. A temperatura ao longo de um dia é modelada pela função
+
+   <Formula centro><i>T</i>(<i>h</i>) = 22 + 6 sen <span class="par">(</span><Frac n="π<i>h</i>" d="12" /><span class="par">)</span></Formula>
+
+   onde <i>T</i> é a temperatura em °C e <i>h</i> é a hora do dia (<i>h</i> = 0 à meia-noite).
+
+   1. Determine a temperatura máxima e o horário em que ela ocorre pela primeira vez.
+   1. Determine a temperatura mínima e o horário em que ela ocorre pela primeira vez.
+
+<Gabarito>
+  **1.** a) <i>A</i> = 4 e <i>T</i> = <Frac n="2π" d="3" />; b) <i>A</i> = <Frac n="1" d="2" /> e <i>T</i> = 2
+
+  **2.** Alternativa a), 7 e 1
+
+  **3.** Alternativa a), 7 e 3
+
+  **4.** Alternativa d), 27&nbsp;m
+
+  **5.** Alternativa c), 8 e −2
+
+  **6.** a) amplitude 3, período π, máximo 7 e mínimo 1<br />
+  b) amplitude 2, período 6π, máximo 1 e mínimo −3<br />
+  c) amplitude 5, período <Frac n="π" d="2" />, máximo 3 e mínimo −7<br />
+  d) amplitude <Frac n="1" d="2" />, período 4, máximo 3,5 e mínimo 2,5
+
+  **7.** a) cos(<i>x</i>): 1, 0, −1, 0 e 1; <i>f</i>(<i>x</i>): 2, 1, 0, 1 e 2<br />
+  b) no gráfico abaixo, a curva desce de 2 até 0, em <i>x</i> = π, e volta a 2
+
+  **8.** a) sen(<i>x</i>): 0, 1, 0, −1 e 0; <i>f</i>(<i>x</i>): −1, 2, −1, −4 e −1<br />
+  b) no gráfico abaixo, o ponto mais alto está em <i>x</i> = <Frac n="π" d="2" /> e o mais baixo, em <i>x</i> = <Frac n="3π" d="2" />
+
+  <Figuras>
+    <Plano x={[0, 6.6]} y={[-1, 3]} ux={30} uy={24} grade rotulosX={[[Math.PI / 2, 'π/2'], [Math.PI, 'π'], [3 * Math.PI / 2, '3π/2'], [2 * Math.PI, '2π']]} passoX={Math.PI / 2} rotulosY={[1, 2]} curva={(x) => 1 + Math.cos(x)} dominio={[0, 2 * Math.PI]} pontos={[[0, 2], [Math.PI / 2, 1], [Math.PI, 0], [3 * Math.PI / 2, 1], [2 * Math.PI, 2]]} rotulo="Questão 7" descricao="Gráfico de f de x igual a 1 mais cosseno de x, de 0 a 2 pi, passando por 2, 1, 0, 1 e 2" />
+    <Plano x={[0, 6.6]} y={[-5, 3]} ux={30} uy={24} grade rotulosX={[[Math.PI / 2, 'π/2'], [Math.PI, 'π'], [3 * Math.PI / 2, '3π/2'], [2 * Math.PI, '2π']]} passoX={Math.PI / 2} rotulosY={[-4, -1, 2]} curva={(x) => 3 * Math.sin(x) - 1} dominio={[0, 2 * Math.PI]} pontos={[[0, -1], [Math.PI / 2, 2], [Math.PI, -1], [3 * Math.PI / 2, -4], [2 * Math.PI, -1]]} rotulo="Questão 8" descricao="Gráfico de f de x igual a 3 seno de x menos 1, de 0 a 2 pi, passando por menos 1, 2, menos 1, menos 4 e menos 1" />
+  </Figuras>
+
+  **9.** a) <i>x</i> = <Frac n="π" d="3" /> ou <i>x</i> = <Frac n="2π" d="3" />; b) <i>x</i> = <Frac n="3π" d="4" /> ou <i>x</i> = <Frac n="5π" d="4" />
+
+  **10.** a) <i>x</i> = <Frac n="π" d="6" /> ou <i>x</i> = <Frac n="5π" d="6" />; b) <i>x</i> = π
+
+  **11.** a) 6,5&nbsp;m, em março (<i>m</i> = 3); b) 1,5&nbsp;m, em setembro (<i>m</i> = 9)
+
+  **12.** a) 28&nbsp;°C, às 6&nbsp;h; b) 16&nbsp;°C, às 18&nbsp;h
+</Gabarito>

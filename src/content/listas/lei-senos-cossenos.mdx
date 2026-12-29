@@ -1,0 +1,94 @@
+---
+titulo: "Lei dos Senos e Lei dos Cossenos"
+descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre triângulos quaisquer: calcular lados e ângulos com a Lei dos Senos e a Lei dos Cossenos, achar perímetro e resolver triângulos."
+resumo: "Lados e ângulos de triângulos quaisquer com a Lei dos Senos e a Lei dos Cossenos: lista do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "04"
+instrucoes: "Resolva os exercícios diretamente no seu caderno. As figuras não estão em escala."
+---
+
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+
+1. Calcule o valor de <i>x</i> em cada caso:
+
+   <Figuras>
+     <Geo pontos={{ P: [0, 0], Q: [3, 0], R: [1, 1] }}
+          poligonos={[['P', 'Q', 'R']]}
+          medidas={[{ de: 'P', para: 'R', texto: '√2' }, { de: 'P', para: 'Q', texto: '3' }, { de: 'R', para: 'Q', texto: 'x' }]}
+          angulos={[{ v: 'P', de: 'Q', para: 'R', texto: '45°' }]}
+          tamanho={220}
+          rotulo="a)"
+          descricao="Triângulo em que os lados de medidas raiz de 2 e 3 formam um ângulo de 45°; o terceiro lado, oposto a esse ângulo, mede x" />
+     <Geo pontos={{ P: [0, 0], Q: [357, 0], R: [262, 237] }}
+          poligonos={[['P', 'Q', 'R']]}
+          medidas={[{ de: 'P', para: 'R', texto: '2√3' }, { de: 'P', para: 'Q', texto: '2√7' }, { de: 'R', para: 'Q', texto: 'x' }]}
+          angulos={[{ v: 'Q', de: 'P', para: 'R', texto: '30°' }]}
+          tamanho={180}
+          rotulo="b)"
+          descricao="Triângulo em que os lados de medidas 2 raiz de 7 e x formam um ângulo de 30°; o terceiro lado, oposto a esse ângulo, mede 2 raiz de 3" />
+   </Figuras>
+
+1. Determine o terceiro lado de um triângulo, sabendo que entre os lados de 4 cm e 6 cm forma-se um ângulo cujo cosseno é <Frac><Fragment slot="n"><Raiz>2</Raiz></Fragment><Fragment slot="d">3</Fragment></Frac>.
+
+1. O que pode ser dito sobre um triângulo, sabendo que entre os lados de 4 cm e 6 cm forma-se um ângulo cujo cosseno é <Frac n="1" d="3" />?
+
+1. Ache o perímetro de um triângulo que possui lados de 5 cm e 7 cm, entre os quais se forma um ângulo cujo seno vale <Frac n="3" d="5" />.
+
+1. Calcule as medidas dos ângulos <i>B</i> e <i>C</i> de um triângulo <i>ABC</i>, sendo <i>Â</i> = 30°, <i>a</i> = 1 e <i>b</i> = 1.
+
+1. Calcule o ângulo <i>Â</i> do triângulo da figura.
+
+   <Figuras>
+     <Geo pontos={{ A: [0, 0], B: [258, 324], C: [583, 0] }}
+          poligonos={[['A', 'B', 'C']]}
+          nomes={['A', 'B', 'C']}
+          medidas={[{ de: 'A', para: 'B', texto: 'm' }, { de: 'A', para: 'C', texto: '*m*√2' }, { de: 'B', para: 'C', texto: '½ · *m*√2 · (√3 − 1)' }]}
+          angulos={[{ v: 'A', de: 'C', para: 'B', texto: '*Â*' }]}
+          tamanho={220}
+          descricao="Triângulo ABC em que AB mede m, AC mede m raiz de 2 e BC mede metade de m raiz de 2, vezes raiz de 3 menos 1; o ângulo pedido é o do vértice A" />
+   </Figuras>
+
+1. Num triângulo <i>ABC</i> são dados <i>B̂</i> = 60°, <i>Ĉ</i> = 45° e <i>AB</i> = 8 cm. Determine o comprimento de <i>AC</i>.
+
+1. Resolva o triângulo <i>ABC</i>, retângulo em <i>A</i>, com hipotenusa de medida 5 cm e ângulo <i>B</i> de 35°.
+
+1. Determine a medida do ângulo <i>x</i>.
+
+   <Figuras>
+     <Geo pontos={{ P: [0, 0], Q: [583, 0], R: [233, 284] }}
+          poligonos={[['P', 'Q', 'R']]}
+          medidas={[{ de: 'P', para: 'R', texto: '*a*√2' }, { de: 'R', para: 'Q', texto: 'a' }]}
+          angulos={[{ v: 'Q', de: 'P', para: 'R', texto: '45°', raio: 24 }, { v: 'R', de: 'P', para: 'Q', texto: 'x' }]}
+          tamanho={220}
+          descricao="Triângulo em que o lado da esquerda mede a raiz de 2 e o da direita mede a; o ângulo de 45° fica embaixo, à direita, e o ângulo x fica no vértice de cima" />
+   </Figuras>
+
+Dúvidas? Veja a explicação em vídeo: <a class="fora" href="https://youtu.be/t6zTP7fU8lA" target="_blank" rel="noopener">Lei dos Senos</a>, do canal Equaciona Com Paulo Pereira, e <a class="fora" href="https://youtu.be/CtOonrVQqbQ" target="_blank" rel="noopener">Lei dos Cossenos</a>, do Universo Narrado.
+
+<Gabarito>
+  **1.** a) <i>x</i> = <Raiz>5</Raiz><br />
+  b) <i>x</i> = <Raiz>21</Raiz> + <Raiz>5</Raiz> ≈ 6,82 ou <i>x</i> = <Raiz>21</Raiz> − <Raiz>5</Raiz> ≈ 2,35, porque há dois triângulos com essas medidas
+
+  **2.** <i>x</i><sup>2</sup> = 52 − 16<Raiz>2</Raiz>, então o lado mede 2 · <Raiz>13 − 4<Raiz>2</Raiz></Raiz> ≈ 5,42 cm
+
+  **3.** O terceiro lado mede 6 cm, então o triângulo é isósceles
+
+  **4.** O cosseno pode ser <Frac n="4" d="5" /> ou −<Frac n="4" d="5" />, e há dois triângulos possíveis.<br />
+  Ângulo agudo: terceiro lado 3<Raiz>2</Raiz> cm e perímetro 12 + 3<Raiz>2</Raiz> ≈ 16,24 cm<br />
+  Ângulo obtuso: terceiro lado <Raiz>130</Raiz> cm e perímetro 12 + <Raiz>130</Raiz> ≈ 23,40 cm
+
+  **5.** <i>B̂</i> = 30° e <i>Ĉ</i> = 120°
+
+  **6.** cos <i>Â</i> = <Frac><Fragment slot="n"><Raiz>6</Raiz> + <Raiz>2</Raiz></Fragment><Fragment slot="d">4</Fragment></Frac>, então <i>Â</i> = 15°
+
+  **7.** <i>AC</i> = 4<Raiz>6</Raiz> ≈ 9,80 cm
+
+  **8.** <i>Ĉ</i> = 55°, <i>AC</i> = 5 · sen 35° ≈ 2,87 cm e <i>AB</i> = 5 · cos 35° ≈ 4,10 cm
+
+  **9.** <i>x</i> = 105°. Pela Lei dos Senos, o ângulo de baixo, à esquerda, mede 30°; então <i>x</i> = 180° − 45° − 30°
+</Gabarito>

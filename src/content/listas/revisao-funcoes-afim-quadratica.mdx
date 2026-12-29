@@ -1,0 +1,139 @@
+---
+titulo: "Revisão: Funções Afim e Quadrática"
+descricao: "Lista de revisão da 2ª etapa do 9º ano sobre funções afim e quadrática: raízes, coeficientes, vértice, concavidade, gráfico e problemas de máximo."
+resumo: "Funções afim e quadrática: raízes, vértice, gráfico e problemas de máximo. Lista de revisão do 9º ano, com gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "R4"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Ao terminar, confira suas respostas pelo gabarito ao final da lista."
+treino:
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=quad&a=-1&b=4&c=0"
+    titulo: "Gráfico da função quadrática"
+    nota: "É a função da questão 7: confira o seu esboço, as raízes e o vértice. Depois troque a, b e c."
+  - ferramenta: "explorador-de-funcoes"
+    ajuste: "#f=afim&a=2&b=-6"
+    titulo: "Gráfico da função afim"
+    nota: "É a função da questão 5. Mude os dois coeficientes e veja o que cada um faz com a reta."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Formula from '../../components/mat/Formula.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Plano from '../../components/mat/Plano.astro';
+
+1. Assinale a alternativa que apresenta uma **função afim** e justifique sua escolha:
+
+   <Alt cols={2}>
+     <li><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 2<i>x</i></li>
+     <li><i>f</i>(<i>x</i>) = 5<i>x</i> − 1</li>
+     <li><i>f</i>(<i>x</i>) = <Frac n="3" d="<i>x</i>" /></li>
+     <li><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 9</li>
+   </Alt>
+
+1. A raiz (zero) da função afim <i>f</i>(<i>x</i>) = −4<i>x</i> + 12 é:
+
+   <Alt cols={4}>
+     <li><i>x</i> = 3</li>
+     <li><i>x</i> = −3</li>
+     <li><i>x</i> = 4</li>
+     <li><i>x</i> = 12</li>
+   </Alt>
+
+1. Sobre a função quadrática <i>f</i>(<i>x</i>) = 3<i>x</i><sup>2</sup> − 5<i>x</i> + 2, é **correto** afirmar que:
+
+   <Alt cols={1}>
+     <li>a parábola tem concavidade para baixo e possui ponto de máximo.</li>
+     <li>a parábola tem concavidade para cima e possui ponto de mínimo.</li>
+     <li>a parábola tem concavidade para cima e possui ponto de máximo.</li>
+     <li>a parábola tem concavidade para baixo e possui ponto de mínimo.</li>
+   </Alt>
+
+1. O gráfico abaixo representa uma função quadrática. As **raízes** e as coordenadas do **vértice** da função são, respectivamente:
+
+   <Figuras>
+     <Plano x={[-3, 5]} y={[-4, 5]} ux={24} uy={24} grade rotulosX={[-2, 1, 2, 4]} rotulosY={[-3, -2, -1, 1, 3, 4]} curvas={[{ f: (x) => -x * x + 2 * x + 3, dominio: [-1.65, 3.65] }]} pontos={[[-1, 0], [3, 0], [1, 4]]} descricao="Parábola com a concavidade para baixo no plano quadriculado, com três pontos destacados: os dois em que ela corta o eixo x, um de cada lado do eixo y, e o ponto mais alto" />
+   </Figuras>
+
+   <Alt cols={2}>
+     <li>raízes −1 e 3; vértice (1, 4)</li>
+     <li>raízes 1 e −3; vértice (−1, 4)</li>
+     <li>raízes −1 e 3; vértice (1, −4)</li>
+     <li>raízes −1 e 3; vértice (2, 4)</li>
+   </Alt>
+
+1. Considere a função afim <i>f</i>(<i>x</i>) = 2<i>x</i> − 6.
+
+   1. Determine o zero (raiz) da função.
+   1. Identifique os coeficientes angular e linear.
+   1. Esboce o gráfico de <i>f</i> (utilize o plano cartesiano no seu caderno).
+
+1. Dada a função quadrática <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 2<i>x</i> − 8:
+
+   1. Calcule as raízes utilizando a fórmula de Bhaskara (apresente o cálculo de Δ).
+   1. Determine as coordenadas do vértice da parábola.
+
+1. Considere a função quadrática <i>f</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + 4<i>x</i>.
+
+   1. Determine as raízes da função.
+   1. Determine as coordenadas do vértice.
+   1. Indique a concavidade da parábola, justificando pelo sinal de <i>a</i>.
+   1. Esboce o gráfico de <i>f</i> (utilize o plano cartesiano no seu caderno).
+
+1. Uma bola é lançada verticalmente para cima. Sua altura <i>h</i>, em metros, em função do tempo <i>t</i>, em segundos, é dada por
+
+   <Formula centro><i>h</i>(<i>t</i>) = −5<i>t</i><sup>2</sup> + 20<i>t</i>.</Formula>
+
+   Determine o instante em que a bola atinge a altura máxima e qual é essa altura. Apresente o desenvolvimento completo.
+
+1. Um agricultor dispõe de 40 metros de tela para cercar um terreno retangular. Chamando de <i>x</i> (em metros) um dos lados, a área <i>A</i> do terreno é dada por
+
+   <Formula centro><i>A</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + 20<i>x</i>.</Formula>
+
+   Determine as dimensões do terreno que produzem a área máxima e o valor dessa área. Apresente o desenvolvimento completo.
+
+1. Uma corrida de táxi cobra uma bandeirada fixa de R$&nbsp;6,00 mais R$&nbsp;2,50 por quilômetro rodado. O valor <i>V</i>, em reais, é função da distância <i>x</i>, em quilômetros.
+
+   1. Escreva a lei da função <i>V</i>(<i>x</i>).
+   1. Determine o valor de uma corrida de 12 quilômetros.
+
+1. Uma caixa-d’água contém 500 litros e é esvaziada a uma taxa constante de 25 litros por minuto. O volume <i>V</i>, em litros, restante na caixa é função do tempo <i>t</i>, em minutos.
+
+   1. Escreva a lei da função <i>V</i>(<i>t</i>).
+   1. Determine após quanto tempo a caixa estará vazia.
+
+<Gabarito>
+  **1.** Alternativa b), <i>f</i>(<i>x</i>) = 5<i>x</i> − 1: tem a forma <i>ax</i> + <i>b</i>, com <i>a</i> = 5 e <i>b</i> = −1. A primeira e a última são quadráticas, e a terceira tem <i>x</i> no denominador
+
+  **2.** Alternativa a), <i>x</i> = 3: −4<i>x</i> + 12 = 0, logo 4<i>x</i> = 12
+
+  **3.** Alternativa b), concavidade para cima e ponto de mínimo, pois <i>a</i> = 3 > 0
+
+  **4.** Alternativa a), raízes −1 e 3; vértice (1, 4)
+
+  **5.** a) <i>x</i> = 3; b) Angular 2 e linear −6<br />
+  c) Reta crescente que passa por (0, −6) e (3, 0)
+
+  <Figuras>
+    <Plano x={[-2, 6]} y={[-7, 3]} ux={18} uy={18} grade rotulosX={[-1, 1, 5]} rotulosY={[-4, -2, 2]} curva={(x) => 2 * x - 6} pontos={[[0, -6], [3, 0]]} rotulo="Questão 5" descricao="Reta crescente que corta o eixo y em −6 e o eixo x em 3" />
+  </Figuras>
+
+  **6.** a) Δ = 4 + 32 = 36; <i>x</i> = <Frac n="2 + 6" d="2" /> = 4 ou <i>x</i> = <Frac n="2 − 6" d="2" /> = −2; b) (1, −9), pois <i>f</i>(1) = 1 − 2 − 8
+
+  **7.** a) 0 e 4, pois −<i>x</i>(<i>x</i> − 4) = 0; b) (2, 4); c) Para baixo, porque <i>a</i> = −1 &lt; 0<br />
+  d) Parábola que corta o eixo <i>x</i> em 0 e 4, com o ponto mais alto em (2, 4)
+
+  <Figuras>
+    <Plano x={[-2, 6]} y={[-4, 5]} ux={18} uy={18} grade rotulosX={[-1, 2, 5]} rotulosY={[2, 4]} curva={(x) => -x * x + 4 * x} pontos={[[0, 0], [4, 0], [2, 4]]} rotulo="Questão 7" descricao="Parábola com a concavidade para baixo, que corta o eixo x em 0 e 4, com vértice em (2, 4)" />
+  </Figuras>
+
+  **8.** 2&nbsp;s e 20&nbsp;m: o vértice está em <i>t</i> = <Frac n="−20" d="−10" /> = 2, e <i>h</i>(2) = −20 + 40 = 20
+
+  **9.** Terreno de 10&nbsp;m por 10&nbsp;m, com área de 100&nbsp;m<sup>2</sup>: o vértice está em <i>x</i> = <Frac n="−20" d="−2" /> = 10, e <i>A</i>(10) = −100 + 200 = 100
+
+  **10.** a) <i>V</i>(<i>x</i>) = 6 + 2,5<i>x</i>; b) <i>V</i>(12) = 6 + 30 = R$&nbsp;36,00
+
+  **11.** a) <i>V</i>(<i>t</i>) = 500 − 25<i>t</i>; b) 20 minutos, pois 500 − 25<i>t</i> = 0
+</Gabarito>

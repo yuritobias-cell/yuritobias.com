@@ -1,13 +1,20 @@
 ---
 titulo: "Sistemas Lineares"
 descricao: "Lista de exercícios do 2º ano do Ensino Médio sobre sistemas lineares: resolução por escalonamento com matriz aumentada, problemas contextualizados e questões da UNICAMP e do ENEM."
+resumo: "Sistemas lineares por escalonamento, com problemas e questões da UNICAMP e do ENEM: lista do 2º ano do Ensino Médio, com gabarito e PDF."
 serie: "2em"
 ano: 2026
 material: "09"
 instrucoes: "Resolva os exercícios diretamente no seu caderno."
+treino:
+  - ferramenta: "gerador-sistemas"
+    ajuste: "?tipos=s3,s3e,prob3&nivel=basico"
+    titulo: "Lista de sistemas 3×3"
+    nota: "Para escalonar, já escalonados e problemas com três incógnitas. O gabarito comentado mostra as etapas."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Sistema from '../../components/mat/Sistema.astro';
 
 1. Resolva os sistemas abaixo pelo método do escalonamento, apresentando a matriz aumentada e cada etapa das operações de linha.
@@ -31,3 +38,13 @@ import Sistema from '../../components/mat/Sistema.astro';
    </Alt>
 
 1. **(ENEM)** Para sua festa de 17 anos, o aniversariante convidará 132 pessoas. Ele convidará 26 mulheres a mais que o número de homens. A empresa contratada para realizar a festa cobrará R$ 50,00 por convidado do sexo masculino e R$ 45,00 por convidado do sexo feminino. Quanto esse aniversariante terá que pagar, em real, à empresa contratada, pela quantidade de homens convidados para sua festa?
+
+<Gabarito>
+  **1.** a) (<i>x</i>, <i>y</i>, <i>z</i>) = (2, 3, 1); b) (<i>x</i>, <i>y</i>, <i>z</i>) = (1, −1, 2)
+
+  **2.** R$ 4,90 (lápis: R$ 1,20; borracha: R$ 1,80; caneta: R$ 2,50)
+
+  **3.** Alternativa d), 8
+
+  **4.** R$ 2.650,00 (são 53 homens e 79 mulheres)
+</Gabarito>

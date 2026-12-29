@@ -11,6 +11,8 @@ export interface Analise {
   titulo: string;
   /** Resumo curto — usado no índice, nas meta tags e no RSS social. */
   descricao: string;
+  /** Versão de até 160 caracteres para o Google; sem ela, vale a `descricao`. */
+  resumo?: string;
   /** Data de publicação em ISO (AAAA-MM-DD). */
   data: string;
   /** Nome do arquivo do painel dentro de public/analises/paineis/. */

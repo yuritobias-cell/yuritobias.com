@@ -1,0 +1,155 @@
+---
+titulo: "Avalia SESI: Trigonometria e Sistemas Lineares"
+descricao: "Lista de revisão do 2º ano do Ensino Médio para o Avalia SESI 2026: leis dos senos e dos cossenos, radianos, circunferência trigonométrica, funções e identidades trigonométricas e sistemas lineares."
+resumo: "Leis dos senos e dos cossenos, circunferência trigonométrica, identidades e sistemas. Revisão do 2º ano para o Avalia SESI, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "11"
+instrucoes: "Resolva todas as questões no caderno, apresentando o desenvolvimento completo."
+treino:
+  - ferramenta: "circunferencia-trigonometrica"
+    ajuste: "#m=ang&a=g150/1"
+    titulo: "Sinais e valores nos quatro quadrantes"
+    nota: "Mova o ponto e confira o quadrante, os sinais e os valores exatos das questões 8 e 9."
+  - ferramenta: "gerador-sistemas"
+    ajuste: "?tipos=s2,s3,prob&casos=spd,spi,si&nivel=basico"
+    titulo: "Lista de sistemas para resolver e classificar"
+    nota: "Sistemas 2×2 e 3×3 e problemas, como nas questões 14 a 17, com gabarito para conferir."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Raiz from '../../components/mat/Raiz.astro';
+import Sistema from '../../components/mat/Sistema.astro';
+
+1. Em um triângulo <i>ABC</i>, <i>Â</i> = 30°, <i>B̂</i> = 60° e <i>a</i> = 4&nbsp;cm. Usando a Lei dos Senos, determine os lados <i>b</i> e <i>c</i>.
+
+1. Num triângulo <i>PQR</i>, <i>P̂</i> = 45°, <i>Q̂</i> = 105°, <i>R̂</i> = 30° e o lado <i>r</i> = <i>PQ</i> = 8&nbsp;cm. Usando a Lei dos Senos, determine o lado <i>p</i> = <i>QR</i>.
+
+1. Dois radares <i>A</i> e <i>B</i> estão a 10&nbsp;km um do outro. Um avião <i>C</i> é detectado de forma que o ângulo <i>CÂB</i> = 45° e o ângulo <i>CB̂A</i> = 90°. Aplique a Lei dos Senos para determinar a distância <i>AC</i>.
+
+1. Usando a Lei dos Cossenos, determine o lado <i>c</i> em cada triângulo:
+
+   1. <i>a</i> = 5&nbsp;cm, <i>b</i> = 8&nbsp;cm, <i>Ĉ</i> = 60°.
+   1. <i>a</i> = 3&nbsp;cm, <i>b</i> = 5&nbsp;cm, <i>Ĉ</i> = 120°.
+
+1. Num triângulo <i>ABC</i>, os lados medem <i>a</i> = 7&nbsp;cm, <i>b</i> = 8&nbsp;cm e <i>c</i> = 13&nbsp;cm. Usando a Lei dos Cossenos, determine o ângulo <i>Ĉ</i>.
+
+1. Dois ciclistas partem do mesmo ponto. O primeiro percorre 5&nbsp;km em linha reta e o segundo percorre 8&nbsp;km em uma direção que forma um ângulo de 60° com a trajetória do primeiro. Aplique a Lei dos Cossenos para determinar a distância entre eles ao final dos percursos.
+
+1. Converta os ângulos abaixo, dados em graus, para radianos:
+
+   <Alt cols={4}>
+     <li>30°</li>
+     <li>45°</li>
+     <li>120°</li>
+     <li>270°</li>
+   </Alt>
+
+1. Para cada ângulo abaixo, determine em qual quadrante ele se localiza na circunferência trigonométrica e indique os sinais de sen&nbsp;θ, cos&nbsp;θ e tg&nbsp;θ:
+
+   <Alt cols={4}>
+     <li>θ = 130°</li>
+     <li>θ = 210°</li>
+     <li>θ = 315°</li>
+     <li>θ = 480°</li>
+   </Alt>
+
+1. Calcule o valor exato de cada expressão usando a circunferência trigonométrica e os ângulos notáveis:
+
+   <Alt cols={4}>
+     <li>sen&nbsp;150°</li>
+     <li>cos&nbsp;210°</li>
+     <li>tg&nbsp;240°</li>
+     <li>sen&nbsp;300°</li>
+   </Alt>
+
+1. Sabendo que sen&nbsp;θ = <Frac n="3" d="5" /> e que θ está no 2º quadrante, use a identidade fundamental sen<sup>2</sup>&nbsp;θ + cos<sup>2</sup>&nbsp;θ = 1 para determinar cos&nbsp;θ e tg&nbsp;θ.
+
+1. Determine a amplitude e o período de cada função trigonométrica:
+
+   <Alt cols={4}>
+     <li><i>f</i>(<i>x</i>) = 3 sen&nbsp;<i>x</i></li>
+     <li><i>g</i>(<i>x</i>) = cos(2<i>x</i>)</li>
+     <li><i>h</i>(<i>x</i>) = −2 sen(3<i>x</i>)</li>
+     <li><i>p</i>(<i>x</i>) = 4 cos <span class="par">(</span><Frac n="<i>x</i>" d="2" /><span class="par">)</span></li>
+   </Alt>
+
+1. Dada <i>f</i>(<i>x</i>) = 2 sen&nbsp;<i>x</i> − 1, determine:
+
+   1. O valor máximo e o valor mínimo de <i>f</i>(<i>x</i>).
+   1. O período de <i>f</i>.
+   1. Os valores de <i>x</i> ∈ [0°, 360°[ para os quais <i>f</i>(<i>x</i>) = 0.
+
+1. Simplifique as expressões abaixo usando identidades trigonométricas:
+
+   <Alt cols={2}>
+     <li><Frac n="sen <i>x</i>" d="tg <i>x</i>" /></li>
+     <li>(1 + sen&nbsp;<i>x</i>)(1 − sen&nbsp;<i>x</i>)</li>
+     <li><Frac n="1 − cos<sup>2</sup> <i>x</i>" d="sen <i>x</i>" /></li>
+     <li>cos&nbsp;<i>x</i> · tg&nbsp;<i>x</i></li>
+   </Alt>
+
+1. Resolva cada sistema pelo método da substituição:
+
+   <Alt cols={2}>
+     <li><Sistema n={2}><span>2<i>x</i> + <i>y</i> = 7</span><span><i>x</i> − <i>y</i> = 2</span></Sistema></li>
+     <li><Sistema n={2}><span>2<i>x</i> + 3<i>y</i> = 12</span><span><i>x</i> − <i>y</i> = 1</span></Sistema></li>
+   </Alt>
+
+1. Classifique cada sistema (SPD, SPI ou SI) e, quando possível, resolva pelo método da adição:
+
+   <Alt cols={3}>
+     <li><Sistema n={2}><span><i>x</i> + 2<i>y</i> = 5</span><span>2<i>x</i> − 2<i>y</i> = 4</span></Sistema></li>
+     <li><Sistema n={2}><span><i>x</i> + <i>y</i> = 3</span><span>2<i>x</i> + 2<i>y</i> = 7</span></Sistema></li>
+     <li><Sistema n={2}><span><i>x</i> − 2<i>y</i> = 4</span><span>2<i>x</i> − 4<i>y</i> = 8</span></Sistema></li>
+   </Alt>
+
+1. Resolva o sistema linear de três equações pelo método do escalonamento (eliminação de Gauss):
+
+   <Sistema n={3}><span><i>x</i> + <i>y</i> + <i>z</i> = 6</span><span>2<i>x</i> − <i>y</i> + <i>z</i> = 3</span><span><i>x</i> + 2<i>y</i> − <i>z</i> = 2</span></Sistema>
+
+1. Em uma papelaria, 3 canetas e 2 cadernos custam R$&nbsp;24,00. Uma caneta e um caderno juntos custam R$&nbsp;9,00. Monte um sistema de equações, resolva-o e determine o preço de cada item.
+
+<Gabarito>
+  **1.** <i>b</i> = 4<Raiz>3</Raiz>&nbsp;cm e <i>c</i> = 8&nbsp;cm: <i>Ĉ</i> = 90° e <Frac n="4" d="sen 30°" /> = <Frac n="<i>b</i>" d="sen 60°" /> = <Frac n="<i>c</i>" d="sen 90°" />
+
+  **2.** <i>p</i> = 8<Raiz>2</Raiz>&nbsp;cm: <Frac n="<i>p</i>" d="sen 45°" /> = <Frac n="8" d="sen 30°" />
+
+  **3.** <i>AC</i> = 10<Raiz>2</Raiz>&nbsp;km, cerca de 14,1&nbsp;km: <i>Ĉ</i> = 45° e <Frac n="<i>AC</i>" d="sen 90°" /> = <Frac n="10" d="sen 45°" />
+
+  **4.** a) <i>c</i> = 7&nbsp;cm: <i>c</i><sup>2</sup> = 25 + 64 − 2 · 5 · 8 · <Frac n="1" d="2" /> = 49<br />
+  b) <i>c</i> = 7&nbsp;cm: <i>c</i><sup>2</sup> = 9 + 25 + 2 · 3 · 5 · <Frac n="1" d="2" /> = 49, pois cos&nbsp;120° = −<Frac n="1" d="2" />
+
+  **5.** <i>Ĉ</i> = 120°: 169 = 49 + 64 − 112 · cos&nbsp;<i>Ĉ</i>, logo cos&nbsp;<i>Ĉ</i> = −<Frac n="1" d="2" />
+
+  **6.** 7&nbsp;km: <i>d</i><sup>2</sup> = 25 + 64 − 2 · 5 · 8 · <Frac n="1" d="2" /> = 49
+
+  **7.** a) <Frac n="π" d="6" />; b) <Frac n="π" d="4" />; c) <Frac n="2π" d="3" />; d) <Frac n="3π" d="2" />
+
+  **8.** a) 2º quadrante: seno positivo, cosseno e tangente negativos<br />
+  b) 3º quadrante: seno e cosseno negativos, tangente positiva<br />
+  c) 4º quadrante: cosseno positivo, seno e tangente negativos<br />
+  d) 480° = 360° + 120°, no 2º quadrante: seno positivo, cosseno e tangente negativos
+
+  **9.** a) <Frac n="1" d="2" />; b) −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>; c) <Raiz>3</Raiz>; d) −<Frac><Fragment slot="n"><Raiz>3</Raiz></Fragment><Fragment slot="d">2</Fragment></Frac>
+
+  **10.** cos&nbsp;θ = −<Frac n="4" d="5" /> e tg&nbsp;θ = −<Frac n="3" d="4" />: cos<sup>2</sup>&nbsp;θ = 1 − <Frac n="9" d="25" /> = <Frac n="16" d="25" />, e no 2º quadrante o cosseno é negativo
+
+  **11.** a) Amplitude 3 e período 2π; b) Amplitude 1 e período π<br />
+  c) Amplitude 2 e período <Frac n="2π" d="3" />; d) Amplitude 4 e período 4π
+
+  **12.** a) Máximo 1 e mínimo −3; b) 2π, ou 360°; c) 30° e 150°, pois sen&nbsp;<i>x</i> = <Frac n="1" d="2" />
+
+  **13.** a) cos&nbsp;<i>x</i>; b) 1 − sen<sup>2</sup>&nbsp;<i>x</i> = cos<sup>2</sup>&nbsp;<i>x</i>; c) <Frac n="sen<sup>2</sup> <i>x</i>" d="sen <i>x</i>" /> = sen&nbsp;<i>x</i>; d) sen&nbsp;<i>x</i>
+
+  **14.** a) <i>x</i> = 3 e <i>y</i> = 1; b) <i>x</i> = 3 e <i>y</i> = 2
+
+  **15.** a) SPD: <i>x</i> = 3 e <i>y</i> = 1; b) SI: o dobro da primeira equação é 2<i>x</i> + 2<i>y</i> = 6, e não 7<br />
+  c) SPI: a segunda equação é o dobro da primeira; as soluções são os pares (4 + 2<i>y</i>, <i>y</i>), com <i>y</i> real
+
+  **16.** <i>x</i> = 1, <i>y</i> = 2 e <i>z</i> = 3
+
+  **17.** Caneta R$&nbsp;6,00 e caderno R$&nbsp;3,00: 3<i>x</i> + 2<i>y</i> = 24 e <i>x</i> + <i>y</i> = 9, com <i>x</i> para a caneta e <i>y</i> para o caderno
+</Gabarito>

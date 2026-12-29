@@ -1,15 +1,22 @@
 ---
 titulo: "Produtos Notáveis"
 descricao: "Lista de exercícios de produtos notáveis para o 9º ano: quadrado da soma, quadrado da diferença, forma fatorada, cálculo mental de quadrados e revisão de simplificação de radicais."
+resumo: "Produtos notáveis: quadrado da soma e da diferença, forma fatorada e cálculo mental. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "06"
 instrucoes: "Resolva as questões diretamente no seu caderno."
+treino:
+  - ferramenta: "gerador-fatoracao"
+    ajuste: "?direcoes=fatorar,desenvolver,numerico&casos=tqp"
+    titulo: "Lista de quadrado da soma e da diferença"
+    nota: "Desenvolver, voltar à forma fatorada e calcular quadrados sem calculadora, como na questão 5."
 ---
 
 import Alt from '../../components/mat/Alt.astro';
 import Formula from '../../components/mat/Formula.astro';
 import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Raiz from '../../components/mat/Raiz.astro';
 
 1. Expanda e simplifique as expressões abaixo, aplicando o **quadrado da soma**:
@@ -67,3 +74,20 @@ import Raiz from '../../components/mat/Raiz.astro';
        </Frac>
      </li>
    </Alt>
+
+<Gabarito>
+  **1.** a) <i>x</i><sup>2</sup> + 6<i>x</i> + 9; b) 4<i>x</i><sup>2</sup> + 20<i>x</i> + 25; c) 9<i>a</i><sup>2</sup> + 24<i>ab</i> + 16<i>b</i><sup>2</sup>; d) <i>x</i><sup>2</sup> + <i>x</i> + <Frac n="1" d="4" />
+
+  **2.** a) <i>x</i><sup>2</sup> − 14<i>x</i> + 49; b) 25<i>x</i><sup>2</sup> − 20<i>x</i> + 4; c) 16<i>a</i><sup>2</sup> − 24<i>ab</i> + 9<i>b</i><sup>2</sup>; d) 4<i>x</i><sup>2</sup> − 3<i>x</i> + <Frac n="9" d="16" />
+
+  **3.** a) Quadrado da soma: (<i>x</i> + 5)<sup>2</sup><br />
+  b) Quadrado da diferença: (<i>x</i> − 3)<sup>2</sup><br />
+  c) Quadrado da soma: (2<i>x</i> + 3)<sup>2</sup><br />
+  d) Nenhum dos dois (para ser, o último termo teria de ser 16)
+
+  **4.** (<i>x</i> + 5)<sup>2</sup> = <i>x</i><sup>2</sup> + 10<i>x</i> + 25; com <i>x</i> = 10 m, a área é 225 m<sup>2</sup>
+
+  **5.** a) 2500 + 100 + 1 = 2601; b) 10 000 − 400 + 4 = 9604
+
+  **6.** a) 6<Raiz>2</Raiz>; b) 5<Raiz>6</Raiz>; c) 10<Raiz>2</Raiz>; d) 10<Raiz>3</Raiz>; e) 5<Raiz>2</Raiz>; f) 6
+</Gabarito>

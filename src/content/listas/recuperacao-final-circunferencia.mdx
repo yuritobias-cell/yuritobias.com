@@ -1,0 +1,203 @@
+---
+titulo: "Recuperação Final: Circunferência, Ângulos e Cordas"
+descricao: "Trabalho de recuperação final do 9º ano: comprimento da circunferência, área do círculo, ângulo central e ângulo inscrito, cordas concorrentes e retas secantes, com um quadro de resumo antes de cada parte."
+resumo: "Comprimento, área, ângulo central e inscrito, cordas e secantes. Recuperação final do 9º ano, com resumo da matéria, gabarito e PDF."
+serie: "9ano"
+ano: 2026
+material: "RF"
+instrucoes: "Resolva as questões no caderno, com cálculos ou justificativa em todas, inclusive nas de múltipla escolha. Os quadros Relembrando trazem as ideias principais de cada parte. Use π = 3,14."
+treino:
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=inscrito"
+    titulo: "Ângulo inscrito, com pontos que se movem"
+    nota: "Para as questões 5 a 7: mova o vértice e veja que ele mede sempre metade do arco."
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=central"
+    titulo: "Ângulo central e arco"
+    nota: "Em graus, o ângulo central e o arco têm sempre a mesma medida."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+
+## Parte 1 – Comprimento da circunferência e área do círculo
+
+<Lembrete titulo="Relembrando">
+  <Geo pontos={{ O: [0, 0], R: [1, 0], L: [-1, 0] }} regioes={[{ d: [['O', [0, 0], 1]], pintado: true }]} segmentos={[['O', 'R']]} tracejados={[['L', 'O']]} marcas={['O']} textos={[{ em: [0.5, 0.17], texto: 'r' }, { em: [-0.2, -0.2], texto: 'O' }]} cotas={[{ de: [-1, -1], para: [1, -1], texto: '*d* = 2*r*', dist: 14 }]} tamanho={120} descricao="Círculo de centro O com um raio r destacado; embaixo, a medida do diâmetro, d = 2r" />
+
+  <div class="formulas">
+    **Comprimento** (contorno): <i>C</i> = 2π<i>r</i> ou <i>C</i> = π<i>d</i><br />
+    **Área** (superfície): <i>A</i> = π<i>r</i><sup>2</sup><br />
+    O **diâmetro** é o dobro do raio: <i>d</i> = 2<i>r</i>. Se o problema der o diâmetro, divida por 2 para achar o raio.<br />
+    **Uma volta completa** de uma roda percorre exatamente o comprimento da sua circunferência.
+  </div>
+</Lembrete>
+
+1. Uma fonte de uma praça de Poços de Caldas tem a borda em forma de circunferência com 4&nbsp;m de raio. A prefeitura vai instalar uma faixa de luzes de LED em toda a volta dessa borda. Quantos metros de faixa serão necessários, no mínimo?
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], R: [1, 0] }} regioes={[{ d: [['O', [0, 0], 1]], pintado: true }, { d: [['O', [0, 0], 1.1]], contorno: 'tracejado' }]} segmentos={[['O', 'R']]} marcas={['O']} textos={[{ em: [0.5, 0.16], texto: '4 m' }]} tamanho={120} descricao="Fonte circular com raio de 4 m; em volta da borda, um tracejado mostra a faixa de luzes" />
+   </Figuras>
+
+   <Alt cols={5}>
+     <li>8&nbsp;m</li>
+     <li>12,56&nbsp;m</li>
+     <li>16&nbsp;m</li>
+     <li>25,12&nbsp;m</li>
+     <li>50,24&nbsp;m</li>
+   </Alt>
+
+1. A roda da bicicleta de Lucas tem 30&nbsp;cm de raio.
+
+   1. Qual é a medida do diâmetro dessa roda?
+   1. Quantos centímetros a bicicleta anda quando a roda dá **uma** volta completa?
+   1. Quantos centímetros a bicicleta anda quando a roda dá 10 voltas completas?
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], G: [0, -1], E: [-1.1, -1], D: [1.1, -1] }} regioes={[{ d: [['O', [0, 0], 1]] }, { d: [['O', [0, 0], 0.93]] }]} tracejados={[['O', [0.93, 0.0]], ['O', [0.805, 0.465]], ['O', [0.465, 0.805]], ['O', [0.0, 0.93]], ['O', [-0.465, 0.805]], ['O', [-0.805, 0.465]], ['O', [-0.93, 0.0]], ['O', [-0.805, -0.465]], ['O', [-0.465, -0.805]], ['O', [0.465, -0.805]], ['O', [0.805, -0.465]]]} segmentos={[['O', 'G']]} solo={['E', 'D']} marcas={['O']} textos={[{ em: [0.36, -0.5], texto: '30 cm' }]} tamanho={130} descricao="Roda de bicicleta apoiada no chão, com os raios desenhados; a distância do centro ao chão é de 30 cm" />
+   </Figuras>
+
+1. Um irrigador fixo no gramado da escola gira e molha uma região circular com 12&nbsp;m de **diâmetro**. A área de gramado molhada pelo irrigador é de:
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], E: [-1, 0], D: [1, 0], P: [-1.5, 1.2], Q: [1.5, 1.2], R: [1.5, -1.2], S: [-1.5, -1.2] }} poligonos={[['P', 'Q', 'R', 'S']]} regioes={[{ d: [['O', [0, 0], 1]], pintado: true, contorno: 'tracejado' }]} setas={[['O', 'E'], ['O', 'D']]} marcas={['O']} textos={[{ em: [0.5, 0.2], texto: '12 m' }]} tamanho={150} descricao="Gramado retangular com uma região circular molhada, de 12 m de diâmetro, e o irrigador no centro dela" />
+   </Figuras>
+
+   <Alt cols={5}>
+     <li>37,68&nbsp;m<sup>2</sup></li>
+     <li>56,52&nbsp;m<sup>2</sup></li>
+     <li>113,04&nbsp;m<sup>2</sup></li>
+     <li>226,08&nbsp;m<sup>2</sup></li>
+     <li>452,16&nbsp;m<sup>2</sup></li>
+   </Alt>
+
+1. O grêmio da escola vai pintar o círculo central da quadra, que tem 3&nbsp;m de raio, e depois contornar a sua borda com uma fita refletiva.
+
+   1. Calcule a área do círculo que será pintado.
+   1. Cada lata de tinta pinta 6&nbsp;m<sup>2</sup>. Quantas latas, no mínimo, o grêmio precisa comprar?
+   1. A fita é vendida em rolos de 5&nbsp;m. Quantos rolos, no mínimo, são necessários para contornar a borda do círculo?
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], R: [1, 0], P: [-2.2, 1.65], Q: [2.2, 1.65], S: [2.2, -1.65], T: [-2.2, -1.65] }} poligonos={[['P', 'Q', 'S', 'T']]} regioes={[{ d: [['O', [0, 0], 1]], pintado: true }]} segmentos={[['O', 'R'], [[0, 1.65], [0, 1]], [[0, -1], [0, -1.65]]]} marcas={['O']} textos={[{ em: [0.48, 0.27], texto: '3 m' }]} tamanho={170} descricao="Quadra retangular vista de cima, com a linha do meio e o círculo central, de 3 m de raio, pintado" />
+   </Figuras>
+
+## Parte 2 – Ângulo central e ângulo inscrito
+
+<Lembrete titulo="Relembrando">
+  <Geo pontos={{ O: [0, 0], A: [-0.816, -0.578], B: [0.816, -0.578], C: [-0.087, 0.996] }} regioes={[{ d: [['O', [0, 0], 1]] }, { d: [['M', 'A'], ['A', 'O', 'B', 'ah']], contorno: 'realce' }]} segmentos={[['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']]} marcas={['O']} nomes={['A', 'B', 'C']} angulos={[{ v: 'C', de: 'A', para: 'B', raio: 24 }, { v: 'O', de: 'A', para: 'B', raio: 13 }]} textos={[{ em: [0, 0.2], texto: 'O' }]} tamanho={130} descricao="Circunferência de centro O com o arco AB destacado embaixo; o ângulo central AÔB e o ângulo inscrito de vértice C, no alto, determinam esse arco" />
+
+  <div class="formulas">
+    **Ângulo central** (<i>AÔB</i>): vértice no centro. Mede o mesmo que o arco <i>AB</i>.<br />
+    **Ângulo inscrito** (<i>AĈB</i>): vértice sobre a circunferência. Mede a **metade** do arco <i>AB</i>, ou seja, a metade do ângulo central:<br />
+    <i>AĈB</i> = <Frac n="<i>AÔB</i>" d="2" /> ou <i>AÔB</i> = 2 · <i>AĈB</i>
+  </div>
+</Lembrete>
+
+1. Na circunferência de centro <i>O</i>, o ângulo inscrito <i>AĈB</i> mede 50°. O ângulo central <i>AÔB</i>, que determina o mesmo arco <i>AB</i>, mede:
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], A: [-0.766, -0.643], B: [0.766, -0.643], C: [-0.174, 0.985] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']]} marcas={['O']} nomes={['A', 'B', 'C']} angulos={[{ v: 'C', de: 'A', para: 'B', texto: '50°', raio: 26 }, { v: 'O', de: 'A', para: 'B', texto: 'x', raio: 13 }]} textos={[{ em: [0.2, 0.06], texto: 'O' }]} tamanho={160} descricao="Circunferência de centro O com o ângulo inscrito de vértice C, que mede 50°, e o ângulo central x, os dois com os lados passando por A e B" />
+   </Figuras>
+
+   <Alt cols={5}>
+     <li>25°</li>
+     <li>50°</li>
+     <li>75°</li>
+     <li>90°</li>
+     <li>100°</li>
+   </Alt>
+
+1. Em uma circunferência, o arco <i>AB</i> mede 136°. Um ângulo inscrito <i>AĈB</i>, que determina esse arco, mede:
+
+   <Alt cols={5}>
+     <li>34°</li>
+     <li>68°</li>
+     <li>112°</li>
+     <li>136°</li>
+     <li>272°</li>
+   </Alt>
+
+1. Na circunferência de centro <i>O</i>, o ângulo central <i>AÔB</i> e o ângulo inscrito <i>AĈB</i> determinam o mesmo arco <i>AB</i>. *(Figura fora de escala.)*
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], A: [-0.866, -0.5], B: [0.866, -0.5], C: [0, 1] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']]} marcas={['O']} nomes={['A', 'B', 'C']} angulos={[{ v: 'C', de: 'A', para: 'B', texto: '(*x* + 20)°', raio: 22 }, { v: 'O', de: 'A', para: 'B', texto: '120°', raio: 13 }]} textos={[{ em: [0.2, 0.06], texto: 'O' }]} tamanho={170} descricao="Circunferência de centro O com o ângulo central AÔB, de 120°, e o ângulo inscrito de vértice C, que mede (x + 20)°" />
+   </Figuras>
+
+   1. O ângulo central <i>AÔB</i> mede 120°. Quanto mede o ângulo inscrito <i>AĈB</i>?
+   1. Sabendo que o ângulo inscrito <i>AĈB</i> mede (<i>x</i> + 20)°, determine o valor de <i>x</i>.
+   1. Qual é a medida do arco <i>AB</i>?
+
+## Parte 3 – Relações métricas: cordas concorrentes e retas secantes
+
+<Lembrete titulo="Relembrando">
+  <Figuras>
+    <Geo pontos={{ P: [0.08, -0.05], A: [-0.958, 0.287], B: [0.944, -0.331], C: [0.55, 0.835], D: [-0.384, -0.923] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['A', 'B'], ['C', 'D']]} marcas={['P']} nomes={['A', 'B', 'C', 'D']} textos={[{ em: [0.24, -0.33], texto: 'P' }]} tamanho={100} rotulo="Cordas" descricao="Circunferência com as cordas AB e CD, que se cruzam no ponto P, dentro do círculo" />
+    <Geo pontos={{ P: [-2.4, 0.05], A: [-0.932, 0.362], B: [0.704, 0.71], C: [-0.959, -0.283], D: [0.738, -0.675] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['P', 'B'], ['P', 'D']]} marcas={['P']} nomes={['P', 'B', 'D']} textos={[{ em: [-1.12, 0.6], texto: 'A' }, { em: [-1.14, -0.54], texto: 'C' }]} tamanho={160} rotulo="Secantes" descricao="Do ponto P, fora do círculo, partem duas secantes: uma corta a circunferência em A e depois em B; a outra, em C e depois em D" />
+  </Figuras>
+
+  <div class="formulas">
+    **Cordas concorrentes** (se cruzam em <i>P</i>, dentro do círculo):<br />
+    <i>PA</i> · <i>PB</i> = <i>PC</i> · <i>PD</i><br />
+    **Secantes** (partem de <i>P</i>, fora do círculo):<br />
+    <i>PA</i> · <i>PB</i> = <i>PC</i> · <i>PD</i><br />
+    **Atenção:** nas secantes, <i>PB</i> e <i>PD</i> são os segmentos **inteiros**, do ponto <i>P</i> até o ponto mais distante: <i>PB</i> = <i>PA</i> + <i>AB</i> e <i>PD</i> = <i>PC</i> + <i>CD</i>.
+  </div>
+</Lembrete>
+
+1. As cordas <i>AB</i> e <i>CD</i> se cruzam no ponto <i>P</i>. Sabendo que <i>PA</i>&nbsp;=&nbsp;6&nbsp;cm, <i>PB</i>&nbsp;=&nbsp;4&nbsp;cm e <i>PC</i>&nbsp;=&nbsp;8&nbsp;cm, a medida <i>x</i> do segmento <i>PD</i> é: *(Figura fora de escala.)*
+
+   <Figuras>
+     <Geo pontos={{ P: [-0.034, -0.081], A: [-0.966, 0.259], B: [0.906, -0.423], C: [-0.174, 0.985], D: [0.087, -0.996] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['A', 'B'], ['C', 'D']]} marcas={['P']} nomes={['A', 'B', 'C', 'D']} medidas={[{ de: 'A', para: 'P', texto: '6', lado: -1 }, { de: 'P', para: 'B', texto: '4', lado: -1 }, { de: 'C', para: 'P', texto: '8', lado: -1 }, { de: 'P', para: 'D', texto: 'x', lado: -1 }]} textos={[{ em: [-0.2, -0.24], texto: 'P' }]} tamanho={150} descricao="Circunferência com as cordas AB e CD, que se cruzam em P: PA = 6, PB = 4, PC = 8 e PD = x" />
+   </Figuras>
+
+   <Alt cols={5}>
+     <li>3&nbsp;cm</li>
+     <li>4&nbsp;cm</li>
+     <li>5&nbsp;cm</li>
+     <li>6&nbsp;cm</li>
+     <li>12&nbsp;cm</li>
+   </Alt>
+
+1. As cordas <i>AB</i> e <i>CD</i> se cruzam no ponto <i>P</i>. As medidas, em centímetros, são: <i>PA</i>&nbsp;=&nbsp;<i>x</i>, <i>PB</i>&nbsp;=&nbsp;12, <i>PC</i>&nbsp;=&nbsp;8 e <i>PD</i>&nbsp;=&nbsp;<i>x</i>&nbsp;+&nbsp;2. *(Figura fora de escala.)*
+
+   <Figuras>
+     <Geo pontos={{ P: [-0.043, 0.2], A: [-0.866, 0.5], B: [0.985, -0.174], C: [0.342, 0.94], D: [-0.574, -0.819] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['A', 'B'], ['C', 'D']]} marcas={['P']} nomes={['A', 'B', 'C', 'D']} medidas={[{ de: 'A', para: 'P', texto: 'x', lado: -1 }, { de: 'P', para: 'B', texto: '12', lado: -1 }, { de: 'C', para: 'P', texto: '8', lado: -1 }, { de: 'P', para: 'D', texto: '*x* + 2', lado: 1 }]} textos={[{ em: [0.12, -0.14], texto: 'P' }]} tamanho={150} descricao="Circunferência com as cordas AB e CD, que se cruzam em P: PA = x, PB = 12, PC = 8 e PD = x + 2" />
+   </Figuras>
+
+   1. Determine o valor de <i>x</i>.
+   1. Determine as medidas das cordas <i>AB</i> e <i>CD</i>.
+
+1. De um ponto <i>P</i>, externo à circunferência, partem duas retas secantes. A primeira corta a circunferência nos pontos <i>A</i> e <i>B</i>, e a segunda, nos pontos <i>C</i> e <i>D</i>. Sabe-se que <i>PA</i>&nbsp;=&nbsp;4&nbsp;cm, <i>PB</i>&nbsp;=&nbsp;9&nbsp;cm, <i>PC</i>&nbsp;=&nbsp;3&nbsp;cm e <i>PD</i>&nbsp;=&nbsp;<i>x</i>. *(Figura fora de escala.)*
+
+   <Figuras>
+     <Geo pontos={{ P: [-2.49, 0], A: [-0.888, 0.46], B: [0.5, 0.866], C: [-0.888, -0.46], D: [0.5, -0.866] }} regioes={[{ d: [['O', [0, 0], 1]] }]} segmentos={[['P', 'B'], ['P', 'D']]} marcas={['P', 'A', 'B', 'C', 'D']} nomes={['P', 'B', 'D']} textos={[{ em: [-0.68, 0.27], texto: 'A' }, { em: [-0.68, -0.27], texto: 'C' }, { em: [-1.36, 1.17], texto: '*PB* = 9' }, { em: [-1.36, -1.17], texto: '*PD* = *x*' }]} medidas={[{ de: 'P', para: 'A', texto: '4', lado: -1 }, { de: 'P', para: 'C', texto: '3', lado: 1 }]} cotas={[{ de: 'P', para: 'B', texto: '', dist: 30 }, { de: 'P', para: 'D', texto: '', dist: 30 }]} tamanho={230} descricao="Do ponto P, externo, saem duas secantes à circunferência: a primeira corta em A e B, com PA = 4 e PB = 9; a segunda corta em C e D, com PC = 3 e PD = x" />
+   </Figuras>
+
+   1. Usando a relação <i>PA</i> · <i>PB</i> = <i>PC</i> · <i>PD</i>, determine o valor de <i>x</i>.
+   1. Determine a medida da corda <i>CD</i>.
+
+<Gabarito>
+  **1.** Alternativa d), 25,12&nbsp;m: 2 · 3,14 · 4
+
+  **2.** a) 2 · 30 = 60&nbsp;cm; b) 3,14 · 60 = 188,4&nbsp;cm; c) 10 · 188,4 = 1&nbsp;884&nbsp;cm
+
+  **3.** Alternativa c), 113,04&nbsp;m<sup>2</sup>: o raio é 6&nbsp;m, e 3,14 · 36 = 113,04
+
+  **4.** a) 3,14 · 9 = 28,26&nbsp;m<sup>2</sup>; b) 5 latas, pois 28,26 ÷ 6 = 4,71; c) 4 rolos, pois a borda mede 2&nbsp;·&nbsp;3,14&nbsp;·&nbsp;3&nbsp;=&nbsp;18,84&nbsp;m, e 18,84 ÷ 5 = 3,768
+
+  **5.** Alternativa e), 100°, o dobro do ângulo inscrito
+
+  **6.** Alternativa b), 68°, a metade do arco
+
+  **7.** a) 60°, a metade de 120°; b) <i>x</i> = 40, pois <i>x</i> + 20 = 60; c) 120°, a mesma do ângulo central
+
+  **8.** Alternativa a), 3&nbsp;cm: 6 · 4 = 8 · <i>x</i>
+
+  **9.** a) <i>x</i> = 4, pois 12<i>x</i> = 8(<i>x</i> + 2); b) <i>AB</i> = 4 + 12 = 16&nbsp;cm e <i>CD</i> = 8 + 6 = 14&nbsp;cm
+
+  **10.** a) <i>x</i> = 12&nbsp;cm, pois 4 · 9 = 3 · <i>x</i>; b) <i>CD</i> = 12 − 3 = 9&nbsp;cm
+</Gabarito>

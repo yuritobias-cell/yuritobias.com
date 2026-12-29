@@ -1,13 +1,24 @@
 ---
 titulo: "Volumes de Prismas, Pirâmides, Cilindros e Cones"
 descricao: "Lista de exercícios do 9º ano sobre volume de prismas, pirâmides, cilindros e cones: capacidade em litros e tempo para encher uma piscina, copo cilíndrico e casquinha cônica, medidas desconhecidas a partir do volume, um silo de cilindro e cone, altura do cone pela geratriz e o volume de uma pedra no aquário."
+resumo: "Volume de prismas, pirâmides, cilindros e cones, com capacidade em litros e problemas. Lista do 9º ano, com gabarito e PDF."
 serie: "9ano"
 ano: 2026
 material: "24"
 instrucoes: "Resolva as questões no caderno, apresentando todo o desenvolvimento. As figuras não estão em escala."
+treino:
+  - ferramenta: "principio-de-cavalieri"
+    ajuste: "?par=cone"
+    titulo: "Cone e pirâmide de mesmo volume"
+    nota: "Com bases de mesma área e a mesma altura, as fatias dos dois sólidos têm sempre a mesma área."
+  - ferramenta: "simulador-poliedros"
+    ajuste: "?p=terco-cubo"
+    titulo: "A pirâmide que é um terço do cubo"
+    nota: "Três pirâmides iguais a esta montam o cubo. É daí que vem o 3 da fórmula."
 ---
 
 import Figuras from '../../components/mat/Figuras.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
 import Solido from '../../components/mat/Solido.astro';
 
 1. Calcule o volume de cada sólido. Nos itens **c** e **d**, use π = 3,14.
@@ -57,3 +68,22 @@ import Solido from '../../components/mat/Solido.astro';
 1. Um cone tem raio da base 6 cm e geratriz (segmento que liga o vértice a um ponto da circunferência da base) de 10 cm. Calcule a altura do cone e, em seguida, o seu volume, usando π = 3. *(Dica: a altura, o raio e a geratriz formam um triângulo retângulo.)*
 
 1. Um aquário com base retangular de 40 cm por 25 cm contém água. Ao mergulhar completamente uma pedra no aquário, o nível da água subiu 2 cm. Qual é o volume da pedra, em cm<sup>3</sup>? E em litros?
+
+<Gabarito>
+  **1.** a) 240 cm<sup>3</sup>; b) 72 cm<sup>3</sup>; c) 628 cm<sup>3</sup>; d) 376,8 cm<sup>3</sup>
+
+  **2.** a) 48 000 L; b) 24 horas
+
+  **3.** a) 324 cm<sup>3</sup>; b) 108 cm<sup>3</sup>; c) 3 casquinhas
+
+  **4.** 6 m<sup>3</sup>
+
+  **5.** a) 6 cm; b) 6 cm; c) 5 cm
+
+  **6.** a) Cilindro: 72 m<sup>3</sup>; cone: 12 m<sup>3</sup><br />
+  b) 84 m<sup>3</sup> = 84 000 L
+
+  **7.** Altura: 8 cm; volume: 288 cm<sup>3</sup>
+
+  **8.** 2 000 cm<sup>3</sup> = 2 L
+</Gabarito>

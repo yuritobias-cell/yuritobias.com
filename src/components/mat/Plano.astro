@@ -9,9 +9,21 @@
        <Plano x={[-2.5, 4.5]} y={[-2.5, 5.5]} curva={(x) => -x*x + 2*x + 3}
               dominio={[-1.4, 3.4]} pontos={[[-1, 0], [3, 0], [1, 4]]} ... />
 
+   - função por sentenças ou vários gráficos no mesmo plano: `curvas`, uma por
+     trecho, com `abertos` para a bolinha vazia de quem não pertence:
+       <Plano curvas={[{ f: (x) => -x + 2, dominio: [-1, 2] }, { f: () => 3, dominio: [2, 5] }]}
+              pontos={[[2, 0]]} abertos={[[2, 3]]} ... />
+
    Eixos com escalas diferentes (0 a 10 horas × 0 a 800 litros) usam `ux`/`uy`
    (pixels por unidade) e `passoX`/`passoY` (de quanto em quanto vão as marcas
    e o quadriculado); `nomeX`/`nomeY` trocam o "x"/"y" das pontas dos eixos.
+   Nome comprido no eixo x ("Tempo (min)") vai para baixo do desenho.
+
+   - o gráfico genérico dos quadros Relembrando, com letras no lugar dos números:
+       <Plano rotulosX={[[2, 'x_V']]} rotulosY={[[-1, 'y_V']]} guias={[[2, -1]]}
+              pontos={[[2, -1]]} textos={[{ em: [2.4, -1.4], texto: 'V' }]} ... />
+     Nos rótulos e nos textos, letra sozinha sai em itálico e `_` abaixa o que
+     vem depois dela; `guias` leva o ponto aos dois eixos, com tracejado.
 
    `curva` é uma função JavaScript comum (o MDX aceita expressão entre chaves);
    é amostrada aqui no build e vira um <path> — nada roda no navegador.
@@ -30,16 +42,26 @@ interface Props {
   passoX?: number;
   passoY?: number;
   /** Números escritos nos eixos; padrão: toda marca ≠ 0. */
-  rotulosX?: number[];
-  rotulosY?: number[];
+  rotulosX?: (number | [number, string])[]; // [Math.PI, 'π'] escreve π no lugar do número
+  rotulosY?: (number | [number, string])[];
   /** Nome na ponta de cada eixo; padrão "x" e "y" (em itálico). */
   nomeX?: string;
   nomeY?: string;
   curva?: (x: number) => number;
   /** Trecho de x em que a curva é desenhada; padrão: o intervalo todo. */
   dominio?: [number, number];
+  /** Trechos ou gráficos a mais, cada um com o seu domínio e o seu traço. */
+  curvas?: { f: (x: number) => number; dominio?: [number, number]; estilo?: 'cinza' | 'tracejado' }[];
   /** Pontos destacados (raízes, vértice…). */
   pontos?: [number, number][];
+  /** Bolinhas abertas: a ponta do trecho que não pertence ao gráfico. */
+  abertos?: [number, number][];
+  /** Números dos eixos por cima das curvas, com contorno — para a onda que passa por eles. */
+  numerosNaFrente?: boolean;
+  /** Tracejados do ponto até os dois eixos — a leitura das coordenadas do vértice. */
+  guias?: [number, number][];
+  /** Texto solto, centrado no ponto dado. */
+  textos?: { em: [number, number]; texto: string }[];
   /** Legenda curta sob a figura — "a)", "b)"; aceita HTML (<i>x</i>), como o Frac. */
   rotulo?: string;
   descricao: string;
@@ -59,13 +81,20 @@ const {
   nomeY = 'y',
   curva,
   dominio,
+  curvas = [],
   pontos = [],
+  abertos = [],
+  guias = [],
+  textos = [],
+  numerosNaFrente = false,
   rotulo,
   descricao,
 } = Astro.props;
 
 const P = 16;                                   // folga para rótulos e setas
-const PD = 10 + Math.max(0, nomeX.length - 1) * 6; // folga à direita para o nome do eixo x
+const embaixo = nomeX.length > 6;               // "Tempo (min)" não cabe ao lado da seta
+const PD = 10 + (embaixo ? 0 : Math.max(0, nomeX.length - 1) * 6); // folga à direita para o nome do eixo x
+const PB = P + (embaixo ? 14 : 0);              // folga embaixo
 const W = (xmax - xmin) * ux;
 const H = (ymax - ymin) * uy;
 const px = (x: number) => P + (x - xmin) * ux;
@@ -79,28 +108,40 @@ const marcas = (a: number, b: number, passo: number) => {
 };
 const mx = marcas(xmin, xmax, passoX);
 const my = marcas(ymin, ymax, passoY);
-const rx = (rotulosX ?? mx).filter((v) => v !== 0);
-const ry = (rotulosY ?? my).filter((v) => v !== 0);
 const num = (v: number) => String(v).replace('-', '−').replace('.', ',');
-// Nome de eixo de uma letra vai em itálico (variável); com unidade, "t (h)", só a letra.
-const [letraX, restoX] = [nomeX.slice(0, 1), nomeX.slice(1)];
-const [letraY, restoY] = [nomeY.slice(0, 1), nomeY.slice(1)];
+const comTexto = (l: (number | [number, string])[]) =>
+  l.map((v): [number, string] => (Array.isArray(v) ? v : [v, num(v)])).filter(([v]) => v !== 0);
+const rx = comTexto(rotulosX ?? mx);
+const ry = comTexto(rotulosY ?? my);
+// Nome de eixo de uma letra vai em itálico (variável); com unidade, "t (h)", só a letra;
+// por extenso, "Tempo (min)", nenhuma.
+const nome = (n: string) => (/^.\p{L}/u.test(n) ? ['', n] : [n.slice(0, 1), n.slice(1)]);
+const [letraX, restoX] = nome(nomeX);
+const [letraY, restoY] = nome(nomeY);
+/* "x_V" → x em itálico e V abaixado; número, "π/2" e "a > 0" passam como estão,
+   só com as letras latinas soltas inclinadas. Índice de uma letra também inclina. */
+const partes = (t: string) => {
+  const [base, sub = ''] = t.split('_');
+  return { base: base.split(/(?<!\p{L})([a-z])(?!\p{L})/iu).map((p, i) => ({ p, it: i % 2 === 1 })), sub, subIt: /^[a-z]$/i.test(sub) };
+};
 
-let caminho = '';
-if (curva) {
-  const [a, b] = dominio ?? [xmin, xmax];
+const traca = (f: (x: number) => number, [a, b]: [number, number] = [xmin, xmax]) => {
+  let caminho = '';
   const passos = 240;
   const folga = (ymax - ymin) * 0.15;
   let quebrou = true;
   for (let i = 0; i <= passos; i++) {
     const xv = a + (i / passos) * (b - a);
-    const yv = curva(xv);
+    const yv = f(xv);
     // Fora da janela (com folga) a curva é interrompida, não esticada.
     if (!Number.isFinite(yv) || yv < ymin - folga || yv > ymax + folga) { quebrou = true; continue; }
     caminho += `${quebrou ? 'M' : 'L'}${px(xv).toFixed(1)} ${py(yv).toFixed(1)} `;
     quebrou = false;
   }
-}
+  return caminho;
+};
+const tracos = [...(curva ? [{ f: curva, dominio, estilo: undefined }] : []), ...curvas]
+  .map((c) => ({ d: traca(c.f, c.dominio), estilo: c.estilo }));
 
 /* id da seta e do recorte: tirado das próprias props, para dois planos na mesma
    página não colidirem e o mesmo plano sair igual a cada build (sem aleatório). */
@@ -113,9 +154,14 @@ const id = `pl-${h.toString(36)}`;
 const x0 = Math.min(Math.max(0, xmin), xmax);
 const y0 = Math.min(Math.max(0, ymin), ymax);
 const largura = W + P + PD + 8;
+const escritos = [
+  ...rx.map(([v, t]) => ({ x: px(v), y: py(y0) + 14, a: 'middle', t: partes(t) })),
+  ...ry.map(([v, t]) => ({ x: px(x0) - 6, y: py(v) + 4, a: 'end', t: partes(t) })),
+  ...textos.map(({ em: [a, b], texto }) => ({ x: px(a), y: py(b) + 4, a: 'middle', t: partes(texto) })),
+];
 ---
 <figure class="plano">
-  <svg viewBox={`0 0 ${largura} ${H + 2 * P}`} width={largura} role="img" aria-label={descricao}>
+  <svg viewBox={`0 0 ${largura} ${H + P + PB}`} width={largura} role="img" aria-label={descricao}>
     <defs>
       <marker id={`${id}-seta`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
@@ -140,14 +186,23 @@ const largura = W + P + PD + 8;
     </g>
 
     <g class="rotulos">
-      {rx.map((v) => <text x={px(v)} y={py(y0) + 14} text-anchor="middle">{num(v)}</text>)}
-      {ry.map((v) => <text x={px(x0) - 6} y={py(v) + 4} text-anchor="end">{num(v)}</text>)}
-      <text class="var" x={P + W + 10} y={py(y0) + 4}><tspan class="letra">{letraX}</tspan>{restoX}</text>
+      <text class="var" x={embaixo ? P + W + 6 : P + W + 10} y={embaixo ? P + H + 22 : py(y0) + 4} text-anchor={embaixo ? 'end' : undefined}><tspan class="letra">{letraX}</tspan>{restoX}</text>
       <text class="var" x={px(x0) + 6} y={P - 4}><tspan class="letra">{letraY}</tspan>{restoY}</text>
     </g>
 
-    {caminho && <path class="curva" d={caminho} clip-path={`url(#${id}-janela)`} />}
+    {guias.map(([a, b]) => <path class="guia" d={`M${px(x0)},${py(b)} L${px(a)},${py(b)} L${px(a)},${py(y0)}`} />)}
+    {(numerosNaFrente ? ['curvas', 'numeros'] : ['numeros', 'curvas']).map((camada) => (camada === 'curvas'
+      ? tracos.map((t) => t.d && <path class:list={['curva', t.estilo]} d={t.d} clip-path={`url(#${id}-janela)`} />)
+      : (
+        <g class:list={['rotulos', { frente: numerosNaFrente }]}>
+          {escritos.map(({ x, y, a, t }) => (
+            <text x={x} y={y} text-anchor={a}>{t.base.map(({ p, it }) => (it ? <tspan class="letra">{p}</tspan> : p))}{t.sub && <tspan class:list={['indice', { letra: t.subIt }]} dy="3">{t.sub}</tspan>}</text>
+          ))}
+        </g>
+      )
+    ))}
     {pontos.map(([a, b]) => <circle class="ponto" cx={px(a)} cy={py(b)} r="3" />)}
+    {abertos.map(([a, b]) => <circle class="ponto aberto" cx={px(a)} cy={py(b)} r="3.2" />)}
   </svg>
   {rotulo && <figcaption set:html={rotulo} />}
 </figure>
@@ -160,7 +215,13 @@ const largura = W + P + PD + 8;
   .rotulos text { font-family: var(--mat); font-size: 11px; fill: currentColor; }
   .rotulos .var { font-size: 13px; }
   .rotulos .letra { font-style: italic; }
+  .frente text { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+  .rotulos .indice { font-size: 8.5px; }
+  .guia { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
   .curva { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .curva.cinza { stroke: var(--muted); }
+  .curva.tracejado { stroke-dasharray: 5 4; }
   .ponto { fill: var(--ink); }
+  .ponto.aberto { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
   figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
 </style>

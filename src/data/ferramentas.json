@@ -17,11 +17,34 @@
   ],
   "ferramentas": [
     {
+      "slug": "gerador-regra-de-tres-e-porcentagem",
+      "titulo": "Gerador de Regra de Três e Porcentagem",
+      "assunto": "Proporção e porcentagem",
+      "tipo": "suporte",
+      "descricao": "Listas sorteadas de razão, escala, grandezas proporcionais, regra de três simples e composta, porcentagem, descontos, aumentos e juros simples. Dois níveis, tabela das grandezas para completar e gabarito passo a passo.",
+      "termos": "escala de mapa, velocidade média, densidade demográfica, dividir em partes proporcionais, decimal",
+      "assuntos": [
+        "proporcionalidade"
+      ]
+    },
+    {
+      "slug": "gerador-inteiros-e-fracoes",
+      "titulo": "Gerador de Inteiros e Frações",
+      "assunto": "Números",
+      "tipo": "suporte",
+      "descricao": "Listas sorteadas de números inteiros e frações: as quatro operações, potências, expressões, reta numérica, comparação, frações equivalentes, número que falta e problemas. Dois níveis, com ou sem negativos nas frações, e gabarito linha por linha.",
+      "termos": "soma, subtração, multiplicação, divisão, potenciação, módulo, número oposto, número misto, decimal, números racionais, regra de sinais",
+      "assuntos": [
+        "numeros"
+      ]
+    },
+    {
       "slug": "gerador-fatoracao",
       "titulo": "Gerador de Fatoração",
       "assunto": "Álgebra",
       "tipo": "suporte",
       "descricao": "Listas sorteadas de fatoração e produtos notáveis, do fator comum à soma de cubos e à fatoração completa. Pede fatorar, desenvolver, operar com frações algébricas, julgar igualdades, fazer contas com números ou resolver problemas de área.",
+      "termos": "trinômio quadrado perfeito, trinômio do 2º grau, diferença de quadrados, agrupamento, polinômio",
       "assuntos": [
         "algebra"
       ]
@@ -32,6 +55,7 @@
       "assunto": "Álgebra",
       "tipo": "suporte",
       "descricao": "Listas sorteadas de PA e PG: reconhecer a sequência, termo geral, interpolação, somas, dízimas, três termos e problemas. Dois níveis, razão inteira, fracionária ou alternada, e gabarito que abre pela fórmula.",
+      "termos": "progressão aritmética, progressão geométrica, sequência numérica, sucessão, dízima periódica",
       "assuntos": [
         "algebra"
       ]
@@ -42,6 +66,7 @@
       "assunto": "Álgebra",
       "tipo": "suporte",
       "descricao": "Listas sorteadas de sistemas 2×2 e 3×3: para arrumar antes, resolver no gráfico, com equação do 2º grau, com parâmetro ou em problemas. Escolha o nível e a classificação — gabarito por adição, substituição, comparação, Cramer ou escalonamento, com o desenho das retas.",
+      "termos": "sistema linear, incógnitas, método da adição, método da substituição, método da comparação, escalonamento, determinante",
       "assuntos": [
         "algebra"
       ]
@@ -53,6 +78,7 @@
       "assunto": "Álgebra",
       "tipo": "suporte",
       "descricao": "Listas sorteadas de equações e inequações, do 1º grau às exponenciais e logarítmicas. Escolha os tipos, o nível e a natureza das raízes, troque só a questão que não agradou — sai folha A4 pronta, com gabarito do professor e várias versões da mesma prova.",
+      "termos": "equação do 1º grau, equação do 2º grau, biquadrada, fracionária, irracional, modular, exponencial, logarítmica, logaritmo, MMC, inequação modular, inequação-produto",
       "assuntos": [
         "algebra"
       ]
@@ -63,6 +89,7 @@
       "assunto": "Utilidades",
       "tipo": "suporte",
       "descricao": "Crie QR codes de link, Wi-Fi, WhatsApp, e-mail ou contato, com as suas cores e imagem no centro. A página testa a leitura na hora e monta a folha A4 com vários códigos para recortar. Baixe em PNG ou SVG — tudo no navegador, sem enviar nada.",
+      "termos": "wifi, código QR, rede sem fio",
       "assuntos": [
         "sala-de-aula"
       ]
@@ -73,6 +100,7 @@
       "assunto": "Geometria",
       "tipo": "suporte",
       "descricao": "Folhas A4 de malha quadriculada, milimetrada, pontilhada, isométrica ou hexagonal, planos cartesianos, retas numéricas e eixos em π. Escolha o passo em centímetros, os quadros por folha e o cabeçalho — e imprima ou baixe em PDF, em tamanho real.",
+      "termos": "papel quadriculado, papel milimetrado, papel isométrico, plano cartesiano, reta numérica, eixos",
       "assuntos": [
         "geometria",
         "sala-de-aula"
@@ -84,6 +112,7 @@
       "assunto": "Geometria espacial",
       "tipo": "suporte",
       "descricao": "Planificações de 40 sólidos em folhas A4 para recortar e montar — poliedros de Platão, prismas, pirâmides, cilindro, cone e as 11 planificações do cubo. Abas numeradas, medidas em centímetros, folha de respostas com área e volume, e download em PDF ou SVG.",
+      "termos": "molde, sólido geométrico, paralelepípedo, tetraedro, octaedro, dodecaedro, icosaedro, tronco, esfera",
       "assuntos": [
         "geometria-espacial",
         "sala-de-aula"
@@ -95,6 +124,7 @@
       "assunto": "Geometria analítica",
       "tipo": "suporte",
       "descricao": "O desenho secreto: o aluno marca os pares ordenados, liga os pontos e descobre a figura. Mais de 60 desenhos do fácil ao desafio — de bichos a personagens de games e filmes —, no 1º quadrante ou nos quatro, com coordenadas inteiras ou com meios — folha A4 com plano, lista e gabarito.",
+      "termos": "par ordenado, ligar os pontos",
       "assuntos": [
         "geometria-analitica",
         "sala-de-aula"
@@ -106,6 +136,7 @@
       "assunto": "Criptografia",
       "tipo": "suporte",
       "descricao": "Fichas para imprimir com mensagens cifradas de 13 jeitos: figuras por sílaba para a alfabetização, contas, função, matriz, binário, cifra de César, palavra-chave e outras. Com chave completa, só a regra ou desafio, e gabarito.",
+      "termos": "criptografia, código secreto, decifrar, código Morse, tabuada, potências, raiz quadrada, porcentagem, números inteiros",
       "assuntos": [
         "algebra",
         "funcoes",
@@ -118,6 +149,7 @@
       "assunto": "Sala de aula",
       "tipo": "suporte",
       "descricao": "Sorteie os grupos da turma marcando faltas, quem fica junto e quem fica separado, sem repetir as duplas dos sorteios anteriores. Com funções, ordem de apresentação, telão e folha para imprimir.",
+      "termos": "sortear alunos, nomes, equipes, times, duplas, trios",
       "assuntos": [
         "sala-de-aula"
       ]
@@ -129,6 +161,7 @@
       "assunto": "Funções",
       "tipo": "simulacoes",
       "descricao": "Dez famílias de funções, da reta ao cosseno: mexa nos coeficientes ou arraste a curva e veja domínio, imagem, zeros e crescimento responderem na hora, com fração, radical e π exatos. Compare até quatro gráficos, meça a taxa de variação, descubra a lei no desafio e baixe a imagem para a prova.",
+      "termos": "função afim, função quadrática, parábola, função cúbica, função modular, função racional, hipérbole, função exponencial, função logarítmica, logaritmo, seno, cosseno, assíntota",
       "assuntos": [
         "funcoes"
       ]
@@ -140,8 +173,31 @@
       "assunto": "Trigonometria",
       "tipo": "simulacoes",
       "descricao": "Arraste o ponto e veja seno, cosseno e tangente como segmentos, em graus ou radianos, com valores exatos, voltas completas e redução ao 1º quadrante. Resolva equações e inequações na figura, pratique com desafios e imprima a folha para completar.",
+      "termos": "ciclo trigonométrico, círculo trigonométrico, secante, cossecante, cotangente, arcos, ângulos notáveis, tabela trigonométrica",
       "assuntos": [
         "trigonometria"
+      ]
+    },
+    {
+      "slug": "reta-e-circunferencia",
+      "titulo": "Reta e Circunferência",
+      "assunto": "Geometria analítica",
+      "tipo": "simulacoes",
+      "descricao": "Arraste os pontos ou digite a equação e veja a reta e a circunferência no plano, com distância, ponto médio, posição relativa, tangente e as contas passo a passo. Responda aos desafios e imprima a folha com gabarito.",
+      "termos": "equação da reta, equação geral, equação reduzida, equação segmentária, equações paramétricas, coeficiente angular, inclinação, distância entre dois pontos, distância de ponto a reta, ponto médio, mediatriz, retas paralelas, retas perpendiculares, retas concorrentes, alinhamento de três pontos, área do triângulo, determinante, equação da circunferência, centro e raio, reta tangente, reta secante, completar quadrados",
+      "assuntos": [
+        "geometria-analitica"
+      ]
+    },
+    {
+      "slug": "media-mediana-e-desvio",
+      "titulo": "Média, Mediana e Desvio-Padrão",
+      "assunto": "Estatística",
+      "tipo": "simulacoes",
+      "descricao": "Digite os dados ou arraste os pontos do gráfico e veja média, mediana, moda e desvio-padrão mudarem, com as contas passo a passo. Compare dois conjuntos, responda aos desafios e imprima a folha com gabarito.",
+      "termos": "média aritmética, média ponderada, variância, desvio médio, amplitude, medidas de tendência central, medidas de dispersão, tabela de frequências, rol, gráfico de pontos, valor extremo, outlier, regularidade",
+      "assuntos": [
+        "dados"
       ]
     },
     {
@@ -150,6 +206,7 @@
       "assunto": "Probabilidade",
       "tipo": "simulacoes",
       "descricao": "Trocar de porta ajuda? Jogue com 3 a 100 portas, simule milhares de rodadas e junte os dados da turma. Mude o apresentador e veja a conta mudar, com explicação passo a passo e folha para jogar em dupla.",
+      "termos": "jogo das portas, probabilidade condicional",
       "assuntos": [
         "probabilidade"
       ]
@@ -170,6 +227,7 @@
       "assunto": "Geometria analítica",
       "tipo": "simulacoes",
       "descricao": "Translação por um vetor, rotação de 90° em torno da origem, simetria axial e simetria central. Arraste os vértices no plano cartesiano e acompanhe a regra e as coordenadas da imagem.",
+      "termos": "reflexão, giro",
       "assuntos": [
         "geometria-analitica"
       ]
@@ -180,6 +238,7 @@
       "assunto": "Geometria espacial",
       "tipo": "simulacoes",
       "descricao": "Gire e planifique poliedros em 3D: os cinco de Platão, prismas e pirâmides retos e oblíquos, arquimedianos e côncavos. A rede abre face a face, a Relação de Euler se confere sozinha e o teste do segmento separa convexos de côncavos.",
+      "termos": "cubo, tetraedro, octaedro, dodecaedro, icosaedro, vértices, arestas, faces, sólidos geométricos",
       "assuntos": [
         "geometria-espacial"
       ]
@@ -210,6 +269,7 @@
       "assunto": "Climatologia",
       "tipo": "simulacoes",
       "descricao": "Precipitação média histórica dos seis biomas brasileiros — distribuição mensal interativa e comparativo de totais anuais.",
+      "termos": "chuva, clima, Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa, Pantanal",
       "assuntos": [
         "dados"
       ]
@@ -220,6 +280,7 @@
       "assunto": "Análise combinatória",
       "tipo": "simulacoes",
       "descricao": "Simule quanto tempo levaria para quebrar uma senha por força bruta e entenda o que torna uma senha segura.",
+      "termos": "segurança digital, princípio multiplicativo",
       "assuntos": [
         "combinatoria"
       ]

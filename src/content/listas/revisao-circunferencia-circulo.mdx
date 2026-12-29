@@ -1,0 +1,197 @@
+---
+titulo: "Revisão: Circunferência e Círculo"
+descricao: "Lista de revisão do 1º ano do Ensino Médio sobre circunferência e círculo: comprimento da circunferência e do arco, setor e coroa circular, ângulos inscrito e excêntricos, quadriláteros inscrito e circunscrito."
+resumo: "Comprimento, arco, setor, coroa circular e ângulos na circunferência. Revisão do 1º ano do Ensino Médio, com gabarito e PDF."
+serie: "1em"
+ano: 2026
+material: "R4"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Preserve π, salvo quando o enunciado indicar π = 3,14. Ao terminar, confira suas respostas pelo gabarito ao final da lista."
+treino:
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=interior"
+    titulo: "Cordas que se cruzam, com pontos que se movem"
+    nota: "É o caso das questões 7 e 16: o ângulo é a metade da soma dos dois arcos."
+  - ferramenta: "angulos-circunferencia"
+    ajuste: "#t=exterior"
+    titulo: "Secantes que saem de um ponto de fora"
+    nota: "É o caso das questões 8 e 17: o ângulo é a metade da diferença entre os arcos."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Figuras from '../../components/mat/Figuras.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Geo from '../../components/mat/Geo.astro';
+
+export const circ = { d: [['O', [0, 0], 1]] };
+
+1. Uma circunferência tem raio 7&nbsp;cm. Seu comprimento (em função de π) é:
+
+   <Alt cols={5}>
+     <li>7π cm</li>
+     <li>14π cm</li>
+     <li>28π cm</li>
+     <li>49π cm</li>
+     <li>21π cm</li>
+   </Alt>
+
+1. Em uma circunferência de raio 9&nbsp;cm, um arco corresponde a um ângulo central de 40°. O comprimento do arco é:
+
+   <Alt cols={5}>
+     <li>π cm</li>
+     <li>2π cm</li>
+     <li>4π cm</li>
+     <li>9π cm</li>
+     <li>18π cm</li>
+   </Alt>
+
+1. Um ângulo inscrito enxerga um arco cujo ângulo central mede 70°. A medida do ângulo inscrito é:
+
+   <Alt cols={5}>
+     <li>35°</li>
+     <li>70°</li>
+     <li>140°</li>
+     <li>17,5°</li>
+     <li>105°</li>
+   </Alt>
+
+1. Na figura, <i>AB</i> é um diâmetro e <i>C</i> é um ponto da circunferência. A medida do ângulo inscrito <i>AĈB</i> é:
+
+   <Figuras>
+     <Geo pontos={{ A: [-1, 0], B: [1, 0], C: [0.438, 0.899] }} regioes={[circ]} poligonos={[['A', 'B', 'C']]} nomes={['A', 'B', 'C']} marcas={[[0, 0]]} textos={[{ em: [0, -0.24], texto: 'O' }]} tamanho={130} descricao="Circunferência de centro O com o diâmetro AB na horizontal e um ponto C na parte de cima, ligado a A e a B" />
+   </Figuras>
+
+   <Alt cols={5}>
+     <li>45°</li>
+     <li>60°</li>
+     <li>90°</li>
+     <li>120°</li>
+     <li>180°</li>
+   </Alt>
+
+1. Um setor circular de raio 6&nbsp;cm tem ângulo central de 60°. Sua área é:
+
+   <Alt cols={5}>
+     <li>3π cm<sup>2</sup></li>
+     <li>6π cm<sup>2</sup></li>
+     <li>12π cm<sup>2</sup></li>
+     <li>36π cm<sup>2</sup></li>
+     <li>π cm<sup>2</sup></li>
+   </Alt>
+
+1. Uma coroa circular tem raio externo <i>R</i> = 8&nbsp;cm e raio interno <i>r</i> = 6&nbsp;cm. Sua área é:
+
+   <Alt cols={5}>
+     <li>14π cm<sup>2</sup></li>
+     <li>28π cm<sup>2</sup></li>
+     <li>100π cm<sup>2</sup></li>
+     <li>2π cm<sup>2</sup></li>
+     <li>4π cm<sup>2</sup></li>
+   </Alt>
+
+1. Duas cordas cruzam-se em um ponto interno, determinando arcos de 50° e 30°. O ângulo excêntrico interno mede:
+
+   <Alt cols={5}>
+     <li>20°</li>
+     <li>40°</li>
+     <li>80°</li>
+     <li>10°</li>
+     <li>15°</li>
+   </Alt>
+
+1. De um ponto externo partem duas secantes que determinam arcos de 90° e 40°. O ângulo excêntrico externo mede:
+
+   <Alt cols={5}>
+     <li>25°</li>
+     <li>50°</li>
+     <li>65°</li>
+     <li>130°</li>
+     <li>15°</li>
+   </Alt>
+
+1. Uma pista de atletismo circular tem raio 50&nbsp;m. Usando π = 3,14, quantos metros um atleta percorre ao completar 3 voltas na pista?
+
+1. Determine o comprimento de um arco de 72° em uma circunferência de raio 10&nbsp;cm (deixe em função de π).
+
+1. Um setor circular tem raio 9&nbsp;cm e ângulo central de 40°. Determine:
+
+   1. o comprimento do arco do setor;
+   1. a área do setor.
+
+1. Um canteiro em forma de coroa circular tem raio externo 6&nbsp;m e raio interno 4&nbsp;m. Determine a área destinada ao plantio (em função de π).
+
+1. Na circunferência de centro <i>O</i>, o arco <i>AB</i> (destacado) corresponde a um ângulo central de 140°.
+
+   <Figuras>
+     <Geo pontos={{ O: [0, 0], A: [-0.940, -0.342], B: [0.940, -0.342] }} regioes={[circ, { d: [['M', 'A'], ['A', 'O', 'B', 'ah']], contorno: 'realce' }]} segmentos={[['O', 'A'], ['O', 'B']]} nomes={['A', 'B']} marcas={['O']} textos={[{ em: [0, 0.24], texto: 'O' }]} tamanho={130} descricao="Circunferência de centro O com os raios OA e OB; o arco AB, na parte de baixo, está destacado" />
+   </Figuras>
+
+   1. Qual a medida do ângulo central <i>AÔB</i>?
+   1. Qual a medida de um ângulo inscrito que enxerga o arco <i>AB</i>?
+
+1. O quadrilátero <i>ABCD</i> está inscrito na circunferência, com <i>Â</i> = 95° e <i>B̂</i> = 100°. Determine <i>Ĉ</i> e <i>D̂</i>.
+
+   <Figuras>
+     <Geo pontos={{ A: [-0.342, 0.940], B: [0.766, 0.643], C: [0.643, -0.766], D: [-0.866, -0.500] }} regioes={[circ]} poligonos={[['A', 'B', 'C', 'D']]} nomes={['A', 'B', 'C', 'D']} tamanho={130} descricao="Quadrilátero ABCD com os quatro vértices sobre a circunferência" />
+   </Figuras>
+
+1. O quadrilátero <i>ABCD</i> está circunscrito a uma circunferência (lados tangentes), com <i>AB</i> = 10&nbsp;cm, <i>BC</i> = 7&nbsp;cm e <i>CD</i> = 9&nbsp;cm. Determine <i>DA</i>. *(Figura fora de escala.)*
+
+   <Figuras>
+     <Geo pontos={{ A: [-0.929, 0.852], B: [-1.076, -0.826], C: [0.811, -1.158], D: [1.233, 1.233] }} regioes={[circ]} poligonos={[['A', 'B', 'C', 'D']]} nomes={['A', 'B', 'C', 'D']} tamanho={150} descricao="Quadrilátero ABCD com uma circunferência dentro dele, que toca os quatro lados" />
+   </Figuras>
+
+1. As cordas <i>AB</i> e <i>CD</i> cruzam-se no ponto interno <i>P</i>, determinando os arcos <i>AC</i> = 100° e <i>BD</i> = 50°. Determine o ângulo <i>AP̂C</i>.
+
+   <Figuras>
+     <Geo pontos={{ A: [-0.966, 0.259], B: [0.766, -0.643], C: [0.423, 0.906], D: [-0.000, -1.000] }} regioes={[circ]} segmentos={[['A', 'B'], ['C', 'D']]} nomes={['A', 'B', 'C', 'D']} textos={[{ em: [0.350, -0.202], texto: 'P' }]} tamanho={130} descricao="Circunferência com as cordas AB e CD, que se cruzam no ponto P, dentro dela" />
+   </Figuras>
+
+1. De um ponto externo <i>E</i> partem duas secantes que determinam um arco maior de 110° e um arco menor de 40°. Determine o ângulo de vértice <i>E</i>.
+
+   <Figuras>
+     <Geo pontos={{ E: [2.024, 0] }} regioes={[circ]} segmentos={[['E', [-1.45, 1.095]], ['E', [-1.45, -1.095]]]} nomes={['E']} tamanho={200} descricao="Do ponto E, à direita e fora da circunferência, saem duas secantes que atravessam a circunferência" />
+   </Figuras>
+
+1. Uma fonte circular de Poços de Caldas tem raio 3&nbsp;m e é cercada por um passeio (coroa) de 1&nbsp;m de largura. Usando π = 3,14, determine:
+
+   1. o comprimento da borda externa do passeio;
+   1. a área do passeio (a coroa circular).
+
+<Gabarito>
+  **1.** Alternativa b), 14π cm: 2π · 7
+
+  **2.** Alternativa b), 2π cm: <Frac n="40" d="360" /> · 2π · 9
+
+  **3.** Alternativa a), 35°: 70° ÷ 2
+
+  **4.** Alternativa c), 90°: o ângulo inscrito enxerga uma semicircunferência
+
+  **5.** Alternativa b), 6π cm<sup>2</sup>: <Frac n="60" d="360" /> · π · 36
+
+  **6.** Alternativa b), 28π cm<sup>2</sup>: π(8<sup>2</sup> − 6<sup>2</sup>) = π(64 − 36)
+
+  **7.** Alternativa b), 40°: <Frac n="50° + 30°" d="2" />
+
+  **8.** Alternativa a), 25°: <Frac n="90° − 40°" d="2" />
+
+  **9.** 942&nbsp;m: cada volta tem 2 · 3,14 · 50 = 314&nbsp;m
+
+  **10.** 4π cm: <Frac n="72" d="360" /> · 2π · 10
+
+  **11.** a) <Frac n="40" d="360" /> · 2π · 9 = 2π cm; b) <Frac n="40" d="360" /> · π · 81 = 9π cm<sup>2</sup>
+
+  **12.** 20π m<sup>2</sup>: π(6<sup>2</sup> − 4<sup>2</sup>) = π(36 − 16)
+
+  **13.** a) 140°; b) 140° ÷ 2 = 70°
+
+  **14.** <i>Ĉ</i> = 180° − 95° = 85° e <i>D̂</i> = 180° − 100° = 80°
+
+  **15.** <i>DA</i> = 12&nbsp;cm: as somas dos lados opostos são iguais, então 10 + 9 = 7 + <i>DA</i>
+
+  **16.** <i>AP̂C</i> = <Frac n="100° + 50°" d="2" /> = 75°
+
+  **17.** <i>Ê</i> = <Frac n="110° − 40°" d="2" /> = 35°
+
+  **18.** a) 2 · 3,14 · 4 = 25,12&nbsp;m; b) 3,14 · (4<sup>2</sup> − 3<sup>2</sup>) = 3,14 · 7 = 21,98&nbsp;m<sup>2</sup>
+</Gabarito>

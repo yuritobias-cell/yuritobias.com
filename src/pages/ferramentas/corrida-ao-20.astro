@@ -1,8 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { analise, novo } from '../../utils/corrida.js';
+
+// a análise da partida padrão já vai no HTML, para os buscadores e para quem está sem JS
+const padrao = analise(novo());
 ---
 
-<Layout title="Corrida ao 20">
+<Layout title="Corrida ao 20" description="Jogo de estratégia do tipo Nim: avance 1 ou 2 e diga a meta primeiro. Jogue contra o computador ou em dupla e descubra como sempre ganhar.">
 
 
   <div class="c20-root" role="main">
@@ -10,7 +14,7 @@ import Layout from '../../layouts/Layout.astro';
     <header class="masthead">
       <p class="eyebrow"><a href="/ferramentas">Ferramentas</a> · <a href="/ferramentas?tipo=simulacoes">Simulações</a> · Jogos matemáticos</p>
       <h1>Corrida ao 20</h1>
-      <p class="lede">Uma adaptação do Jogo de Nim. Na sua vez, avance 1 ou 2 unidades sobre o
+      <p class="lede">Uma adaptação do Jogo de Nim. Na sua vez, avance <span id="lede-passo">1 ou 2</span> unidades sobre o
       total anunciado — vence quem disser a meta. Jogue algumas partidas, anote quem venceu
       e investigue: <em>existe um jeito de sempre ganhar?</em></p>
     </header>
@@ -29,11 +33,11 @@ import Layout from '../../layouts/Layout.astro';
         <label for="cfg-first">Quem começa</label>
         <select id="cfg-first">
           <option value="1">Jogador 1 (você)</option>
-          <option value="2">Jogador 2 / Computador</option>
+          <option value="2">Computador</option>
         </select>
       </div>
       <div class="field">
-        <label for="cfg-target">Meta</label>
+        <label for="cfg-target">Meta (10 a 40)</label>
         <input id="cfg-target" type="number" min="10" max="40" step="1" value="20" />
       </div>
       <div class="field">
@@ -44,7 +48,10 @@ import Layout from '../../layouts/Layout.astro';
           <option value="4">1 a 4</option>
         </select>
       </div>
-      <button class="ghost" id="btn-new" type="button">Nova partida</button>
+      <div class="acoes">
+        <button class="ghost" id="btn-new" type="button">Nova partida</button>
+        <button class="ghost" id="btn-link" type="button">Copiar link</button>
+      </div>
     </section>
 
     <!-- ======================= Palco ======================= -->
@@ -62,7 +69,7 @@ import Layout from '../../layouts/Layout.astro';
       </div>
     </section>
 
-    <div class="banner" id="banner" role="status">
+    <div class="banner" id="banner" tabindex="-1">
       <span class="txt" id="banner-txt"></span>
       <button class="ghost" id="btn-rematch" type="button">Revanche (inverte quem começa)</button>
     </div>
@@ -72,7 +79,7 @@ import Layout from '../../layouts/Layout.astro';
       <h2>A trilha</h2>
       <div class="legend">
         <span class="chip"><span class="dot p1"></span> ditos pelo Jogador 1</span>
-        <span class="chip"><span class="dot p2"></span> ditos pelo Jogador 2</span>
+        <span class="chip"><span class="dot p2"></span> <span>ditos pelo <span id="legend-p2">Computador</span></span></span>
         <span class="chip" id="legend-win" hidden><span class="dot win"></span> casas vencedoras</span>
       </div>
       <div class="track" id="track"></div>
@@ -94,13 +101,10 @@ import Layout from '../../layouts/Layout.astro';
         <details class="analysis" id="analysis">
           <summary>Revelar as casas vencedoras</summary>
           <div class="body">
-            {/* Texto da partida padrão (meta 20, avanço 1 ou 2), já no HTML para os
-                buscadores e para quem está sem JS. O script o reescreve a cada mudança
-                de configuração: ao mexer aqui, mexa também em renderAnalysis(). */}
-            <p id="an-intro">Com meta 20 e avanços de 1 a 2, as casas vencedoras são: 2, 5, 8, 11, 14, 17, 20.</p>
-            <div class="formula" id="an-formula">casa vencedora ⇔ resto 2 na divisão por 3 (pois 20 mod 3 = 2)</div>
-            <p id="an-reasoning">O raciocínio é regressivo: quem diz 17 garante o 20, porque o adversário avança no máximo 2 e qualquer resposta dele deixa a meta ao seu alcance — cada rodada completa soma exatamente 3. Repetindo o argumento, a cadeia de casas seguras desce de 3 em 3.</p>
-            <p id="an-general">Quem começa vence sempre: basta abrir dizendo 2 e, daí em diante, completar cada rodada para somar 3. Mude a meta e o avanço máximo e verifique que a regra geral se mantém: meta N com passos de 1 a k ⇒ casas de resto N mod (k+1).</p>
+            <p id="an-intro">{padrao.intro}</p>
+            <div class="formula" id="an-formula">{padrao.formula}</div>
+            <p id="an-raciocinio">{padrao.raciocinio}</p>
+            <p id="an-geral">{padrao.geral}</p>
           </div>
         </details>
       </section>
@@ -116,14 +120,14 @@ import Layout from '../../layouts/Layout.astro';
   /* ============================================================
      Ferramenta: Corrida ao 20
      CSS escopado sob .c20-root para não vazar para o resto do site.
-     Variáveis no próprio .c20-root. JS inalterado.
+     Variáveis no próprio .c20-root.
      ============================================================ */
 
   .c20-root {
     --bg:        #F8F6F1;
     --ink:       #1C1917;
     --accent:    #1B4F4F;   /* teal — Jogador 1 */
-    --muted:     #78716C;
+    --muted:     var(--color-muted);
     --rule:      #E2DDD6;
     --func-ochre:      #936614;  /* análise / casas vencedoras */
     --func-terracotta: #A8442B;  /* Jogador 2 / computador */
@@ -211,6 +215,8 @@ import Layout from '../../layouts/Layout.astro';
     outline-offset: 2px;
   }
 
+  .c20-root .acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
   /* ---------- Palco do jogo ---------- */
   .c20-root .stage {
     display: grid;
@@ -274,8 +280,11 @@ import Layout from '../../layouts/Layout.astro';
     cursor: pointer;
     transition: transform 0.08s ease, opacity 0.15s ease;
   }
-  .c20-root button.move:hover:not(:disabled) { transform: translateY(-1px); }
-  .c20-root button.move:disabled { opacity: 0.35; cursor: not-allowed; }
+  .c20-root button.move.p2 { background: var(--func-terracotta); }
+  .c20-root button.move:hover:not([aria-disabled="true"]) { transform: translateY(-1px); }
+  /* enquanto o computador pensa, o botão espera sem sumir: assim o foco do teclado fica nele */
+  .c20-root button.move[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
+  .c20-root button { touch-action: manipulation; }
 
   .c20-root button.ghost {
     font-family: var(--font-body);
@@ -363,6 +372,7 @@ import Layout from '../../layouts/Layout.astro';
     flex-wrap: wrap;
   }
   .c20-root .banner.show { display: flex; }
+  .c20-root .banner:focus { outline: none; }
   .c20-root .banner.p2win { border-left-color: var(--func-terracotta); background: var(--terracotta-soft); }
   .c20-root .banner .txt { font-weight: 600; }
 
@@ -402,6 +412,11 @@ import Layout from '../../layouts/Layout.astro';
   .c20-root table.score td.mono { font-family: var(--font-mono); }
   .c20-root table.score td .w1 { color: var(--accent); font-weight: 600; }
   .c20-root table.score td .w2 { color: var(--func-terracotta); font-weight: 600; }
+  @media (max-width: 380px) {
+    .c20-root table.score { font-size: 0.78rem; }
+    .c20-root table.score th { font-size: 0.64rem; letter-spacing: 0; }
+    .c20-root table.score th, .c20-root table.score td { padding-right: 0.35rem; }
+  }
   .c20-root .score-empty { color: var(--muted); font-size: 0.9rem; }
   .c20-root .btn-clear { margin-top: 0.85rem; font-size: 0.8rem; padding: 0.4rem 0.8rem; }
 
@@ -450,269 +465,106 @@ import Layout from '../../layouts/Layout.astro';
   }
 </style>
 
-<script is:inline>
-(function () {
-  "use strict";
+<script>
+// @ts-nocheck — vanilla JS de navegador; as regras, a vez do computador, os textos e o link ficam em utils/corrida.js.
+import { mesa, jogadas, vencedora, contraMaquina, nome, ajustaMeta, resultado, analise, leRegistro, anota, tabela, paraLink, doLink } from '../../utils/corrida.js';
 
-  /* ---------- estado ---------- */
-  const S = {
-    target: 20,        // meta
-    maxStep: 2,        // avanço máximo k
-    mode: "cpu-smart", // cpu-smart | cpu-random | human
-    firstPlayer: 1,    // 1 | 2
-    total: 0,
-    turn: 1,           // de quem é a vez (1 | 2)
-    over: false,
-    history: [],       // [{player, said}]
-    games: [],         // registro: {target, maxStep, mode, first, winner}
-    busy: false        // trava durante a "pausa para pensar" do computador
-  };
+const $ = (id) => document.getElementById(id);
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m = mesa(doLink(location.hash.slice(1)), { mudou, pensa: calmo ? 80 : 650 });
 
-  /* ---------- elementos ---------- */
-  const $ = (id) => document.getElementById(id);
-  const els = {
-    mode: $("cfg-mode"), first: $("cfg-first"), target: $("cfg-target"), step: $("cfg-step"),
-    newBtn: $("btn-new"), totalNum: $("total-num"), totalGoal: $("total-goal"),
-    turnMsg: $("turn-msg"), moves: $("moves"), log: $("move-log"),
-    banner: $("banner"), bannerTxt: $("banner-txt"), rematch: $("btn-rematch"),
-    track: $("track"), legendWin: $("legend-win"),
-    scoreWrap: $("score-wrap"), clearReg: $("btn-clear-reg"), analysis: $("analysis"),
-    anIntro: $("an-intro"), anFormula: $("an-formula"),
-    anReason: $("an-reasoning"), anGeneral: $("an-general"),
-    sr: $("sr-announce")
-  };
+/* ---------- registro, guardado só neste aparelho ---------- */
+const REG_KEY = 'corrida20:registro';
+const loja = (f) => { try { return f(localStorage); } catch { return null; } };      // sem armazenamento, o jogo segue sem guardar
+let registro = leRegistro(loja((l) => l.getItem(REG_KEY)));
+function mostraRegistro() { $('score-wrap').innerHTML = tabela(registro); $('btn-clear-reg').hidden = !registro.length; }
+$('btn-clear-reg').addEventListener('click', () => { registro = []; loja((l) => l.removeItem(REG_KEY)); mostraRegistro(); });
 
-  const isCpu = () => S.mode !== "human";
-  const p2Name = () => (isCpu() ? "Computador" : "Jogador 2");
-  const playerLabel = (p) => (p === 1 ? "Jogador 1" : p2Name());
-  const winResidue = () => S.target % (S.maxStep + 1);
-
-  /* ---------- lógica do computador ---------- */
-  function legalMoves(total) {
-    const out = [];
-    for (let s = 1; s <= S.maxStep && total + s <= S.target; s++) out.push(s);
-    return out;
+/* ---------- a cada mudança ---------- */
+function mudou(fato) {
+  const { e, p } = m, fim = p.vencedor > 0;
+  if (fato === 'nova') montaTrilha();
+  else {
+    const u = p.ditos.at(-1);
+    if (fim) { registro = anota(registro, e, p); loja((l) => l.setItem(REG_KEY, JSON.stringify(registro))); mostraRegistro(); }
+    $('sr-announce').textContent = `${nome(e, u.jogador)} disse ${u.total}.${fim ? ` ${resultado(e, p)}` : ''}`;
   }
-
-  function cpuChoose() {
-    const legal = legalMoves(S.total);
-    if (S.mode === "cpu-smart") {
-      const m = S.maxStep + 1;
-      for (const s of legal) {
-        if ((S.total + s) % m === winResidue()) return s; // alcança casa vencedora
-      }
-      // posição perdedora: joga qualquer coisa (aleatório legal)
-    }
-    return legal[Math.floor(Math.random() * legal.length)];
-  }
-
-  /* ---------- partida ---------- */
-  function readConfig() {
-    S.mode = els.mode.value;
-    S.firstPlayer = parseInt(els.first.value, 10);
-    S.maxStep = parseInt(els.step.value, 10);
-    let t = parseInt(els.target.value, 10);
-    if (Number.isNaN(t)) t = 20;
-    t = Math.min(40, Math.max(10, t));
-    els.target.value = t;
-    S.target = t;
-  }
-
-  function newGame(invertFirst) {
-    readConfig();
-    if (invertFirst) {
-      S.firstPlayer = S.firstPlayer === 1 ? 2 : 1;
-      els.first.value = String(S.firstPlayer);
-    }
-    S.total = 0;
-    S.turn = S.firstPlayer;
-    S.over = false;
-    S.history = [];
-    S.busy = false;
-    els.banner.className = "banner";
-    buildTrack();
-    render();
-    maybeCpuMove();
-  }
-
-  function applyMove(step) {
-    S.total += step;
-    S.history.push({ player: S.turn, said: S.total });
-    announce(playerLabel(S.turn) + " disse " + S.total + ".");
-    if (S.total === S.target) {
-      finishGame(S.turn);
-    } else {
-      S.turn = S.turn === 1 ? 2 : 1;
-    }
-    render();
-    maybeCpuMove();
-  }
-
-  /* ---------- persistência do registro ---------- */
-  const REG_KEY = "corrida20:registro";
-  function salvarRegistro() {
-    try {
-      localStorage.setItem(REG_KEY, JSON.stringify(S.games.slice(-60)));
-    } catch (e) { /* armazenamento indisponível: o jogo segue sem persistir */ }
-  }
-  function restaurarRegistro() {
-    try {
-      const salvo = JSON.parse(localStorage.getItem(REG_KEY));
-      if (Array.isArray(salvo)) S.games = salvo;
-    } catch (e) { /* estado corrompido: começa do zero */ }
-  }
-
-  function finishGame(winner) {
-    S.over = true;
-    S.games.push({
-      target: S.target, maxStep: S.maxStep,
-      mode: S.mode, first: S.firstPlayer, winner
-    });
-    salvarRegistro();
-    const youWon = winner === 1;
-    els.bannerTxt.textContent = isCpu()
-      ? (youWon ? "Você venceu — disse " + S.target + " primeiro!" : "O computador venceu desta vez.")
-      : playerLabel(winner) + " venceu — disse " + S.target + " primeiro!";
-    els.banner.className = "banner show" + (winner === 2 ? " p2win" : "");
-    announce(els.bannerTxt.textContent);
-    renderScore();
-  }
-
-  function maybeCpuMove() {
-    if (S.over || !isCpu() || S.turn !== 2 || S.busy) return;
-    S.busy = true;
-    render(); // desabilita botões enquanto "pensa"
-    const reduced = typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(() => {
-      S.busy = false;
-      if (!S.over) applyMove(cpuChoose());
-    }, reduced ? 80 : 650);
-  }
-
-  /* ---------- renderização ---------- */
-  function buildTrack() {
-    els.track.innerHTML = "";
-    for (let n = 1; n <= S.target; n++) {
-      const c = document.createElement("div");
-      c.className = "cell" + (n === S.target ? " goal" : "");
-      c.dataset.n = n;
-      c.textContent = n;
-      els.track.appendChild(c);
-    }
-  }
-
-  function render() {
-    els.totalNum.textContent = S.total;
-    els.totalGoal.textContent = S.target;
-
-    // trilha
-    const saidBy = new Map(S.history.map(h => [h.said, h.player]));
-    const showWin = els.analysis.open;
-    const m = S.maxStep + 1, r = winResidue();
-    els.track.querySelectorAll(".cell").forEach(c => {
-      const n = parseInt(c.dataset.n, 10);
-      c.classList.toggle("said-p1", saidBy.get(n) === 1);
-      c.classList.toggle("said-p2", saidBy.get(n) === 2);
-      c.classList.toggle("current", n === S.total && S.total > 0);
-      c.classList.toggle("win-cell", showWin && n % m === r);
-    });
-    els.legendWin.hidden = !showWin;
-
-    // mensagem de vez + botões
-    if (S.over) {
-      els.turnMsg.innerHTML = "Partida encerrada.";
-    } else if (S.busy) {
-      els.turnMsg.innerHTML = "<strong class='p2'>" + p2Name() + "</strong> está pensando&hellip;";
-    } else {
-      const cls = S.turn === 1 ? "p1" : "p2";
-      els.turnMsg.innerHTML = "Vez de <strong class='" + cls + "'>" + playerLabel(S.turn) + "</strong>. Avance:";
-    }
-
-    els.moves.innerHTML = "";
-    const humanTurn = !S.over && !S.busy && (S.turn === 1 || !isCpu());
-    legalMoves(S.total).forEach(s => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "move";
-      if (S.turn === 2 && !isCpu()) b.style.background = "var(--func-terracotta)";
-      b.textContent = "+" + s + "  (diz " + (S.total + s) + ")";
-      b.disabled = !humanTurn;
-      b.addEventListener("click", () => { if (humanTurn) applyMove(s); });
-      els.moves.appendChild(b);
-    });
-
-    // log de jogadas
-    els.log.innerHTML = S.history.map(h =>
-      "<span class='" + (h.player === 1 ? "p1" : "p2") + "'>" + h.said + "</span>"
-    ).join(" → ");
-
-    renderAnalysis();
-  }
-
-  function renderScore() {
-    els.clearReg.hidden = S.games.length === 0;
-    if (S.games.length === 0) {
-      els.scoreWrap.innerHTML = "<p class='score-empty'>Nenhuma partida concluída ainda.</p>";
-      return;
-    }
-    const rows = S.games.map((g, i) => {
-      const wCls = g.winner === 1 ? "w1" : "w2";
-      const wName = g.winner === 1 ? "Jogador 1" : (g.mode === "human" ? "Jogador 2" : "Computador");
-      const fName = g.first === 1 ? "J1" : (g.mode === "human" ? "J2" : "CPU");
-      return "<tr><td class='mono'>" + (i + 1) + "</td>" +
-             "<td class='mono'>" + g.target + " · 1–" + g.maxStep + "</td>" +
-             "<td>" + fName + "</td>" +
-             "<td><span class='" + wCls + "'>" + wName + "</span></td></tr>";
-    }).join("");
-    els.scoreWrap.innerHTML =
-      "<table class='score'><thead><tr>" +
-      "<th>#</th><th>Meta · passos</th><th>Começou</th><th>Venceu</th>" +
-      "</tr></thead><tbody>" + rows + "</tbody></table>";
-  }
-
-  function renderAnalysis() {
-    const m = S.maxStep + 1, r = winResidue();
-    const cells = [];
-    for (let n = (r === 0 ? m : r); n <= S.target; n += m) cells.push(n);
-
-    els.anIntro.textContent =
-      "Com meta " + S.target + " e avanços de 1 a " + S.maxStep +
-      ", as casas vencedoras são: " + cells.join(", ") + ".";
-
-    els.anFormula.textContent =
-      "casa vencedora ⇔ resto " + r + " na divisão por " + m +
-      "   (pois " + S.target + " mod " + m + " = " + r + ")";
-
-    els.anReason.textContent =
-      "O raciocínio é regressivo: quem diz " + (S.target - m) + " garante o " + S.target +
-      ", porque o adversário avança no máximo " + S.maxStep +
-      " e qualquer resposta dele deixa a meta ao seu alcance — cada rodada completa soma exatamente " +
-      m + ". Repetindo o argumento, a cadeia de casas seguras desce de " + m + " em " + m + ".";
-
-    els.anGeneral.textContent = (r === 0)
-      ? "Aqui " + S.target + " é múltiplo de " + m + ": quem começa não alcança nenhuma casa vencedora na primeira jogada — com jogo perfeito, o segundo jogador vence sempre. Experimente trocar quem começa!"
-      : "Quem começa vence sempre: basta abrir dizendo " + r + " e, daí em diante, completar cada rodada para somar " + m + ". Mude a meta e o avanço máximo e verifique que a regra geral se mantém: meta N com passos de 1 a k ⇒ casas de resto N mod (k+1).";
-  }
-
-  function announce(msg) { els.sr.textContent = msg; }
-
-  /* ---------- eventos ---------- */
-  els.newBtn.addEventListener("click", () => newGame(false));
-  els.rematch.addEventListener("click", () => newGame(true));
-  [els.mode, els.first, els.step].forEach(el =>
-    el.addEventListener("change", () => newGame(false)));
-  els.target.addEventListener("change", () => newGame(false));
-  els.analysis.addEventListener("toggle", render);
-  els.clearReg.addEventListener("click", () => {
-    S.games = [];
-    try { localStorage.removeItem(REG_KEY); } catch (e) { /* sem armazenamento */ }
-    renderScore();
+  desenha();
+}
+function montaTrilha() {
+  $('track').innerHTML = Array.from({ length: m.e.meta }, (_, i) => `<div class="cell${i + 1 === m.e.meta ? ' goal' : ''}">${i + 1}</div>`).join('');
+}
+function desenha() {
+  const { e, p } = m, aberta = $('analysis').open, disse = new Map(p.ditos.map((d) => [d.total, d.jogador]));
+  $('total-num').textContent = p.total; $('total-goal').textContent = e.meta;
+  [...$('track').children].forEach((c, i) => {
+    const n = i + 1, quem = disse.get(n);
+    c.classList.toggle('said-p1', quem === 1); c.classList.toggle('said-p2', quem === 2);
+    c.classList.toggle('current', n === p.total); c.classList.toggle('win-cell', aberta && vencedora(e, n));
   });
+  $('legend-win').hidden = !aberta;
+  $('legend-p2').textContent = nome(e, 2);
 
-  /* ---------- início ---------- */
-  restaurarRegistro();
-  newGame(false);
-  renderScore();
-})();
+  const vez = `<strong class="p${p.vez}">${nome(e, p.vez)}</strong>`;
+  $('turn-msg').innerHTML = p.vencedor ? 'Partida encerrada.' : m.pensando() ? `${vez} está pensando&hellip;` : `Vez de ${vez}. Avance:`;
+  $('move-log').innerHTML = p.ditos.map((d) => `<span class="p${d.jogador}">${d.total}</span>`).join(' → ');
+
+  // com o foco nos botões ou na faixa do resultado, ele acompanha a partida em vez de se perder
+  const foco = $('moves').contains(document.activeElement) || $('banner').contains(document.activeElement);
+  botoes();
+  $('banner').className = `banner${p.vencedor ? ' show' : ''}${p.vencedor === 2 ? ' p2win' : ''}`;
+  if (p.vencedor) $('banner-txt').textContent = resultado(e, p);
+  if (foco && !$('moves').contains(document.activeElement)) (p.vencedor ? $('banner') : $('moves').firstElementChild).focus({ preventScroll: true });
+
+  const a = analise(e);
+  for (const k in a) $(`an-${k}`).textContent = a[k];
+}
+/* Os botões das jogadas ficam na tela de uma jogada para outra; só entram e saem os que mudam. */
+function botoes() {
+  const { e, p } = m, l = p.vencedor ? [] : jogadas(e, p.total), caixa = $('moves');
+  while (caixa.children.length > l.length) caixa.lastElementChild.remove();
+  l.forEach((s, i) => {
+    const b = caixa.children[i] ?? caixa.appendChild(Object.assign(document.createElement('button'), { type: 'button' }));
+    b.className = `move${p.vez === 2 && !contraMaquina(e) ? ' p2' : ''}`;
+    b.textContent = `+${s}  (diz ${p.total + s})`;
+    b.setAttribute('aria-disabled', String(m.pensando()));
+  });
+}
+$('moves').addEventListener('click', (ev) => {
+  const i = [...$('moves').children].indexOf(ev.target.closest('.move'));
+  // com duas pessoas na mesma tela, o segundo toque de um clique duplo jogaria pela outra
+  if (i >= 0 && !(ev.detail > 1 && !contraMaquina(m.e))) m.avanca(i + 1);
+});
+
+/* ---------- configuração e link ---------- */
+const CAMPOS = { 'cfg-mode': 'oponente', 'cfg-first': 'comeca', 'cfg-target': 'meta', 'cfg-step': 'passo' };
+function mostraCampos() {
+  for (const id in CAMPOS) $(id).value = m.e[CAMPOS[id]];
+  const [um, dois] = $('cfg-first').options;
+  um.textContent = contraMaquina(m.e) ? 'Jogador 1 (você)' : 'Jogador 1'; dois.textContent = nome(m.e, 2);
+  $('lede-passo').textContent = $('cfg-step').selectedOptions[0].textContent;
+}
+function comeca() {
+  mostraCampos();
+  const l = paraLink(m.e);
+  if (l !== location.hash.slice(1)) history.replaceState(null, '', location.pathname + location.search + (l && `#${l}`));
+  m.nova();
+}
+for (const id in CAMPOS) $(id).addEventListener('change', (ev) => {
+  const v = ev.target.value;
+  m.e[CAMPOS[id]] = id === 'cfg-mode' ? v : id === 'cfg-target' ? ajustaMeta(v) : Number(v);
+  comeca();
+});
+$('btn-new').addEventListener('click', comeca);
+$('btn-rematch').addEventListener('click', () => { m.e.comeca = 3 - m.e.comeca; comeca(); });
+$('analysis').addEventListener('toggle', desenha);
+addEventListener('hashchange', () => { m.e = doLink(location.hash.slice(1)); comeca(); });
+$('btn-link').addEventListener('click', async () => {
+  const b = $('btn-link'), l = paraLink(m.e), url = location.origin + location.pathname + (l && `#${l}`);
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado'; } catch { prompt('Link desta configuração:', url); }
+  setTimeout(() => { b.textContent = 'Copiar link'; }, 1800);
+});
+
+mostraRegistro();
+comeca();
 </script>

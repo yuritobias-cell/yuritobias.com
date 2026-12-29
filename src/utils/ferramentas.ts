@@ -26,6 +26,8 @@ export interface Ferramenta {
   /** `id` de uma das categorias. */
   tipo: string;
   descricao: string;
+  /** O que a ferramenta tem e a descrição não diz. Não aparece: só serve à busca. */
+  termos?: string;
   /** Slugs de src/data/assuntos.json — dirigem o índice por assunto. */
   assuntos?: string[];
   /** Aparece na vitrine da home. Ver `destaques`. */
@@ -64,6 +66,26 @@ if (semCategoria.length > 0) {
   throw new Error(
     `[ferramentas] tipo não corresponde a nenhuma categoria: ${semCategoria.map((f) => `${f.slug} (${f.tipo})`).join(', ')}`
   );
+}
+
+/** Uma ferramenta citada em outra página, aberta já no ponto certo. */
+export interface Chamada {
+  /** Slug em ferramentas.json. */
+  ferramenta: string;
+  /** Querystring ou hash que abre a ferramenta já configurada ("?tipos=eq1"). */
+  ajuste?: string;
+  /** Troca o título que viria do manifesto. */
+  titulo?: string;
+}
+
+/** Título e endereço de uma chamada; referência quebrada derruba o build.
+    `onde` diz de que arquivo ela veio. Que a ferramenta entende o `ajuste`,
+    quem confere é testes/treino.test.mjs. */
+export function abreFerramenta(c: Chamada, onde: string): { titulo: string; url: string } {
+  const f = ferramentas.find((x) => x.slug === c.ferramenta);
+  if (!f) throw new Error(`${onde}: ferramenta "${c.ferramenta}" não existe em ferramentas.json`);
+  if (c.ajuste && !/^[?#]/.test(c.ajuste)) throw new Error(`${onde}: o "ajuste" de ${f.slug} tem de começar com ? ou #`);
+  return { titulo: c.titulo ?? f.titulo, url: `/ferramentas/${f.slug}${c.ajuste ?? ''}` };
 }
 
 /** As ferramentas de uma categoria, na ordem do manifesto. */

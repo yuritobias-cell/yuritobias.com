@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Princípio de Cavalieri"
-  description="Simulador do Princípio de Cavalieri: suba um plano de corte por dois sólidos de mesma altura e compare as áreas das seções. Pilha de moedas, prisma reto e oblíquo, cone e pirâmide, esfera e anticlepsidra — e o caso em que o princípio não vale."
+  description="Simulador do Princípio de Cavalieri: suba um plano de corte por dois sólidos de mesma altura e compare as seções de prismas, cones, pirâmides e esfera."
 >
   <div class="cv-root" role="main">
     <header class="masthead">
@@ -16,23 +16,23 @@ import Layout from '../../layouts/Layout.astro';
       e o que não muda.</p>
     </header>
 
-    <div class="chips" id="chips" aria-label="Par de sólidos"></div>
+    <div class="chips" id="chips" role="group" aria-label="Par de sólidos"></div>
 
     <div class="stage">
       <div class="canvas-card">
         <div class="palco" id="palco">
-          <canvas id="tela" role="img" aria-label="Dois sólidos cortados por um plano horizontal"></canvas>
+          <canvas id="tela" role="img" tabindex="0" aria-label="Dois sólidos cortados por um plano horizontal"></canvas>
           <div class="rotulos" id="rotulos" aria-hidden="true"></div>
           <div class="selo" id="selo"></div>
           <p class="sem-webgl" id="semWebgl" hidden>Este navegador não conseguiu abrir o desenho em 3D
-          (WebGL desligado ou indisponível). As seções e o gráfico, ao lado, continuam funcionando.</p>
+          (WebGL desligado ou indisponível). As seções e o gráfico continuam funcionando.</p>
         </div>
 
         <div class="dobra">
           <button class="btn btn-forte" type="button" id="varrer">Varrer</button>
           <label class="regua">
             <span class="ponta">base</span>
-            <input type="range" id="z" min="0" max="2" step="0.005" value="0.8" aria-label="Altura do plano de corte" />
+            <input type="range" id="z" min="0" max="100" step="1" value="40" aria-label="Altura do plano de corte" />
             <span class="ponta">topo</span>
           </label>
         </div>
@@ -44,7 +44,8 @@ import Layout from '../../layouts/Layout.astro';
           <label class="toggle"><input type="checkbox" id="tGirar" /> Girar sozinho</label>
           <button class="btn" type="button" id="enquadrar">Enquadrar</button>
         </div>
-        <p class="dica">Arraste o plano para subir e descer o corte · arraste fora dele para girar · Ctrl + rolar (ou pinça) para aproximar</p>
+        <p class="dica so-mouse">Arraste o plano para subir e descer o corte · arraste fora dele, ou use as setas do teclado, para girar · Ctrl + rolar (ou pinça) para aproximar</p>
+        <p class="dica so-dedo">Arraste o plano para subir e descer o corte · de lado, fora dele, para girar · dois dedos para inclinar e aproximar</p>
       </div>
 
       <div class="painel">
@@ -52,7 +53,7 @@ import Layout from '../../layouts/Layout.astro';
           <div class="rotulo">O par</div>
           <h2 id="nome"></h2>
           <p id="resumo"></p>
-          <label class="desliza" id="lDeforma" hidden><span id="rDeforma"></span> <b id="vDeforma"></b>
+          <label class="desliza" id="lDeforma" hidden><span><span id="rDeforma"></span> <b id="vDeforma"></b></span>
             <input type="range" id="deforma" />
           </label>
         </div>
@@ -64,12 +65,12 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div class="duas">
             <figure>
-              <svg id="svgA" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"></svg>
+              <svg id="svgA" viewBox="-1.3 -1.3 2.6 2.6" aria-hidden="true"></svg>
               <figcaption><span class="tag tag-a">A</span> <span id="nomeA"></span><b id="areaA"></b></figcaption>
             </figure>
             <div class="sinal" id="sinal">=</div>
             <figure>
-              <svg id="svgB" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"></svg>
+              <svg id="svgB" viewBox="-1.3 -1.3 2.6 2.6" aria-hidden="true"></svg>
               <figcaption><span class="tag tag-b">B</span> <span id="nomeB"></span><b id="areaB"></b></figcaption>
             </figure>
           </div>
@@ -80,7 +81,7 @@ import Layout from '../../layouts/Layout.astro';
           <div class="cab">
             <h2>Área × altura</h2>
           </div>
-          <svg class="grafico" id="grafico" viewBox="0 0 320 210" aria-label="Gráfico da área da seção em função da altura"></svg>
+          <svg class="grafico" id="grafico" viewBox="0 0 320 210" role="img" aria-label="Gráfico da área da seção em função da altura"></svg>
           <p class="legenda"><span class="sw sw-a"></span>A <span class="sw sw-b"></span>B — curvas iguais se sobrepõem</p>
         </div>
 
@@ -101,9 +102,10 @@ import Layout from '../../layouts/Layout.astro';
       </div>
       <div class="card">
         <h2>Por que funciona</h2>
-        <p>Ligue <b>Fatiar</b>: cada sólido vira uma pilha de cilindros finos, um para cada fatia.
-        As fatias correspondentes têm a mesma área e a mesma espessura — logo, o mesmo volume.
-        Quanto mais fatias, mais a soma se aproxima do volume de verdade, e ela é sempre igual nos dois.</p>
+        <p>Ligue <b>Fatiar</b>: cada sólido vira uma pilha de fatias retas — cilindros, prismas ou
+        anéis bem finos. Fatias na mesma altura têm a mesma área e a mesma espessura; logo, o mesmo
+        volume. Quanto mais fatias, mais a soma se aproxima do volume de verdade — e, como as áreas
+        coincidem, ela é igual nos dois.</p>
       </div>
       <div class="card">
         <h2>Forma não importa</h2>
@@ -113,9 +115,9 @@ import Layout from '../../layouts/Layout.astro';
       </div>
       <div class="card">
         <h2>A recíproca é falsa</h2>
-        <p>Mesmo volume <b>não</b> garante seções iguais: um cubo de aresta 2 e um paralelepípedo
-        1 × 2 × 4 em pé têm volume 8, mas a seção de um é 4 e a do outro, 2. O princípio só
-        vai num sentido.</p>
+        <p>Mesmo volume <b>não</b> garante seções iguais: um cone em pé e o mesmo cone de cabeça para
+        baixo têm a mesma altura e o mesmo volume, mas a ¼ da altura a seção do primeiro tem nove
+        vezes a área da do segundo. O princípio só vai num sentido.</p>
       </div>
     </section>
   </div>
@@ -129,7 +131,7 @@ import Layout from '../../layouts/Layout.astro';
      src/utils/cavalieri.js.
      ============================================================ */
   .cv-root{
-    --bg:#F8F6F1; --ink:#1C1917; --muted:#78716C; --accent:#1B4F4F; --rule:#E2DDD6;
+    --bg:#F8F6F1; --ink:#1C1917; --muted:var(--color-muted); --accent:#1B4F4F; --rule:#E2DDD6;
     --papel:#FFFFFF; --palco:#FBFAF7;
     --cor-a:#1B4F4F; --cor-a-leve:#9CC5BD; --cor-b:#A8442B; --cor-b-leve:#E8BFA6;
     --ok:#2E7D5B; --nao:#C0392B;
@@ -140,7 +142,7 @@ import Layout from '../../layouts/Layout.astro';
     --radius:14px;
 
     font-family:var(--font-body); line-height:1.5; color:var(--ink);
-    max-width:1240px; margin:0 auto; padding:30px 22px 56px;
+    width:100%; max-width:1240px; margin:0 auto; padding:30px 22px 56px;
     -webkit-font-smoothing:antialiased;
   }
   .cv-root, .cv-root *{box-sizing:border-box}
@@ -168,15 +170,16 @@ import Layout from '../../layouts/Layout.astro';
   @media (max-width:940px){.cv-root .stage{grid-template-columns:1fr}}
 
   .cv-root .canvas-card,.cv-root .card{background:var(--papel);border:1px solid var(--rule);border-radius:var(--radius)}
-  .cv-root .canvas-card{padding:10px;display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
-  @media (max-width:940px){.cv-root .canvas-card{position:static}}
+  .cv-root .canvas-card{padding:10px;display:flex;flex-direction:column;gap:10px}
   .cv-root .palco{position:relative;aspect-ratio:4/3.1;border-radius:9px;overflow:hidden;
     background:radial-gradient(ellipse at 50% 35%,#fff 0,var(--palco) 60%,#F2EFE8 100%)}
   @media (max-width:600px){.cv-root .palco{aspect-ratio:1/1}}
-  .cv-root #tela{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  .cv-root #tela{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+  .cv-root #tela:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:9px}
   .cv-root #tela:active{cursor:grabbing}
   .cv-root .palco.sobre-plano #tela{cursor:ns-resize}
   .cv-root .rotulos{position:absolute;inset:0;pointer-events:none}
+  .cv-root .rotulos[hidden]{display:none}
   .cv-root .r3d{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;
     background:rgba(255,255,255,.88);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.35;
     font-variant-numeric:tabular-nums}
@@ -212,13 +215,13 @@ import Layout from '../../layouts/Layout.astro';
   .cv-root .desliza input{accent-color:var(--cor-b);width:100%}
   .cv-root .desliza[hidden]{display:none}
 
-  .cv-root .duas{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
-  .cv-root .duas figure{margin:0;text-align:center}
+  .cv-root .duas{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;align-items:center;gap:0 6px}
+  .cv-root .duas figure{margin:0;text-align:center;display:grid;grid-row:1 / span 2;grid-template-rows:subgrid;align-items:start}
   .cv-root .duas svg{display:block;width:100%;max-width:150px;margin:0 auto;aspect-ratio:1}
   .cv-root .duas figcaption{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:4px}
   .cv-root .duas figcaption b{display:block;font-family:var(--mat);font-size:17px;color:var(--ink);font-weight:400;
     font-variant-numeric:tabular-nums;margin-top:2px}
-  .cv-root .sinal{font-family:var(--mat);font-size:34px;color:var(--ok);width:32px;text-align:center}
+  .cv-root .sinal{grid-row:1;font-family:var(--mat);font-size:34px;color:var(--ok);width:32px;text-align:center}
   .cv-root .sinal.nao{color:var(--nao)}
   .cv-root .tag{display:inline-block;font-weight:700;font-size:11px;color:#fff;border-radius:4px;padding:0 5px;margin-right:2px}
   .cv-root .tag-a{background:var(--cor-a)}
@@ -262,6 +265,33 @@ import Layout from '../../layouts/Layout.astro';
   .cv-root .btn-forte{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:500;min-width:96px}
   .cv-root .dica{font-size:12.5px;color:var(--muted);margin:0;text-align:center}
 
+  .cv-root .so-dedo{display:none}
+  @media (hover:none) and (pointer:coarse){
+    .cv-root .so-mouse{display:none}
+    .cv-root .so-dedo{display:revert}
+    .cv-root .chip,.cv-root .btn,.cv-root .toggle{min-height:40px}
+    .cv-root .regua input,.cv-root .desliza input,.cv-root .fatias input{min-height:32px}
+  }
+
+  /* ----- os sólidos ficam à vista enquanto se mexe nos cartões (igual ao simulador de poliedros) -----
+     Numa coluna só, o desenho gruda no alto da tela; em duas, é o cartão inteiro que acompanha. */
+  @media (min-width:941px) and (min-height:700px){.cv-root .canvas-card{position:sticky;top:12px}}
+  @media (max-width:940px) and (min-height:480px){
+    .cv-root .stage{display:block}
+    .cv-root .canvas-card{display:contents}
+    .cv-root .palco{position:sticky;top:0;z-index:5;aspect-ratio:auto;height:min(76vw,38vh);height:min(76vw,38svh);
+      border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 10px 14px -12px rgba(28,25,23,.4)}
+    .cv-root .dobra,.cv-root .canvas-card > .controles,.cv-root .canvas-card > .dica{margin-top:12px}
+    .cv-root .painel{margin-top:20px}
+    .cv-root .painel :is(button,input){scroll-margin-top:42vh}
+  }
+  @media (min-width:600px) and (max-width:940px) and (max-height:479px){
+    .cv-root .stage{grid-template-columns:1fr 1fr;gap:14px}
+    .cv-root .canvas-card{position:sticky;top:6px}
+    .cv-root .palco{aspect-ratio:auto;height:calc(100vh - 90px)}
+    .cv-root .regua .ponta{display:none}
+  }
+
   .cv-root .teoria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
   .cv-root .teoria h2{font-size:18px}
 </style>
@@ -273,24 +303,20 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { CENARIOS, porId, solido, somaFatias, H, R } from '../../utils/cavalieri.js';
+import {
+  CENARIOS, porId, solido, somaFatias, H, R, FATIAS, fmt, altura, porcento, alturaDaSecao, textoArea, textoAltura,
+  veredito, aneis, vistaDeCima, curvaDaArea, subida, paraBusca, daBusca,
+} from '../../utils/cavalieri.js';
 
 const $ = (id) => document.getElementById(id);
-const fmt = (x, c = 2) => x.toFixed(c).replace('.', ',');
-const fmtPi = (a) => `${fmt(a / Math.PI)}π ≈ ${fmt(a)}`;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- estado ---------- */
-const est = {
-  id: 'moedas',
-  d: {},              // deformação escolhida em cada cenário
-  z: 0.8,
-  fatias: true,
-  n: 18,
-  cima: true,
-};
-CENARIOS.forEach((c) => { if (c.deforma) est.d[c.id] = c.deforma.padrao; });
+// o par, a deformação de cada um, o corte (em % da altura) e as fatias, como vieram no endereço
+const est = { ...daBusca(location.search), cima: true };
 let C = porId(est.id);
 const dAtual = () => (C.deforma ? est.d[C.id] : 0);
+const nAtual = () => (est.fatias ? est.n : 0);
 
 /* ================================================================
    Cena 3D
@@ -317,7 +343,7 @@ camera.add(luz);
 const chao = new THREE.GridHelper(16, 32, 0xd8d2c7, 0xe9e5dd);
 chao.material.transparent = true;
 chao.material.opacity = 0.7;
-chao.position.y = -0.002;
+chao.position.y = -0.02; // rente demais, o quadriculado aparecia por cima da base
 cena.add(chao);
 
 let controles = null;
@@ -330,6 +356,10 @@ if (renderer) {
   controles.maxDistance = 40;
   controles.autoRotateSpeed = 0.8;
   controles.maxPolarAngle = Math.PI * 0.62;
+  /* Um dedo na vertical rola a página; na horizontal, gira. O OrbitControls põe 'none' no canvas,
+     e aí o dedo sobre o desenho prendia a tela. */
+  controles.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  tela.style.touchAction = 'pan-y';
   palco.addEventListener('wheel', (e) => {
     if (e.ctrlKey || e.metaKey) return;
     e.stopPropagation();
@@ -337,8 +367,8 @@ if (renderer) {
 }
 
 /* o plano de corte: o que fica abaixo dele é o sólido; acima, só um fantasma */
-const abaixo = new THREE.Plane(new THREE.Vector3(0, -1, 0), est.z);
-const acima = new THREE.Plane(new THREE.Vector3(0, 1, 0), -est.z);
+const abaixo = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+const acima = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
 const COR = {
   A: { leve: 0x9cc5bd, forte: 0x1b4f4f },
@@ -373,23 +403,25 @@ function limpa(obj) {
 }
 
 /* ---------- malha a partir das seções ----------
-   anéis = [{ z, s }] de baixo para cima, com s = { ext, int } de mesmo tamanho */
+   pilha = [{ z, s }] de baixo para cima, com s = { ext, int } de mesmo tamanho */
 const p3 = ([x, y], z, ox) => [x + ox, z, y];
 
-function grade(aneis, chave, ox, liso) {
-  const k = aneis[0].s[chave].length;
+function grade(pilha, chave, ox, liso) {
+  const k = pilha[0].s[chave].length, m = pilha.length;
   const pos = [], idx = [];
-  for (const { z, s } of aneis) for (const q of s[chave]) pos.push(...p3(q, z, ox));
-  for (let j = 0; j < aneis.length - 1; j++) {
-    for (let i = 0; i < k; i++) {
-      const a = j * k + i, b = j * k + ((i + 1) % k), c = a + k, d = b + k;
-      idx.push(a, b, d, a, d, c);
-    }
+  // liso: uma volta de pontos por anel. Com arestas: cada face lateral tem os seus pontos, e o
+  // sombreado é contínuo dentro dela — a face torcida do prisma saía riscada
+  const lado = (i) => pilha.forEach(({ z, s }) => pos.push(...p3(s[chave][i % k], z, ox)));
+  for (let i = 0; i < k; i++) {
+    if (liso) lado(i); else { lado(i); lado(i + 1); }
   }
-  let g = new THREE.BufferGeometry();
+  for (let i = 0; i < k; i++) {
+    const a = liso ? i * m : 2 * i * m, b = liso ? ((i + 1) % k) * m : a + m;
+    for (let j = 0; j < m - 1; j++) idx.push(a + j, b + j, b + j + 1, a + j, b + j + 1, a + j + 1);
+  }
+  const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setIndex(idx);
-  if (!liso) g = g.toNonIndexed();
   g.computeVertexNormals();
   return g;
 }
@@ -410,19 +442,19 @@ function tampa(s, z, ox) {
 const anel = (p, z, ox) => p.map((q, i) => [p3(q, z, ox), p3(p[(i + 1) % p.length], z, ox)]);
 
 /* um "tubo": as superfícies de fora e de dentro, as tampas e as arestas */
-function tubo(aneis, sol, ox, grupo, mat) {
-  const geos = [grade(aneis, 'ext', ox, sol.liso), tampa(aneis[0].s, aneis[0].z, ox), tampa(aneis.at(-1).s, aneis.at(-1).z, ox)];
-  if (sol.oco) geos.push(grade(aneis, 'int', ox, true));
+function tubo(pilha, sol, ox, grupo, mat) {
+  const geos = [grade(pilha, 'ext', ox, sol.liso), tampa(pilha[0].s, pilha[0].z, ox), tampa(pilha.at(-1).s, pilha.at(-1).z, ox)];
+  if (sol.oco) geos.push(grade(pilha, 'int', ox, true));
   for (const g of geos) {
     grupo.add(new THREE.Mesh(g, mat.cheio));
     if (est.cima) grupo.add(new THREE.Mesh(g, mat.fantasma));
   }
-  const pares = [...anel(aneis[0].s.ext, aneis[0].z, ox), ...anel(aneis.at(-1).s.ext, aneis.at(-1).z, ox)];
+  const pares = [...anel(pilha[0].s.ext, pilha[0].z, ox), ...anel(pilha.at(-1).s.ext, pilha.at(-1).z, ox)];
   if (!sol.liso) {
     // as arestas laterais: cada vértice do polígono seguido de baixo até em cima
-    const k = aneis[0].s.ext.length;
+    const k = pilha[0].s.ext.length;
     for (let i = 0; i < k; i++) {
-      for (let j = 0; j < aneis.length - 1; j++) pares.push([p3(aneis[j].s.ext[i], aneis[j].z, ox), p3(aneis[j + 1].s.ext[i], aneis[j + 1].z, ox)]);
+      for (let j = 0; j < pilha.length - 1; j++) pares.push([p3(pilha[j].s.ext[i], pilha[j].z, ox), p3(pilha[j + 1].s.ext[i], pilha[j + 1].z, ox)]);
     }
   }
   grupo.add(linhas(pares, mat.aresta));
@@ -435,9 +467,6 @@ let secoes = { A: null, B: null };
 let plano = null;
 const rotulos = [];
 
-function passosZ(sol) {
-  return sol.torcido || sol === solido('moedas') ? 72 : sol.liso ? 48 : 1;
-}
 function constroiSolido(lado) {
   limpa(grupos[lado]);
   const chave = C[lado], sol = solido(chave), d = dAtual(), ox = OX[lado];
@@ -449,26 +478,20 @@ function constroiSolido(lado) {
       tubo([{ z: i * dz, s }, { z: (i + 1) * dz, s }], sol, ox, g, MAT[lado]);
     }
   } else {
-    const m = passosZ(sol);
-    const aneis = Array.from({ length: m + 1 }, (_, j) => { const z = (j / m) * H; return { z, s: sol.secao(z, d) }; });
-    tubo(aneis, sol, ox, g, MAT[lado]);
+    tubo(aneis(chave).map((z) => ({ z, s: sol.secao(z, d) })), sol, ox, g, MAT[lado]);
   }
   cena.add(g);
   grupos[lado] = g;
 }
 
 /* a seção que o plano corta (com fatias, a da fatia que ele atravessa) */
-function zDaSecao(z) {
-  if (!est.fatias) return z;
-  const dz = H / est.n;
-  return (Math.min(est.n - 1, Math.floor(z / dz)) + 0.5) * dz;
-}
+const zSecao = () => alturaDaSecao(est.corte, nAtual());
 function constroiSecao(lado) {
   limpa(secoes[lado]);
   const sol = solido(C[lado]), ox = OX[lado];
-  const z = est.z, s = sol.secao(zDaSecao(z), dAtual());
+  const s = sol.secao(zSecao(), dAtual());
   const g = new THREE.Group();
-  const y = Math.min(H, z) + 0.002;
+  const y = altura(est.corte) + 0.002;
   const m = new THREE.Mesh(tampa(s, y, ox), MAT[lado].secao);
   m.renderOrder = 4;
   g.add(m);
@@ -479,7 +502,7 @@ function constroiSecao(lado) {
   g.add(l);
   cena.add(g);
   secoes[lado] = g;
-  return s;
+  secoes['cx' + lado] = s.cx;
 }
 
 /* a caixa que contém os dois sólidos com a deformação máxima — o plano e a câmera saem dela */
@@ -498,9 +521,11 @@ function medeCaixa() {
   }
   caixa = { x0, x1, y0, y1 };
 }
+const FOLGA = 0.35; // o quanto o plano passa dos sólidos
+const NOME = 1.25; // A e B ficam no chão, adiante do valor da área, para não se cobrirem com o corte embaixo
 function constroiPlano() {
   limpa(plano);
-  const m = 0.45, { x0, x1, y0, y1 } = caixa;
+  const m = FOLGA, { x0, x1, y0, y1 } = caixa;
   const w = x1 - x0 + 2 * m, p = y1 - y0 + 2 * m;
   const geo = new THREE.PlaneGeometry(w, p);
   geo.rotateX(-Math.PI / 2);
@@ -511,7 +536,7 @@ function constroiPlano() {
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const a = [-w / 2, 0, -p / 2], b = [w / 2, 0, -p / 2], c = [w / 2, 0, p / 2], d = [-w / 2, 0, p / 2];
   plano.add(linhas([[a, b], [b, c], [c, d], [d, a]], matBorda));
-  plano.position.set(cx, est.z, cy);
+  plano.position.set(cx, altura(est.corte), cy);
   plano.userData = { mesh, w, p };
   cena.add(plano);
 }
@@ -525,6 +550,7 @@ function rotulo(chave, classe) {
   rotulos.push(r);
   return r;
 }
+if (!renderer) $('rotulos').hidden = true;
 const rot = {
   nomeA: rotulo('nomeA', 'nome a'), nomeB: rotulo('nomeB', 'nome b'),
   areaA: rotulo('areaA', 'a'), areaB: rotulo('areaB', 'b'),
@@ -544,25 +570,35 @@ function posicionaRotulos() {
 }
 function atualizaPontosRotulos() {
   const { x0, x1, y0, y1 } = caixa;
-  rot.nomeA.p.set(OX.A, -0.28, y1 + 0.25);
-  rot.nomeB.p.set(OX.B, -0.28, y1 + 0.25);
-  const zs = Math.min(H, est.z);
+  rot.nomeA.p.set(OX.A, 0, y1 + NOME);
+  rot.nomeB.p.set(OX.B, 0, y1 + NOME);
+  const zs = altura(est.corte);
   rot.areaA.p.set(OX.A, zs, y1 + 0.45);
   rot.areaB.p.set(OX.B + secoes.cxB, zs, y1 + 0.45);
-  rot.alca.p.set((x0 + x1) / 2, zs, y0 - 0.45);
+  rot.alca.p.set((x0 + x1) / 2, zs, y0 - FOLGA);
 }
 
 /* ---------- câmera ---------- */
+let enquadrada = null; // onde o último enquadramento deixou a câmera
 function enquadra(instantaneo) {
   if (!controles) return;
   const { x0, x1, y0, y1 } = caixa;
   const alvo = new THREE.Vector3((x0 + x1) / 2, H / 2, (y0 + y1) / 2);
-  // o que limitar: a largura dos dois sólidos ou a altura deles
-  const tg = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const dist = Math.max(((x1 - x0) / 2 + 0.5) / (tg * camera.aspect), (H * 0.8) / tg);
   const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(68), THREE.MathUtils.degToRad(12));
-  const fim = { alvo, pos: alvo.clone().add(dir.multiplyScalar(dist)) };
-  if (instantaneo) {
+  // a menor distância em que o plano, no chão e no topo, e os nomes A e B cabem no quadro
+  const cantos = [0, H].flatMap((z) => [x0 - FOLGA, x1 + FOLGA].flatMap((x) => [y0 - FOLGA, y1 + FOLGA].map((y) => new THREE.Vector3(x, z, y))));
+  cantos.push(new THREE.Vector3(OX.B, 0, y1 + NOME));
+  const cam = camera.clone(), v = new THREE.Vector3();
+  let dist = controles.minDistance;
+  for (; dist < controles.maxDistance; dist *= 1.02) {
+    cam.position.copy(alvo).addScaledVector(dir, dist);
+    cam.lookAt(alvo);
+    cam.updateMatrixWorld();
+    if (cantos.every((p) => { v.copy(p).project(cam); return Math.abs(v.x) < 0.98 && v.y < 0.9 && v.y > -0.92; })) break;
+  }
+  const fim = { alvo, pos: alvo.clone().addScaledVector(dir, dist) };
+  enquadrada = fim.pos;
+  if (instantaneo || calmo) {
     controles.target.copy(fim.alvo);
     camera.position.copy(fim.pos);
     voo = null;
@@ -584,18 +620,21 @@ function passoVoo(agora) {
 
 /* ---------- varredura do plano ---------- */
 let varre = null;
+function paraVarrer() {
+  varre = null;
+  $('varrer').textContent = 'Varrer';
+}
 function alternaVarrer() {
-  if (varre) { varre = null; $('varrer').textContent = 'Varrer'; return; }
-  const de = est.z >= H - 1e-3 ? 0 : est.z;
-  varre = { t0: performance.now(), de, dur: 5200 * (1 - de / H) + 400 };
+  if (varre) { paraVarrer(); return; }
+  const de = est.corte >= 100 ? 0 : est.corte;
+  varre = { t0: performance.now(), de, dur: 5200 * (1 - de / 100) + 400 };
   $('varrer').textContent = 'Parar';
 }
 function passoVarre(agora) {
-  if (!varre) return false;
-  const x = Math.min(1, (agora - varre.t0) / varre.dur);
-  mudaZ(varre.de + (H - varre.de) * x);
-  if (x >= 1) { varre = null; $('varrer').textContent = 'Varrer'; }
-  return true;
+  if (!varre) return;
+  const x = Math.max(0, Math.min(1, (agora - varre.t0) / varre.dur));
+  mudaCorte(varre.de + (100 - varre.de) * x);
+  if (x >= 1) paraVarrer();
 }
 
 /* ---------- laço de desenho (só desenha quando algo mudou) ---------- */
@@ -608,6 +647,8 @@ function redimensiona() {
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   matsLinha.forEach((m) => m.resolution.set(w, h));
+  // o celular virou ou a janela mudou: se ninguém mexeu na câmera, enquadra de novo
+  if (enquadrada && !voo && camera.position.distanceTo(enquadrada) < 1e-3) enquadra(true);
   pede();
 }
 new ResizeObserver(redimensiona).observe(palco);
@@ -632,12 +673,17 @@ tela.addEventListener('webglcontextrestored', () => {
   redimensiona();
 });
 
+/* fora da tela, nada é desenhado */
+let aVista = true, antes = 0;
+new IntersectionObserver(([x]) => { aVista = x.isIntersecting; pede(); }).observe(palco);
 function laco(agora) {
   requestAnimationFrame(laco);
-  if (!renderer || !caixa) return;
-  passoVarre(agora);
+  const dt = Math.min(0.1, (agora - antes) / 1000);
+  antes = agora;
+  passoVarre(agora); // antes do teste do 3D: sem WebGL, as seções e o gráfico também varrem
+  if (!renderer || !caixa || (!aVista && !voo)) return;
   const voando = passoVoo(agora);
-  const mexeu = controles.update();
+  const mexeu = controles.update(dt); // pelo relógio: numa tela de 120 Hz girava em dobro
   if (voando || mexeu || sujo) {
     renderer.render(cena, camera);
     posicionaRotulos();
@@ -657,32 +703,69 @@ function tocaPlano(e) {
   raio.setFromCamera(ndc(e), camera);
   return raio.intersectObject(plano.userData.mesh, false)[0] || null;
 }
-let arrasto = null;
+let arrasto = null, apertou = null;
 tela.addEventListener('pointerdown', (e) => {
-  paraDeGirar();
-  const hit = tocaPlano(e);
+  if (arrasto) return; // um segundo dedo não toma o plano do primeiro
+  if (e.pointerType === 'mouse') paraDeGirar(); // o dedo pode estar só rolando a página
+  apertou = camera.position.clone();
+  const hit = e.button > 0 ? null : tocaPlano(e);
   if (!hit) return;
-  // o ponteiro anda sobre um plano vertical de frente para a câmera
-  const n = camera.getWorldDirection(new THREE.Vector3()).setY(0);
-  if (n.lengthSq() < 1e-6) n.set(0, 0, -1);
-  n.normalize();
-  arrasto = { muro: new THREE.Plane().setFromNormalAndCoplanarPoint(n, hit.point), dz: est.z - hit.point.y };
+  paraDeGirar();
+  paraVarrer();
+  const olho = camera.getWorldDirection(new THREE.Vector3());
+  arrasto = {
+    id: e.pointerId, y: e.clientY, z: altura(est.corte),
+    vista: {
+      px: tela.clientHeight, fov: camera.fov, phi: olho.angleTo(new THREE.Vector3(0, 1, 0)),
+      distancia: hit.point.clone().sub(camera.position).dot(olho),
+    },
+  };
   controles.enabled = false;
   tela.setPointerCapture(e.pointerId);
-  varre = null; $('varrer').textContent = 'Varrer';
 });
+/* o dedo que pega o plano fica com ele; em qualquer outro ponto, rolar a página continua valendo */
+tela.addEventListener('touchstart', (e) => { if (arrasto && e.cancelable) e.preventDefault(); }, { passive: false });
 tela.addEventListener('pointermove', (e) => {
   if (!arrasto) {
     if (e.buttons === 0) palco.classList.toggle('sobre-plano', !!tocaPlano(e));
     return;
   }
-  raio.setFromCamera(ndc(e), camera);
-  const p = raio.ray.intersectPlane(arrasto.muro, new THREE.Vector3());
-  if (p) mudaZ(p.y + arrasto.dz);
+  if (e.pointerId === arrasto.id) mudaCorte(porcento(arrasto.z + subida(e.clientY - arrasto.y, arrasto.vista)));
 });
-const solta = () => { if (arrasto) { arrasto = null; controles.enabled = true; } };
-tela.addEventListener('pointerup', solta);
-tela.addEventListener('pointercancel', solta);
+const solta = (e) => { if (arrasto && e.pointerId === arrasto.id) { arrasto = null; controles.enabled = true; } };
+tela.addEventListener('pointerup', (e) => { solta(e); apertou = null; paraDeGirar(); });
+/* o navegador tomou o gesto para rolar a página: desfaz o pedacinho que já tinha girado */
+tela.addEventListener('pointercancel', (e) => {
+  if (apertou && !arrasto && controles && !voo) {
+    controles.enableDamping = false; // sem o embalo, update() esquece o movimento que sobrou
+    controles.update();
+    camera.position.copy(apertou);
+    controles.enableDamping = true;
+    pede();
+  }
+  apertou = null;
+  solta(e);
+});
+
+/* setas giram, + e − aproximam: o mesmo que o mouse faz, pelo teclado (o corte tem o controle dele) */
+const PASSO = Math.PI / 18;
+const TECLAS = {
+  ArrowLeft: [-PASSO, 0, 1], ArrowRight: [PASSO, 0, 1], ArrowUp: [0, -PASSO, 1], ArrowDown: [0, PASSO, 1],
+  '+': [0, 0, 0.88], '=': [0, 0, 0.88], '-': [0, 0, 1 / 0.88],
+};
+tela.addEventListener('keydown', (e) => {
+  const k = TECLAS[e.key];
+  if (!k || !controles || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault();
+  paraDeGirar();
+  if (voo) return;
+  const esf = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controles.target));
+  esf.theta += k[0];
+  esf.phi = Math.max(0.05, Math.min(controles.maxPolarAngle, esf.phi + k[1]));
+  esf.radius = Math.max(controles.minDistance, Math.min(controles.maxDistance, esf.radius * k[2]));
+  camera.position.copy(controles.target).add(new THREE.Vector3().setFromSpherical(esf));
+  pede();
+});
 
 function paraDeGirar() {
   if (!controles || !controles.autoRotate) return;
@@ -694,35 +777,20 @@ function paraDeGirar() {
 /* ================================================================
    Painel: seções vistas de cima, gráfico e volumes
    ================================================================ */
-function desenhaSecao2D(svg, s, lado, sol) {
-  const pts = (p) => p.map(([x, y]) => `${(x - s.cx).toFixed(3)},${(-(y - s.cy)).toFixed(3)}`).join(' ');
-  const cor = lado === 'A' ? 'var(--cor-a)' : 'var(--cor-b)';
-  const leve = lado === 'A' ? 'var(--cor-a-leve)' : 'var(--cor-b-leve)';
-  let h = `<circle r="${R}" fill="none" stroke="var(--rule)" stroke-width=".02" stroke-dasharray=".06 .05"/>`;
-  if (sol.oco) {
-    h += `<path fill="${leve}" fill-rule="evenodd" stroke="${cor}" stroke-width=".035" d="M${pts(s.ext)}Z M${pts(s.int)}Z"/>`;
-  } else {
-    h += `<polygon fill="${leve}" stroke="${cor}" stroke-width=".035" stroke-linejoin="round" points="${pts(s.ext)}"/>`;
-  }
-  svg.innerHTML = h;
+function desenhaSecao2D(lado) {
+  const l = lado.toLowerCase();
+  $('svg' + lado).innerHTML =
+    `<circle r="${R}" fill="none" stroke="var(--rule)" stroke-width=".02" stroke-dasharray=".06 .05"/>` +
+    `<path fill="var(--cor-${l}-leve)" fill-rule="evenodd" stroke="var(--cor-${l})" stroke-width=".035" stroke-linejoin="round" d="${vistaDeCima(C[lado], zSecao(), dAtual())}"/>`;
 }
 
 const G = { x0: 34, x1: 306, y0: 182, y1: 16 };   // área do gráfico em "pixels" do viewBox
 const gx = (a) => G.x0 + (a / (Math.PI * 1.08)) * (G.x1 - G.x0);
 const gy = (z) => G.y0 + (z / H) * (G.y1 - G.y0);
 function desenhaGrafico() {
-  const sA = solido(C.A), sB = solido(C.B), d = dAtual();
-  const curva = (sol) => {
-    let p = '';
-    for (let i = 0; i <= 80; i++) {
-      const z = (i / 80) * H;
-      const a = est.fatias ? sol.area(zDaSecao(Math.min(z, H - 1e-9)), d) : sol.area(z, d);
-      p += `${i ? 'L' : 'M'}${gx(a).toFixed(1)},${gy(z).toFixed(1)}`;
-    }
-    return p;
-  };
-  const z = Math.min(H, est.z), zs = zDaSecao(Math.min(z, H - 1e-9));
-  const aA = sA.area(est.fatias ? zs : z, d), aB = sB.area(est.fatias ? zs : z, d);
+  const d = dAtual();
+  const curva = (chave) => 'M' + curvaDaArea(chave, d, nAtual()).map(([a, z]) => `${gx(a).toFixed(1)},${gy(z).toFixed(1)}`).join('L');
+  const z = altura(est.corte), aA = solido(C.A).area(zSecao(), d), aB = solido(C.B).area(zSecao(), d);
   let h = '';
   for (const k of [0.5, 1]) h += `<line class="grade" x1="${gx(Math.PI * k)}" y1="${G.y0}" x2="${gx(Math.PI * k)}" y2="${G.y1}"/>`;
   h += `<line class="grade" x1="${G.x0}" y1="${gy(H / 2)}" x2="${G.x1}" y2="${gy(H / 2)}"/>`;
@@ -731,7 +799,7 @@ function desenhaGrafico() {
   h += `<text x="${G.x0 - 6}" y="${gy(0) + 4}" text-anchor="end">0</text><text x="${G.x0 - 6}" y="${gy(H) + 4}" text-anchor="end">h</text>`;
   h += `<text x="${G.x1}" y="${G.y0 + 26}" text-anchor="end">área da seção →</text>`;
   h += `<text class="mat" x="${G.x0 + 6}" y="${G.y1 - 4}">z</text>`;
-  h += `<path class="curva ca" d="${curva(sA)}"/><path class="curva cb" d="${curva(sB)}"/>`;
+  h += `<path class="curva ca" d="${curva(C.A)}"/><path class="curva cb" d="${curva(C.B)}"/>`;
   h += `<line class="corte" x1="${G.x0}" y1="${gy(z)}" x2="${G.x1}" y2="${gy(z)}"/>`;
   h += `<circle cx="${gx(aA)}" cy="${gy(z)}" r="6" fill="var(--cor-a)" opacity=".8"/>`;
   h += `<circle cx="${gx(aB)}" cy="${gy(z)}" r="3.5" fill="var(--cor-b)" stroke="#fff" stroke-width="1.2"/>`;
@@ -741,8 +809,8 @@ function desenhaGrafico() {
 function atualizaVolumes() {
   const sA = solido(C.A), sB = solido(C.B);
   const linhas = [
-    [`<span class="tag tag-a">A</span> ${sA.nome}`, `${sA.volume} ≈ ${fmt(sA.V)}`],
-    [`<span class="tag tag-b">B</span> ${sB.nome}`, `${sB.volume} ≈ ${fmt(sB.V)}`],
+    [`<span class="tag tag-a">A</span> ${sA.nome}`, `${sA.volume} ≈ ${fmt(sA.V, 3)}`],
+    [`<span class="tag tag-b">B</span> ${sB.nome}`, `${sB.volume} ≈ ${fmt(sB.V, 3)}`],
   ];
   let html = linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   if (est.fatias) {
@@ -756,53 +824,46 @@ function atualizaVolumes() {
 
 /* tudo o que depende da altura do plano */
 function atualizaCorte() {
-  const z = Math.min(H, est.z), d = dAtual();
+  const z = altura(est.corte), d = dAtual();
   abaixo.constant = z + 1e-4;
   acima.constant = -(z - 1e-4);
   if (plano) plano.position.y = z;
-  const sA = solido(C.A), sB = solido(C.B);
-  const secA = constroiSecao('A'), secB = constroiSecao('B');
-  secoes.cxB = secB.cx;
-  const zs = est.fatias ? zDaSecao(Math.min(z, H - 1e-9)) : z;
-  const aA = sA.area(zs, d), aB = sB.area(zs, d);
-
-  desenhaSecao2D($('svgA'), secA, 'A', sA);
-  desenhaSecao2D($('svgB'), secB, 'B', sB);
-  $('areaA').textContent = fmtPi(aA);
-  $('areaB').textContent = fmtPi(aB);
-  rot.areaA.el.textContent = fmt(aA);
-  rot.areaB.el.textContent = fmt(aB);
-  const iguais = Math.abs(aA - aB) < 1e-9;
+  const area = { A: 0, B: 0 };
+  for (const lado of ['A', 'B']) {
+    area[lado] = solido(C[lado]).area(zSecao(), d);
+    constroiSecao(lado);
+    desenhaSecao2D(lado);
+    $('area' + lado).textContent = textoArea(area[lado]);
+    rot['area' + lado].el.textContent = fmt(area[lado]);
+  }
+  const iguais = Math.abs(area.A - area.B) < 1e-9;
   $('sinal').textContent = iguais ? '=' : '≠';
   $('sinal').classList.toggle('nao', !iguais);
-  const pct = Math.round((z / H) * 100);
-  $('vZ').textContent = `z = ${fmt(z)} · ${pct}% da altura`;
-  $('z').value = z;
-
-  if (C.iguais) {
-    $('veredito').innerHTML = `<span class="ok">Áreas iguais nesta altura</span> — e em qualquer outra: suba e desça o plano.` +
-      (C.deforma && d ? ' A deformação muda a forma do sólido, nunca a área das seções.' : '');
-  } else if (iguais) {
-    $('veredito').innerHTML = 'No chão as duas seções são iguais (é a base). Suba o plano um pouco…';
-  } else {
-    $('veredito').innerHTML = `<span class="nao">Áreas diferentes</span>: a seção do cone tem ${fmt((aB / aA) * 100, 0)}% da do cilindro. Basta uma altura assim para o princípio não se aplicar.`;
-  }
+  $('vZ').textContent = textoAltura(est.corte, nAtual());
+  $('z').value = est.corte;
+  $('z').setAttribute('aria-valuetext', textoAltura(est.corte, nAtual()));
+  // só troca a frase quando ela muda: reescrita igual, o leitor de tela a repetia a cada passo
+  const frase = veredito(C, d, est.corte, nAtual());
+  if (frase !== fraseNaTela) $('veredito').innerHTML = fraseNaTela = frase;
   desenhaGrafico();
   atualizaPontosRotulos();
   pede();
 }
+let fraseNaTela = '';
 
-function mudaZ(z) {
-  est.z = Math.max(0, Math.min(H, z));
+function mudaCorte(pct) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  if (p === est.corte) return;
+  est.corte = p;
   atualizaCorte();
+  guardaUrl();
 }
 
 /* ================================================================
    Seleção e controles
    ================================================================ */
-function desenhaChips() {
-  $('chips').innerHTML = CENARIOS.map((c) => `<button class="chip${c.iguais ? '' : ' contra'}" type="button" data-id="${c.id}" aria-pressed="${c.id === est.id}">${c.curto}</button>`).join('');
-}
+$('chips').innerHTML = CENARIOS.map((c) => `<button class="chip${c.iguais ? '' : ' contra'}" type="button" data-id="${c.id}">${c.curto}</button>`).join('');
+const marcaChip = () => document.querySelectorAll('.cv-root .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === est.id));
 
 function atualizaDeforma() {
   const df = C.deforma;
@@ -823,6 +884,7 @@ function refazSolidos() {
 
 function seleciona({ suave = true } = {}) {
   C = porId(est.id);
+  marcaChip();
   const sA = solido(C.A), sB = solido(C.B);
   $('nome').textContent = `${sA.nome} × ${sB.nome}`;
   $('resumo').textContent = C.resumo;
@@ -844,7 +906,6 @@ $('chips').addEventListener('click', (e) => {
   est.id = b.dataset.id;
   const c = porId(est.id);
   if (est.fatias) { est.n = c.fatias; sincronizaFatias(); }
-  desenhaChips();
   seleciona();
 });
 
@@ -856,8 +917,8 @@ $('deforma').addEventListener('input', (e) => {
 });
 
 $('z').addEventListener('input', (e) => {
-  varre = null; $('varrer').textContent = 'Varrer';
-  mudaZ(Number(e.target.value));
+  paraVarrer();
+  mudaCorte(Number(e.target.value));
 });
 $('varrer').addEventListener('click', alternaVarrer);
 $('enquadrar').addEventListener('click', () => enquadra(false));
@@ -892,33 +953,16 @@ $('tGirar').addEventListener('change', (e) => {
   e.target.closest('.toggle').classList.toggle('on', e.target.checked);
 });
 
-/* ---------- endereço: o par, a deformação e as fatias vão para a URL ---------- */
+/* ---------- endereço ----------
+   Espera a mão parar: o navegador limita quantas vezes por segundo o endereço pode mudar. */
+let espera = 0;
 function guardaUrl() {
-  const u = new URL(location.href);
-  u.search = '';
-  u.searchParams.set('par', est.id);
-  if (C.deforma && est.d[C.id] !== C.deforma.padrao) u.searchParams.set('d', est.d[C.id]);
-  u.searchParams.set('fatias', est.fatias ? est.n : 0);
-  history.replaceState(null, '', u);
-}
-function leUrl() {
-  const q = new URLSearchParams(location.search);
-  const c = porId(q.get('par'));
-  if (!c) return;
-  est.id = c.id;
-  const d = Number(q.get('d'));
-  if (c.deforma && q.has('d') && d >= c.deforma.min && d <= c.deforma.max) est.d[c.id] = d;
-  const n = Number(q.get('fatias'));
-  if (q.has('fatias')) {
-    est.fatias = n >= 2 && n <= 40;
-    est.n = est.fatias ? Math.round(n) : c.fatias;
-  } else {
-    est.n = c.fatias;
-  }
+  clearTimeout(espera);
+  espera = setTimeout(() => history.replaceState(null, '', location.pathname + paraBusca(est)), 300);
 }
 
-leUrl();
-desenhaChips();
+$('nFatias').min = FATIAS.min;
+$('nFatias').max = FATIAS.max;
 sincronizaFatias();
 redimensiona();
 seleciona({ suave: false });

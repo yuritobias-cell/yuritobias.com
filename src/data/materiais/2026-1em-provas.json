@@ -3,10 +3,12 @@
     "n": "1",
     "data": "2026-05-10",
     "titulo": "Prova Somativa — 1ª Etapa — Bloco 1",
-    "descricao": "Teoria dos Conjuntos, operações com conjuntos e diagramas de Venn.",
+    "descricao": "Conjuntos: pertinência, operações e diagramas de Venn; fração geratriz; ângulos internos e diagonais de polígonos.",
     "arquivo": "1-av1etapa.pdf",
     "assuntos": [
-      "conjuntos"
+      "conjuntos",
+      "numeros",
+      "geometria"
     ]
   },
   {

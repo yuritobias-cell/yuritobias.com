@@ -1,0 +1,218 @@
+---
+titulo: "Revisão: Probabilidade"
+descricao: "Lista de revisão da 2ª etapa do 2º ano do Ensino Médio sobre probabilidade: espaço amostral, evento complementar, união, condicional, eventos independentes e retiradas sem reposição, com formulário."
+resumo: "Probabilidade: união, condicional, eventos independentes e retiradas sem reposição. Revisão do 2º ano do Ensino Médio, com gabarito e PDF."
+serie: "2em"
+ano: 2026
+material: "R4"
+instrucoes: "Resolva as questões no caderno, apresentando o desenvolvimento. Ao terminar, confira suas respostas pelo gabarito ao final da lista."
+treino:
+  - ferramenta: "monty-hall"
+    titulo: "O jogo das três portas"
+    nota: "Uma informação nova muda a probabilidade? Jogue, simule muitas partidas e depois abra a conta."
+---
+
+import Alt from '../../components/mat/Alt.astro';
+import Frac from '../../components/mat/Frac.astro';
+import Gabarito from '../../components/mat/Gabarito.astro';
+import Lembrete from '../../components/mat/Lembrete.astro';
+import Periodo from '../../components/mat/Periodo.astro';
+
+<Lembrete titulo="Formulário">
+  <span>Probabilidade de um evento: <i>P</i>(<i>A</i>) = <Frac n="<i>n</i>(<i>A</i>)" d="<i>n</i>(Ω)" /></span>
+  <span>Evento complementar: <i>P</i>(<Periodo><i>A</i></Periodo>) = 1 − <i>P</i>(<i>A</i>)</span>
+  <span>União de eventos: <i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>) − <i>P</i>(<i>A</i> ∩ <i>B</i>)</span>
+  <span>Eventos mutuamente exclusivos: <i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>)</span>
+  <span>Probabilidade condicional: <i>P</i>(<i>A</i> | <i>B</i>) = <Frac n="<i>P</i>(<i>A</i> ∩ <i>B</i>)" d="<i>P</i>(<i>B</i>)" /></span>
+  <span>Regra do produto: <i>P</i>(<i>A</i> ∩ <i>B</i>) = <i>P</i>(<i>A</i>) · <i>P</i>(<i>B</i> | <i>A</i>)</span>
+  <span>Eventos independentes: <i>P</i>(<i>A</i> ∩ <i>B</i>) = <i>P</i>(<i>A</i>) · <i>P</i>(<i>B</i>)</span>
+</Lembrete>
+
+1. Uma moeda é lançada 3 vezes seguidas, observando-se a sequência de caras e coroas. O número de elementos do espaço amostral é:
+
+   <Alt cols={5}>
+     <li>3</li>
+     <li>6</li>
+     <li>8</li>
+     <li>9</li>
+     <li>12</li>
+   </Alt>
+
+1. Retira-se ao acaso uma carta de um baralho comum de 52 cartas. A probabilidade de a carta ser uma dama é:
+
+   <Alt cols={5}>
+     <li><Frac n="1" d="52" /></li>
+     <li><Frac n="1" d="13" /></li>
+     <li><Frac n="1" d="4" /></li>
+     <li><Frac n="4" d="13" /></li>
+     <li><Frac n="1" d="26" /></li>
+   </Alt>
+
+1. Em uma sacola há 8 balas de morango e 12 de uva. Retirando uma bala ao acaso, a probabilidade de ela ser de morango é:
+
+   <Alt cols={5}>
+     <li>0,2</li>
+     <li>0,4</li>
+     <li>0,5</li>
+     <li>0,6</li>
+     <li>0,8</li>
+   </Alt>
+
+1. Sejam <i>A</i> e <i>B</i> eventos com <i>P</i>(<i>A</i>) = 0,6, <i>P</i>(<i>B</i>) = 0,3 e <i>P</i>(<i>A</i> ∩ <i>B</i>) = 0,1. Então <i>P</i>(<i>A</i> ∪ <i>B</i>) é:
+
+   <Alt cols={5}>
+     <li>0,9</li>
+     <li>1,0</li>
+     <li>0,8</li>
+     <li>0,7</li>
+     <li>0,5</li>
+   </Alt>
+
+1. No lançamento de um dado comum, a probabilidade de sair o número 2 ou o número 5 (eventos mutuamente exclusivos) é:
+
+   <Alt cols={5}>
+     <li><Frac n="1" d="6" /></li>
+     <li><Frac n="1" d="3" /></li>
+     <li><Frac n="1" d="2" /></li>
+     <li><Frac n="2" d="3" /></li>
+     <li><Frac n="5" d="6" /></li>
+   </Alt>
+
+1. A probabilidade de um evento <i>A</i> ocorrer é <i>P</i>(<i>A</i>) = 0,35. A probabilidade de <i>A</i> **não** ocorrer é:
+
+   <Alt cols={5}>
+     <li>0,35</li>
+     <li>0,65</li>
+     <li>0,55</li>
+     <li>0,75</li>
+     <li>0,25</li>
+   </Alt>
+
+1. Sejam <i>A</i> e <i>B</i> eventos com <i>P</i>(<i>A</i> ∩ <i>B</i>) = 0,24 e <i>P</i>(<i>B</i>) = 0,4. A probabilidade <i>P</i>(<i>A</i> | <i>B</i>) é:
+
+   <Alt cols={5}>
+     <li>0,096</li>
+     <li>0,6</li>
+     <li>0,16</li>
+     <li>0,4</li>
+     <li>0,24</li>
+   </Alt>
+
+1. Dois eventos **independentes** <i>A</i> e <i>B</i> têm <i>P</i>(<i>A</i>) = 0,5 e <i>P</i>(<i>B</i>) = 0,2. Então <i>P</i>(<i>A</i> ∩ <i>B</i>) é:
+
+   <Alt cols={5}>
+     <li>0,7</li>
+     <li>0,1</li>
+     <li>0,25</li>
+     <li>0,3</li>
+     <li>0,4</li>
+   </Alt>
+
+1. Uma urna contém 4 bolas brancas, 6 pretas e 2 vermelhas, idênticas exceto pela cor. Retira-se uma bola ao acaso.
+
+   1. Determine o número de elementos do espaço amostral.
+   1. Calcule <i>P</i>(preta).
+   1. Calcule <i>P</i>(não branca).
+
+1. Lançam-se dois dados comuns e observa-se a soma dos pontos. Determine a probabilidade de:
+
+   1. a soma ser igual a 7;
+   1. a soma ser maior que 10.
+
+1. Num grupo de 50 pessoas, 30 leem o jornal <i>X</i>, 22 leem o jornal <i>Y</i> e 12 leem os dois. Escolhida uma pessoa ao acaso:
+
+   1. Qual a probabilidade de ela ler <i>X</i> ou <i>Y</i>?
+   1. Qual a probabilidade de ela não ler nenhum dos dois jornais?
+
+1. Em uma pesquisa com 80 estudantes, 45 gostam de Matemática, 38 de Física e 20 de ambas. Escolhido um estudante ao acaso, calcule a probabilidade de ele gostar:
+
+   1. de Matemática ou Física;
+   1. apenas de Matemática (e não de Física).
+
+1. Uma pesquisa (com *dados fictícios*) com 150 jovens de Poços de Caldas os classificou quanto ao gosto por esportes coletivos e ao sexo:
+
+   <table class="tabela larga">
+     <caption>Jovens por sexo e gosto por esportes coletivos</caption>
+     <thead>
+       <tr><th scope="col">Sexo</th><th scope="col">Gosta</th><th scope="col">Não gosta</th><th scope="col">Total</th></tr>
+     </thead>
+     <tbody>
+       <tr><th scope="row">Masculino</th><td>50</td><td>20</td><td>70</td></tr>
+       <tr><th scope="row">Feminino</th><td>40</td><td>40</td><td>80</td></tr>
+     </tbody>
+     <tfoot>
+       <tr><th scope="row">Total</th><td>90</td><td>60</td><td>150</td></tr>
+     </tfoot>
+   </table>
+
+   1. Qual a probabilidade de um jovem escolhido ao acaso gostar de esportes coletivos?
+   1. Sabendo que o jovem é do sexo feminino, qual a probabilidade de ele gostar de esportes coletivos?
+   1. Os eventos “ser do sexo feminino” e “gostar de esportes coletivos” são independentes? Justifique.
+
+1. Sejam <i>A</i> e <i>B</i> eventos com <i>P</i>(<i>A</i>) = 0,5, <i>P</i>(<i>B</i>) = 0,4 e <i>P</i>(<i>A</i> ∩ <i>B</i>) = 0,3. Calcule:
+
+   <Alt cols={2}>
+     <li><i>P</i>(<i>A</i> | <i>B</i>);</li>
+     <li><i>P</i>(<i>B</i> | <i>A</i>).</li>
+   </Alt>
+
+1. Uma caixa contém 5 canetas azuis e 3 vermelhas. Retiram-se duas canetas, sucessivamente e **sem reposição**. Calcule a probabilidade de:
+
+   1. ambas serem azuis;
+   1. a primeira ser azul e a segunda vermelha.
+
+1. Um dado comum é lançado duas vezes. Calcule a probabilidade de:
+
+   1. sair o número 6 nos dois lançamentos;
+   1. sair um número par no primeiro lançamento e um número ímpar no segundo.
+
+1. Em uma turma, a probabilidade de um aluno praticar natação é 0,4; de praticar ciclismo é 0,5; e de praticar ambos é 0,2. Escolhido um aluno ao acaso:
+
+   1. Qual a probabilidade de ele praticar ao menos um dos dois esportes?
+   1. Sabendo que ele pratica natação, qual a probabilidade de ele também praticar ciclismo?
+
+1. Em uma feira de ciências em Poços de Caldas (*situação fictícia*), uma caixa contém 6 fichas premiadas e 4 não premiadas. Dois estudantes retiram, cada um, uma ficha, sucessivamente e **sem reposição**. Calcule a probabilidade de:
+
+   1. os dois retirarem ficha premiada;
+   1. exatamente um dos dois retirar ficha premiada.
+
+<Gabarito>
+  **1.** Alternativa c): 2<sup>3</sup> = 8 sequências possíveis
+
+  **2.** Alternativa b): <Frac n="4" d="52" /> = <Frac n="1" d="13" />, porque há 4 damas
+
+  **3.** Alternativa b): <Frac n="8" d="20" /> = <Frac n="2" d="5" /> = 0,4
+
+  **4.** Alternativa c): 0,6 + 0,3 − 0,1 = 0,8
+
+  **5.** Alternativa b): <Frac n="1" d="6" /> + <Frac n="1" d="6" /> = <Frac n="2" d="6" /> = <Frac n="1" d="3" />
+
+  **6.** Alternativa b): 1 − 0,35 = 0,65
+
+  **7.** Alternativa b): <Frac n="0,24" d="0,4" /> = 0,6
+
+  **8.** Alternativa b): 0,5 · 0,2 = 0,1
+
+  **9.** a) 12; b) <Frac n="6" d="12" /> = <Frac n="1" d="2" />; c) <Frac n="8" d="12" /> = <Frac n="2" d="3" />
+
+  **10.** a) <Frac n="6" d="36" /> = <Frac n="1" d="6" />; b) <Frac n="3" d="36" /> = <Frac n="1" d="12" />
+
+  **11.** a) <Frac n="30 + 22 − 12" d="50" /> = <Frac n="40" d="50" /> = 0,8; b) 1 − 0,8 = 0,2
+
+  **12.** a) <Frac n="45 + 38 − 20" d="80" /> = <Frac n="63" d="80" />; b) <Frac n="45 − 20" d="80" /> = <Frac n="25" d="80" /> = <Frac n="5" d="16" />
+
+  **13.** a) <Frac n="90" d="150" /> = 0,6<br />
+  b) <Frac n="40" d="80" /> = 0,5<br />
+  c) Não são independentes: entre as jovens a probabilidade de gostar é 0,5, e no grupo todo é 0,6
+
+  **14.** a) <Frac n="0,3" d="0,4" /> = 0,75; b) <Frac n="0,3" d="0,5" /> = 0,6
+
+  **15.** a) <Frac n="5" d="8" /> · <Frac n="4" d="7" /> = <Frac n="20" d="56" /> = <Frac n="5" d="14" />; b) <Frac n="5" d="8" /> · <Frac n="3" d="7" /> = <Frac n="15" d="56" />
+
+  **16.** a) <Frac n="1" d="6" /> · <Frac n="1" d="6" /> = <Frac n="1" d="36" />; b) <Frac n="3" d="6" /> · <Frac n="3" d="6" /> = <Frac n="1" d="4" />
+
+  **17.** a) 0,4 + 0,5 − 0,2 = 0,7; b) <Frac n="0,2" d="0,4" /> = 0,5
+
+  **18.** a) <Frac n="6" d="10" /> · <Frac n="5" d="9" /> = <Frac n="30" d="90" /> = <Frac n="1" d="3" /><br />
+  b) <Frac n="6" d="10" /> · <Frac n="4" d="9" /> + <Frac n="4" d="10" /> · <Frac n="6" d="9" /> = <Frac n="48" d="90" /> = <Frac n="8" d="15" />
+</Gabarito>
